@@ -1,0 +1,210 @@
+[
+  {
+    "zh": [
+      "听不出差别，为什么不等于听不到回声？",
+      "用同一张表减掉空场，比较两个非零的散射波。再检查“所有方向”修饰的是哪一侧。"
+    ],
+    "en": [
+      "Why can two objects produce the same nonzero echo?",
+      "Subtract the empty-room reading. Distinguish every observation direction from every incident direction."
+    ],
+    "school": 1,
+    "college": 3,
+    "proof": 36
+  },
+  {
+    "zh": [
+      "声压过零和一直安静有什么差别？",
+      "先把两个时刻的读数填进表里。再把时间放回波动方程，看看为什么一个频率只需保存两个数。"
+    ],
+    "en": [
+      "What separates an instant of silence from a lasting zero?",
+      "Record two readings. Put time back into the wave equation and see why one frequency needs just two numbers."
+    ],
+    "school": 3,
+    "college": 2,
+    "proof": 2
+  },
+  {
+    "zh": [
+      "添上一堵墙，凭什么原来的声音还能保留？",
+      "先试一根管子。再分清边界值、法向导数和出射条件各管什么，找出拼接会在哪一步多出一层声源。"
+    ],
+    "en": [
+      "Why can we add a wall and keep the old field?",
+      "Start with a pipe. Separate the boundary value, normal derivative and radiation condition. Locate a spurious source at a seam."
+    ],
+    "school": 6,
+    "college": 6,
+    "proof": 6
+  },
+  {
+    "zh": [
+      "一圈扬声器，怎么会加出一条贝塞尔曲线？",
+      "先算八个方向收到的数，再数余弦四次方里的六种选法。把整圈的加法和只许一束来波的限制放在一起。"
+    ],
+    "en": [
+      "How does a ring of sources draw a Bessel curve?",
+      "Sum eight directions, count the six choices in a fourth power, then ask why the continuous average violates the incident-wave rule."
+    ],
+    "school": 23,
+    "college": 32,
+    "proof": 7
+  },
+  {
+    "zh": [
+      "为什么要让参考波自己转一圈？",
+      "先在八个格子里找出两次起伏。再试算正转三次和反转一次。让参考波停止转动，看看哪个分母失控。"
+    ],
+    "en": [
+      "Why give the reference wave one turn?",
+      "Find two ripples in eight samples. Follow the orders 3 and −1. Remove the turn and see what happens to the denominator."
+    ],
+    "school": 12,
+    "college": 11,
+    "proof": 12
+  },
+  {
+    "zh": [
+      "挪里面的物体和挪外面的测量线，分别改了什么？",
+      "先拿两个方向的读数做加减，再到东北角算真实位移。区分跟着边界走的导数和在原地测的导数。"
+    ],
+    "en": [
+      "What changes when we move the object or the measuring line?",
+      "Adjust two readings and compute the shifts at 45°. Compare a derivative taken at a fixed point with one that follows the wall."
+    ],
+    "school": 15,
+    "college": 14,
+    "proof": 10
+  },
+  {
+    "zh": [
+      "证明没有漏掉第 101 种细纹吗？",
+      "先把小数倒推回去。用协方差比较两个振幅，再看复坐标和格林函数怎样保住高频所需的精度。"
+    ],
+    "en": [
+      "What about the 101st ripple?",
+      "Invert a tiny number. Use covariance to compare amplitudes, then check the precision recovered for fine ripples."
+    ],
+    "school": 16,
+    "college": 17,
+    "proof": 14
+  },
+  {
+    "zh": [
+      "为什么能从一个能量总数推出处处安静？",
+      "从整张图放大百分之一开始。分清剩下的是一个数还是一条函数，再用守恒式检验它。"
+    ],
+    "en": [
+      "How can one energy total settle every point?",
+      "Enlarge a drawing by one percent. Check whether the remaining error is a number or a function before applying conservation."
+    ],
+    "school": 18,
+    "college": 28,
+    "proof": 22
+  },
+  {
+    "zh": [
+      "只能调强弱，怎样把方向放进一个正数？",
+      "先试四支箭头。对照收音机的同步解调、全息记录的交叉项，看看哪个因子提供了参考相位。"
+    ],
+    "en": [
+      "How can a positive weight carry a direction?",
+      "Try four arrows. Compare synchronous demodulation with a hologram. Find the factor that supplies the reference phase."
+    ],
+    "school": 25,
+    "college": 33,
+    "proof": 25
+  },
+  {
+    "zh": [
+      "平均值为什么能留下半格？",
+      "配对镜像盘，再让箭头每次转满一圈。后一个反例说明为什么还得查离散采样有没有混叠。"
+    ],
+    "en": [
+      "Why does half an arrow survive averaging?",
+      "Pair mirror disks. Then turn by a full revolution between samples. What would go wrong if the sampling aliased a fast term?"
+    ],
+    "school": 29,
+    "college": 35,
+    "proof": 33
+  },
+  {
+    "zh": [
+      "知道想要的权重，圆规要张开多大？",
+      "先算一只盘的响应，再把传播损失乘回去。区分单层密度和远处真正的圆波系数。"
+    ],
+    "en": [
+      "How wide do we set the compass?",
+      "Compute one disk’s response. Undo spreading. Separate the boundary density from the radiated coefficient."
+    ],
+    "school": 33,
+    "college": 36,
+    "proof": 24
+  },
+  {
+    "zh": [
+      "盘数变多，回声会不会互相淹没？",
+      "将弧长与弦长相减，找出最容易合拍的一段。用四只盘理解循环矩阵，再估计最坏的干涉。"
+    ],
+    "en": [
+      "Can the disks drown each other out?",
+      "Subtract the chord from the arc. Try a four-disk circulant matrix, then follow the estimate for the worst input."
+    ],
+    "school": 39,
+    "college": 39,
+    "proof": 27
+  },
+  {
+    "zh": [
+      "一串近似，怎样给出一次精确实验？",
+      "看每一步的距离能缩短多少。第一次解决波形和两壁，第二次还要把真实的盘组反馈算进去。"
+    ],
+    "en": [
+      "How can a list of approximations give one exact experiment?",
+      "Measure how far each step moves. Use one contraction to choose the walls and another to reconcile them with the returning field."
+    ],
+    "school": 17,
+    "college": 29,
+    "proof": 34
+  },
+  {
+    "zh": [
+      "小输出和小增益有何区别？",
+      "先算话筒和音箱的回路，再试一个值很小、斜率却很大的函数。最后追踪形状变化走一圈能放大多少。"
+    ],
+    "en": [
+      "How does small output differ from small gain?",
+      "Trace a microphone loop. Test a tiny function with a large slope. Measure the amplification of a shape change over one trip."
+    ],
+    "school": 38,
+    "college": 42,
+    "proof": 35
+  },
+  {
+    "zh": [
+      "排除了一整类入射，为什么还可能漏掉一束？",
+      "比较一个图样和它的照明方式。把入射方向挤到一点，再看控制论的可观测性检验为何会停在一维。"
+    ],
+    "en": [
+      "How could a whole family of tests miss a single beam?",
+      "Separate the pattern from its illumination. Concentrate the angles at a point. See why an observability test stops at one dimension."
+    ],
+    "school": 42,
+    "college": 32,
+    "proof": 38
+  },
+  {
+    "zh": [
+      "最后怎样检查没有换灯，也没有使用无穷多只盘？",
+      "亲手把归一化因子乘回来，再核对哪一个量固定、哪一个量取极限，以及连通性究竟说的是哪块区域。"
+    ],
+    "en": [
+      "Did the source change? Do we need infinitely many disks?",
+      "Undo the normalisation. Identify what is fixed and what takes a limit, and say exactly which region stays connected."
+    ],
+    "school": 41,
+    "college": 40,
+    "proof": 36
+  }
+]

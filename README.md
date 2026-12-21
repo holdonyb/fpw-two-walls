@@ -4,9 +4,22 @@
 
 **A single prescribed plane wave need not determine a planar sound-soft obstacle with finitely many components, even with exact complex far-field data in every observation direction.** This repository gives an existence proof and a Lean 4 formalization. Each constructed obstacle is disconnected and has a connected exterior. **The case of one Jordan domain remains undecided by this example.**
 
-![Two obstacles share an array of disks. The central component is enlarged to an outer nodal wall.](docs/figures/geometry.en.png)
+![Two obstacles share an array of disks. The central component is enlarged to an outer nodal wall.](docs/figures/samefield.en.png)
 
-*Schematic. The total field already vanishes on the dashed curve at left. Filling the center up to that curve leaves the wave in the remaining exterior unchanged. Counts, radii and shapes do not specify a certified physical device.*
+*Put a receiver at X. Fill the center up to the dashed curve on the left. Both readings at X survive the change. Disk counts, sizes and distances are schematic.*
+
+## How can changing disk sizes steer the sum of the echoes?
+
+Draw four arrows of length two, pointing right, up, left and down. Head to tail they return to the start. Now change only their lengths. Make the first one a unit longer and the third one a unit shorter. The vertical pair still cancels. The horizontal pair leaves 3 − 1 = 2. Divide by four and the average points half a unit to the right.
+
+There is a catch. The arriving wave itself changes phase from disk to disk. The arrow pointing right at one position could point left at the next. How do you build that into a radius? Open [the English volume](https://github.com/holdonyb/fpw-two-walls/releases/download/v1.1.0/volume.en.pdf) at question 9 on page 3. Its links take you to the arrows (p. 124), the modulation calculation (p. 175) and the phase picked up along each leg of the journey (p. 41).
+
+- [Background](docs/background.en.md) · [Download the 24 lessons](https://github.com/holdonyb/fpw-two-walls/releases/download/v1.1.0/background.en.pdf). Each reader links directly to the lesson it uses. Try the heat-flow problem to see how shrinking a radius a thousandfold can halve a response. Then derive the new constant for waves.
+- [High school](https://github.com/holdonyb/fpw-two-walls/releases/download/v1.1.0/school.en.pdf) starts with a second of changing pressure. Can you tell from two snapshots where you could build a wall?
+- [Undergraduate](https://github.com/holdonyb/fpw-two-walls/releases/download/v1.1.0/college.en.pdf) asks how to tune a nearly silent circle to exact silence. By §4 you can calculate which way both curves should move at 45°.
+- [Proof guide](https://github.com/holdonyb/fpw-two-walls/releases/download/v1.1.0/proof.en.pdf) asks how an argument can rule out many incident fields and still miss one beam, and why checking the first hundred ripples leaves a gap.
+
+[Download the bilingual lab](https://github.com/holdonyb/fpw-two-walls/releases/download/v1.1.0/lab.html) and open it in a browser offline. Move the probe, change the time, vary the number of directions and adjust the walls. You can also browse the [figures and data](docs/figures/README.md) or [repeat the worked examples](tools/worked_examples.py).
 
 ## Theorem
 
@@ -35,7 +48,7 @@ The common disks coincide exactly. Consequently the closure of the smaller obsta
 
 | Purpose | English | 中文 |
 |---|---|---|
-| Read the collection | [65-page PDF](docs/volume.en.pdf) | [51 页 PDF](docs/volume.zh.pdf) |
+| Read the collection | [209-page PDF](docs/volume.en.pdf) | [195 页 PDF](docs/volume.zh.pdf) |
 | Check the theorem | [Paper](docs/paper.en.md) · [PDF](docs/paper.en.pdf) | [主文](docs/paper.zh.md) · [PDF](docs/paper.zh.pdf) |
 | Follow the proof | [Proof guide](docs/proof.en.md) · [Scope](docs/results.en.md) | [证明导读](docs/proof.zh.md) · [结论与边界](docs/results.zh.md) |
 | Start as a student | [High school](docs/school.en.md) · [Undergraduate](docs/college.en.md) | [高中](docs/school.zh.md) · [数学本科](docs/college.zh.md) |

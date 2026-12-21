@@ -2,7 +2,7 @@
 
 [English](notes.en.md) · [PDF](notes.zh.pdf) · [TeX](tex/notes.zh.tex) · [Index / 目录](README.md)
 
-这些独立笔记讨论主文的反面问题。某些数据虽有多个候选，给定一份数据究竟还有多少种可能？参考障碍有哪些条件能排除一切其他候选？各节保留局部编号与符号，提到 PI519 等代号时指本卷同名一节。能流采用 $`J=\operatorname{Im}(\overline U\nabla U)`$。每一条充分条件都应连同其假设阅读。本卷的分析证明和区间计算另列于核心 Lean 证明之外。
+这些独立笔记讨论主文的反面问题。某些数据虽有多个候选，给定一份数据究竟还有多少种可能？参考障碍有哪些条件能排除一切其他候选？各节保留局部编号与符号，提到 PI519 等代号时指本卷同名一节。能流采用 $`J=\mathrm{Im}(\overline U\nabla U)`$。每一条充分条件都应连同其假设阅读。本卷的分析证明和区间计算另列于核心 Lean 证明之外。
 
 ## PI519 · 固定单波远场的候选总数有限
 
@@ -14,7 +14,7 @@
 
 ```math
 K_T=\bigcup_{D\in T}\overline D,\quad
- G_T=\operatorname{unb.comp.}(\mathbb R^2\setminus K_T),\quad
+ G_T=\mathrm{unb.comp.}(\mathbb R^2\setminus K_T),\quad
  H_T=\mathbb R^2\setminus G_T,
 ```
 
@@ -43,15 +43,15 @@ a_T=|H_T|-|B_T|,\qquad A=2\pi j_{0,1}^2/k^2.
 
 ### 2　每一个连通缺口都消耗严格面积
 
-有限个闭障碍的并集 $`K_T`$ 是正则闭集。$`H_T`$ 由它和补集中的有界开分量组成，故 $`H_T=\overline{\operatorname{int} H_T}`$，且 $`\partial H_T=\partial G_T`$ 落在真壁并上。对空障碍单例这些结论仍成立。若 $`\varnothing\ne T'\subset T`$，则 $`G_T\subset G_{T'}`$，$`H_{T'}\subset H_T`$，$`B_{T'}\supset B_T`$。若包含 $`H_{T'}\subset H_T`$ 是严格的，正则闭性保证
+有限个闭障碍的并集 $`K_T`$ 是正则闭集。$`H_T`$ 由它和补集中的有界开分量组成，故 $`H_T=\overline{\mathrm{int} H_T}`$，且 $`\partial H_T=\partial G_T`$ 落在真壁并上。对空障碍单例这些结论仍成立。若 $`\varnothing\ne T'\subset T`$，则 $`G_T\subset G_{T'}`$，$`H_{T'}\subset H_T`$，$`B_{T'}\supset B_T`$。若包含 $`H_{T'}\subset H_T`$ 是严格的，正则闭性保证
 
 ```math
-W=G_{T'}\cap\operatorname{int}H_T\ne\varnothing .
+W=G_{T'}\cap\mathrm{int}H_T\ne\varnothing .
 ```
 
 固定 W 的任一连通分量 $`\Omega`$。取 $`D'\in T'`$，以 $`u=U_{D'}`$ 表示 $`G_{T'}`$ 上的共同总场。每个子族的所有成员在自己的共同无界外部相认。对 $`x\in\partial G_{T'}`$，至少有一个成员的真壁经过 x，故沿 $`G_{T'}`$ 逼近时共同场趋零。因 $`\overline{G_{T'}}\subset\overline{E_{D'}}`$，$`U_{D'}`$ 具有连续边值。对 $`x\in\partial G_T`$ 同理从 $`G_T`$ 逼近，得到同一个 $`U_{D'}(x)=0`$。由于 $`\partial\Omega\subset\partial G_{T'}\cup\partial G_T`$，u 在 $`\partial\Omega`$ 全部为零。这里没有把 T 中其他场延到 $`\Omega`$。
 
-u 在有界的 $`\overline\Omega`$ 上梯度有界，靠壁可用真壁正则性。对内点到最近边界点的线段积分得 $`|u(x)|\le C\operatorname{dist}(x,\partial\Omega)`$。用距离函数在 $`\varepsilon,2\varepsilon`$ 间线性截断，误差的梯度在边带有界，边带在开域内的面积趋零。再作内部磨光，实虚部均属 $`H^1_0(\Omega)`$，无需新包壳光滑。两相若实线性相关，从 $`\Omega`$ 唯一延拓到 $`E_{D'}`$，沿 d 方向在无穷远取两个相差四分之一周期的点列即矛盾。
+u 在有界的 $`\overline\Omega`$ 上梯度有界，靠壁可用真壁正则性。对内点到最近边界点的线段积分得 $`|u(x)|\le C\mathrm{dist}(x,\partial\Omega)`$。用距离函数在 $`\varepsilon,2\varepsilon`$ 间线性截断，误差的梯度在边带有界，边带在开域内的面积趋零。再作内部磨光，实虚部均属 $`H^1_0(\Omega)`$，无需新包壳光滑。两相若实线性相关，从 $`\Omega`$ 唯一延拓到 $`E_{D'}`$，沿 d 方向在无穷远取两个相差四分之一周期的点列即矛盾。
 
 故 $`k^2`$ 的实重数至少二。取其中正交于连通域正第一模的实非零解 v。它必变号，试验 $`v^+,v^-`$ 在各自符号开集的 Rayleigh 商都为 $`k^2`$。正负部可先截去 $`0<|v|\le\varepsilon`$ 再取极限，所以各自在相应零边空间。Faber–Krahn 使各集面积至少 $`\pi j_{0,1}^2/k^2`$。若总面积取等号，两个符号集各为一圆盘至多差零测集，两个圆盘内部不交，且其闭并覆盖开集 $`\Omega`$（否则有正面积遗漏）。两闭盘最多外切，闭并的内部等于两开盘的不交并，不能包含同时遇两盘的连通开集。因此
 
@@ -67,7 +67,7 @@ u 在有界的 $`\overline\Omega`$ 上梯度有界，靠壁可用真壁正则性
 
 按是否含 O 作完整组件分成非空 $`T_+,T_-`$。上述小盘避开 $`K_{T_-}`$ 又遇 $`G_T`$，故全盘属于 $`G_{T_-}`$，并且含有 O 的内点。于是 $`H_{T_-}\subsetneq H_T`$，由 (3) 得 $`a_{T_-}<a_T-A`$。同样，若 $`H_{T_+}\subsetneq H_T`$，也有 $`a_{T_+}<a_T-A`$。
 
-余下设 $`H_{T_+}=H_T`$。有限族 $`T_+`$ 中所有其他闭组件都与 $`\overline O`$ 正距。取一条贴 O 全圈的连通外领，避开 $`K_{T_+}`$，在暴露点遇 $`G_T`$，于是整个外领在 $`G_{T_+}=G_T`$。$`\overline O`$ 在 $`H_T`$ 中孤立。取刚才小盘内 O 的内点，令 $`\Omega`$ 是其所在的 $`G_{T_-}\cap\operatorname{int}H_T`$ 分量。它只可能在 O 内。由 (3)，$`|O|\ge|\Omega|>A`$。同时 $`B_{T_+}`$ 比 $`B_T`$ 至少新增 O，仍得 $`a_{T_+}<a_T-A`$。这一步也允许 $`T_-`$ 留有其他障碍在 O 内。
+余下设 $`H_{T_+}=H_T`$。有限族 $`T_+`$ 中所有其他闭组件都与 $`\overline O`$ 正距。取一条贴 O 全圈的连通外领，避开 $`K_{T_+}`$，在暴露点遇 $`G_T`$，于是整个外领在 $`G_{T_+}=G_T`$。$`\overline O`$ 在 $`H_T`$ 中孤立。取刚才小盘内 O 的内点，令 $`\Omega`$ 是其所在的 $`G_{T_-}\cap\mathrm{int}H_T`$ 分量。它只可能在 O 内。由 (3)，$`|O|\ge|\Omega|>A`$。同时 $`B_{T_+}`$ 比 $`B_T`$ 至少新增 O，仍得 $`a_{T_+}<a_T-A`$。这一步也允许 $`T_-`$ 留有其他障碍在 O 内。
 
 不断二分到单例。树高 h 至少为 $`\lceil\log_2|T|\rceil`$，沿最长枝逐次严格扣除 A，叶余量为零。得 (1)。
 
@@ -125,7 +125,7 @@ S\text{ 唯一}
 
 ### 1　整截面的通量为零
 
-固定 S，令 $`E=\mathbb R^2\setminus\overline S,\ U=U_S,\ J=\operatorname{Im}(\bar U\nabla U)`$。若同列 D 不含于 S，则 $`D\setminus\overline S`$ 非空，因为 S 正则开。令 G 为共同无界外部。取 $`E\setminus\overline G`$ 的任一非空连通分量 $`\Omega`$，即一个完整口袋。按 PI519 §2 对 $`T=\{S,D\},T'=\{S\}`$，其上 U 零边，实虚部在 $`H^1_0(\Omega)`$ 中独立，且
+固定 S，令 $`E=\mathbb R^2\setminus\overline S,\ U=U_S,\ J=\mathrm{Im}(\bar U\nabla U)`$。若同列 D 不含于 S，则 $`D\setminus\overline S`$ 非空，因为 S 正则开。令 G 为共同无界外部。取 $`E\setminus\overline G`$ 的任一非空连通分量 $`\Omega`$，即一个完整口袋。按 PI519 §2 对 $`T=\{S,D\},T'=\{S\}`$，其上 U 零边，实虚部在 $`H^1_0(\Omega)`$ 中独立，且
 
 ```math
 |\Omega|>A=2\pi j_{0,1}^2/k^2 .
@@ -308,7 +308,7 @@ M_l=1+\sum_{\rm disks}\sum_{j=-18}^{18}|a_j|\,2^{-l}
 记
 
 ```math
-X_T=\operatorname{int}H_T,\quad P_T=N(X_T)-N(B_T),\qquad
+X_T=\mathrm{int}H_T,\quad P_T=N(X_T)-N(B_T),\qquad
  I_T=\bigcap_{D\in T}\overline D,\qquad Y_T=X_T\setminus I_T.
 ```
 
@@ -368,7 +368,7 @@ Q\subset Y_T,\qquad Q\cap Y_{T'}=\varnothing,\qquad
 固定一个非圆的单组件正则实解析 Jordan 障碍 S。存在依赖 S 的有限方向集 D，使每个固定 $`d\notin D`$ 有至多局部有限的例外波数集 $`Z_d\subset(0,\infty)`$。对每个 $`k\notin Z_d`$，任意薄的外领内都存在非空开集使
 
 ```math
-J\cdot d<0,\qquad J=\operatorname{Im}(\overline U\nabla U).
+J\cdot d<0,\qquad J=\mathrm{Im}(\overline U\nabla U).
 ```
 
 例外波数可依赖方向，不声称存在共同离散集。对任意给定 $`k_0,d_0`$，都有严格凸的非圆椭圆使这个不等式出现在任意薄的外领。也可从任一固定非圆形状通过旋转与充分小的缩放得到该结论。结论不评价这些障碍的同列候选个数。
@@ -381,14 +381,14 @@ J\cdot d<0,\qquad J=\operatorname{Im}(\overline U\nabla U).
 U(X+r\nu)=rq-\tfrac12\kappa r^2q+O(r^3).
 ```
 
-二阶系数是 q 的实倍数，故法向流为 $`O(r^3)`$。沿切线用 $`\operatorname{Im}(\bar q q')=h^{-2}\operatorname{Im}(\bar Q Q')`$ 得
+二阶系数是 q 的实倍数，故法向流为 $`O(r^3)`$。沿切线用 $`\mathrm{Im}(\bar q q')=h^{-2}\mathrm{Im}(\bar Q Q')`$ 得
 
 ```math
 J(X+r\nu)\cdot d=
-          r^2\,\frac{d\cdot X'}{h^4}\operatorname{Im}(\bar Q Q')+O(r^3). \tag{1}
+          r^2\,\frac{d\cdot X'}{h^4}\mathrm{Im}(\bar Q Q')+O(r^3). \tag{1}
 ```
 
-所有余项在固定波数的局部闭弧上一致。若 $`d\cdot X'`$ 在某点变号且 $`\operatorname{Im}(\bar Q Q')`$ 在该点非零，取一侧小闭子弧即得所需开区。
+所有余项在固定波数的局部闭弧上一致。若 $`d\cdot X'`$ 在某点变号且 $`\mathrm{Im}(\bar Q Q')`$ 在该点非零，取一侧小闭子弧即得所需开区。
 
 ### 3　低频的加权通量
 
@@ -426,7 +426,7 @@ S_0(2a\cos(\theta-\alpha))=d\cdot X.
 取内解 $`d\cdot x`$，外解在 $`x=\Phi(\zeta)`$ 写成
 
 ```math
-d\cdot x-a\,\operatorname{Re}\big(e^{-i\alpha}(\zeta-1/\bar\zeta)\big).
+d\cdot x-a\,\mathrm{Re}\big(e^{-i\alpha}(\zeta-1/\bar\zeta)\big).
 ```
 
 外解衰减，两迹相同，内减外的外法导差乘 h 是 $`2a\cos(\theta-\alpha)`$。与这个零均值密度的对数层势相减，全平面调和且衰减，故得式。于是由 (2) 和 $`H^2(\mathbb T)\hookrightarrow C^1`$，
@@ -434,14 +434,14 @@ d\cdot x-a\,\operatorname{Re}\big(e^{-i\alpha}(\zeta-1/\bar\zeta)\big).
 ```math
 \begin{aligned}
  Q&=1/L+2ika\cos(\theta-\alpha)+O_{C^1}(k^2(1+|\log k|)),\\
- \operatorname{Im}(\bar Q Q')&=-2ka\,\operatorname{Re}(1/L)\sin(\theta-\alpha)
+ \mathrm{Im}(\bar Q Q')&=-2ka\,\mathrm{Re}(1/L)\sin(\theta-\alpha)
                                       +o(k/|\log k|).                          
  \end{aligned} \tag{3}
 ```
 
 ### 4　方向、波数及严格凸反例
 
-若 $`d\cdot X'=0`$ 且 $`\sin(\theta-\alpha)=0`$，由 $`X'=ie^{i\theta}\Phi'(e^{i\theta})`$ 得 $`\operatorname{Im}\Phi'=0`$。若后者在圆上恒零，外部最大值原理及无穷远归一化迫 $`\Phi'`$ 为实常数，S 为圆。故非圆时只有有限个这样的角，剔除各角的两个径向方向。其余方向取 $`d\cdot X`$ 的一个最大点。非恒实解析函数在该处有严格局部极大，导数变号，无须曲率非零。由 (3) 得 (1) 的变号机制在小正 k 成立。
+若 $`d\cdot X'=0`$ 且 $`\sin(\theta-\alpha)=0`$，由 $`X'=ie^{i\theta}\Phi'(e^{i\theta})`$ 得 $`\mathrm{Im}\Phi'=0`$。若后者在圆上恒零，外部最大值原理及无穷远归一化迫 $`\Phi'`$ 为实常数，S 为圆。故非圆时只有有限个这样的角，剔除各角的两个径向方向。其余方向取 $`d\cdot X`$ 的一个最大点。非恒实解析函数在该处有严格局部极大，导数变号，无须曲率非零。由 (3) 得 (1) 的变号机制在小正 k 成立。
 
 对任一这样固定的方向与所选最大点，$`S_k:H^2\to H^3`$ 在含正实轴的割平面为指标零解析 Fredholm 族。可用 (2) 的卷积拆分和常列补秩得到固定可逆主部加解析紧余项。小正 k 可逆，故逆为亚纯。具体而言，每点可用有限秩补项恢复可逆，局部约为有限解析行列式，从小正 k 沿连通域延拓，奇异点至多离散。除离散集外实际 Q 等于此逆解。在固定角度，$`Q,Q'`$ 可作 k 的亚纯函数，用 $`f^\#(k)=\overline{f(\bar k)}`$ 得
 
@@ -476,8 +476,8 @@ a(U_r-v_r)_n=\frac{2i b_n}{\pi J_n(a)}.
 故对 $`D_n=Y_n(a)/J_n(a)`$，
 
 ```math
-\frac14 Q(F)=\sum_n(D_n|b_n|^2-\operatorname{Im}(b_n\bar p_n)),\qquad
-       \sum_n(|b_n|^2+\operatorname{Re}(b_n\bar p_n))=0. \tag{1}
+\frac14 Q(F)=\sum_n(D_n|b_n|^2-\mathrm{Im}(b_n\bar p_n)),\qquad
+       \sum_n(|b_n|^2+\mathrm{Re}(b_n\bar p_n))=0. \tag{1}
 ```
 
 第二式是同一复边界积分的虚部，因实能与真壁零边而消失。第一式对大 a 仍是恒等式，未保证非负。谱分解为 $`\sum_l(\lambda_l-1)|\langle F,v_l\rangle|^2`$，负项恰来自整盘 $`\lambda_l<1`$ 的有限维真实投影。频率使整盘同迹问题有极点时不使用这套同迹公式。
@@ -600,7 +600,7 @@ $`|D^l f_n|\le |H_{|n|+l}|`$，因 $`\partial_x\pm i\partial_y`$ 使有符号阶
 F(X)=\Re(bQ)-C\|bM\|_2-|b_0|T_0-|b_1|T_1>0. \tag{1}
 ```
 
-每个小矩形在中心 $`X_0`$ 取 $`b=Q^*\operatorname{adj}(MM^*)`$ 并保持不动。
+每个小矩形在中心 $`X_0`$ 取 $`b=Q^*\mathrm{adj}(MM^*)`$ 并保持不动。
 实球、复球均按包含运算，C 用上界代替，尾数也只取上界。令 $`s=\|bM(X_0)\|>0`$，
 半边长为 $`d_x,d_y`$，$`\delta^2=d_x^2+d_y^2`$。对整个小矩形，(1) 从中心损失至多
 

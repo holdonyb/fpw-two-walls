@@ -35,7 +35,7 @@
 
 **中心求解。** 主文用固定外圆的出射边界算子。Lean 用层势构造实际解。`WallLayerKernel`、`WallDivide`、`WallLayerShape` 控制运动曲线上的对角奇性。`WallDiagonal.sourceRadius` 对 $`|n|=1`$ 取内部辅助半径 $`a/2`$，其余模取 $`a`$。这样处理 $`J_1(a)=0`$ 的两个共振模。`WallSolve` 构造修正的逆，`DeformedRadiator` 等核对物理场。辅助源藏在中心障碍内部，外域方程右端仍为零。
 
-在实坐标匹配之外，`LayerCheck.lean` 把解析性、左右逆和物理迹并列。设修正迹算子为 $`A(g)`$，则局部 $`I(g)=-\operatorname{response}(g)`$ 满足 $`A(g)I(g)q=q,\ I(g)A(g)f=f`$。负号来自求解 $`Af=-q`$。积分迹的几乎处处陈述还须借连续性升为逐点零边界，见 `WallSolve.response_pointwise`。此处只需要基圆附近的修正算子可逆。
+在实坐标匹配之外，`LayerCheck.lean` 把解析性、左右逆和物理迹并列。设修正迹算子为 $`A(g)`$，则局部 $`I(g)=-\mathrm{response}(g)`$ 满足 $`A(g)I(g)q=q,\ I(g)A(g)f=f`$。负号来自求解 $`Af=-q`$。积分迹的几乎处处陈述还须借连续性升为逐点零边界，见 `WallSolve.response_pointwise`。此处只需要基圆附近的修正算子可逆。
 
 **带宽和选壁。** `StripKernel`、`StripInverse`、`StripCauchy`、`WallModesODE` 连接真实 Fourier 模与实柱估计。`WallProjection` 处理移频，`ImplicitWall` 解投影方程，`WallFlux.recover_zero` 消去最后标量。`CenterSolveRotation` 与 `WallRecovery` 负责壁的实解析性。Lean 用 `RegularInput` 和 `RegularEvaluation` 的双向系数表示局部正则解，工作半径也放大为 $`10(1+b+ae^{2L})`$。旋转正则性针对实际使用的输入验证。
 

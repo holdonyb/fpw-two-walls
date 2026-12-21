@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Four interactive experiments on a two-wall scattering proof. No network required.">
+<title>哪条线可以变成墙？ · Two Walls</title>
+<style>
+:root{--navy:#071d31;--type:#112f46;--pearl:#faf8f0;--ink:#0b2338;--sub:#516571;--warm:#ffbd77;--mint:#65e8d2;--sea:#007369;--rust:#a63b1b;--hair:#b4c7c6;--edge:#345164;--serif:Georgia,"Times New Roman","Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif;--sans:system-ui,"Microsoft YaHei","PingFang SC",Arial,sans-serif;--mono:"Cascadia Mono",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pearl);color:var(--type);font:16px/1.78 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure{margin:0} h1,h2,h3,button,a{text-wrap:balance}
+.wrap{width:min(91%,1130px);margin-inline:auto} .dark{background:var(--navy);color:#f8f7ed;--sub:#b6cbd9;--hair:var(--edge);--sea:var(--mint);--rust:var(--warm)}
+.mast,.stops,.caption,nav,.navRight,.meter,.track,.row,.leg,.numbers,.readings{display:flex;align-items:center}
+.mast{gap:15px;height:67px;border-bottom:1px solid var(--edge)}
+.brand{display:flex;align-items:center;gap:13px;font:600 14px var(--sans);letter-spacing:.12em}.brand svg{width:34px}
+nav{gap:26px;margin-left:auto}a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+nav a{color:#c4dbe4;text-decoration:none;font-size:14px;padding:8px 1px}nav a:hover{color:var(--mint)}
+button{cursor:pointer;color:inherit;font:600 14px/1.35 var(--sans);padding:10px 15px;background:none;border:1px solid var(--hair);border-radius:5px;min-height:41px;transition:background .12s,color .12s}
+button:hover{border-color:var(--sea)}button[aria-pressed=true],button.action{background:var(--sea);border-color:var(--sea);color:#fff}.dark button[aria-pressed=true],.dark button.action{color:#052637}
+button.action{padding:12px 21px}button.action:hover{filter:brightness(.95)}
+#lang{margin-left:18px;color:var(--mint);font-size:13px;padding:6px 12px;min-height:34px;border-color:#4f7885}
+:focus-visible{outline:3px solid #ef8350;outline-offset:4px}
+main{display:block}section{padding:65px 0 68px}#listen{padding-top:34px;padding-bottom:49px}
+.eyebrow{font:bold 12px/1.55 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--sea);margin-bottom:13px}
+h1,h2{font:600 clamp(30px,3.25vw,47px)/1.26 var(--serif);letter-spacing:-.03em}
+:lang(zh) h1,:lang(zh) h2{font:700 clamp(29px,3.2vw,43px)/1.4 var(--serif);letter-spacing:.012em}
+h2{font-size:clamp(27px,3vw,40px)}:lang(zh) h2{font-size:clamp(26px,3.15vw,38px)}
+.lede{font-size:17px;line-height:1.65;margin:10px 0 23px;color:var(--sub);max-width:80ch}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(34px,6.6vw,100px);align-items:center}
+#listen .duo{grid-template-columns:1fr 1fr;gap:5.3%}
+.stops{gap:7px;flex-wrap:wrap;margin:14px 0}.track{gap:18px;margin:9px 0}.caption,.leg,.meter,.numbers{justify-content:space-between;gap:10px}
+.leg{font-size:13px;line-height:1.5;gap:11px;color:var(--sub);padding:10px 0}
+.leg i{display:block;flex:1;height:7px;border-radius:1px;background:linear-gradient(90deg,#a4ffe0,#27b6a8,#134764,#0d203e,#913e50,#f58245,#ffe497)}
+.leg i.mag{background:linear-gradient(90deg,#09182e,#173f64,#126978,#47ac9f,#ceecbc,#ffc777,#f47238)}
+.graph{position:relative}.graph canvas{width:100%;aspect-ratio:1;display:block;border-radius:3px}
+#snap{cursor:crosshair;touch-action:manipulation}.legendDot{color:var(--sea)}
+figcaption,.small,small{font-size:14px;line-height:1.65;color:var(--sub)}
+.small{margin-top:15px}.summary{padding-top:20px;margin-top:19px;border-top:1px solid var(--hair)}
+#listen figure{max-width:486px;margin:auto;width:100%}
+.caption{font:600 14px var(--sans);margin-bottom:12px}.caption > span:last-child{color:var(--sub);font:13px var(--mono)}
+.question{font:600 20px/1.42 var(--sans);margin-bottom:13px}
+.math{font:italic 22px/1.5 var(--serif)}.equation{font:italic clamp(17px,2vw,22px)/1.55 var(--serif);color:var(--sea);margin:15px 0}
+output,.fixed,.numbers b{font-family:var(--mono);font-variant-numeric:tabular-nums}
+output{color:var(--sea)}strong{color:var(--sea)}
+.readings{gap:21px;margin:12px 0}.readings div{flex:1}
+.readings span{display:block;color:var(--sub);font-size:14px}.readings output{display:block;font-size:clamp(24px,2.4vw,32px);font-weight:600;line-height:1.4}
+.readings div+div{border-left:1px solid var(--hair);padding-left:22px}
+.readings div+div output{color:var(--rust)}
+input[type=range]{cursor:pointer;min-width:0;flex:1;width:100%;accent-color:var(--sea);height:30px;margin:0;vertical-align:middle}
+.slider{margin:13px 0 0}.slider .caption{margin-bottom:2px}
+#scope{width:100%;display:block;aspect-ratio:5/1}
+.callout{margin-top:19px;font-size:15px;color:var(--sub)}
+.note{border-top:1px solid var(--hair);margin-top:34px;padding-top:16px;display:flex;gap:18px;font-size:15px;line-height:1.7;color:var(--sub)}.note strong{white-space:nowrap}.switch{display:grid;grid-template-columns:1fr;gap:10px;align-items:center;border-top:1px solid var(--edge);padding-top:12px;margin-top:14px}.switch .stops{margin:0}.switch p{line-height:1.6;color:var(--sub);font-size:15px}.switch button{min-height:43px}#quick{display:none}@media(max-width:820px){#quick{display:block;margin-bottom:8px}#quick .track{margin-bottom:1px}#quick .track span{white-space:nowrap}#quick output{display:block;text-align:center;font-size:15px;font-weight:600}.slidewide{display:none}}
+@media(max-width:820px){.switch{grid-template-columns:1fr;gap:11px}}
+#mix,#step{background:#f8f6ef}
+#mix figure{max-width:440px;width:100%;margin:auto}
+.stats{border-block:1px solid var(--hair);margin:18px 0 19px;padding:15px 0}
+.stats output,.stats b{font:bold clamp(21px,2vw,28px) var(--mono);color:var(--rust)}
+.stops.directions{display:grid;grid-template-columns:repeat(6,1fr)}
+.directions button{padding:9px 6px}
+#weights .duo{align-items:center}#arrows{width:100%;display:block}
+.row{gap:14px}.row label{flex:0 0 72px}.row output{width:32px;text-align:right}
+#slope{color:var(--warm)}.rule{border-top:1px solid var(--hair);margin-top:26px;padding-top:19px}.rule p{margin-top:7px}
+#arithmetic{width:100%;display:block}
+.numbers{align-items:start}.numbers > div{flex:1}.numbers span{display:block;font-size:14px;line-height:1.3;color:var(--sub)}
+.numbers b{font-size:clamp(20px,2.4vw,29px);display:block;color:var(--sea);letter-spacing:-.04em}
+footer{padding:36px 0 44px;color:var(--ink);font-size:15px;background:#e7ede8}footer p+div{margin-top:13px}
+footer a{display:inline-block;margin:7px 24px 0 0;font-weight:600;color:#00665e}
+@media(max-width:820px){.duo,#listen .duo{grid-template-columns:1fr;gap:23px}.wrap{max-width:600px}#listen figure,#mix figure{max-width:486px}.mast{height:58px}.lede{font-size:16px}section{padding:40px 0}#listen{padding-top:26px}#lang{margin-left:auto}nav{display:none}.note{display:block}.note strong{display:block;margin-bottom:5px}#arrows{max-width:410px;margin:auto}#mix article{order:2}.note{margin-top:24px}}
+@media(max-width:465px){body{font-size:15px}.readings{gap:14px}.readings div+div{padding-left:14px}.readings span,.small,figcaption,.leg{font-size:13px}button{font-size:13px;padding:9px 11px}.caption{font-size:13px}.question{font-size:18px}.brand{font-size:12px}.stops{gap:6px}.track{gap:12px}.row label{flex-basis:58px}h1,:lang(zh) h1{font-size:28px}.numbers{gap:8px}.numbers b{font-size:19px}.numbers span{font-size:13px}}
+@media print{nav,#lang{display:none}section{break-inside:avoid}body{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header class="dark"><div class="wrap mast">
+<span class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><g fill="none" stroke-width="1.7"><circle cx="22" cy="22" r="20" stroke="#68ebd0"/><circle cx="22" cy="22" r="10.9" stroke="#ffbf79"/><path d="M9 35L35 9" stroke="#d6f8fb" stroke-dasharray="3 3"/></g></svg> TWO WALLS</span>
+<nav><a href="#listen"><span data-zh="读数" data-en="Pressure">读数</span></a><a href="#mix"><span data-zh="叠加" data-en="Superposition">叠加</span></a><a href="#weights"><span data-zh="权重" data-en="Weights">权重</span></a><a href="#step"><span data-zh="调形" data-en="Shape">调形</span></a></nav>
+<button id="lang" type="button">English</button>
+</div></header>
+<main>
+<section id="listen" class="dark"><div class="wrap">
+<div class="eyebrow">01 / 04　<span data-zh="相隔四分之一周期" data-en="A quarter of a cycle apart">相隔四分之一周期</span></div>
+<h1><span data-zh="哪条线可以变成一堵墙？" data-en="Where could you build a wall?">哪条线可以变成一堵墙？</span></h1>
+<p class="lede"><span data-zh="声软墙要求每一点的声压偏差永远为零。把时间往前拨，观察白色虚线和两个圆。哪些线能做到？" data-en="On a sound-soft wall, the pressure change must stay zero at every point. Advance time. Which white lines pass the test?">声软墙要求每一点的声压偏差永远为零。把时间往前拨，观察白色虚线和两个圆。哪些线能做到？</span></p>
+<div class="duo">
+<figure><div class="graph"><canvas id="snap" width="780" height="780" role="img" aria-label="理想声压快照。虚线直径随时间转动，两个零圆不动。" data-cn="理想声压快照。虚线直径随时间转动，两个零圆不动。" data-gb="The dashed diameter turns with time while the nodal circles stay fixed."></canvas></div>
+<div class="leg"><span>−0.6</span><i></i><span>+0.6</span></div>
+<div id="quick"><label class="track" for="miniTime"><span><span data-zh="时间" data-en="Time">时间</span></span><input type="range" min="0" max="360" step="1" id="miniTime" value="0"></label><output id="quickout"></output></div><figcaption><span data-zh="金点是探针，点图可换位置。暖色为正，冷色为负。" data-en="Tap to move the gold probe. Warm colours are positive, cool colours negative.">金点是探针，点图可换位置。暖色为正，冷色为负。</span></figcaption>
+<div class="switch"><div class="stops" id="walls"><button data-wall="0"><span data-zh="无墙" data-en="No wall">无墙</span></button><button data-wall="1"><span data-zh="填到内圆" data-en="Fill to a">填到内圆</span></button><button data-wall="2"><span data-zh="填到外圆" data-en="Fill to b">填到外圆</span></button></div><p id="switchinfo" aria-live="polite"></p></div></figure>
+<article>
+<h3 class="question"><span data-zh="先不动探针，往前拨 ¼ 周期。" data-en="Keep the probe still. Advance by ¼ cycle.">先不动探针，往前拨 ¼ 周期。</span></h3>
+<div class="stops" id="probes"><button data-probe="0"><span data-zh="初始虚线" data-en="Initial line">初始虚线</span></button><button data-probe="1"><span data-zh="内圆 a" data-en="Circle a">内圆 a</span></button><button data-probe="2"><span data-zh="外圆 b" data-en="Circle b">外圆 b</span></button><button data-probe="3"><span data-zh="外部 X" data-en="Outside X">外部 X</span></button></div>
+<div class="readings"><div><span><span data-zh="此刻的读数" data-en="Reading now">此刻的读数</span></span><output id="first"></output></div><div><span><span data-zh="再过 ¼ 周期" data-en="After ¼ cycle">再过 ¼ 周期</span></span><output id="later"></output></div></div>
+<canvas id="scope" width="940" height="188" role="img" aria-label="探针一整周期的声压曲线，两个点标记两次读数" data-cn="探针一整周期的声压曲线，两个点标记两次读数" data-gb="Pressure over a full cycle. Dots mark the two readings."></canvas>
+<div class="slider slidewide"><label class="caption" for="time"><span><span data-zh="时间" data-en="Time">时间</span></span><span id="clock"></span></label>
+<input id="time" type="range" min="0" max="360" value="0" step="1"></div>
+<div class="stops"><button id="quarter" class="action"><span data-zh="往前拨 ¼ 周期" data-en="Advance ¼ cycle">往前拨 ¼ 周期</span></button><button id="reset"><span data-zh="回到起点" data-en="Start over">回到起点</span></button></div>
+<p id="insight" class="callout" aria-live="polite"></p>
+<div class="summary"><p><span data-zh="一个频率的声压写成 A cos t + B sin t。相隔四分之一周期的两次读数都为零，A 和 B 就都得是零。此时图上的读数曲线是一条水平线。" data-en="At one frequency the pressure is A cos t + B sin t. If both readings vanish, A and B are zero. On either circle the plot goes flat.">一个频率的声压写成 A cos t + B sin t。相隔四分之一周期的两次读数都为零，A 和 B 就都得是零。此时图上的读数曲线是一条水平线。</span></p>
+<div class="equation">P(r, θ, t) = J₁(r) cos(θ − t)</div></div>
+</article></div>
+
+<div class="note"><strong><span data-zh="可以把中间填实。" data-en="Fill the gap.">可以把中间填实。</span></strong><span><span data-zh="在这幅理想图中，沿内圆放一个声软物体，外圆也恰好总是安静。将物体扩大到外圆，原来的解在剩余区域仍然满足所有条件。问题是，实验只许从一个方向送来一束波，怎样才能在中心附近得到这样的图案？" data-en="In this ideal wave a sound-soft disk on the inner circle leaves the outer one silent. Enlarge the disk to the outer circle and the old solution still works outside it. But our experiment allows only one plane wave from one direction. How could we get this pattern near the centre?">在这幅理想图中，沿内圆放一个声软物体，外圆也恰好总是安静。将物体扩大到外圆，原来的解在剩余区域仍然满足所有条件。问题是，实验只许从一个方向送来一束波，怎样才能在中心附近得到这样的图案？</span></span></div>
+</div></section>
+
+<section id="mix"><div class="wrap">
+<div class="eyebrow">02 / 04　<span data-zh="从四个方向开始" data-en="Start with four directions">从四个方向开始</span></div>
+<h2><span data-zh="四束波给你一些点，怎样把点连成圈？" data-en="How do isolated dark points become rings?">四束波给你一些点，怎样把点连成圈？</span></h2>
+<p class="lede"><span data-zh="假想先有一圈可调的扬声器。每转过一个方位，送出的箭头也跟着转过同样的角。这里看复振幅的大小，越暗越小。" data-en="Imagine adjustable sources all around us. Each starting arrow turns by the same angle as its source. Here we plot magnitude. Dark means small.">假想先有一圈可调的扬声器。每转过一个方位，送出的箭头也跟着转过同样的角。这里看复振幅的大小，越暗越小。</span></p>
+<div class="duo">
+<article>
+<h3 class="question"><span data-zh="把方向数从 4 增到 8，再试 32。" data-en="Try 4, then 8, then 32.">把方向数从 4 增到 8，再试 32。</span></h3>
+<div class="stops directions" id="dirs"><button data-count="4">4</button><button data-count="8">8</button><button data-count="12">12</button><button data-count="16">16</button><button data-count="24">24</button><button data-count="32">32</button></div>
+<div class="stats"><div class="caption"><span data-zh="在理想外圆 b 上采到的最大振幅" data-en="Largest sample on the ideal outer circle b">在理想外圆 b 上采到的最大振幅</span></div><output id="outer"></output>
+<p class="small" id="outerhelp"></p></div>
+<p><span data-zh="四个方向相加再除以四，恰好得到下面的式子。它为零的条件是 x 和 y 同时为 π 的整数倍。" data-en="Add the four contributions and divide by four. The result vanishes only where x and y are both integer multiples of π.">四个方向相加再除以四，恰好得到下面的式子。它为零的条件是 x 和 y 同时为 π 的整数倍。</span></p>
+<div class="equation">A₄(x, y) = (sin y − i sin x) / 2</div>
+<p><span data-zh="在连续角平均中，整幅图旋转一个角度，只会让所有箭头一起转过这个角度。振幅于是只和半径有关，算出来正好是 J₁(r) 的绝对值。" data-en="In the continuous average, rotating the picture rotates all the arrows together. Their resultant length depends only on radius. It is the absolute value of J₁(r).">在连续角平均中，整幅图旋转一个角度，只会让所有箭头一起转过这个角度。振幅于是只和半径有关，算出来正好是 J₁(r) 的绝对值。</span></p>
+</article>
+<figure><div class="graph"><canvas id="angular" width="660" height="660" role="img" aria-label="方向平均的振幅图。细虚线标出两个理想圆。" data-cn="方向平均的振幅图。细虚线标出两个理想圆。" data-gb="Magnitude of the angular average, with the ideal radii marked by dashes."></canvas></div>
+<div class="leg"><span>0</span><i class="mag"></i><span>0.8</span></div><figcaption><span data-zh="虚线圆的位置始终不变。这里改变的是积分的取样数，不能拿来当作实际微盘的数目。" data-en="The reference circles stay fixed. The count is the number of quadrature directions. It does not specify a physical disk count.">虚线圆的位置始终不变。这里改变的是积分的取样数，不能拿来当作实际微盘的数目。</span></figcaption></figure>
+</div>
+<div class="note"><strong><span data-zh="拿走扬声器。" data-en="Remove the sources.">拿走扬声器。</span></strong><span><span data-zh="要实现这圈箭头，得让不同方位送来不同的起始相位。真正允许做的事只有挑选被动小圆盘的大小和位置。还能做到吗？" data-en="We would like a different starting phase at each position. In the real experiment we can only choose the positions and radii of passive disks. How much can we still do?">要实现这圈箭头，得让不同方位送来不同的起始相位。真正允许做的事只有挑选被动小圆盘的大小和位置。还能做到吗？</span></span></div>
+</div></section>
+<section id="weights" class="dark"><div class="wrap">
+<div class="eyebrow">03 / 04　<span data-zh="只改长度" data-en="Change lengths only">只改长度</span></div>
+<h2><span data-zh="不准转动箭头，能让平均值向右吗？" data-en="Can the average point right without turning any arrow?">不准转动箭头，能让平均值向右吗？</span></h2>
+<p class="lede"><span data-zh="四支箭头的方向都固定了。在 1 到 3 之间选长度，试着让平均值向右半格，上下刚好抵消。" data-en="The directions are fixed. Choose lengths between 1 and 3. Aim for a mean half a unit to the right with no vertical component.">四支箭头的方向都固定了。在 1 到 3 之间选长度，试着让平均值向右半格，上下刚好抵消。</span></p>
+<div class="duo">
+<figure><canvas id="arrows" width="870" height="675" role="img" aria-label="四个固定方向的箭头与金色的平均箭头" data-cn="四个固定方向的箭头与金色的平均箭头" data-gb="Four fixed directions and the mean vector in gold"></canvas><figcaption><span data-zh="圆点标在目标 (0.5, 0)。金色线段从原点指向当前平均值。网格每格 1。" data-en="The dot marks the target (0.5, 0). The gold line points from the origin to your mean. Grid spacing is 1.">圆点标在目标 (0.5, 0)。金色线段从原点指向当前平均值。网格每格 1。</span></figcaption></figure>
+<article>
+<div id="tune"></div>
+<div class="stops"><button id="even"><span data-zh="全调成 2" data-en="All twos">全调成 2</span></button><button id="cos" class="action"><span data-zh="试试 2 + cos δ" data-en="Try 2 + cos δ">试试 2 + cos δ</span></button></div>
+<div class="meter rule"><span><span data-zh="平均值" data-en="Mean">平均值</span></span><output id="mean"></output></div>
+<p id="judge" class="small" aria-live="polite"></p>
+</article></div>
+<div class="rule duo"><article><h3 class="question"><span data-zh="把这个办法推广给任意角度。" data-en="Now choose any angle.">把这个办法推广给任意角度。</span></h3>
+<p><span data-zh="δ 是实际来波和目标箭头的相位差。在目标方向的投影是 cos δ。给每支箭头 2 格底数，再加这个投影，长度永远为正。" data-en="The angle δ measures the phase mismatch. The projection onto the target is cos δ. Add it to a base length of 2 so every weight stays positive.">δ 是实际来波和目标箭头的相位差。在目标方向的投影是 cos δ。给每支箭头 2 格底数，再加这个投影，长度永远为正。</span></p>
+<div class="equation">h = 2 + cos δ　　ρ = exp(−10π / h)</div></article>
+<article><label for="delta" class="caption"><span><span data-zh="相位差 δ" data-en="Phase gap δ">相位差 δ</span></span><output id="slope"></output></label>
+<input type="range" id="delta" min="0" max="180" value="60" step="1">
+<div class="numbers"><div><span><span data-zh="权重 h" data-en="Weight h">权重 h</span></span><b id="weight"></b></div><div><span><span data-zh="示例半径 ρ" data-en="Example radius ρ">示例半径 ρ</span></span><b id="radius"></b></div></div>
+<p class="small"><span data-zh="示例取 N = 2,000，R = 400，M = 5。把 δ 从 0° 调到 180°，对比一下半径跨了几个数量级。" data-en="For this example N = 2,000, R = 400 and M = 5. Slide from 0° to 180°. How many orders of magnitude does the radius span?">示例取 N = 2,000，R = 400，M = 5。把 δ 从 0° 调到 180°，对比一下半径跨了几个数量级。</span></p></article></div>
+<div class="note"><strong><span data-zh="半格藏在哪里？" data-en="Where does the half go?">半格藏在哪里？</span></strong><span><span data-zh="在真实圆环上，目标角 θ 和来波相位 φ 随位置变化。展开 (2 + cos(θ − φ)) exp(iφ)，可分出半个目标箭头，另外两项的平均值会随圆环变大而趋向零。小盘响应的主项与 1 / log(1/ρ) 成正比，解出半径就得到上面的指数。这里只演示设计公式。" data-en="On a ring the desired angle θ and incoming phase φ vary by position. Expanding the cosine against the incoming wave leaves half the desired arrow. The averages of two other terms decay as the ring grows. A tiny disk's leading response scales as 1 / log(1/ρ). Solving for the radius gives the exponential above. The values here illustrate the design formula.">在真实圆环上，目标角 θ 和来波相位 φ 随位置变化。展开 (2 + cos(θ − φ)) exp(iφ)，可分出半个目标箭头，另外两项的平均值会随圆环变大而趋向零。小盘响应的主项与 1 / log(1/ρ) 成正比，解出半径就得到上面的指数。这里只演示设计公式。</span></span></div>
+</div></section>
+<section id="step"><div class="wrap">
+<div class="eyebrow">04 / 04　<span data-zh="离精确的零还有多远" data-en="Distance to an exact zero">离精确的零还有多远</span></div>
+<h2><span data-zh="把内壁也挪一点，再量外圈。" data-en="Move the inner wall too. Measure again.">把内壁也挪一点，再量外圈。</span></h2>
+<p class="lede"><span data-zh="现在回到中心，单独给理想波加一项很小的扰动。外圈是一条测量线。挪它会改变取样位置，挪内壁还会改变整个声场。" data-en="Return to the centre and add a small perturbation to the ideal wave. Moving the outer measurement line changes where we sample. Moving the inner wall changes the wave itself.">现在回到中心，单独给理想波加一项很小的扰动。外圈是一条测量线。挪它会改变取样位置，挪内壁还会改变整个声场。</span></p>
+<div class="duo">
+<figure><canvas id="arithmetic" width="940" height="740" role="img" aria-label="内壁和外线的位移曲线，以及调整前后残差对比" data-cn="内壁和外线的位移曲线，以及调整前后残差对比" data-gb="Displacements of both walls and comparison of residuals before and after the step"></canvas>
+<figcaption><span data-zh="上图两条位移曲线几乎重合。在 45° 处，虚线的向内移动略小。下图是外圈振幅的采样最大值，横向为十倍刻度。" data-en="The displacements almost coincide. At 45° the dashed curve moves inward slightly less. Below, largest sampled outer magnitude on a logarithmic scale.">上图两条位移曲线几乎重合。在 45° 处，虚线的向内移动略小。下图是外圈振幅的采样最大值，横向为十倍刻度。</span></figcaption></figure>
+<article><h3 class="question"><span data-zh="把扰动减半，调形后的误差变成几分之一？" data-en="Halve the perturbation. What happens to the error?">把扰动减半，调形后的误差变成几分之一？</span></h3>
+<div class="stops" id="sizes"><button data-size="2">ε = 0.020</button><button data-size="1">ε = 0.010</button><button data-size="0">ε = 0.005</button></div>
+<div class="meter"><span><span data-zh="45° 处的位移（内壁 / 外线）" data-en="Shifts at 45° (inner / outer)">45° 处的位移（内壁 / 外线）</span></span></div><output id="displ"></output><div class="numbers stats"><div><span><span data-zh="原圆" data-en="Circles">原圆</span></span><b id="initial"></b></div><div><span><span data-zh="修正一步后" data-en="After one step">修正一步后</span></span><b id="moved"></b></div></div>
+<p id="ratio"></p><p class="small"><span data-zh="输入为 J₁(r) exp(iθ) + ε J₃(r) exp(3iθ)。调整后重新解内壁散射。这里查阅预先算好的数据，角模从 −18 到 18，外线取 3,072 点。" data-en="Input J₁(r) exp(iθ) + ε J₃(r) exp(3iθ). We solve scattering again on the shifted inner wall. This panel uses stored results from modes −18 to 18 and 3,072 samples on the outer line.">输入为 J₁(r) exp(iθ) + ε J₃(r) exp(3iθ)。调整后重新解内壁散射。这里查阅预先算好的数据，角模从 −18 到 18，外线取 3,072 点。</span></p>
+</article></div>
+<div class="note"><strong><span data-zh="谁来消掉剩下的误差？" data-en="What removes the rest?">谁来消掉剩下的误差？</span></strong><span><span data-zh="一步修正留下约二次大小的误差。要证明真有两条始终安静的墙，必须同时控制所有角模，用能量守恒消掉剩下的常数，再把微盘和中心之间的往返散射解到自洽。证明先固定有限个盘，最后让形状迭代收敛。" data-en="One step leaves a roughly quadratic error. To prove that two silent walls exist, one must control all modes, use flux conservation to remove the remaining constant and solve the feedback between centre and array. The proof fixes a finite disk count before passing to a limit in shape.">一步修正留下约二次大小的误差。要证明真有两条始终安静的墙，必须同时控制所有角模，用能量守恒消掉剩下的常数，再把微盘和中心之间的往返散射解到自洽。证明先固定有限个盘，最后让形状迭代收敛。</span></span></div>
+</div></section>
+</main>
+<footer><div class="wrap"><p><span data-zh="这四个实验分别演示证明中的四步。图中的参数不能拼成一份已经验证的障碍尺寸表。所有计算均在本地完成。下载后无需联网，以下链接指向完整读物。" data-en="These four experiments isolate different steps. Their parameters do not form a certified device. All plots work offline. The links below open the full guides online.">这四个实验分别演示证明中的四步。图中的参数不能拼成一份已经验证的障碍尺寸表。所有计算均在本地完成。下载后无需联网，以下链接指向完整读物。</span></p><div id="books"></div></div></footer>
+<noscript>请用启用 JavaScript 的浏览器打开此文件。 Open this file in a browser with JavaScript enabled.</noscript>
+
+<script>
+'use strict';
+const id = k=>document.getElementById(k);
+const {PI,cos,sin,abs,sqrt,atan2,exp,log10,round,ceil}=Math;
+const TAU=2*PI, a=3.8317059702075125, b=7.015586669815619;
+const navy='#102d43',warm='#ffbb68',mint='#66efd5',sea='#00756c',rust='#b4411f',sub='#b7cedc';
+let en=(new URLSearchParams(location.search)).get('lang')==='en';
+const t=(zh,eng)=>en?eng:zh;
+const say=(k,value)=>{id(k).textContent=value};
+const state={time:0,r:1.85,theta:PI/2,probe:0,wall:0,count:4,amp:[2,2,2,2],size:1};
+function select(k,attr,v){id(k).querySelectorAll('button').forEach(btn=>btn.setAttribute('aria-pressed',String(+btn.dataset[attr]===v)))}
+function options(k,key,action){for(let btn of id(k).querySelectorAll('button'))btn.onclick=()=>{state[key]=+btn.dataset[key];action()}}
+const signed=n=>(abs(n)<.00005?'0.0000':(n>0?'+':'−')+abs(n).toFixed(4));
+function power(x,d=2){
+ if(x===0)return '0';
+ let [m,q]=x.toExponential(d).split('e');
+ return m+' × 10'+[...String(+q)].map(c=>c==='-'?'⁻':'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+}
+function label(g,x,y,s,color,size=22,align='left'){
+ g.fillStyle=color;g.font='500 '+size+'px system-ui, sans-serif';g.textAlign=align;g.textBaseline='middle';g.fillText(s,x,y)
+}
+function line(g,x,y,X,Y,color,w=1.5,dash=[]){
+ g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.setLineDash(dash);g.lineWidth=w;g.strokeStyle=color;g.stroke();g.setLineDash([]);
+}
+function dot(g,x,y,r,c,stroke='',w=2){
+ g.beginPath();g.arc(x,y,r,0,TAU);if(c){g.fillStyle=c;g.fill()}if(stroke){g.lineWidth=w;g.strokeStyle=stroke;g.stroke()}
+}
+function palette(hex){
+ let col=hex.map(c=>[0,2,4].map(i=>parseInt(c.slice(i,i+2),16)));
+ return Array.from({length:1025},(_,j)=>{
+   const a=j/1024*(col.length-1),k=Math.min(col.length-2,Math.floor(a));
+   return col[k].map((x,c)=>x+(a-k)*(col[k+1][c]-x));
+ });
+}
+const bipolar=palette(['a4ffe0','27b6a8','134764','0d203e','913e50','f58245','ffe497']);
+const ocean=palette(['09182e','173f64','126978','47ac9f','ceecbc','ffc777','f47238']);
+function paint(p,i,lut,u,w=0){
+ const c=lut[Math.max(0,Math.min(1024,round(1024*u)))];
+ p[i]=c[0]+w*(255-c[0]);p[i+1]=c[1]+w*(255-c[1]);p[i+2]=c[2]+w*(255-c[2]);p[i+3]=255;
+}
+// J1(x) by its convergent series. The picture fits inside r < 13.
+function J1(x){
+ let z=x/2,y=z;
+ for(let n=1;n<=32;n++){z*=-x*x/(4*n*(n+1));y+=z}
+ return y
+}
+const snap=id('snap').getContext('2d'),size=snap.canvas.width,mid=size/2,scale=mid/8.65;
+const pixels=snap.createImageData(size,size);
+const real=new Float32Array(size*size),imag=new Float32Array(size*size);
+function fillWave(){
+ const table=Float64Array.from({length:13002},(_,i)=>J1(i/1000));
+ for(let k=0;k<real.length;k++){
+   const x=(k%size+.5-mid)/scale,y=(mid-.5-Math.floor(k/size))/scale;
+   let r=sqrt(x*x+y*y),p=r*1000,j=Math.floor(p);
+   let factor=(table[j]+(p-j)*(table[j+1]-table[j]))/r;
+   real[k]=x*factor;imag[k]=y*factor;
+ }
+}
+function drawWave(){
+ const angle=state.time*PI/180,ct=cos(angle),st=sin(angle);
+ for(let k=0;k<real.length;k++){
+   const v=real[k]*ct+imag[k]*st;
+   const ridge=Math.max(0,1-abs(10*v-round(10*v))/.045);
+   paint(pixels.data,4*k,bipolar,.5+v/1.2,abs(v)>.06?.18*ridge:0);
+ }
+ snap.putImageData(pixels,0,0);
+ line(snap,mid-size*st,mid-size*ct,mid+size*st,mid+size*ct,'#ffffffdc',2.9,[7,9]);
+ const filled=[0,a,b][state.wall];
+ if(filled>0){
+   snap.save();dot(snap,mid,mid,scale*filled,'#0a1a2c');snap.clip();
+   for(let q=-size;q<=size;q+=22)line(snap,q,0,q+size,size,'#203749',2.1);
+   snap.restore();
+   label(snap,mid,mid,state.wall===1?'H':'O','#b9d2e4',38,'center');
+ }
+ for(const [r,s] of [[a,'a'],[b,'b']]){
+   if (r<filled) continue;
+   dot(snap,mid,mid,scale*r,'','#fff',2.9);
+   let x=mid+scale*r*cos(.59),y=mid-scale*r*sin(.59);
+   dot(snap,x,y,18,'#f9f9ed');label(snap,x,y-1,s,navy,24,'center');
+ }
+ if(state.probe===3)label(snap,mid+scale*state.r-1,mid-34,'X',warm,26,'center');
+ let X=mid+scale*state.r*cos(state.theta),Y=mid-scale*state.r*sin(state.theta);
+ dot(snap,X,Y,15,'','#041725',8);dot(snap,X,Y,15,'',warm,4);dot(snap,X,Y,6,warm,navy);
+ const g=id('scope').getContext('2d');g.clearRect(0,0,940,188);
+ for(let i=0;i<=4;i++)line(g,26+222*i,10,26+222*i,178,'#385561',1.5,[5,6]);
+ line(g,26,94,914,94,'#8fa7b9',1.7);
+ let f=u=>J1(state.r)*cos(state.theta-u);
+ g.beginPath();for(let i=0;i<=444;i++)g.lineTo(26+2*i,94-135*f(i*TAU/444));
+ g.strokeStyle='#f7f7f3';g.lineWidth=3;g.stroke();
+ for(let [u,color] of [[angle,mint],[(angle+PI*.5)%TAU,warm]])dot(g,26+888*u/TAU,94-135*f(u),10,color,'#081e33',3);
+ say('first',signed(f(angle)));say('later',signed(f(angle+PI/2)));
+ say('clock',state.time+'°  /  360°');
+ say('quickout',state.time+'°   '+signed(f(angle))+'   →   '+((state.time+90)%360)+'°   '+signed(f(angle+PI/2)));
+ id('miniTime').value=state.time;
+ id('time').value=state.time;select('probes','probe',state.probe);
+ select('walls','wall',state.wall);
+ say('switchinfo',t('试试两个填充按钮。探针会移到外部 X。留意换墙前后读数是否改变。','Try both fills. The probe moves to the same exterior point X. Do either of its readings change?'));
+ const info=state.probe===3?t('这是两堵墙外的同一点 X。保持时刻不动，来回切换两次填充。','This point X is outside both walls. Keep time fixed and switch between fills.'):
+ state.probe===0?t('这个点起初读数为零。四分之一周期后，它几乎达到图里最暖的颜色。','This point starts at zero. A quarter cycle later it is almost at the warmest colour on the scale.'):
+ state.probe>0?t('选中的是 J₁ 的一个零点半径。无论把时间调到哪里，两次读数都为零。','A preset uses a root of J₁. At every time both readings are zero.'):
+ t('手动点选有像素误差。选内圆或外圆按钮可把探针精确放到理论半径。','Clicks have pixel error. Choose a circle preset to use its theoretical radius.');
+ say('insight','r ≈ '+state.r.toFixed(4)+'  ·  '+info)
+}
+function preset(){
+ state.theta=state.probe===3?0:PI/2;state.r=[1.85,a,b,7.98][state.probe];
+ if (state.r<[0,a,b][state.wall])state.wall=0;
+ drawWave()
+}
+options('probes','probe',preset);
+options('walls','wall',()=>{state.probe=3;preset()});
+id('reset').onclick=()=>{state.time=0;state.probe=0;state.wall=0;preset()};
+id('quarter').onclick=()=>{state.time=(state.time+90)%360;drawWave()};
+id('miniTime').oninput=id('time').oninput=e=>{state.time=+e.target.value;drawWave()};
+id('snap').onclick=e=>{
+ let rect=e.currentTarget.getBoundingClientRect();
+ const x=((e.clientX-rect.left)/rect.width-.5)*17.3,y=(.5-(e.clientY-rect.top)/rect.height)*17.3;
+ if(sqrt(x*x+y*y)<[0,a,b][state.wall]){
+   say('insight',t('斜线里是物体，探针留在空气中。选“无墙”可以看原来的波。','The hatched region is solid. The probe stays in the air. Choose No wall to see the original wave.'));return;
+ }
+ state.r=sqrt(x*x+y*y);state.theta=atan2(y,x);state.probe=-1;drawWave()
+};
+function coefficients(n){
+ return Array.from({length:n},(_,i)=>{let p=TAU*i/n;return [p,cos(p),sin(p)]})
+}
+function angularValue(x,y,terms){
+ let u=0,v=0;
+ for(let j=0;j<terms.length;j++){
+   let row=terms[j],phi=row[0]-x*row[1]-y*row[2];
+   u+=cos(phi);v+=sin(phi);
+ }
+ return sqrt(u*u+v*v)/terms.length;
+}
+const sims=new Map();
+function drawMix(){
+ const n=state.count, ctx=id('angular').getContext('2d'),s=ctx.canvas.width,c=s/2;
+ if(!sims.has(n)){
+   const terms=coefficients(n),map=ctx.createImageData(s,s);
+   let largest=0;
+   for(let k=0;k<s*s;k++){
+     let x=(k%s+.5-c)*8.4/c,y=(c-.5-Math.floor(k/s))*8.4/c;
+     paint(map.data,4*k,ocean,angularValue(x,y,terms)/.8)
+   }
+   for(let i=0;i<2048;i++){
+     const angle=i*TAU/2048;
+     largest=Math.max(largest,angularValue(b*cos(angle),b*sin(angle),terms))
+   }
+   sims.set(n,{map,largest});
+ }
+ const {map,largest}=sims.get(n);ctx.putImageData(map,0,0);ctx.setLineDash([5,6]);
+ for(let r of [a,b])dot(ctx,c,c,r*c/8.4,'','#ffffffc7',2);
+ ctx.setLineDash([]);
+ select('dirs','count',n);
+ say('outer',largest<5e-14?t('低于 5 × 10⁻¹⁴','Below 5 × 10⁻¹⁴'):largest<.001?power(largest,3):largest.toFixed(5));
+ say('outerhelp',t('外圆等距取 2,048 点。数值再小也不能证明整条圆上精确为零。','2,048 equally spaced samples. Even a very small result cannot prove exact silence on a whole circle.'))
+}
+options('dirs','count',drawMix);
+function vector(g,x,y,dx,dy,col,w=6){
+ const len=Math.hypot(dx,dy);if(len<.01)return;
+ let a=atan2(dy,dx),h=Math.min(len*.6,w*3.2);
+ line(g,x,y,x+dx-.6*h*cos(a),y+dy-.6*h*sin(a),col,w);
+ g.beginPath();g.moveTo(x+dx,y+dy);
+ for(let rot of [.43,-.43])g.lineTo(x+dx-h*cos(a+rot),y+dy-h*sin(a+rot));
+ g.closePath();g.fillStyle=col;g.fill()
+}
+const axes=[[1,0],[0,1],[-1,0],[0,-1]];
+const words=[['右','Right'],['上','Up'],['左','Left'],['下','Down']];
+function tune(){
+ id('tune').replaceChildren();
+ words.forEach((w,i)=>{
+   let r=document.createElement('div'),l=document.createElement('label'),s=document.createElement('input'),o=document.createElement('output');
+   r.className='row';l.textContent=t(...w);l.htmlFor=s.id='lever'+i;o.id='num'+i;
+   s.type='range';s.min=1;s.max=3;s.step=.1;s.value=state.amp[i];s.oninput=()=>{state.amp[i]=+s.value;drawArrows()};
+   r.append(l,s,o);id('tune').append(r);
+ });
+ drawArrows()
+}
+function drawArrows(){
+ const g=id('arrows').getContext('2d'),c=435,d=337,s=93;
+ g.clearRect(0,0,870,675);
+ for(let i=-3;i<=3;i++){
+   line(g,c+i*s,d-295,c+i*s,d+295,i?'#284256':'#6a879b',1.8);
+   line(g,c-295,d+i*s,c+295,d+i*s,i?'#284256':'#6a879b',1.8);
+ }
+ const [r,u,l,h]=state.amp,mx=(r-l)/4,my=(u-h)/4;
+ axes.forEach(([x,y],i)=>{
+   let k=state.amp[i],col=y?'#83aff8':mint;
+   vector(g,c,d,x*s*k,-y*s*k,col,7);label(g,c+x*325,d-y*322,k.toFixed(1),col,28,'center');
+   say('num'+i,k.toFixed(1));id('lever'+i).value=k;
+ });
+ dot(g,c+s/2,d,13,'#0d2334',warm,4);dot(g,c,d,6,'white');
+ if(abs(mx)+abs(my)>.001){vector(g,c,d,mx*s,-my*s,navy,16);vector(g,c,d,mx*s,-my*s,warm,8)}
+ say('mean','('+mx.toFixed(3)+', '+my.toFixed(3)+')');
+ let success=abs(mx-.5)+abs(my)<.001;
+ say('judge',success?t('正好。上下等长，向右比向左长 2。除以四，平均向右半格。','Exactly. The vertical lengths match. The right arrow is two units longer than the left. Divide by four to get one half.'):
+ t('先让上下两支一样长，再试着把右边加长、左边缩短。','First match the two vertical arrows. Then lengthen the right one and shorten the left.'))
+}
+id('cos').onclick=()=>{state.amp=[3,2,1,2];drawArrows()};
+id('even').onclick=()=>{state.amp=[2,2,2,2];drawArrows()};
+function gain(){
+ const degrees=+id('delta').value,h=2+cos(degrees*PI/180);
+ say('slope',degrees+'°');say('weight',h.toFixed(3));say('radius',power(exp(-10*PI/h),2))
+}
+id('delta').oninput=gain;
+
+// Section 4 uses the order-18 sampled results in figures/plate-data.json.
+const steps=[ [0.005,0.0007244792915523355,9.402715799148406e-06],
+ [0.01,0.001448958583104671,3.776823287508871e-05],
+ [0.02,0.002897917166209342,0.00015233108518418635] ];
+const inner=[0.5795940134707509,0.8987867103834214],outer=[0.570119441417623,0.8840943235574641];
+function drawStep(){
+ const [eps,y,z]=steps[state.size],g=id('arithmetic').getContext('2d');
+ g.clearRect(0,0,940,740);
+ const l=110,r=893,X=f=>l+(r-l)*f;
+ for(let i=0;i<=4;i++){
+    const x=X(i/4);line(g,x,79,x,400,'#acc2bf',1.6,[8,5]);
+    label(g,x,426,['0','π/2','π','3π/2','2π'][i],navy,25,'center');
+ }
+ for(let i=-2;i<=2;i++){
+    line(g,l,240+i*69,r,240+i*69,i?'#c1d0ce':navy,1.6);
+    label(g,l-13,240+i*69,i?(-i*.02).toFixed(2):'0',navy,24,'right');
+ }
+ for(const [index,coeff,col,word] of [[0,inner,sea,t('内壁','Inner wall')],[1,outer,rust,t('外测量线','Outer line')]]){
+    const xx=130+index*373;
+    line(g,xx,35,xx+79,35,col,index?4:8,index?[13,8]:[]);label(g,xx+94,35,word,col,29);
+    g.beginPath();for(let i=0;i<=640;i++){
+       const theta=i*TAU/640;let shift=2*eps*(coeff[0]*cos(2*theta)-coeff[1]*sin(2*theta));
+       g.lineTo(X(i/640),240-3450*shift)
+    }
+    g.setLineDash(index?[13,8]:[]);g.strokeStyle=col;g.lineWidth=index?4:8;g.stroke();g.setLineDash([]);
+ }
+ const Xlog=x=>X((log10(x)+6)/4);
+ for(let i=0;i<5;i++){
+   let x=X(i/4);line(g,x,493,x,670,'#a6bcbf',1.6,[7,6]);label(g,x,700,['10⁻⁶','10⁻⁵','10⁻⁴','10⁻³','10⁻²'][i],navy,24,'center');
+ }
+ for(const [v,yy,tit,col] of [[y,540,t('原圆','Circles'),'#24569b'],[z,636,t('修正','Step'),rust]]){
+   label(g,l-14,yy,tit,col,24,'right');line(g,l,yy,Xlog(v),yy,col,9);dot(g,Xlog(v),yy,11,col);
+ }
+ say('displ',(-2*eps*inner[1]).toFixed(6)+'  /  '+(-2*eps*outer[1]).toFixed(6));
+ say('initial',power(y,3));say('moved',power(z,3));
+ say('ratio',t('调形后，误差约为原来的 1/'+round(y/z)+'。把修正值除以 ε² 得 '+(z/(eps*eps)).toFixed(3)+'。换一个 ε，这个商还在附近吗？',
+ 'The step reduces the error by a factor of about '+round(y/z)+'. Divide the new value by ε² to get '+(z/(eps*eps)).toFixed(3)+'. Does the ratio stay nearby when ε changes?'));
+ select('sizes','size',state.size)
+}
+options('sizes','size',drawStep);
+function books(){
+ const nav=id('books');nav.replaceChildren();
+ for(let [key,zh,e] of [['school','高中读本','First encounter'],['college','本科推导','Undergraduates'],['proof','证明导读','Proof guide'],['paper','论文','Paper']]){
+   const link=document.createElement('a');
+   link.href='https://github.com/holdonyb/fpw-two-walls/blob/v1.1.0/docs/'+key+t('.zh','.en')+'.md';
+   link.textContent=t(zh,e)+' ↗';nav.appendChild(link)
+ }
+}
+function redraw(){
+ document.documentElement.lang=t('zh-Hans','en');
+ document.title=t('哪条线可以变成墙？','Where could you build a wall?')+' · Two Walls';
+ say('lang',t('English','中文'));
+ for(const el of document.querySelectorAll('[data-zh]'))el.textContent=t(el.dataset.zh,el.dataset.en);
+ for(const e of document.querySelectorAll('canvas'))e.setAttribute('aria-label',t(e.dataset.cn,e.dataset.gb));
+ drawWave();drawMix();tune();gain();drawStep();books()
+}
+id('lang').onclick=()=>{en=!en;redraw()};
+fillWave();redraw();
+</script>
+</body></html>

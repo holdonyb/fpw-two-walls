@@ -4,9 +4,22 @@
 
 **一个指定平面波，即使测得所有方向的精确复远场，也不能唯一确定任意有限多分量的二维声软障碍。** 本文给出存在性反例及 Lean 4 证明。构造出的每个障碍自身不连通，外域连通。**单个 Jordan 域的情形仍未由本例解决。**
 
-![两组共享外围圆盘的障碍。中心从内壁填到外部零壁。](docs/figures/geometry.zh.png)
+![两组共享外围圆盘的障碍。中心从内壁填到外部零壁。](docs/figures/samefield.zh.png)
 
-*示意图。左图虚线上的总场已经为零。将中心填到这条线，余下外域的波场完全不变。图中的数量、半径和形状不代表经认证的具体装置。*
+*在白点 X 放一只接收器。把中心填到左图的虚线，它的两个读数都会保留。金色小盘的数量、距离和半径仅作示意。*
+
+## 只能改圆盘的大小，怎么让回声朝想要的方向叠加？
+
+在纸上画四支箭头，依次向右、向上、向左、向下，长度都是 2。它们首尾相接，正好回到原点。现在只许改长度。把第一支加长一格、第三支缩短一格。竖直方向仍抵消，水平方向还剩 3 − 1 = 2。四支平均，向右半格。
+
+最难的是，盘子收到的波本身也在转。上面那支“向右”的箭头，到了下一个位置，就可能朝左了。怎样预先把这种变化算进每只盘的半径？打开[中文合订本](https://github.com/holdonyb/fpw-two-walls/releases/download/v1.1.0/volume.zh.pdf)第 3 页第 9 题。三个页码分别带你去看四支箭头（第 110 页）、推导调制公式（第 161 页）、核对声波来回传播的相位（第 38 页）。
+
+- [跨学科预备课](docs/background.zh.md) · [单独下载 PDF](https://github.com/holdonyb/fpw-two-walls/releases/download/v1.1.0/background.zh.pdf)。读到某个概念卡住，可以直接点读本里的预备课。比如用热传导算出为什么半径缩到千分之一，响应却只减半，再回到声波重算常数。
+- [高中读本](https://github.com/holdonyb/fpw-two-walls/releases/download/v1.1.0/school.zh.pdf)从一秒钟里声压怎样变化讲起。试着只看两张照片，挑出哪条线真的可以砌成墙。
+- [本科读本](https://github.com/holdonyb/fpw-two-walls/releases/download/v1.1.0/college.zh.pdf)把几乎安静的圆调到精确安静。算到第 4 节，你能说出在 45° 处两条线分别该往哪边挪。
+- [证明导读](https://github.com/holdonyb/fpw-two-walls/releases/download/v1.1.0/proof.zh.pdf)追问为什么能排除许多入射，偏偏漏掉一束，以及为什么算完前一百种起伏还不能停。
+
+[下载双语实验室](https://github.com/holdonyb/fpw-two-walls/releases/download/v1.1.0/lab.html)，用浏览器打开即可离线拖动时间、放置探针、改变方向数和调节壁形。也可直接看[图与原始数据](docs/figures/README.zh.md)或[复算书中例题](tools/worked_examples.py)。
 
 ## 定理
 
@@ -35,7 +48,7 @@
 
 | 目的 | 中文 | English |
 |---|---|---|
-| 直接读合订本 | [51 页 PDF](docs/volume.zh.pdf) | [65-page PDF](docs/volume.en.pdf) |
+| 直接读合订本 | [195 页 PDF](docs/volume.zh.pdf) | [209-page PDF](docs/volume.en.pdf) |
 | 核对主定理 | [主文](docs/paper.zh.md) · [PDF](docs/paper.zh.pdf) | [Paper](docs/paper.en.md) · [PDF](docs/paper.en.pdf) |
 | 先看证明如何运作 | [证明导读](docs/proof.zh.md) · [结论与边界](docs/results.zh.md) | [Proof guide](docs/proof.en.md) · [Scope](docs/results.en.md) |
 | 面向学生 | [高中](docs/school.zh.md) · [数学本科](docs/college.zh.md) | [High school](docs/school.en.md) · [Undergraduate](docs/college.en.md) |

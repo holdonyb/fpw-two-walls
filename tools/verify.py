@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PROJECTS = {
     'primary': ('lean', 164, 7194, 5841, 7173),
 }
-SECTIONS = 'results paper proof lean history review supplement notes school college'.split()
+SECTIONS = 'results paper proof lean history review supplement notes school college background'.split()
 MATCH = ['Neutral', 'LocalMatch', 'LayerCheck']
 MATHLIB = 'fabf563a7c95a166b8d7b6efca11c8b4dc9d911f'
 
@@ -99,6 +99,8 @@ def markdown(files):
                     check(f'## {anchor.upper()}\n' in content(target), f'Broken anchor {link} in {name}')
                 if re.fullmatch('L[0-9]+', anchor):
                     check(1 <= int(anchor[1:]) <= len(content(target).splitlines()), f'Bad line {link}')
+                if re.fullmatch(r'(?:folio|lesson)-\d+', anchor):
+                    check(content(target).count(f'<a name="{anchor}"></a>') == 1, f'Bad lesson link {link}')
                 checked += 1
         check(not mark, f'Unclosed code fence in {name}')
     print(f'Resolved {checked} repository links')
@@ -115,7 +117,7 @@ def documents(files):
             if stem != 'volume':
                 for path in (f'docs/{base}.md', f'docs/tex/{base}.tex'):
                     check(path in files and len(content(path)) > 500, f'Missing source {path}')
-    print('Bilingual documents: 10 pairs with sources and 2 collected volumes')
+    print('Bilingual documents: 11 pairs with sources and 2 collected volumes')
 
 
 def displayed_equations():
@@ -123,6 +125,7 @@ def displayed_equations():
     fence = chr(96) * 3
     def blocks(name):
         article = content(name)
+        check(r'\operatorname{' not in article, f'Unsupported operator in {name}')
         items = re.findall('^' + fence + r'math\n(.*?)\n' + fence + '$', article, re.S | re.M)
         check(len(items) == article.count(fence + 'math\n') and '$$' not in article,
               f'Malformed or unprotected display in {name}')
@@ -143,8 +146,60 @@ def displayed_equations():
         for i, (a,b) in enumerate(zip(zh,en), 1):
             check(normalize(a) == normalize(b), f'Check display {i} of {chapter}')
         total += len(zh)
-    check(total == 141, 'Unexpected display count')
-    print('Matched 141 pairs of displayed TeX blocks after removing prose, spacing and terminal periods')
+    check(total == 364, 'Unexpected display count')
+    print(f'Matched {total} pairs of displayed TeX blocks after removing prose, spacing and terminal periods')
+
+
+def readers():
+    """Cross-check the data shared by the plotting script, diagrams and offline lab."""
+    directory = 'docs/figures'
+    data = json.loads(content(f'{directory}/plate-data.json'))
+    check(data['script_sha256'] == digest('tools/plates.py'), 'Diagram source changed')
+    check(len(data['plates']) == 14, 'Diagram inventory changed')
+    for lang in ('zh', 'en'):
+        check(data['papers'][lang] == digest(f'docs/paper.{lang}.pdf'), 'Paper digest changed')
+        guide = content(f'{directory}/README' + ('.zh' if lang == 'zh' else '') + '.md')
+        for name, pair in data['plates'].items():
+            for ext in ('png', 'pdf'):
+                path = f'{name}.{lang}.{ext}'
+                check(pair[lang][ext] == digest(f'{directory}/{path}'), f'Changed {path}')
+                check(f']({path})' in guide, f'Missing guide link to {path}')
+    rows = json.loads(content('tools/reading-paths.json'))
+    lessons = json.loads(content('tools/background-paths.json'))
+    check(len(lessons) == 24, 'Missing background lesson')
+    check(len(rows) == 16, 'Expected 16 questions')
+    for lang in ('zh', 'en'):
+        check(len({r[lang][0] for r in rows}) == 16, 'Repeated reader question')
+        book = content(f'docs/background.{lang}.md')
+        blocks = book.split('<a name="lesson-')[1:]
+        check(len(blocks) == 24, 'Background chapters')
+        for chapter in ('school', 'college', 'proof'):
+            check(all(isinstance(r[chapter], int) and 1 <= r[chapter] <= 43 for r in rows),
+                  f'Page outside {chapter} reader')
+            text = content(f'docs/{chapter}.{lang}.md')
+            pages = text.split('<a name="folio-')[1:]
+            check(len(pages) == 43, 'Reader pagination')
+            check(sorted(p for item in lessons for p in item[chapter]) == list(range(1,44)),
+                  f'Overlapping or missing page in {chapter}')
+            for n, item in enumerate(lessons, 1):
+                for p in item[chapter]:
+                    check(f'(background.{lang}.md#lesson-{n:02})' in pages[p-1]
+                          and f'({chapter}.{lang}.md#folio-{p:02})' in blocks[n-1],
+                          f'Missing return path in {chapter} {p} and lesson {n}')
+            check('/releases/download/v1.1.0/lab.html' in text and
+                  '../tools/worked_examples.py' in text, 'Reader missing exercise links')
+    lab = content('docs/lab.html')
+    check(not re.search(r'<(?:script|img|iframe)\b[^>]*\bsrc\s*=|<link\b[^>]*\bhref\s*=',
+                        lab, re.I), 'Expected a self-contained lab')
+    shifts = re.search(r'const inner=(\[.*?\]),outer=(\[.*?\]);', lab)
+    check(shifts and [json.loads(s) for s in shifts.groups()] == [data['f'], data['g']],
+          'Wall corrections in lab disagree with figures')
+    steps = re.search(r'const steps=(\[.*?\]);', lab, re.S)
+    model = [t for t in data['examples']['correction'] if t['truncation'] == 18]
+    check(len(model) == 3 and all(t['test_count'] == 3072 for t in model), 'Wrong test series')
+    check(steps and json.loads(steps[1]) == [[t['epsilon'], t['original'], t['adjusted']] for t in model],
+          'Lab residual table and plotted examples disagree')
+    print('Checked 14 diagram pairs, offline lab data, 16 reading routes and 129 lesson round trips per language')
 
 
 def research():
@@ -269,6 +324,7 @@ def main():
     documents(files)
     markdown(files)
     displayed_equations()
+    readers()
     research()
     search(files)
     primary = formal('primary', files)

@@ -2,7 +2,7 @@
 
 [中文](notes.zh.md) · [PDF](notes.en.pdf) · [TeX](tex/notes.en.tex) · [Index / 目录](README.md)
 
-How many obstacles can realize a given far-field pattern? When does the field of one reference obstacle rule out every competitor? The seven notes below use local equation numbers and notation. References such as PI519 point to the corresponding note in this volume. Our current is $`J=\operatorname{Im}(\overline U\nabla U)`$. Each sufficient condition retains its own hypotheses. The analytical proofs and interval checks here are separate from the core Lean result.
+How many obstacles can realize a given far-field pattern? When does the field of one reference obstacle rule out every competitor? The seven notes below use local equation numbers and notation. References such as PI519 point to the corresponding note in this volume. Our current is $`J=\mathrm{Im}(\overline U\nabla U)`$. Each sufficient condition retains its own hypotheses. The analytical proofs and interval checks here are separate from the core Lean result.
 
 ## PI519 · Finiteness of the Total Number of Candidates for a Fixed Single-Wave Far-Field Pattern
 
@@ -14,7 +14,7 @@ Let $`\mathcal D`$ be the family of all distinct admissible open sets realizing 
 
 ```math
 K_T=\bigcup_{D\in T}\overline D,\quad
-G_T=\operatorname{unb.comp.}(\mathbb R^2\setminus K_T),\quad
+G_T=\mathrm{unb.comp.}(\mathbb R^2\setminus K_T),\quad
 H_T=\mathbb R^2\setminus G_T,
 ```
 
@@ -43,15 +43,15 @@ Here, the upper bound for the entire family follows from the uniform bound on al
 
 ### 2 Every Connected Gap Consumes Strictly Positive Area
 
-The union $`K_T`$ of finitely many closed obstacle components is a regular closed set. The fill $`H_T`$ consists of this union together with the bounded open components of its complement, so $`H_T=\overline{\operatorname{int} H_T}`$, and $`\partial H_T=\partial G_T`$ lies on the union of the true boundaries. These properties remain valid for the singleton consisting of the empty obstacle. If $`\varnothing\ne T'\subset T`$, then $`G_T\subset G_{T'}`$, $`H_{T'}\subset H_T`$, and $`B_{T'}\supset B_T`$. If the inclusion $`H_{T'}\subset H_T`$ is strict, regular closedness ensures that
+The union $`K_T`$ of finitely many closed obstacle components is a regular closed set. The fill $`H_T`$ consists of this union together with the bounded open components of its complement, so $`H_T=\overline{\mathrm{int} H_T}`$, and $`\partial H_T=\partial G_T`$ lies on the union of the true boundaries. These properties remain valid for the singleton consisting of the empty obstacle. If $`\varnothing\ne T'\subset T`$, then $`G_T\subset G_{T'}`$, $`H_{T'}\subset H_T`$, and $`B_{T'}\supset B_T`$. If the inclusion $`H_{T'}\subset H_T`$ is strict, regular closedness ensures that
 
 ```math
-W=G_{T'}\cap\operatorname{int}H_T\ne\varnothing .
+W=G_{T'}\cap\mathrm{int}H_T\ne\varnothing .
 ```
 
 Fix any connected component $`\Omega`$ of W. Choose $`D'\in T'`$ and let $`u=U_{D'}`$ denote the common total field on $`G_{T'}`$. All members of each subfamily agree on their common unbounded exterior. For $`x\in\partial G_{T'}`$, the true boundary of at least one member passes through x, so the common field tends to zero as x is approached from within $`G_{T'}`$. Since $`\overline{G_{T'}}\subset\overline{E_{D'}}`$, the field $`U_{D'}`$ has a continuous boundary trace. Similarly, for $`x\in\partial G_T`$, approaching from within $`G_T`$ yields the same boundary value $`U_{D'}(x)=0`$. Because $`\partial\Omega\subset\partial G_{T'}\cup\partial G_T`$, u vanishes identically on $`\partial\Omega`$. No other fields from T are extended into $`\Omega`$ here.
 
-The gradient of u is bounded on the bounded set $`\overline\Omega`$, which follows near the boundary from the regularity of the true obstacle boundaries. Integrating along the line segment from an interior point to a nearest boundary point gives $`|u(x)|\le C\operatorname{dist}(x,\partial\Omega)`$. Applying a linear cutoff in the distance function between $`\varepsilon,2\varepsilon`$, the gradient of the error remains bounded in the boundary strip while the area of the strip inside the open domain tends to zero. After interior mollification, both the real and imaginary parts belong to $`H^1_0(\Omega)`$, without requiring smoothness of the new shell. If the two parts were linearly dependent over the reals, unique continuation from $`\Omega`$ to $`E_{D'}`$ evaluated along two sequences of points tending to infinity in the direction d and separated by a quarter-period would yield a contradiction.
+The gradient of u is bounded on the bounded set $`\overline\Omega`$, which follows near the boundary from the regularity of the true obstacle boundaries. Integrating along the line segment from an interior point to a nearest boundary point gives $`|u(x)|\le C\mathrm{dist}(x,\partial\Omega)`$. Applying a linear cutoff in the distance function between $`\varepsilon,2\varepsilon`$, the gradient of the error remains bounded in the boundary strip while the area of the strip inside the open domain tends to zero. After interior mollification, both the real and imaginary parts belong to $`H^1_0(\Omega)`$, without requiring smoothness of the new shell. If the two parts were linearly dependent over the reals, unique continuation from $`\Omega`$ to $`E_{D'}`$ evaluated along two sequences of points tending to infinity in the direction d and separated by a quarter-period would yield a contradiction.
 
 Consequently, the real multiplicity of $`k^2`$ is at least two. Choose a real nonzero solution v orthogonal to the positive first eigenmode of the connected domain. This function must change sign, and testing with $`v^+,v^-`$ shows that the Rayleigh quotient on each nodal open set is $`k^2`$. Since the positive and negative parts can be obtained as limits after truncating $`0<|v|\le\varepsilon`$, each belongs to the corresponding zero-trace space. The Faber–Krahn inequality implies that the area of each nodal set is at least $`\pi j_{0,1}^2/k^2`$. If equality held for the total area, each of the two nodal sets would coincide with a disk up to a set of measure zero, the two open disks would be disjoint, and the union of their closures would cover the open set $`\Omega`$ (otherwise a set of positive area would be omitted). Two closed disks can at most be externally tangent, so the interior of the union of their closures equals the disjoint union of the two open disks, which cannot contain a connected open set intersecting both disks. Therefore
 
@@ -67,7 +67,7 @@ If $`|T|>1`$, there exists a complete component that is not shared by all member
 
 Partition the family into two nonempty subfamilies $`T_+,T_-`$ according to whether O is included as a complete component. The small disk described above avoids $`K_{T_-}`$ and intersects $`G_T`$, so the entire disk lies in $`G_{T_-}`$ and contains interior points of O. Thus $`H_{T_-}\subsetneq H_T`$, which by (3) yields $`a_{T_-}<a_T-A`$. Similarly, if $`H_{T_+}\subsetneq H_T`$, we also have $`a_{T_+}<a_T-A`$.
 
-For the remaining case, assume $`H_{T_+}=H_T`$. In the finite subfamily $`T_+`$, all other closed components lie at a strictly positive distance from $`\overline O`$. Choose a connected outer collar around the entire boundary of O that avoids $`K_{T_+}`$ and meets $`G_T`$ at the exposed point, so that the entire outer collar lies in $`G_{T_+}=G_T`$. Thus $`\overline O`$ is isolated in $`H_T`$. Take an interior point of O within the small disk constructed earlier, and let $`\Omega`$ be the connected component of $`G_{T_-}\cap\operatorname{int}H_T`$ containing this point. It must be contained entirely within O. By (3), $`|O|\ge|\Omega|>A`$. Meanwhile, $`B_{T_+}`$ gains at least O compared to $`B_T`$, which again gives $`a_{T_+}<a_T-A`$. This step also allows members of $`T_-`$ to retain other obstacle components inside O.
+For the remaining case, assume $`H_{T_+}=H_T`$. In the finite subfamily $`T_+`$, all other closed components lie at a strictly positive distance from $`\overline O`$. Choose a connected outer collar around the entire boundary of O that avoids $`K_{T_+}`$ and meets $`G_T`$ at the exposed point, so that the entire outer collar lies in $`G_{T_+}=G_T`$. Thus $`\overline O`$ is isolated in $`H_T`$. Take an interior point of O within the small disk constructed earlier, and let $`\Omega`$ be the connected component of $`G_{T_-}\cap\mathrm{int}H_T`$ containing this point. It must be contained entirely within O. By (3), $`|O|\ge|\Omega|>A`$. Meanwhile, $`B_{T_+}`$ gains at least O compared to $`B_T`$, which again gives $`a_{T_+}<a_T-A`$. This step also allows members of $`T_-`$ to retain other obstacle components inside O.
 
 Repeatedly bisect the family down to singletons. The height h of the tree is at least $`\lceil\log_2|T|\rceil`$, and A is strictly deducted at each step along the longest branch until the leaf remainder reaches zero. This establishes (1).
 
@@ -125,7 +125,7 @@ We use only a fixed incident wave $`e^{ikd\cdot x}`$, the physical branch, analy
 
 ### 1 Zero Flux Across Full Cross Sections
 
-Fix S and set $`E=\mathbb R^2\setminus\overline S,\ U=U_S,\ J=\operatorname{Im}(\bar U\nabla U)`$. If an obstacle D with the same far-field pattern is not contained in S, then $`D\setminus\overline S`$ is nonempty because S is regular open. Let G be the common unbounded exterior. Take any nonempty connected component $`\Omega`$ of $`E\setminus\overline G`$, which forms a complete pocket. By Section 2 of PI519 applied to $`T=\{S,D\},T'=\{S\}`$, the field U has vanishing trace on its boundary, its real and imaginary parts are linearly independent in $`H^1_0(\Omega)`$, and
+Fix S and set $`E=\mathbb R^2\setminus\overline S,\ U=U_S,\ J=\mathrm{Im}(\bar U\nabla U)`$. If an obstacle D with the same far-field pattern is not contained in S, then $`D\setminus\overline S`$ is nonempty because S is regular open. Let G be the common unbounded exterior. Take any nonempty connected component $`\Omega`$ of $`E\setminus\overline G`$, which forms a complete pocket. By Section 2 of PI519 applied to $`T=\{S,D\},T'=\{S\}`$, the field U has vanishing trace on its boundary, its real and imaginary parts are linearly independent in $`H^1_0(\Omega)`$, and
 
 ```math
 |\Omega|>A=2\pi j_{0,1}^2/k^2 .
@@ -309,7 +309,7 @@ The following tightens the spectral counting of PI519 componentwise. We still us
 Let
 
 ```math
-X_T=\operatorname{int}H_T,\quad P_T=N(X_T)-N(B_T),\qquad
+X_T=\mathrm{int}H_T,\quad P_T=N(X_T)-N(B_T),\qquad
 I_T=\bigcap_{D\in T}\overline D,\qquad Y_T=X_T\setminus I_T.
 ```
 
@@ -369,7 +369,7 @@ This work refutes a potential intermediate hypothesis and does not provide a cou
 Fix a non-circular, single-component, regular real-analytic sound-soft obstacle S bounded by a Jordan curve. There exists a finite set of directions D depending on S such that every fixed $`d\notin D`$ admits an at most locally finite set of exceptional wavenumbers $`Z_d\subset(0,\infty)`$. For each $`k\notin Z_d`$, every arbitrarily thin exterior collar contains a non-empty open set on which
 
 ```math
-J\cdot d<0,\qquad J=\operatorname{Im}(\overline U\nabla U).
+J\cdot d<0,\qquad J=\mathrm{Im}(\overline U\nabla U).
 ```
 
 holds. The exceptional wavenumbers may depend on the direction, and no common discrete set is claimed. For any given $`k_0,d_0`$, there exists a strictly convex non-circular ellipse for which this inequality occurs within any arbitrarily thin exterior collar. This conclusion can also be obtained from any fixed non-circular shape via rotation and sufficiently small scaling. The result does not evaluate the number of candidate obstacles sharing the same far-field pattern.
@@ -382,14 +382,14 @@ Take the canonical exterior mapping $`\Phi(\zeta)=c+a\zeta+O(\zeta^{-1}),\ a>0`$
 U(X+r\nu)=rq-\tfrac12\kappa r^2q+O(r^3).
 ```
 
-where the second-order coefficient is a real multiple of q, so the normal flux is $`O(r^3)`$. Using $`\operatorname{Im}(\bar q q')=h^{-2}\operatorname{Im}(\bar Q Q')`$ along the tangent gives
+where the second-order coefficient is a real multiple of q, so the normal flux is $`O(r^3)`$. Using $`\mathrm{Im}(\bar q q')=h^{-2}\mathrm{Im}(\bar Q Q')`$ along the tangent gives
 
 ```math
 J(X+r\nu)\cdot d=
-r^2\,\frac{d\cdot X'}{h^4}\operatorname{Im}(\bar Q Q')+O(r^3). \tag{1}
+r^2\,\frac{d\cdot X'}{h^4}\mathrm{Im}(\bar Q Q')+O(r^3). \tag{1}
 ```
 
-with all remainder terms uniform on local closed arcs at a fixed wavenumber. If $`d\cdot X'`$ changes sign at some point and $`\operatorname{Im}(\bar Q Q')`$ is non-zero there, taking a small closed sub-arc on one side yields the required open region.
+with all remainder terms uniform on local closed arcs at a fixed wavenumber. If $`d\cdot X'`$ changes sign at some point and $`\mathrm{Im}(\bar Q Q')`$ is non-zero there, taking a small closed sub-arc on one side yields the required open region.
 
 ### 3 Weighted Flux at Low Frequencies
 
@@ -428,7 +428,7 @@ S_0(2a\cos(\theta-\alpha))=d\cdot X.
 Take the interior solution $`d\cdot x`$ and write the exterior solution at $`x=\Phi(\zeta)`$ as
 
 ```math
-d\cdot x-a\,\operatorname{Re}\big(e^{-i\alpha}(\zeta-1/\bar\zeta)\big).
+d\cdot x-a\,\mathrm{Re}\big(e^{-i\alpha}(\zeta-1/\bar\zeta)\big).
 ```
 
 The exterior solution decays and the two traces coincide, while the interior-minus-exterior jump of the outward normal derivative multiplied by h equals $`2a\cos(\theta-\alpha)`$. Subtracting the logarithmic layer potential of this zero-mean density yields a function that is harmonic on the whole plane and decays at infinity, which establishes the identity. Thus, by (2) and the embedding $`H^2(\mathbb T)\hookrightarrow C^1`$, we obtain
@@ -436,14 +436,14 @@ The exterior solution decays and the two traces coincide, while the interior-min
 ```math
 \begin{aligned}
 Q&=1/L+2ika\cos(\theta-\alpha)+O_{C^1}(k^2(1+|\log k|)),\\
-\operatorname{Im}(\bar Q Q')&=-2ka\,\operatorname{Re}(1/L)\sin(\theta-\alpha)
+\mathrm{Im}(\bar Q Q')&=-2ka\,\mathrm{Re}(1/L)\sin(\theta-\alpha)
 +o(k/|\log k|).                          
 \end{aligned} \tag{3}
 ```
 
 ### 4 Directions, Wavenumbers, and Strictly Convex Counterexamples
 
-If $`d\cdot X'=0`$ and $`\sin(\theta-\alpha)=0`$ at the same point, then $`X'=ie^{i\theta}\Phi'(e^{i\theta})`$ implies $`\operatorname{Im}\Phi'=0`$. If the latter vanishes identically on the circle, the exterior maximum principle and the normalization at infinity force $`\Phi'`$ to be a real constant, meaning S is a circle. Hence, for a non-circular obstacle, there are only finitely many such angles, and we exclude the two radial directions for each. For any remaining direction, choose a maximum point of $`d\cdot X`$. A non-constant real-analytic function has a strict local maximum there, so its derivative changes sign without requiring non-zero curvature. By (3), the sign-change mechanism in (1) holds for small positive k.
+If $`d\cdot X'=0`$ and $`\sin(\theta-\alpha)=0`$ at the same point, then $`X'=ie^{i\theta}\Phi'(e^{i\theta})`$ implies $`\mathrm{Im}\Phi'=0`$. If the latter vanishes identically on the circle, the exterior maximum principle and the normalization at infinity force $`\Phi'`$ to be a real constant, meaning S is a circle. Hence, for a non-circular obstacle, there are only finitely many such angles, and we exclude the two radial directions for each. For any remaining direction, choose a maximum point of $`d\cdot X`$. A non-constant real-analytic function has a strict local maximum there, so its derivative changes sign without requiring non-zero curvature. By (3), the sign-change mechanism in (1) holds for small positive k.
 
 For any such fixed direction and chosen maximum point, $`S_k:H^2\to H^3`$ forms an analytic Fredholm family of index zero on a cut plane containing the positive real axis. Using the convolution splitting in (2) and a rank-one constant-column update, we obtain a fixed invertible principal part plus an analytic compact remainder. Invertibility at small positive k implies that the inverse is meromorphic. Specifically, at each point invertibility can be restored by a finite-rank perturbation, reducing the problem locally to a finite analytic determinant; by analytic continuation from small positive k along the connected domain, the singular points are at most discrete. Outside this discrete set, the actual density Q coincides with this inverse solution. At the fixed angle, $`Q,Q'`$ can be viewed as meromorphic functions of k, and using the Schwarz reflection $`f^\#(k)=\overline{f(\bar k)}`$ gives
 
@@ -476,8 +476,8 @@ a(U_r-v_r)_n=\frac{2i b_n}{\pi J_n(a)}.
 Hence for $`D_n=Y_n(a)/J_n(a)`$,
 
 ```math
-\frac14 Q(F)=\sum_n(D_n|b_n|^2-\operatorname{Im}(b_n\bar p_n)),\qquad
-\sum_n(|b_n|^2+\operatorname{Re}(b_n\bar p_n))=0. \tag{1}
+\frac14 Q(F)=\sum_n(D_n|b_n|^2-\mathrm{Im}(b_n\bar p_n)),\qquad
+\sum_n(|b_n|^2+\mathrm{Re}(b_n\bar p_n))=0. \tag{1}
 ```
 
 The second identity is the imaginary part of the same complex boundary integral, which vanishes due to real energy and the zero boundary condition on the true wall. The first identity remains an identity for large a, without guaranteed nonnegativity. The spectral decomposition is $`\sum_l(\lambda_l-1)|\langle F,v_l\rangle|^2`$, where the negative terms arise precisely from the finite-dimensional real projection onto the modes $`\lambda_l<1`$ of the whole disk. We do not use these shared-trace formulas at frequencies where the shared-trace problem on the whole disk has a pole.
@@ -590,7 +590,7 @@ where $`C_{\max}`$ denotes the maximum upper bound over the three values of t. T
 F(X)=\Re(bQ)-C\|bM\|_2-|b_0|T_0-|b_1|T_1>0. \tag{1}
 ```
 
-On each small rectangle, we evaluate $`b=Q^*\operatorname{adj}(MM^*)`$ at the center $`X_0`$ and keep it fixed. Both real and complex balls are evaluated using rigorous enclosure arithmetic, C is replaced by an upper bound, and only upper bounds are needed for the tails. Let $`s=\|bM(X_0)\|>0`$, with half-side lengths $`d_x,d_y`$ and $`\delta^2=d_x^2+d_y^2`$. Over the entire small rectangle, the loss of (1) from its value at the center is at most
+On each small rectangle, we evaluate $`b=Q^*\mathrm{adj}(MM^*)`$ at the center $`X_0`$ and keep it fixed. Both real and complex balls are evaluated using rigorous enclosure arithmetic, C is replaced by an upper bound, and only upper bounds are needed for the tails. Let $`s=\|bM(X_0)\|>0`$, with half-side lengths $`d_x,d_y`$ and $`\delta^2=d_x^2+d_y^2`$. Over the entire small rectangle, the loss of (1) from its value at the center is at most
 
 ```math
 d_x|F_x|+d_y|F_y|+

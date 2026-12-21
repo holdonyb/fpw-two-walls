@@ -276,7 +276,7 @@ $`\psi(\omega)=2\overline{F_-(-\omega)}/\overline\gamma`$。
 与单位模入射的零边界矛盾。于是
 
 ```math
-\ker{\cal R}=\operatorname{span}_{\mathbb C}\{\delta_{e_x},\mu_*\},\qquad
+\ker{\cal R}=\mathrm{span}_{\mathbb C}\{\delta_{e_x},\mu_*\},\qquad
  \ker{\cal R}\cap L^2(dm)=\{0\}. \tag{22}
 ```
 

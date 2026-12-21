@@ -187,7 +187,7 @@ Using $`s=-S_\Gamma q`$ and $`G-\overline G=iJ_0/2`$, we have
 where the second term on the right-hand side is an outgoing wave, and the left-hand side vanishes on all shared microdisks as well as on both central nodal boundaries. Consequently, $`\mu_*`$ and $`\delta_{e_x}`$ both belong to the kernel, and since their atomic parts are supported at distinct directions, they are linearly independent. Under a consistent far-field pattern normalization, one may also verify directly that $`\psi(\omega)=2\overline{F_-(-\omega)}/\overline\gamma`$. If $`\psi=0`$, then $`\overline s`$ is simultaneously outgoing and incoming, so the two radiation conditions together with Rellich's lemma imply $`s=0`$, contradicting the homogeneous Dirichlet boundary condition for a unit-modulus incident wave. Thus
 
 ```math
-\ker{\cal R}=\operatorname{span}_{\mathbb C}\{\delta_{e_x},\mu_*\},\qquad
+\ker{\cal R}=\mathrm{span}_{\mathbb C}\{\delta_{e_x},\mu_*\},\qquad
 \ker{\cal R}\cap L^2(dm)=\{0\}. \tag{22}
 ```
 
