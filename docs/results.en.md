@@ -10,16 +10,16 @@ Work in a fixed coordinate system in the plane. Each obstacle is a finite union 
 
 For every $`k>0`$ and $`d\in S^1`$, there exist a nonempty finite array $`B`$ of passive disks and central domains $`H,O`$ such that $`\overline H\subset O`$ and $`\overline B\cap\overline O=\varnothing`$. Set
 
-$$
+```math
 D_-=B\sqcup H,\qquad D_+=B\sqcup O .
-$$
+```
 
 There is one scattered-field function $`s`$ and one far-field function $`F`$ such that $`e^{ikd\cdot x}+s`$ solves each sound-soft problem on its own exterior. Only the appropriate restrictions of the functions matter. In particular,
 
-$$
+```math
 D_-\subsetneq D_+,\quad \overline{D_-}\subsetneq\overline{D_+},\qquad
   F_{D_-}(\omega;d,k)=F_{D_+}(\omega;d,k)\quad(\omega\in S^1).
-$$
+```
 
 The central shell has positive area, so the obstacles have different areas. The shared disk boundaries imply $`\overline{D_-}\not\subseteq D_+`$. Both exteriors are connected. The obstacles are chosen after fixing $`k,d`$. The theorem does not switch the quantifiers to give one pair working for every incident wave.
 

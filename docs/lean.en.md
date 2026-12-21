@@ -12,10 +12,10 @@ Start with the [independently stated problem](../lean/check/Neutral.lean), then 
 
 **Equations.** The definition `solves` starts with $`u(x)=\exp(ik(d_1x_1+d_2x_2))+s(x)`$. It requires continuity on the complement of the open obstacle, zero values on the whole boundary and $`C^2`$ regularity on the complement of the closed obstacle. Iterated Fréchet derivatives in the two coordinate directions give $`\Delta u+k^2u=0`$. The radiation condition uses the derivative on $`t\mapsto te`$, with a common threshold for all unit $`e`$. It further requires common $`C,R>0`$ such that
 
-$$
+```math
 \left|\sqrt r\,e^{-ikr}s(re)-F(e)\right|\le C/r
  \quad (r\ge R,\ |e|=1).
-$$
+```
 
 This implies the usual remainder tending to zero.
 

@@ -12,16 +12,16 @@
 
 For each wavenumber $k>0$ and unit incident direction $d$, there exist a nonempty finite array $B$ of shared passive sound-soft disks and two bounded regular real-analytic Jordan domains $H,O$. The closure of the inner domain lies inside the outer domain. The disks have positive separation from the outer domain, and component closures are pairwise disjoint within each configuration. Set
 
-$$
+```math
  D_- = B\sqcup H,\qquad D_+ = B\sqcup O .
-$$
+```
 
 For the same unit plane wave $e^{ikd\cdot x}$, the total fields agree pointwise in the common exterior. The scattered field satisfies the Sommerfeld radiation condition. In particular,
 
-$$
+```math
  D_-\subsetneq D_+,\quad \overline{D_-}\subsetneq\overline{D_+},
  \qquad F_{D_-}(\omega;d,k)=F_{D_+}(\omega;d,k)\quad(\omega\in S^1).
-$$
+```
 
 The common disks coincide exactly. Consequently the closure of the smaller obstacle is not contained in the larger open obstacle. The pair may depend on the prescribed wavenumber and direction.
 

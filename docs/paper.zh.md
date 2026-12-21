@@ -8,9 +8,9 @@
 
 设 $`D\subset\mathbb R^2`$ 是有限个非空有界 Jordan 域之并，同一组中各域闭包两两不交，边界正则且实解析。给定 $`k_0>0`$ 和 $`d_0\in S^1`$，令 $`E_D=\mathbb R^2\setminus\overline D`$。总场 $`U_D=e^{ik_0 d_0\cdot x}+s_D`$ 满足
 
-$$
+```math
 (\Delta+k_0^2)U_D=0\quad\text{于 }E_D,\qquad U_D|_{\partial D}=0 .
-$$
+```
 
 散射场满足一致的 Sommerfeld 辐射条件 $`\sqrt r(\partial_r-ik_0)s_D(r\omega)\to0`$。
 本文把 $`s_D(r\omega)=e^{ik_0r}r^{-1/2}(F_D(\omega)+o(1))`$ 中的复系数称为远场，余项对 $`\omega\in S^1`$ 一致。若两场在远区逐点相等，则任何相同的远场归一化都给出相同数据。
@@ -49,23 +49,23 @@ $`B`$ 是与 $`\overline O`$ 正距的有限非空圆盘组，各开圆盘的闭
 令 $`a=j_{1,1},\ b=j_{1,2},\ L=\log(b/a),\ T=2L,\ A=ae^T`$。
 记
 
-$$
+```math
 v_0(X)=J_1(|X|)e^{i\arg X},\qquad
 \mathcal V=\{v\in L^2(B_{4A}):(\Delta+1)v=0\text{ 分布意义}\}.
-$$
+```
 
 这是闭子空间。取整数 $`s\ge6`$。令 $`\mathcal X`$ 由
 
-$$
+```math
 g(\xi)=\sum_{n\in\mathbb Z} g_ne^{n\xi},\quad g_0\in\mathbb R,\qquad
 \sum_n \langle n\rangle^{2s}(1+e^{2nT})|g_n|^2<\infty
-$$
+```
 
 给出，$`\langle n\rangle=(1+n^2)^{1/2}`$。定义
 
-$$
+```math
 P_g(\xi)=ae^\xi(1+g(\xi)),\quad \xi=x+i\theta,\quad 0\le x\le T .
-$$
+```
 
 端迹均为 $`H^s`$，内部全纯。小球上的 $`P_g`$ 是圆柱到平面环的保向共形嵌入。
 事实上相对 $`ae^\xi`$ 的位移有小的 $`C^1`$ 范数，可在两端沿半径用端点位移乘光滑截断，
@@ -90,9 +90,9 @@ $`\lambda_n=H'_n(2A)/H_n(2A)`$。由 Wronskian，$`\Im\lambda_n>0`$。
 Nicholson 积分给 $`\Re\lambda_n<0`$，大阶渐近及递推给 $`\lambda_n=O(1+|n|)`$。
 在内迹零的 $`H^1`$ 上，基点弱形式
 
-$$
+```math
 \int(\nabla u\cdot\nabla\bar\varphi-u\bar\varphi)-\langle\Lambda u,\bar\varphi\rangle_{\partial B_{2A}}
-$$
+```
 
 加 $`2\int u\bar\varphi`$ 强制，移除项紧。核元由虚部得外迹零，继由外法迹零及逐模 ODE 得零。
 加项后的有界强制形式由 Riesz 表示给值域闭、伴随核零的算子。
@@ -105,18 +105,18 @@ $`H_n(r)/H_n(2A)`$ 圆外扩张。对大正阶，$`H_n'/H_n=H_{n-1}/H_n-n/r`$，
 圆外扩张可先取有限模。对任意固定 $`R'>r_0=2A`$，在 $`r_0\le r\le R'`$ 上，
 $`u_n=f_nH_{|n|}(r)/H_{|n|}(r_0)`$ 满足
 
-$$
+```math
 |u_n|+(1+|n|)^{-1}|u'_n|\le C_{R'}|f_n|(r_0/r)^{|n|}.
-$$
+```
 
 这里的模界指归一化商 $`|H_n(r)/H_n(r_0)|\le 1`$。它和对数导数的实部符号也可直接从 Nicholson 积分得到。为说明上式的一致性，
 由 $`J_n`$ 的[幂级数](https://dlmf.nist.gov/10.2.E2)，
 $`J_n(r)=(r/2)^n(1+O_{R'}(1/n))/n!`$。
 对充分大 $`n`$ 按 Wronskian 与[递推](https://dlmf.nist.gov/10.6.E2) 写
 
-$$
+```math
 Y_n/J_n-Y_{n-1}/J_{n-1}=-2/(\pi r J_n J_{n-1}).
-$$
+```
 
 相邻增量的前后模比为 $`O_{R'}(n^{-2})`$，故从一个固定大阶累加，末项统一占主导。
 这给 $`H_n(r)=-(i/\pi)(n-1)!(2/r)^n(1+O_{R'}(1/n))`$，再用导数递推得所需界。
@@ -139,27 +139,27 @@ $`s`$ 次切向导数只多出阶数的固定多项式，吸收到略大的几�
 散射场的依赖在拉回后求得，全程不对任意运动逆映射的 Sobolev 复合假设可微性。
 于是 $`V`$ 实解析取值于柱的 $`H^1`$，且
 
-$$
+```math
 V(0)=0,\qquad -(\partial_x^2+\partial_\theta^2)V=C_g V,\qquad C_g=|P'_g|^2 .
-$$
+```
 
 需要外端 $`Z=V(T,\cdot)`$ 的完整 $`H^s`$ 控制，普通 $`H^1`$ 迹不足。
 由上式 $`V_x(0)`$ 为 $`H^{-1/2}`$ 的解析弱法迹，取增加 $`x`$ 的方向。
 对给定的 $`\psi\in H^{1/2}`$，取 $`\Psi\in H^1`$ 内迹为 $`\psi`$、外迹为零。按双线性记号，
 
-$$
+```math
 \langle V_x(0),\psi\rangle=
  -\int_{(0,T)\times\mathbb T}
        (\nabla V\cdot\nabla\Psi-C_g V\Psi)\,dx\,d\theta .
-$$
+```
 
 右端负号来自柱的内侧外法向 $`-\partial_x`$。方程保证与提升无关。
 提升可逐模取 $`\psi_n e^{-|n|x}`$ 乘靠近另一端消失的截断，按模积分给有界性。
 因 $`\partial_{\nu_{H_g}}U\,ds=V_x(0,\psi)d\psi`$，出射表示和 $`v`$ 的内域表示相减给
 
-$$
+```math
 s_g[v](X)=-\int_0^{2\pi}G(X,P_g(i\psi))V_x(0,\psi)\,d\psi,\qquad X\notin\overline H_g . \tag{1}
-$$
+```
 
 这里为弱配对，法向指向内障碍的外部。可先对散射场用外域表示，再将内域为正则解的
 $`v`$ 对外部观测点的零 Green 积分加入，故不要求 $`v`$ 在球外有定义。
@@ -168,10 +168,10 @@ $`H_\theta^s H_\psi^1`$。这由基态两圈紧分离时的二点 Taylor 展开�
 因而 $`Z\in H^s`$ 实解析依赖。同理在 $`x=L`$ 上可取任意固定有限阶物理导数。
 式 (1) 另给出，在小形状球上一致地，
 
-$$
+```math
 \sup_{|X|\ge R-1}(|s_g[v](X)|+|\nabla s_g[v](X)|)
  \le C R^{-1/2}\|v\|_{\mathcal V},\quad R\gg1 . \tag{2}
-$$
+```
 
 同一界适用于一阶形状微分，右侧再乘形状增量范数。对远场 Hankel 核取固定有限阶的
 源和观测点导数均保持 $`O(R^{-1/2})`$，这足够控制配对和它的导数。
@@ -180,10 +180,10 @@ $$
 
 令 $`d(x)=\min(x,T-x)`$。对模系数连续的函数引入范数
 
-$$
+```math
 \|f\|_{\mathcal B_q}^2=\sum_n\langle n\rangle^{2q}
   \left(\sup_{0\le x\le T} e^{|n|d(x)} |f_n(x)|\right)^2 .
-$$
+```
 
 $`q>1/2`$ 时这是 Banach 代数。逐模加指数权后乘积被两列非负数的卷积控制。
 由 $`\langle j+l\rangle^q\le C_q(\langle j\rangle^q+\langle l\rangle^q)`$、
@@ -198,19 +198,19 @@ $`\ell_q^2\hookrightarrow\ell^1`$ 和 Young 不等式得有界性。
 由 $`|d(x)-d(y)|\le|x-y|`$，加权后每模积分算子范数至多 $`T/(2|n|)`$。
 因此 $`G_>:\mathcal B_{s-1}\to\mathcal B_s`$ 一致有界，且
 
-$$
+```math
 \|G_>C_0\|_{\mathcal B_s\to\mathcal B_s}
  \le T\sup C_0/(2(K+1)).
-$$
+```
 
 先取 $`K`$ 大使右边小于 $`1/4`$，再将形状球取得足够小，使
 $`\|G_>(C_g-C_0)\|_{\mathcal B_s\to\mathcal B_s}<1/4`$。
 外端数据的高模谐提升 $`E_>Z`$ 的乘子
 $`\sinh(|n|x)/\sinh(|n|T)\le e^{-|n|(T-x)}`$。故
 
-$$
+```math
 W=E_>Z+G_>\{C_g(V_<+W)\} \tag{3}
-$$
+```
 
 有唯一 $`\mathcal B_s`$ 解且实解析依赖。真实高模也在无权 $`L^2`$ 中满足 (3)。
 两高模之差满足无权算子不动点方程，算子范数至多 $`\|C_g\|_\infty/(K+1)^2<1`$。
@@ -218,11 +218,11 @@ $$
 相等延伸到每个 $`x`$，包括 $`x=L`$。
 无需假定整个人工环域的 Dirichlet 算子可逆。由 $`d(L)=L`$，
 
-$$
+```math
 \mathcal F(g,v)= e^{-i\theta}V(L,\theta)/J'_1(b)
  \quad\text{实解析入}\quad
  \mathcal Y=\ell^2(\langle n\rangle^{2s}e^{2L|n|}) . \tag{4}
-$$
+```
 
 固定移频在此空间上有界。证明只用了实柱上的方程。
 
@@ -234,10 +234,10 @@ $$
 $`-aJ_1'(a)h e^{i\theta}`$。对拉回的散射方程求导时，系数变分乘基态零解，故无体积项。
 外壁自身的运动再给 $`b l`$。以偏导 $`D_g\mathcal F`$ 记输出变分，
 
-$$
+```math
 \delta\mathcal F_n=b l_n-C R_{|1+n|}h_n,\qquad
  C=aJ'_1(a)/J'_1(b),\qquad R_j=H_j(b)/H_j(a). \tag{5}
-$$
+```
 
 对每个 $`n>0`$，记 $`x_n=\bar g_{-n},\ y_n=e^{2nL}g_n`$。
 于是 $`2(h_n,e^{nL}l_n)=(x_n+e^{-2nL}y_n,x_n+y_n)`$，该变换与逆一致有界。
@@ -266,10 +266,10 @@ $`\delta\mathcal F_0=b(1-R_1^2)g_0`$，且 $`|R_1|<1`$ 由同一正核积分得�
 于是有唯一小解 $`g=\mathcal G(v)`$，尚余 $`\mathcal F=i c`$，$`c\in\mathbb R`$。
 在 $`0<x<L`$ 内作 Green 公式，内壁为零，实势给
 
-$$
+```math
 0=\Im\int_0^{2\pi}\overline{V(L,\theta)}\,V_x(L,\theta)d\theta
  =-cJ'_1(b)\Re\int_0^{2\pi}e^{-i\theta}V_x(L,\theta)d\theta .
-$$
+```
 
 最后的实部在基态为 $`2\pi bJ'_1(b)\ne0`$，由连续性在小邻域非零，所以 $`c=0`$。
 这一步只使用局部背景和内壁，不假设外壁边界条件。
@@ -281,9 +281,9 @@ $`v_\alpha(X)=e^{i\alpha}v(e^{-i\alpha}X)`$。
 在 $`\mathcal V`$ 中它对小实 $`\alpha`$ 实解析，这由紧内球上的统一实解析导数界可得。
 旋转协变及唯一小解给
 
-$$
+```math
 \mathcal G(v_\alpha)(\xi)=\mathcal G(v)(\xi-i\alpha).
-$$
+```
 
 右移参数保留 $`g_0\in\mathbb R`$ 规范，旋转不改变小球范数。
 由左侧实解析性，平移曲线的 $`j`$ 阶导数在零点满足 $`C j! r^{-j}`$ 范数界，某 $`r>0`$。
@@ -297,16 +297,16 @@ $$
 选择 $`M>1`$，先固定 $`M`$ 再令整数 $`N`$ 足够大。固定球半径的常数可随 $`A`$ 而变，绝不随 $`N`$ 而变。
 记 $`e(\theta)=(\cos\theta,\sin\theta)`$。
 
-$$
+```math
 R=N/5,\quad \theta_j=2\pi j/N,\quad e_j=e(\theta_j),
  \quad y_j=R e_j,\quad 0\le j<N ,
-$$
+```
 
-$$
+```math
 h_j=2+\cos(\theta_j-R\cos\theta_j),\qquad
  \rho_j=\exp[-\pi N/(2M\sqrt R\,h_j)],\qquad
  \rho=\max_j\rho_j\le \exp(-c\sqrt N/M). \tag{6}
-$$
+```
 
 $`1\le h_j\le3`$，中心间最小距离趋于 $`2\pi/5`$。
 取 $`B_N=\bigsqcup_j B_{\rho_j}(y_j)`$，对大 $`N`$ 有 $`\rho<1/4`$，且各闭盘互离、都在 $`\overline B_{5A}`$ 外。
@@ -315,15 +315,15 @@ $`1\le h_j\le3`$，中心间最小距离趋于 $`2\pi/5`$。
 
 以 $`\mathbf A_N`$ 表示对角为零、非对角为 $`H_0(|y_j-y_l|)`$ 的矩阵。则
 
-$$
+```math
 \|\mathbf A_N\|_{\ell^2\to\ell^2}\le C N^{1/3}. \tag{7}
-$$
+```
 
 它为循环矩阵，故范数是下列数的最大模
 
-$$
+```math
 \sum_{l=1}^{N-1} H_0(d_l)e^{-2\pi i m l/N},\qquad d_l=2R\sin(\pi l/N).
-$$
+```
 
 取前半圈，后半圈由 $`l\mapsto N-l`$ 同理。此时 $`d_l\asymp l`$，
 [Hankel 渐近](https://dlmf.nist.gov/10.17.E5)给
@@ -336,9 +336,9 @@ $`4d_{l+1}\sin^2(\pi/(2N))\asymp P/N^2`$。
 令 $`\eta=\sqrt P/N`$。前差距 $`2\pi\mathbb Z`$ 不超过 $`\eta`$ 的项数至多
 $`C(1+\eta N^2/P)`$。其余分成有界段数，利用
 
-$$
+```math
 e^{i\varphi_l}=(e^{i\varphi_{l+1}}-e^{i\varphi_l})/(e^{i(\varphi_{l+1}-\varphi_l)}-1)
-$$
+```
 
 分部求和。倒分母的上界及总变差均为 $`O(1/\eta)`$，因其实部常值、虚部在每段单调。
 任意子段的未加权和均为 $`O(N/\sqrt P)`$。再对单调振幅 $`d_l^{-1/2}`$ 求和分部得
@@ -350,20 +350,20 @@ $`O(N/P)`$。倍增段相加得 (7)，常数对模 $`m`$ 一致。
 $`B_{1/4}(y_j)`$ 上给定，令 $`D_f=\max_j\|f\|_{C^1(\overline{B_{1/4}(y_j)})}`$。
 以
 
-$$
+```math
 W_N[f](X)=\sum_j\int H_0(|X-Y_j(t)|)\mu_j(t)\,\frac{dt}{2\pi},
  \qquad (\mathsf S\mu)_j=W_N[f](Y_j(\cdot))=-f(Y_j(\cdot)) \tag{8}
-$$
+```
 
 求散射修正。角均值为 $`\mathbf b`$，余密度为 $`\boldsymbol\sigma`$。
 向量范数均取归一 $`\ell^2_N`$，即平方和除以 $`N`$ 后开方。
 $`\mathsf S`$ 从 $`\ell^2_N(L^2)`$ 到 $`\ell^2_N(H^1)`$。设 $`\mathsf P`$ 为角均值投影，
 $`\mathsf Q=I-\mathsf P`$，则
 
-$$
+```math
 \mathsf S=\mathsf D+\mathbf A_N\mathsf P+\mathsf E,\qquad
  \|\mathsf E\|\le C N\rho .
-$$
+```
 
 这里 $`\mathsf D`$ 是各盘精确自作用。异盘核在相距有统一正下界的点上函数值和一阶导数有界，
 从中心值到核的误差及其对观测角的导数均 $`O(\rho)`$，逐块求和给所示界。
@@ -374,9 +374,9 @@ $`(2i/\pi)\log|1-e^{iu}|`$ 后余核 $`H^1`$ 范数
 $`O(\rho_j^2(1+|\log\rho_j|))`$，因 $`u\log|u|\in L^2_{\rm loc}`$。
 常模乘子为
 
-$$
+```math
 d_j=-i N/(M\sqrt R\,h_j)+O(1),\qquad d_j^{-1}=iM\sqrt R\,h_j/N+O_M(N^{-1}).
-$$
+```
 
 零均值部分的主核乘子为 $`-i/(\pi |n|)`$（由 $`\log|1-re^{iu}|`$ 令 $`r\uparrow1`$），
 从零均值 $`L^2`$ 到零均值 $`H^1`$ 是同构。余卷积小，故
@@ -387,11 +387,11 @@ $`\mathsf D^{-1}\mathsf P=O_M(N^{-1/2})`$，$`\mathsf D^{-1}\mathsf Q=O(1)`$。
 右端 $`f(Y_j(\cdot))`$ 与 $`f(y_j)`$ 的 $`H^1`$ 差至多 $`C\rho D_f`$，
 故 $`\|\mu\|\le C_M N^{-1/2}D_f`$。将方程再投影到非常模，并对均值用预条件首项估计得
 
-$$
+```math
 \|\boldsymbol\sigma\|\le C_M \sqrt N\,\rho D_f,\qquad
  \left\|\mathbf b+iM\sqrt R\,(h_j f(y_j))_j/N\right\|
  \le C_M N^{-2/3} D_f . \tag{9}
-$$
+```
 
 这里 $`H_0\mu_j\,dt/(2\pi)=G[-2i\mu_j/(\pi\rho_j)]\,ds`$，
 密度的换算只需每个 $`\rho_j>0`$。这些是无限维边界方程的估计。单层取迹连续且出射，(8) 就是圆盘组的精确外部修正。
@@ -405,17 +405,17 @@ $$
 故从密度到此球 $`C^j`$ 的算子上界为 $`C_j N/\sqrt R`$。
 设 $`K_N f=W_N[f]|_{B_{4A}}`$。由 (9)，
 
-$$
+```math
 \|K_N f\|_{\mathcal V}\le C_M D_f .
-$$
+```
 
 用 $`H_0(|X-y_j|)=\gamma R^{-1/2}e^{iR}e^{-ie_j\cdot X}+O_A(R^{-3/2})`$，
 用圆心代圆周的另一个误差为 $`O_A(\rho/\sqrt R)`$。于是
 
-$$
+```math
 K_N p=-i M\gamma e^{iR}\frac{1}{N}\sum_j
  h_j e^{iR\cos\theta_j}e^{-ie_j\cdot X}+O_{M,A}(N^{-1/6}). \tag{10}
-$$
+```
 
 角权展开为
 $`2e^{iR\cos\theta}+\tfrac12e^{i\theta}+\tfrac12e^{-i\theta}e^{2iR\cos\theta}`$。
@@ -428,10 +428,10 @@ $`qR e_x-X`$ 的零阶和一阶 Bessel 表示，$`q=1,2`$。
 $`\int e^{i\theta} e^{-ie(\theta)\cdot X}d\theta/(2\pi)=-i v_0(X)`$。
 令 $`\lambda=-M\gamma e^{iR}/2\ne0`$。得到
 
-$$
+```math
 v_{\rm free}=(p+K_Np)/\lambda,\qquad
  \|v_{\rm free}-v_0\|_{\mathcal V}\le C_A/M+C_{M,A}N^{-1/6} . \tag{11}
-$$
+```
 
 两个因子 $`-i`$ 给出负号。背景从唯一一束入射和实盘的被动散射产生。
 
@@ -439,9 +439,9 @@ $$
 
 在第 1 节的形状小球上取
 
-$$
+```math
 T_g v=K_N(s_g[v]|_{\cup_j B_{1/4}(y_j)}).
-$$
+```
 
 由 (2)、(9)，从 $`\mathcal V`$ 到自身的算子范数及对形状的一阶导数范数均为
 $`O_M(R^{-1/2})`$。角均值和角非常模在这里均按 (8) 精确求解。
@@ -449,19 +449,19 @@ $`T_g`$ 对背景变量是复线性的。常数只依赖所选小球和固定的
 微盘附近的输入只需取中心散射场，无须把 $`v`$ 延续到那些盘上。
 对充分大 $`N`$，令
 
-$$
+```math
 v(g)=(I-T_g)^{-1}v_{\rm free},\qquad g=\mathcal G(v(g)). \tag{12}
-$$
+```
 
 先在隐函数定理邻域选一个闭形状小球，选一个背景小球使 $`\mathcal G`$ 映入前球的半径一半内，
 并使其导数范数至多 $`C_*`$。记背景半径为 $`\delta`$。先固定充分大的 $`M`$ 使 (11) 的第一项小于 $`\delta/4`$，
 再取充分大的**有限** $`N`$，使 (11) 余项小于 $`\delta/4`$，且令
 $`\tau=\sup_g\max(\|T_g\|,\|D_gT_g\|)<1/2`$ 充分小使
 
-$$
+```math
 2\tau(\|v_0\|_{\mathcal V}+\delta)<\delta/4,\qquad
  4 C_*\tau(\|v_0\|_{\mathcal V}+\delta)<1/2.
-$$
+```
 
 第一式控制 $`\|v(g)-v_{\rm free}\|`$，因此形状映射在闭球内自映。
 由 $`D_g v=(I-T_g)^{-1}(D_gT_g)v`$ 得 (12) 的形状映射 Lipschitz 常数小于 $`1/2`$。
@@ -471,16 +471,16 @@ $`v_*`$ 在 $`B_{5A}`$ 正则，因为它等于平面波和远方各盘单层的
 
 令
 
-$$
+```math
 s_c=\lambda s_{g_*}[v_*],\qquad
  W=W_N[p+s_c],\qquad U=p+s_c+W .
-$$
+```
 
 用 (12) 和 $`W_N`$ 的复线性，在 $`B_{4A}`$ 有
 
-$$
+```math
 \lambda v_*=p+K_Np+\lambda K_Ns_{g_*}[v_*]=p+W .
-$$
+```
 
 正则解的 $`L^2`$ 等式就是点态等式。因此 $`U`$ 在 $`\partial H,\partial O`$
 严格为零。在每个微盘壁上，(8) 直接给 $`U=0`$。在

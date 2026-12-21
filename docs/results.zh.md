@@ -10,16 +10,16 @@
 
 对每个 $`k>0`$ 和 $`d\in S^1`$，都存在有限非空的被动小圆盘组 $`B`$ 与中心域 $`H,O`$，使 $`\overline H\subset O`$，$`\overline B\cap\overline O=\varnothing`$。令
 
-$$
+```math
 D_-=B\sqcup H,\qquad D_+=B\sqcup O .
-$$
+```
 
 存在同一个散射场函数 $`s`$ 和同一个远场函数 $`F`$，使得 $`e^{ikd\cdot x}+s`$ 在各自外域都是相应声软问题的解。比较函数时仅用相应的定义域。尤其
 
-$$
+```math
 D_-\subsetneq D_+,\quad \overline{D_-}\subsetneq\overline{D_+},\qquad
   F_{D_-}(\omega;d,k)=F_{D_+}(\omega;d,k)\quad(\omega\in S^1).
-$$
+```
 
 中心壳的面积为正，因此这两组障碍连面积都不同。公共盘的边界使 $`\overline{D_-}\not\subseteq D_+`$。两组外域都连通。选定 $`k,d`$ 后才选障碍，不能将量词倒过来让同一对障碍适配所有入射。
 

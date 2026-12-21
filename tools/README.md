@@ -11,7 +11,7 @@ python -I -B -W error -X utf8 tools/verify.py
 python -I -B -W error -X utf8 tools/find.py T1717 --deps
 ```
 
-[verify.py](verify.py) checks the bytes listed in [SHA256SUMS](../SHA256SUMS), internal document links, individual module inventories against the combined catalogue, Lean module lists and recorded replay results. It also follows references in the research ledger and matches the digests of the 13 diagnostic scripts. It runs neither Lean nor any network command. The manifest excludes itself and does not authenticate its own origin. Extra local build output is ignored. Keep the original line endings.
+[verify.py](verify.py) checks the bytes listed in [SHA256SUMS](../SHA256SUMS), internal document links, individual module inventories against the combined catalogue, Lean module lists and recorded replay results. It also follows references in the research ledger and matches the digests of the 13 diagnostic scripts. It also compares the 141 pairs of displayed TeX blocks in the two editions, including both home pages, after removing translated text, spacing and terminal periods. This test does not cover inline mathematics or evaluate the proof. It runs neither Lean nor any network command. The manifest excludes itself and does not authenticate its own origin. Extra local build output is ignored. Keep the original line endings.
 
 To run the computations independently, follow the [Lean replay](../lean/README.md) and [diagnostics](../diagnostics/README.md) instructions. See the [catalogue](../catalog/README.md) for examples of queries by record number, Lean name and dependency.
 

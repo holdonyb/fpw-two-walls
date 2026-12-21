@@ -118,6 +118,35 @@ def documents(files):
     print('Bilingual documents: 10 pairs with sources and 2 collected volumes')
 
 
+def displayed_equations():
+    """Compare displayed TeX in the two editions, excluding translated prose."""
+    fence = chr(96) * 3
+    def blocks(name):
+        article = content(name)
+        items = re.findall('^' + fence + r'math\n(.*?)\n' + fence + '$', article, re.S | re.M)
+        check(len(items) == article.count(fence + 'math\n') and '$$' not in article,
+              f'Malformed or unprotected display in {name}')
+        return items
+
+    def normalize(expr):
+        # The English translation sometimes ends a display with a full stop.
+        expr = re.sub(r'\\(?:text|textrm)\{[^{}]*\}', '', expr)
+        expr = re.sub(r'\s', '', expr)
+        return re.sub(r'\.(?=\\tag\{[^{}]*\}$|$)', '', expr)
+
+    total = 0
+    for chapter in SECTIONS + ['README']:
+        files = (['README.zh.md','README.md'] if chapter == 'README'
+                 else [f'docs/{chapter}.{lang}.md' for lang in ('zh','en')])
+        zh, en = map(blocks, files)
+        check(len(zh) == len(en), f'Unequal display counts in {chapter}')
+        for i, (a,b) in enumerate(zip(zh,en), 1):
+            check(normalize(a) == normalize(b), f'Check display {i} of {chapter}')
+        total += len(zh)
+    check(total == 141, 'Unexpected display count')
+    print('Matched 141 pairs of displayed TeX blocks after removing prose, spacing and terminal periods')
+
+
 def research():
     data = json.loads(content('catalog/records.json'))
     check((data['snapshot'], data['contract'], data['historical_positive_graph'], data['resolution']) ==
@@ -239,6 +268,7 @@ def main():
     files = manifest()
     documents(files)
     markdown(files)
+    displayed_equations()
     research()
     search(files)
     primary = formal('primary', files)

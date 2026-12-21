@@ -51,7 +51,7 @@
 
 {\small\ttfamily Neutral.\allowbreak{}lean} 只导入 Mathlib 模块。为避开不同项目的内部约定，它把点写成两实数，单位方向由 \(d_1^2+d_2^2=1\) 定义。点积直接展开。这里的单位圆与乘积空间默认采用的范数无关。
 
-\textbf{几何。} {\small\ttfamily admissible} 要求外域连通、有限个有界连通开分量、分量闭包两两不交。每一分量的边界恰为一条实解析、导数处处非零的参数曲线的像。两参数值相同当且仅当自变量相差 \(2\pi\) 的整数倍。{\small\ttfamily collision} 另要求两组均非空，开集及其闭包都严格不同，且有同向严格包含关系。没有要求小障碍闭包包含在大开障碍内。
+\textbf{几何。} {\small\ttfamily admissible} 要求外域连通、有限个有界连通开分量、分量闭包两两不交。每一分量的边界恰为一条实解析、导数处处非零的参数曲线的像。两个参数对应同一个边界点，当且仅当它们相差 \(2\pi\) 的整数倍。{\small\ttfamily collision} 另要求两组均非空，开集及其闭包都严格不同，且有同向严格包含关系。没有要求小障碍闭包包含在大开障碍内。
 
 \textbf{方程。} {\small\ttfamily solves} 先定义 \(u(x)=\exp(ik(d_1x_1+d_2x_2))+s(x)\)。检查 \(u\) 在开障碍的补集上连续、在整个边界为零，在闭障碍的补集上为 \(C^2\)。用两条坐标方向的迭代 Fréchet 导数写出 \(\Delta u+k^2u=0\)。出射条件用沿 \(t\mapsto te\) 的导数，阈值半径对所有单位 \(e\) 通用。还要求存在同一 \(C,R>0\)，使
 \fitformula{1}{0pt}{\left|\sqrt r\,e^{-ikr}s(re)-F(e)\right|\le C/r
@@ -60,7 +60,7 @@
 
 \textbf{量词。} {\small\ttfamily uniqueAt} 比较同一 \(k,d\) 下的任意两个容许解，远场相同只对单位方向要求。{\small\ttfamily answer} 先量化 \(k>0\) 和任意单位 \(d\)，再给出 \(D,E,s,F\)。同一对 \(s,F\) 同时满足两个 {\small\ttfamily solves}。Lean 中函数可以定义在整个平面上，命题只在相应集合上约束其值。{\small\ttfamily defeats} 把每一对见证变成逐参数非唯一性，{\small\ttfamily neg} 再推出全称命题的否定。
 
-\pdfbookmark[1]{2 怎样从实际的场得到否证}{b3032}
+\pdfbookmark[1]{2 怎样从实际的场得到否证}{b3038}
 \section*{\sffamily\color{accent}2\quad 怎样从实际的场得到否证}
 
 \textbf{构造。} {\small\ttfamily lean/\allowbreak{}FPW} 中，{\small\ttfamily Counterexample.\allowbreak{}lean} 将 {\small\ttfamily WallProblemCenter} 的归约实例化为实际中心密度。{\small\ttfamily Contract}、{\small\ttfamily Coordinates} 和 {\small\ttfamily RealPlane} 把物理条件写回实坐标。{\small\ttfamily LocalMatch.\allowbreak{}lean} 给出 {\small\ttfamily TwoWallsTest.\allowbreak{}matched\_\allowbreak{}local} 与 {\small\ttfamily rejected\_\allowbreak{}local}。对正问题的远场单值性另看第 5 节。
@@ -69,7 +69,7 @@
 
 \textbf{关键一步。} 两份解使用同一远场函数，因此在单位圆上的相等性由自反性给出。若固定参数下唯一性成立，就得到两集合相等，与已构造的真包含矛盾。反例没有把非唯一性预设为任何几何或解条件。
 
-\pdfbookmark[1]{3 主文与源码如何对应}{b3882}
+\pdfbookmark[1]{3 主文与源码如何对应}{b3888}
 \section*{\sffamily\color{accent}3\quad 主文与源码如何对应}
 
 \textbf{基准模与几何。} {\small\ttfamily BesselZeros}、{\small\ttfamily HankelPhysical}、{\small\ttfamily HankelOrders}、{\small\ttfamily NicholsonIdentity}、{\small\ttfamily ModeBlock} 和 {\small\ttfamily ModeBanach} 覆盖参考零点、出射径向函数、严格模比较与有界逆。{\small\ttfamily ShapeGeometry}、{\small\ttfamily ExteriorConnected}、{\small\ttfamily Geometry}、{\small\ttfamily PhysicalAssembly} 和 {\small\ttfamily Scaling} 处理两条真壁、闭包、分量间隔、连通外域和任意物理参数。
@@ -82,14 +82,14 @@
 
 \textbf{真实盘组与反馈。} {\small\ttfamily RingGeometry}、{\small\ttfamily Oscillation}、{\small\ttfamily Circulant} 处理盘组与相互作用。{\small\ttfamily CircleSelf}、{\small\ttfamily CrossDisk}、{\small\ttfamily HankelArrayInverse} 解包括非常模的边界问题。{\small\ttfamily FocusSums}、{\small\ttfamily FocusWall} 检查离散和、近似与盘壁。{\small\ttfamily ArrayCoupling}、{\small\ttfamily CenterCoupling}、{\small\ttfamily FeedbackAssembly}、{\small\ttfamily CoupledSelection}、{\small\ttfamily PhysicalReduction} 选择同时满足约束的有限参数。{\small\ttfamily Realization} 的 {\small\ttfamily LocalLaws.\allowbreak{}realize} 装配同一个有效背景下的场。
 
-\pdfbookmark[1]{4 哪些数字可以复查}{b6156}
+\pdfbookmark[1]{4 哪些数字可以复查}{b6162}
 \section*{\sffamily\color{accent}4\quad 哪些数字可以复查}
 
 Lean 和 Mathlib 均固定在 4.31.0。计入根模块，公开工程有 164 个模块、7,194 条声明记录，其中定理类 5,841 条。统计包含编译器生成的辅助声明。模块与声明名共同定位一条记录。独立陈述、类型匹配和层势核对文件在库入口之外，另行编译和回放。
 
 逐声明追溯公理，主入口只用 {\small\ttfamily propext}、{\small\ttfamily Classical.\allowbreak{}choice}、{\small\ttfamily Quot.\allowbreak{}sound}。普通回放检查项目模块集合，{\small\ttfamily leanchecker --fresh} 从空环境回放入口的导入闭包。项目编译复用了已有的固定版本第三方依赖。两种回放使用同一个 Lean 内核。外部数学同行评审仍是单独的工作。
 
-\pdfbookmark[1]{5 从解对到远场映射}{b6629}
+\pdfbookmark[1]{5 从解对到远场映射}{b6635}
 \section*{\sffamily\color{accent}5\quad 从解对到远场映射}
 
 见 {\small\ttfamily ForwardMap.\allowbreak{}lean}。{\small\ttfamily Solution.\allowbreak{}sameData} 证明同一配置的任意两个容许解有相同远场。{\small\ttfamily Difference} 和各 {\small\ttfamily Flux} 模块给出截断、弱积分、径向通量极限和由连续性获得的逐方向相等。使用的是远场数据单值性。{\small\ttfamily farFieldMap} 的定义域为有解配置，{\small\ttfamily farFieldMap\_\allowbreak{}not\_\allowbreak{}injective} 与 {\small\ttfamily no\_\allowbreak{}injective\_\allowbreak{}solver} 给出映射版本。反例自身已经为两侧提供存在性，故不需要附加“所有障碍都可解”的公理。

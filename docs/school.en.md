@@ -10,9 +10,9 @@ In the two-dimensional mathematical model studied here, **the objects can be dif
 
 Consider a vibrating string described by
 
-$$
+```math
 y(x,t)=\sin x\cos t .
-$$
+```
 
 At $`t=\pi/2`$ the entire string happens to pass through its middle line. Two positions, $`x=\pi`$ and $`x=2\pi`$, have a special property. Their displacement is zero whenever we look. Such points are called nodes.
 
@@ -58,9 +58,9 @@ The catch is the incoming wave. The problem permits only a plane wave. Sending i
 
 **Account for the round trips.** Changing the center changes what reaches the disks. The disks then change what reaches the center. The proof gives an adjustment rule that shrinks each difference by at least a factor of two. If the first difference has size $`1`$, the next differences are at most
 
-$$
+```math
 \tfrac12,\quad\tfrac14,\quad\tfrac18,\quad\ldots
-$$
+```
 
 The tail of this series becomes arbitrarily small. Completeness of the space of adjustments and continuity of the rule give a shape that the rule leaves unchanged. Such a shape is called a fixed point. It is what takes us from a close approximation to exact zeros on both boundaries.
 

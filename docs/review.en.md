@@ -28,9 +28,9 @@ Both written reviews used AI within the same model family. They can share errors
 
 **Matrices and the constant mode.** Put $`t=e^{-nL}`$. The change from shape coefficients to wall displacements first applies $`\frac12\begin{pmatrix}1&t^2\\1&1\end{pmatrix}`$. The paired derivative matrix in (5) then acts on the resulting coordinates. Both inverse bounds must be uniform. A separate check on the constant mode follows from the Bessel equation
 
-$$
+```math
 \frac{d}{dr}\big((rJ'_1)^2+(r^2-1)J_1^2\big)=2rJ_1^2.
-$$
+```
 
 Integrating between $`a,b`$ gives $`b^2J'_1(b)^2>a^2J'_1(a)^2`$. Together with the Wronskian this excludes degeneration of the real constant mode. The flux identity removes the remaining imaginary constant mode.
 
@@ -38,9 +38,9 @@ Integrating between $`a,b`$ gives $`b^2J'_1(b)^2>a^2J'_1(a)^2`$. Together with t
 
 **Order and feedback.** Increasing $`N`$ at fixed $`M`$ retains $`p/\lambda_N`$ in the background. Choose the shape neighborhood first, then $`M`$, then one finite $`N`$ meeting every constraint. A useful alternative check is to iterate directly on the background ball
 
-$$
+```math
 v\longmapsto \frac{p+K_Np}{\lambda_N}+K_Ns_{\mathcal G(v)}[v].
-$$
+```
 
 Bounded derivatives of local wall selection, bounded inputs on the ball and small return norms in the shape and input variables give a contraction. Both orders of elimination retain multiple scattering between center and array.
 

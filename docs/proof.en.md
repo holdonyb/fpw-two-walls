@@ -26,9 +26,9 @@ Equations (1)–(4) start with the actual exterior problem. The outgoing Dirichl
 
 For $`V=(v+s_g[v])\circ P_g`$ we have
 
-$$
+```math
 (-\partial_x^2-\partial_\theta^2)V=C_gV,\qquad C_g=|P_g'|^2 .
-$$
+```
 
 Weight mode $`n`$ by $`e^{|n|d(x)}`$, where $`d(x)=\min(x,T-x)`$. Take the supremum in $`x`$ before the squared sum with weight $`\langle n\rangle^s`$. Convolution controls products. The positive kernel for the high-mode Dirichlet inverse is bounded by $`e^{-|n||x-y|}/(2|n|)`$. After inserting the ratio of weights its integral is at most $`T/(2|n|)`$. This recovers the derivative spent on $`P'_g`$.
 
@@ -38,21 +38,21 @@ The reference coefficient $`C_0`$ depends only on $`x`$. Choose a large cutoff, 
 
 The relative displacements $`h,l`$ are the values of $`\Re g`$ at the two walls. Normalize the outer trace to $`\mathcal F=e^{-i\theta}V(L,\theta)/J_1'(b)`$. For $`n>0`$ the matrix for $`e^{nL}(\delta\mathcal F_n,\overline{\delta\mathcal F_{-n}})`$ in the coordinates $`(h_n,e^{nL}l_n)`$ is
 
-$$
+```math
 \begin{pmatrix}
  -C e^{nL}R_{n+1}&b\\
  -C e^{nL}\overline{R_{n-1}}&b
  \end{pmatrix},\qquad
  C=\frac{aJ_1'(a)}{J_1'(b)},\quad R_j=\frac{H_j^{(1)}(b)}{H_j^{(1)}(a)} .
-$$
+```
 
 A positive-weight comparison in Nicholson's integral gives $`|R_{j+1}|<|R_j|`$, ruling out degeneration at every fixed order. The large-order limits $`e^{nL}R_{n\pm1}\to e^{\mp L}`$ bound the inverses uniformly. Both statements matter. The real part of the constant mode has multiplier $`b(1-R_1^2)\ne0`$. The constant shape parameter is real to fix the rotation freedom.
 
 The implicit function theorem gives $`\mathcal F=ic`$. Green's identity in the shell uses only the zero inner trace and reality of the potential. It gives
 
-$$
+```math
 0=-cJ'_1(b)\Re\int_0^{2\pi}e^{-i\theta}V_x(L,\theta)\,d\theta.
-$$
+```
 
 At the reference field the real part of the integral is $`2\pi bJ'_1(b)`$. It remains nonzero nearby, hence $`c=0`$. Using a zero outer trace to derive this identity would make the argument circular.
 
@@ -70,10 +70,10 @@ The centers in (6) lie on the circle $`R=N/5`$. Their minimum spacing tends to $
 
 **Angular phase.** The disk weight multiplied by the central plane-wave phase leaves one slow term $`e^{i\theta}/2`$ and two fast terms. The integrals of the fast terms tend to zero and the discrete aliasing error is exponentially small. The slow term integrates to $`-iv_0/2`$. Hence $`\lambda=-M\sqrt{2/\pi}\,e^{i(R-\pi/4)}/2`$ and
 
-$$
+```math
 \left\|\frac{p+K_Np}{\lambda}-v_0\right\|_{\mathcal V}
  \le C_A/M+C_{M,A}N^{-1/6}.
-$$
+```
 
 Equation (8) solves the boundary problem exactly. Equation (11) selects parameters.
 
@@ -81,9 +81,9 @@ Equation (8) solves the boundary problem exactly. Equation (11) selects paramete
 
 Set $`v_f=(p+K_Np)/\lambda`$ and $`T_gv=K_Ns_g[v]`$. The central wave and its shape derivative decay as $`O(R^{-1/2})`$ at the disks, while (9) controls the disk-to-ball operator uniformly. Thus
 
-$$
+```math
 v(g)=(I-T_g)^{-1}v_f,\qquad g=\mathcal G(v(g)).
-$$
+```
 
 Choose a closed ball and background tolerance by the local theorem, then $`M`$ to control the first error, then finite $`N`$ to control the second error and the feedback with its derivative. Equation (12) contracts the closed ball into itself. Denote the solution by $`g_*,v_*`$. The background extends to a larger ball since all disk sources lie outside it.
 

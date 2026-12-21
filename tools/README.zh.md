@@ -11,7 +11,7 @@ python -I -B -W error -X utf8 tools/verify.py
 python -I -B -W error -X utf8 tools/find.py T1717 --deps
 ```
 
-[verify.py](verify.py) 核对 [SHA256SUMS](../SHA256SUMS) 列出的字节、内部文档链接、声明总表与分表、Lean 模块清单和已记录的回放结果。它也检查研究记录的引用与 13 个反检程序的摘要。它不会重新执行 Lean，不调用网络，也不对校验表本身提供签名认证。校验表不包含自身，额外的本地编译输出不会影响校验。请保留下载时的行尾格式。
+[verify.py](verify.py) 核对 [SHA256SUMS](../SHA256SUMS) 列出的字节、内部文档链接、声明总表与分表、Lean 模块清单和已记录的回放结果。它也检查研究记录的引用与 13 个反检程序的摘要。中英文正文和首页的 141 对独立陈列公式在去掉翻译文字、空白和句末英文句点后逐对比较 TeX 源码。这项检查不涵盖行内公式，也不能判定推导是否正确。它不会重新执行 Lean，不调用网络，也不对校验表本身提供签名认证。校验表不包含自身，额外的本地编译输出不会影响校验。请保留下载时的行尾格式。
 
 若要自己重做推导检查，请另行执行 [Lean 回放](../lean/README.zh.md)和[反检程序](../diagnostics/README.zh.md)。[检索说明](../catalog/README.zh.md)给出记录编号、Lean 名字和依赖查询示例。
 

@@ -12,16 +12,16 @@
 
 任给波数 $k>0$ 和单位入射方向 $d$，都存在有限个公共被动声软圆盘组成的非空集合 $B$ 和两个有界正则实解析 Jordan 域 $H,O$。内域闭包严格位于外域内部，盘组与外域闭包正距分离，每一组内的分量闭包两两不交。取
 
-$$
+```math
  D_- = B\sqcup H,\qquad D_+ = B\sqcup O .
-$$
+```
 
 对同一束单位平面波 $e^{ikd\cdot x}$，两组总场在共同外域逐点相等。散射场满足 Sommerfeld 辐射条件。特别地，
 
-$$
+```math
  D_-\subsetneq D_+,\quad \overline{D_-}\subsetneq\overline{D_+},
  \qquad F_{D_-}(\omega;d,k)=F_{D_+}(\omega;d,k)\quad(\omega\in S^1).
-$$
+```
 
 两次实验的公共盘完全相同，所以小障碍的闭包并不包含在大障碍的开集内。构造依赖给定的波数和方向，没有要求同一对障碍适用于所有入射。
 
