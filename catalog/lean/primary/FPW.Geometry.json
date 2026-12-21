@@ -1,0 +1,138 @@
+[
+ {
+  "kind": "theorem",
+  "line": 9,
+  "lookup": "FPW.Geometry",
+  "module": "FPW.Geometry",
+  "name": "FPW.Jordan.pullback",
+  "type": "∀ {D : Set ℂ}, FPW.Jordan D → ∀ (e : ℂ ≃L[ℝ] ℂ), FPW.Jordan (⇑e ⁻¹' D)",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.Jordan._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.Geometry",
+  "module": "FPW.Geometry",
+  "name": "FPW.Admissible.pullback",
+  "type": "∀ {D : Set ℂ}, FPW.Admissible D → ∀ (e : ℂ ≃L[ℝ] ℂ), FPW.Admissible (⇑e ⁻¹' D)",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Jordan",
+   "FPW.Jordan.pullback",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.Geometry",
+  "module": "FPW.Geometry",
+  "name": "FPW.SharedGeometry.scale",
+  "type": "∀ {D E : Set ℂ},\n  FPW.SharedGeometry D E →\n    ∀ {k : ℝ} {d : ℂ} (hk : 0 < k) (hd : ‖d‖ = 1), FPW.SharedGeometry (⇑(FPW.coordCLE hk hd) ⁻¹' D) (⇑(FPW.coordCLE hk hd) ⁻¹' E)",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.Jordan.pullback",
+   "FPW.SharedGeometry",
+   "FPW.coordCLE"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 75,
+  "lookup": "FPW.Geometry",
+  "module": "FPW.Geometry",
+  "name": "FPW.NestedCollision.all",
+  "type": "FPW.NestedCollision 1 1 → FPW.AllParameterCounterexamples",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Admissible.pullback",
+   "FPW.AllParameterCounterexamples",
+   "FPW.Field",
+   "FPW.NestedCollision",
+   "FPW.SharedGeometry",
+   "FPW.SharedGeometry.scale",
+   "FPW.Solution",
+   "FPW.Solution.scale",
+   "FPW.coord",
+   "FPW.coordCLE"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 87,
+  "lookup": "FPW.Geometry",
+  "module": "FPW.Geometry",
+  "name": "FPW.microArray",
+  "type": "ℝ → ℕ → Set ℂ",
+  "uses": [
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 90,
+  "lookup": "FPW.Geometry",
+  "module": "FPW.Geometry",
+  "name": "FPW.microArray_bounded",
+  "type": "∀ (M : ℝ) (N : ℕ), Bornology.IsBounded (FPW.microArray M N)",
+  "uses": [
+   "FPW.microArray",
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 95,
+  "lookup": "FPW.Geometry",
+  "module": "FPW.Geometry",
+  "name": "FPW.RingGeometry.admissible",
+  "type": "∀ {M B : ℝ} {N : ℕ} {D : Set ℂ},\n  FPW.RingGeometry M B N →\n    IsConnected (FPW.exterior D) → closure D ⊆ Metric.closedBall 0 B → FPW.Jordan D → FPW.Admissible (D ∪ FPW.microArray M N)",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Jordan",
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.center_disjoint",
+   "FPW.RingGeometry.exterior_connected",
+   "FPW.RingGeometry.pairwise_disjoint",
+   "FPW.RingGeometry.radius_pos",
+   "FPW.exterior",
+   "FPW.jordan_ball",
+   "FPW.microArray",
+   "FPW.microClosedDisk",
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 134,
+  "lookup": "FPW.Geometry",
+  "module": "FPW.Geometry",
+  "name": "FPW.RingGeometry.strict",
+  "type": "∀ {M B : ℝ} {N : ℕ} {D E : Set ℂ},\n  FPW.RingGeometry M B N → D ⊂ E → closure E ⊆ Metric.closedBall 0 B → D ∪ FPW.microArray M N ⊂ E ∪ FPW.microArray M N",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.center_disjoint",
+   "FPW.microArray",
+   "FPW.microClosedDisk",
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Geometry",
+  "module": "FPW.Geometry",
+  "name": "FPW.coordCLE.congr_simp",
+  "type": "∀ {k k_1 : ℝ} (e_k : k = k_1) {d d_1 : ℂ} (e_d : d = d_1) (hk : 0 < k) (hd : ‖d‖ = 1), FPW.coordCLE hk hd = FPW.coordCLE ⋯ ⋯",
+  "uses": [
+   "FPW.coordCLE"
+  ]
+ }
+]

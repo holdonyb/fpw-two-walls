@@ -1,0 +1,218 @@
+[
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "FPW.Hankel.flux",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.rawD"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "FPW.Hankel.wr",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.flux",
+   "FPW.Hankel.raw"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "FPW.Hankel.regularWr",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.flux",
+   "FPW.Hankel.raw",
+   "FPW.besselJ0",
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 25,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "FPW.Hankel.beta",
+  "type": "ℂ",
+  "uses": [
+   "FPW.Hankel.regularWr"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 27,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "_private.FPW.HankelWronskian.0.FPW.Hankel.constant_pos",
+  "type": "∀ {f : ℝ → ℂ}, (∀ (r : ℝ), 0 < r → HasDerivAt f 0 r) → ∀ {r : ℝ}, 0 < r → f r = f 1",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 33,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "FPW.Hankel.flux_hasDerivAt",
+  "type": "∀ {r : ℝ}, 0 < r → HasDerivAt FPW.Hankel.flux (-↑r * FPW.Hankel.raw r) r",
+  "uses": [
+   "FPW.Hankel.flux",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.rawDD",
+   "FPW.Hankel.rawD_hasDerivAt",
+   "FPW.Hankel.raw_ode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "_private.FPW.HankelWronskian.0.FPW.Hankel.conj_deriv",
+  "type": "∀ {f : ℝ → ℂ} {x : ℝ} {a : ℂ}, HasDerivAt f a x → HasDerivAt (fun t => (starRingEnd ℂ) (f t)) ((starRingEnd ℂ) a) x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "FPW.Hankel.wr_const",
+  "type": "∀ {r : ℝ}, 0 < r → FPW.Hankel.wr r = FPW.Hankel.wr 1",
+  "uses": [
+   "FPW.Hankel.flux",
+   "FPW.Hankel.flux_hasDerivAt",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.raw_hasDerivAt",
+   "FPW.Hankel.wr",
+   "_private.FPW.HankelWronskian.0.FPW.Hankel.conj_deriv",
+   "_private.FPW.HankelWronskian.0.FPW.Hankel.constant_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "FPW.Hankel.regularWr_eq",
+  "type": "∀ {r : ℝ}, 0 < r → FPW.Hankel.regularWr r = FPW.Hankel.beta",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.flux",
+   "FPW.Hankel.flux_hasDerivAt",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.raw_hasDerivAt",
+   "FPW.Hankel.regularWr",
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.hasDerivAt_besselJ0",
+   "FPW.hasDerivAt_besselJ1",
+   "_private.FPW.HankelWronskian.0.FPW.Hankel.constant_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 69,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "FPW.Hankel.raw_current_one",
+  "type": "0 < ((starRingEnd ℂ) (FPW.Hankel.raw 1) * FPW.Hankel.rawD 1).im",
+  "uses": [
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.raw_far",
+   "FPW.Hankel.raw_radiation",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 91,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "FPW.Hankel.wr_ne",
+  "type": "∀ {r : ℝ}, 0 < r → FPW.Hankel.wr r ≠ 0",
+  "uses": [
+   "FPW.Hankel.flux",
+   "FPW.Hankel.flux.eq_1",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.raw_current_one",
+   "FPW.Hankel.wr",
+   "FPW.Hankel.wr.eq_1",
+   "FPW.Hankel.wr_const"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 100,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "FPW.Hankel.beta_ne",
+  "type": "FPW.Hankel.beta ≠ 0",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.flux",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.regularWr",
+   "FPW.Hankel.regularWr_eq",
+   "FPW.Hankel.wr",
+   "FPW.Hankel.wr_ne",
+   "FPW.abs_besselJ0_sub_one_le",
+   "FPW.besselJ0",
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "FPW.Hankel.flux.eq_1",
+  "type": "∀ (r : ℝ), FPW.Hankel.flux r = ↑r * FPW.Hankel.rawD r",
+  "uses": [
+   "FPW.Hankel.flux",
+   "FPW.Hankel.rawD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "FPW.Hankel.regularWr.eq_1",
+  "type": "∀ (r : ℝ), FPW.Hankel.regularWr r = ↑(FPW.besselJ0 r) * FPW.Hankel.flux r + ↑(r * FPW.besselJ1 r) * FPW.Hankel.raw r",
+  "uses": [
+   "FPW.Hankel.flux",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.regularWr",
+   "FPW.besselJ0",
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelWronskian",
+  "module": "FPW.HankelWronskian",
+  "name": "FPW.Hankel.wr.eq_1",
+  "type": "∀ (r : ℝ), FPW.Hankel.wr r = (starRingEnd ℂ) (FPW.Hankel.raw r) * FPW.Hankel.flux r - FPW.Hankel.raw r * (starRingEnd ℂ) (FPW.Hankel.flux r)",
+  "uses": [
+   "FPW.Hankel.flux",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.wr"
+  ]
+ }
+]

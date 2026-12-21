@@ -1,0 +1,191 @@
+[
+ {
+  "kind": "other",
+  "line": 10,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg",
+  "type": "(ℝ → ℝ) → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.kernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 13,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg_continuousOn",
+  "type": "∀ {f : ℝ → ℝ}, Continuous f → ∀ (r : ℝ), ContinuousOn (fun z => FPW.Nicholson.kernel z * f (z / r)) (Set.Ioi 0)",
+  "uses": [
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernelD",
+   "FPW.Nicholson.kernel_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg_bound",
+  "type": "∀ {f : ℝ → ℝ},\n  FPW.Nicholson.Slow f → ∀ {a : ℝ}, 0 < a → ∃ C, 0 < C ∧ ∀ r ≥ a, ∀ z > 0, ‖FPW.Nicholson.kernel z * f (z / r)‖ ≤ C * FPW.Nicholson.kernel (z / 2)",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Slow.scaled_bound",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel_pos",
+   "FPW.Nicholson.kernel_shift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg_integrable",
+  "type": "∀ {f : ℝ → ℝ},\n  Continuous f →\n    FPW.Nicholson.Slow f →\n      ∀ {r : ℝ}, 0 < r → MeasureTheory.IntegrableOn (fun z => FPW.Nicholson.kernel z * f (z / r)) (Set.Ioi 0) MeasureTheory.volume",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.avg_bound",
+   "FPW.Nicholson.avg_continuousOn",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel_half_integrable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg_limit",
+  "type": "∀ {f : ℝ → ℝ}, Continuous f → FPW.Nicholson.Slow f → Filter.Tendsto (FPW.Nicholson.avg f) Filter.atTop (nhds (Real.pi / 4 * f 0))",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_bound",
+   "FPW.Nicholson.avg_continuousOn",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel_half_integrable",
+   "FPW.Nicholson.kernel_mass"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg_deriv",
+  "type": "∀ {f f' : ℝ → ℝ},\n  (∀ (x : ℝ), HasDerivAt f (f' x) x) →\n    Continuous f' →\n      FPW.Nicholson.Slow f →\n        FPW.Nicholson.Slow f' → ∀ {r : ℝ}, 0 < r → HasDerivAt (FPW.Nicholson.avg f) (-FPW.Nicholson.avg (fun x => x * f' x) r / r) r",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Slow.linear",
+   "FPW.Nicholson.Slow.mul",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_bound",
+   "FPW.Nicholson.avg_continuousOn",
+   "FPW.Nicholson.avg_integrable",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel_half_integrable",
+   "FPW.Nicholson.kernel_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 94,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg_eq_nicholson",
+  "type": "∀ (n : ℕ) {r : ℝ},\n  0 < r → FPW.Nicholson.avg (FPW.Nicholson.w n) r = r * ∫ (t : ℝ) in Set.Ioi 0, FPW.nicholsonIntegrand (FPW.macdonaldMoment 0) r n t",
+  "uses": [
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_continuousOn",
+   "FPW.Nicholson.avg_integrable",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel._proof_1",
+   "FPW.Nicholson.order._proof_1",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w_cont",
+   "FPW.Nicholson.w_slow",
+   "FPW.macdonaldMoment",
+   "FPW.nicholsonIntegrand",
+   "FPW.nicholsonIntegrand._proof_1",
+   "FPW.nicholson_integrable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg_eq_nicholson._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg_eq_nicholson._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg_eq_nicholson._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg_eq_nicholson._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg_eq_nicholson._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg_eq_nicholson._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.Nicholson.avg_eq_nicholson._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMean",
+  "module": "FPW.NicholsonMean",
+  "name": "FPW.nicholsonIntegrand.eq_1",
+  "type": "∀ (K₀ : ℝ → ℝ) (r : ℝ) (n : ℕ) (t : ℝ), FPW.nicholsonIntegrand K₀ r n t = K₀ (r * (2 * Real.sinh t)) * Real.cosh (2 * ↑n * t)",
+  "uses": [
+   "FPW.nicholsonIntegrand",
+   "FPW.nicholsonIntegrand._proof_1"
+  ]
+ }
+]

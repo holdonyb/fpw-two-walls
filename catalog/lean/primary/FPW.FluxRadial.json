@@ -1,0 +1,613 @@
+[
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.radial",
+  "type": "ℝ → ℂ → ℝ",
+  "uses": [
+   "FPW.Flow.chi"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight",
+  "type": "ℂ → ℝ",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.weight._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_nonneg",
+  "type": "∀ (x : ℂ), 0 ≤ FPW.Flow.weight x",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_nonneg",
+   "FPW.Flow.weight",
+   "FPW.Flow.weight._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 24,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_le_three",
+  "type": "∀ (x : ℂ), FPW.Flow.weight x ≤ 3",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_le",
+   "FPW.Flow.weight",
+   "FPW.Flow.weight._proof_1",
+   "FPW.Flow.weight.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_le",
+  "type": "∀ (x : ℂ), FPW.Flow.weight x ≤ 8",
+  "uses": [
+   "FPW.Flow.weight",
+   "FPW.Flow.weight_le_three"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_continuous",
+  "type": "Continuous FPW.Flow.weight",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_continuous",
+   "FPW.Flow.weight",
+   "FPW.Flow.weight._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_pos_open",
+  "type": "∀ {x : ℂ}, 1 < ‖x‖ ^ 2 → ‖x‖ ^ 2 < 2 → 0 < FPW.Flow.weight x",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_pos",
+   "FPW.Flow.weight",
+   "FPW.Flow.weight._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_pos",
+  "type": "∀ {x : ℂ}, ‖x‖ ^ 2 = 3 / 2 → 0 < FPW.Flow.weight x",
+  "uses": [
+   "FPW.Flow.weight",
+   "FPW.Flow.weight_pos_open"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_sqrt_pos",
+  "type": "0 < FPW.Flow.weight ↑√(3 / 2)",
+  "uses": [
+   "FPW.Flow.weight",
+   "FPW.Flow.weight_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 45,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_zero_left",
+  "type": "∀ {x : ℂ}, ‖x‖ ^ 2 ≤ 1 → FPW.Flow.weight x = 0",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_zero_left",
+   "FPW.Flow.weight",
+   "FPW.Flow.weight._proof_1",
+   "FPW.Flow.weight.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 48,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_zero_right",
+  "type": "∀ {x : ℂ}, 2 ≤ ‖x‖ ^ 2 → FPW.Flow.weight x = 0",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_zero_right",
+   "FPW.Flow.weight",
+   "FPW.Flow.weight._proof_1",
+   "FPW.Flow.weight.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 51,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_support",
+  "type": "Function.support FPW.Flow.weight = {x | 1 < ‖x‖ ^ 2 ∧ ‖x‖ ^ 2 < 2}",
+  "uses": [
+   "FPW.Flow.weight",
+   "FPW.Flow.weight_pos_open",
+   "FPW.Flow.weight_zero_left",
+   "FPW.Flow.weight_zero_right"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 59,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_tsupport_sq",
+  "type": "tsupport FPW.Flow.weight ⊆ {x | 1 ≤ ‖x‖ ^ 2 ∧ ‖x‖ ^ 2 ≤ 2}",
+  "uses": [
+   "FPW.Flow.weight",
+   "FPW.Flow.weight_support"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 67,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_tsupport",
+  "type": "tsupport FPW.Flow.weight ⊆ {x | 1 ≤ ‖x‖ ∧ ‖x‖ ≤ 2}",
+  "uses": [
+   "FPW.Flow.weight",
+   "FPW.Flow.weight_tsupport_sq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 73,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_compact",
+  "type": "HasCompactSupport FPW.Flow.weight",
+  "uses": [
+   "FPW.Flow.weight",
+   "FPW.Flow.weight_zero_right"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 79,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_integrable",
+  "type": "MeasureTheory.Integrable FPW.Flow.weight MeasureTheory.volume",
+  "uses": [
+   "FPW.Flow.weight",
+   "FPW.Flow.weight_compact",
+   "FPW.Flow.weight_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 82,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.radial_nonneg",
+  "type": "∀ (R : ℝ) (x : ℂ), 0 ≤ FPW.Flow.radial R x",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi_le_one",
+   "FPW.Flow.radial"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 85,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.radial_le_one",
+  "type": "∀ (R : ℝ) (x : ℂ), FPW.Flow.radial R x ≤ 1",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi_nonneg",
+   "FPW.Flow.radial"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 88,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.radial_C1",
+  "type": "∀ (R : ℝ), ContDiff ℝ 1 (FPW.Flow.radial R)",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi_C1",
+   "FPW.Flow.radial"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 93,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "_private.FPW.FluxRadial.0.FPW.Flow.ratio_small",
+  "type": "∀ {R : ℝ}, 0 < R → ∀ {x : ℂ}, ‖x‖ ≤ R → ‖x‖ ^ 2 / R ^ 2 ≤ 1",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 98,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "_private.FPW.FluxRadial.0.FPW.Flow.ratio_large",
+  "type": "∀ {R : ℝ}, 0 < R → ∀ {x : ℂ}, 2 * R ≤ ‖x‖ → 2 ≤ ‖x‖ ^ 2 / R ^ 2",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 103,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.radial_one",
+  "type": "∀ {R : ℝ}, 0 < R → ∀ {x : ℂ}, ‖x‖ ≤ R → FPW.Flow.radial R x = 1",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi_zero",
+   "FPW.Flow.radial",
+   "FPW.Flow.radial.eq_1",
+   "_private.FPW.FluxRadial.0.FPW.Flow.ratio_small"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 106,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.radial_zero",
+  "type": "∀ {R : ℝ}, 0 < R → ∀ {x : ℂ}, 2 * R ≤ ‖x‖ → FPW.Flow.radial R x = 0",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi_one",
+   "FPW.Flow.radial",
+   "FPW.Flow.radial.eq_1",
+   "_private.FPW.FluxRadial.0.FPW.Flow.ratio_large"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 109,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.radial_compact",
+  "type": "∀ {R : ℝ}, 0 < R → HasCompactSupport (FPW.Flow.radial R)",
+  "uses": [
+   "FPW.Flow.radial",
+   "FPW.Flow.radial_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 117,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.radial_grad_apply",
+  "type": "∀ (R : ℝ) (x y : ℂ), (fderiv ℝ (FPW.Flow.radial R) x) y = -(2 * FPW.Flow.chiD (‖x‖ ^ 2 / R ^ 2) / R ^ 2) * (x.re * y.re + x.im * y.im)",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chiD",
+   "FPW.Flow.chi_hasDerivAt",
+   "FPW.Flow.radial"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 138,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "_private.FPW.FluxRadial.0.FPW.Flow.radial_grad_zero",
+  "type": "∀ {R : ℝ} {x : ℂ}, FPW.Flow.chiD (‖x‖ ^ 2 / R ^ 2) = 0 → fderiv ℝ (FPW.Flow.radial R) x = 0",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.radial",
+   "FPW.Flow.radial_grad_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 143,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.radial_grad_tsupport",
+  "type": "∀ {R : ℝ}, 0 < R → tsupport (fderiv ℝ (FPW.Flow.radial R)) ⊆ {x | R ≤ ‖x‖ ∧ ‖x‖ ≤ 2 * R}",
+  "uses": [
+   "FPW.Flow.chiD_zero_left",
+   "FPW.Flow.chiD_zero_right",
+   "FPW.Flow.radial",
+   "_private.FPW.FluxRadial.0.FPW.Flow.radial_grad_zero",
+   "_private.FPW.FluxRadial.0.FPW.Flow.ratio_large",
+   "_private.FPW.FluxRadial.0.FPW.Flow.ratio_small"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 152,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "_private.FPW.FluxRadial.0.FPW.Flow.grad_coords",
+  "type": "∀ {R : ℝ},\n  0 < R →\n    ∀ (x : ℂ),\n      R ^ 2 * (fderiv ℝ (FPW.Flow.radial R) (R • x)) 1 = -FPW.Flow.weight x * (R • x).re ∧\n        R ^ 2 * (fderiv ℝ (FPW.Flow.radial R) (R • x)) Complex.I = -FPW.Flow.weight x * (R • x).im",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.radial",
+   "FPW.Flow.radial_grad_apply",
+   "FPW.Flow.weight",
+   "FPW.Flow.weight._proof_1",
+   "FPW.Flow.weight.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 162,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "_private.FPW.FluxRadial.0.FPW.Flow.radial_coordinates",
+  "type": "∀ (z : ℂ) (L : ℂ →L[ℝ] ℂ), ↑z.re * L 1 + ↑z.im * L Complex.I = L z",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 168,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.pair_scaled",
+  "type": "∀ {R : ℝ} (u : FPW.Field),\n  0 < R → ∀ (x : ℂ), R ^ 2 • FPW.Flow.pair u (FPW.Flow.radial R) (R • x) = -FPW.Flow.weight x • (star (u (R • x)) * (fderiv ℝ u (R • x)) (R • x))",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.pair",
+   "FPW.Flow.pair.eq_1",
+   "FPW.Flow.radial",
+   "FPW.Flow.weight",
+   "_private.FPW.FluxRadial.0.FPW.Flow.grad_coords",
+   "_private.FPW.FluxRadial.0.FPW.Flow.radial_coordinates"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 180,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.pair_scaled_im",
+  "type": "∀ {R : ℝ} (u : FPW.Field),\n  0 < R →\n    ∀ (x : ℂ),\n      R ^ 2 * (FPW.Flow.pair u (FPW.Flow.radial R) (R • x)).im = -FPW.Flow.weight x * (star (u (R • x)) * (fderiv ℝ u (R • x)) (R • x)).im",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.pair",
+   "FPW.Flow.pair_scaled",
+   "FPW.Flow.radial",
+   "FPW.Flow.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 187,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weighted_identity",
+  "type": "∀ {R : ℝ} (u : FPW.Field),\n  0 < R →\n    ∫ (x : ℂ), FPW.Flow.weight x * (star (u (R • x)) * (fderiv ℝ u (R • x)) (R • x)).im = -∫ (x : ℂ), (FPW.Flow.pair u (FPW.Flow.radial R) x).im",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.pair",
+   "FPW.Flow.pair_scaled_im",
+   "FPW.Flow.radial",
+   "FPW.Flow.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 199,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weighted_zero",
+  "type": "∀ {R : ℝ} (u : FPW.Field),\n  0 < R →\n    ∫ (x : ℂ), (FPW.Flow.pair u (FPW.Flow.radial R) x).im = 0 →\n      ∫ (x : ℂ), FPW.Flow.weight x * (star (u (R • x)) * (fderiv ℝ u (R • x)) (R • x)).im = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.pair",
+   "FPW.Flow.radial",
+   "FPW.Flow.weight",
+   "FPW.Flow.weighted_identity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 205,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_pos_ray",
+  "type": "∀ {d : ℂ}, ‖d‖ = 1 → 0 < FPW.Flow.weight (√(3 / 2) • d)",
+  "uses": [
+   "FPW.Flow.weight",
+   "FPW.Flow.weight_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 211,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight_mem_annulus",
+  "type": "∀ {x : ℂ}, FPW.Flow.weight x ≠ 0 → 1 ≤ ‖x‖ ∧ ‖x‖ ≤ 2",
+  "uses": [
+   "FPW.Flow.weight",
+   "FPW.Flow.weight_tsupport"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 215,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weighted_flux_integrable",
+  "type": "∀ {R : ℝ} (u : FPW.Field),\n  0 < R →\n    MeasureTheory.Integrable (FPW.Flow.pair u (FPW.Flow.radial R)) MeasureTheory.volume →\n      MeasureTheory.Integrable (fun x => FPW.Flow.weight x * (star (u (R • x)) * (fderiv ℝ u (R • x)) (R • x)).im) MeasureTheory.volume",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.pair",
+   "FPW.Flow.pair_scaled_im",
+   "FPW.Flow.radial",
+   "FPW.Flow.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 231,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.eventually_radial_grad_subset",
+  "type": "∀ {Ω : Set ℂ}, Bornology.IsBounded Ωᶜ → ∀ᶠ (R : ℝ) in Filter.atTop, tsupport (fderiv ℝ (FPW.Flow.radial R)) ⊆ Ω",
+  "uses": [
+   "FPW.Flow.radial",
+   "FPW.Flow.radial_grad_tsupport"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 240,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.eventually_radial_grad_exterior",
+  "type": "∀ {D : Set ℂ}, Bornology.IsBounded D → ∀ᶠ (R : ℝ) in Filter.atTop, tsupport (fderiv ℝ (FPW.Flow.radial R)) ⊆ FPW.exterior D",
+  "uses": [
+   "FPW.Flow.eventually_radial_grad_subset",
+   "FPW.Flow.radial",
+   "FPW.exterior",
+   "FPW.exterior.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.radial.eq_1",
+  "type": "∀ (R : ℝ) (x : ℂ), FPW.Flow.radial R x = 1 - FPW.Flow.chi (‖x‖ ^ 2 / R ^ 2)",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.radial"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.Flow.weight.eq_1",
+  "type": "∀ (x : ℂ), FPW.Flow.weight x = 2 * FPW.Flow.chiD (‖x‖ ^ 2)",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.weight",
+   "FPW.Flow.weight._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.FluxRadial",
+  "name": "FPW.exterior.eq_1",
+  "type": "∀ (D : Set ℂ), FPW.exterior D = (closure D)ᶜ",
+  "uses": [
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "_private.FPW.FluxRadial.0.FPW.Flow.grad_coords._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "_private.FPW.FluxRadial.0.FPW.Flow.grad_coords._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "_private.FPW.FluxRadial.0.FPW.Flow.grad_coords._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "_private.FPW.FluxRadial.0.FPW.Flow.grad_coords._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "_private.FPW.FluxRadial.0.FPW.Flow.grad_coords._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "_private.FPW.FluxRadial.0.FPW.Flow.grad_coords._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxRadial",
+  "module": "FPW.FluxRadial",
+  "name": "_private.FPW.FluxRadial.0.FPW.Flow.grad_coords._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

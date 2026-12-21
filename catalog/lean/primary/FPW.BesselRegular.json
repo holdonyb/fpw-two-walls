@@ -1,0 +1,340 @@
+[
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "FPW.waveAngularIntegral",
+  "type": "(ℝ → ℂ) → ℂ → ℂ",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.waveAngularIntegral._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "_private.FPW.BesselRegular.0.FPW.angularPhase_continuous",
+  "type": "Continuous fun t => FPW.planePhase 1 (-FPW.oscExp t)",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planePhase",
+   "FPW.planePhase._proof_1",
+   "FPW.planePhase._proof_2",
+   "FPW.planePhase._proof_3",
+   "FPW.planePhase._proof_4",
+   "FPW.planePhase._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "_private.FPW.BesselRegular.0.FPW.angularPhase_apply_continuous",
+  "type": "∀ (e : ℂ), Continuous fun t => (FPW.planePhase 1 (-FPW.oscExp t)) e",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planePhase",
+   "_private.FPW.BesselRegular.0.FPW.angularPhase_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 30,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "_private.FPW.BesselRegular.0.FPW.angularWave_continuous",
+  "type": "∀ (X : ℂ), Continuous fun t => FPW.planeWave 1 (-FPW.oscExp t) X",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 35,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "_private.FPW.BesselRegular.0.FPW.angularD",
+  "type": "(ℝ → ℂ) → ℂ → ℝ → ℂ →L[ℝ] ℂ",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planePhase",
+   "FPW.planeWave",
+   "_private.FPW.BesselRegular.0.FPW.angularD._proof_1",
+   "_private.FPW.BesselRegular.0.FPW.angularD._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 38,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "_private.FPW.BesselRegular.0.FPW.angularD_continuous",
+  "type": "∀ {w : ℝ → ℂ}, Continuous w → ∀ (X : ℂ), Continuous (FPW.angularD✝ w X)",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planePhase",
+   "FPW.planeWave",
+   "_private.FPW.BesselRegular.0.FPW.angularD",
+   "_private.FPW.BesselRegular.0.FPW.angularD._proof_1",
+   "_private.FPW.BesselRegular.0.FPW.angularD._proof_2",
+   "_private.FPW.BesselRegular.0.FPW.angularPhase_continuous",
+   "_private.FPW.BesselRegular.0.FPW.angularWave_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "_private.FPW.BesselRegular.0.FPW.angular_hasFDerivAt",
+  "type": "∀ {w : ℝ → ℂ}, Continuous w → ∀ (X : ℂ), HasFDerivAt (FPW.waveAngularIntegral w) (∫ (t : ℝ) in 0..2 * Real.pi, FPW.angularD✝ w X t) X",
+  "uses": [
+   "FPW.hasFDerivAt_planeWave",
+   "FPW.norm_planeWave",
+   "FPW.oscExp",
+   "FPW.planePhase",
+   "FPW.planeWave",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral._proof_1",
+   "_private.FPW.BesselRegular.0.FPW.angularD",
+   "_private.FPW.BesselRegular.0.FPW.angularD._proof_1",
+   "_private.FPW.BesselRegular.0.FPW.angularD._proof_2",
+   "_private.FPW.BesselRegular.0.FPW.angularD_continuous",
+   "_private.FPW.BesselRegular.0.FPW.angularPhase_continuous",
+   "_private.FPW.BesselRegular.0.FPW.angularWave_continuous",
+   "_private.FPW.BesselRegular.0.FPW.angular_hasFDerivAt._simp_1_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "FPW.waveAngularIntegral_fderiv_apply",
+  "type": "∀ {w : ℝ → ℂ},\n  Continuous w →\n    ∀ (X e : ℂ), (fderiv ℝ (FPW.waveAngularIntegral w) X) e = FPW.waveAngularIntegral (fun t => w t * (FPW.planePhase 1 (-FPW.oscExp t)) e) X",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planePhase",
+   "FPW.planeWave",
+   "FPW.waveAngularIntegral",
+   "_private.FPW.BesselRegular.0.FPW.angularD",
+   "_private.FPW.BesselRegular.0.FPW.angularD._proof_1",
+   "_private.FPW.BesselRegular.0.FPW.angularD._proof_2",
+   "_private.FPW.BesselRegular.0.FPW.angularD_continuous",
+   "_private.FPW.BesselRegular.0.FPW.angular_hasFDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 67,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "FPW.waveAngularIntegral_contDiff",
+  "type": "∀ {w : ℝ → ℂ}, Continuous w → ∀ (n : ℕ), ContDiff ℝ (↑n) (FPW.waveAngularIntegral w)",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planePhase",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral_fderiv_apply",
+   "_private.FPW.BesselRegular.0.FPW.angularD",
+   "_private.FPW.BesselRegular.0.FPW.angularPhase_apply_continuous",
+   "_private.FPW.BesselRegular.0.FPW.angular_hasFDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "FPW.waveAngularIntegral_second",
+  "type": "∀ {w : ℝ → ℂ},\n  Continuous w →\n    ∀ (e X : ℂ),\n      FPW.second (FPW.waveAngularIntegral w) e X =\n        FPW.waveAngularIntegral (fun t => w t * (FPW.planePhase 1 (-FPW.oscExp t)) e * (FPW.planePhase 1 (-FPW.oscExp t)) e) X",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planePhase",
+   "FPW.second",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral_fderiv_apply",
+   "_private.FPW.BesselRegular.0.FPW.angularPhase_apply_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 88,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "_private.FPW.BesselRegular.0.FPW.waveAngularIntegral_add",
+  "type": "∀ {w v : ℝ → ℂ},\n  Continuous w →\n    Continuous v → ∀ (X : ℂ), FPW.waveAngularIntegral w X + FPW.waveAngularIntegral v X = FPW.waveAngularIntegral (fun t => w t + v t) X",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral._proof_1",
+   "_private.FPW.BesselRegular.0.FPW.angularWave_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 96,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "FPW.waveAngularIntegral_helmholtz",
+  "type": "∀ {w : ℝ → ℂ}, Continuous w → ∀ (D : Set ℂ), FPW.Helmholtz 1 (FPW.waveAngularIntegral w) D",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.norm_oscExp",
+   "FPW.oscExp",
+   "FPW.planePhase",
+   "FPW.planePhase_sq_add",
+   "FPW.planeWave",
+   "FPW.second",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral._proof_1",
+   "FPW.waveAngularIntegral_contDiff",
+   "FPW.waveAngularIntegral_second",
+   "_private.FPW.BesselRegular.0.FPW.angularPhase_apply_continuous",
+   "_private.FPW.BesselRegular.0.FPW.waveAngularIntegral_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 123,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "FPW.besselV0_as_integral",
+  "type": "FPW.besselV0 = (Complex.I / ↑(2 * Real.pi)) • FPW.waveAngularIntegral FPW.oscExp",
+  "uses": [
+   "FPW.besselV0",
+   "FPW.besselV0_jacobi",
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral._proof_1",
+   "FPW.waveAngularIntegral.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 129,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "FPW.besselV0_contDiff",
+  "type": "ContDiff ℝ (↑⊤) FPW.besselV0",
+  "uses": [
+   "FPW.besselV0",
+   "FPW.besselV0_as_integral",
+   "FPW.oscExp",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral_contDiff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 134,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "FPW.besselV0_helmholtz",
+  "type": "∀ (D : Set ℂ), FPW.Helmholtz 1 FPW.besselV0 D",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz.smul",
+   "FPW.besselV0",
+   "FPW.besselV0_as_integral",
+   "FPW.oscExp",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral_helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 138,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "FPW.radial_besselJ0_helmholtz",
+  "type": "∀ (D : Set ℂ), FPW.Helmholtz 1 (fun X => ↑(FPW.besselJ0 ‖X‖)) D",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz.smul",
+   "FPW.besselJ0",
+   "FPW.besselJ0_jacobi",
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral._proof_1",
+   "FPW.waveAngularIntegral.eq_1",
+   "FPW.waveAngularIntegral_helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "FPW.waveAngularIntegral._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "FPW.waveAngularIntegral.eq_1",
+  "type": "∀ (w : ℝ → ℂ) (X : ℂ), FPW.waveAngularIntegral w X = ∫ (t : ℝ) in 0..2 * Real.pi, w t * FPW.planeWave 1 (-FPW.oscExp t) X",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "_private.FPW.BesselRegular.0.FPW.angularD._proof_1",
+  "type": "SMulCommClass ℝ ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "_private.FPW.BesselRegular.0.FPW.angularD._proof_2",
+  "type": "ContinuousConstSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "_private.FPW.BesselRegular.0.FPW.angularD.eq_1",
+  "type": "∀ (w : ℝ → ℂ) (X : ℂ) (t : ℝ), FPW.angularD✝ w X t = w t • FPW.planeWave 1 (-FPW.oscExp t) X • FPW.planePhase 1 (-FPW.oscExp t)",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planePhase",
+   "FPW.planeWave",
+   "_private.FPW.BesselRegular.0.FPW.angularD",
+   "_private.FPW.BesselRegular.0.FPW.angularD._proof_1",
+   "_private.FPW.BesselRegular.0.FPW.angularD._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselRegular",
+  "module": "FPW.BesselRegular",
+  "name": "_private.FPW.BesselRegular.0.FPW.angular_hasFDerivAt._simp_1_2",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] (a : α), (a ≤ a) = True",
+  "uses": []
+ }
+]

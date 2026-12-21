@@ -1,0 +1,731 @@
+[
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window",
+  "type": "{L : ℝ} → {s : ℕ} → 0 < L → 1 ≤ s → ℝ → Type",
+  "uses": [
+   "FPW.WallSolution.Window.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.casesOn",
+  "type": "{L : ℝ} →\n  {s : ℕ} →\n    {hL : 0 < L} →\n      {hs : 1 ≤ s} →\n        {a : ℝ} →\n          {motive : FPW.WallSolution.Window hL hs a → Sort u} →\n            (t : FPW.WallSolution.Window hL hs a) →\n              ((K : ℕ) →\n                  (α : ℝ) →\n                    (pos : 0 < α) →\n                      (admissible :\n                          ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0,\n                            FPW.StripPacked.MixedAdmissible ⋯ hs K pos a ((FPW.WallSolution.shapeMap ⋯ (s + 1)) g)) →\n                        motive { K := K, α := α, pos := pos, admissible := admissible }) →\n                motive t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.mk",
+   "FPW.WallSolution.Window.rec",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.mk",
+  "type": "{L : ℝ} →\n  {s : ℕ} →\n    {hL : 0 < L} →\n      {hs : 1 ≤ s} →\n        {a : ℝ} →\n          (K : ℕ) →\n            (α : ℝ) →\n              (pos : 0 < α) →\n                (∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0,\n                    FPW.StripPacked.MixedAdmissible ⋯ hs K pos a ((FPW.WallSolution.shapeMap ⋯ (s + 1)) g)) →\n                  FPW.WallSolution.Window hL hs a",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.mk",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.mk.noConfusion",
+  "type": "{L : ℝ} →\n  {s : ℕ} →\n    {hL : 0 < L} →\n      {hs : 1 ≤ s} →\n        {a : ℝ} →\n          {P : Sort u} →\n            {K : ℕ} →\n              {α : ℝ} →\n                {pos : 0 < α} →\n                  {admissible :\n                      ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0,\n                        FPW.StripPacked.MixedAdmissible ⋯ hs K pos a ((FPW.WallSolution.shapeMap ⋯ (s + 1)) g)} →\n                    {K' : ℕ} →\n                      {α' : ℝ} →\n                        {pos' : 0 < α'} →\n                          {admissible' :\n                              ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0,\n                                FPW.StripPacked.MixedAdmissible ⋯ hs K' pos' a ((FPW.WallSolution.shapeMap ⋯ (s + 1)) g)} →\n                            { K := K, α := α, pos := pos, admissible := admissible } =\n                                { K := K', α := α', pos := pos', admissible := admissible' } →\n                              (K = K' → α = α' → P) → P",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.mk",
+   "FPW.WallSolution.Window.noConfusion",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.noConfusion",
+  "type": "{P : Sort u} →\n  {L : ℝ} →\n    {s : ℕ} →\n      {hL : 0 < L} →\n        {hs : 1 ≤ s} →\n          {a : ℝ} →\n            {t : FPW.WallSolution.Window hL hs a} →\n              {L' : ℝ} →\n                {s' : ℕ} →\n                  {hL' : 0 < L'} →\n                    {hs' : 1 ≤ s'} →\n                      {a' : ℝ} →\n                        {t' : FPW.WallSolution.Window hL' hs' a'} →\n                          L = L' → s = s' → hL ≍ hL' → hs ≍ hs' → a = a' → t ≍ t' → FPW.WallSolution.Window.noConfusionType P t t'",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.casesOn",
+   "FPW.WallSolution.Window.noConfusionType",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.rec",
+  "type": "{L : ℝ} →\n  {s : ℕ} →\n    {hL : 0 < L} →\n      {hs : 1 ≤ s} →\n        {a : ℝ} →\n          {motive : FPW.WallSolution.Window hL hs a → Sort u} →\n            ((K : ℕ) →\n                (α : ℝ) →\n                  (pos : 0 < α) →\n                    (admissible :\n                        ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0,\n                          FPW.StripPacked.MixedAdmissible ⋯ hs K pos a ((FPW.WallSolution.shapeMap ⋯ (s + 1)) g)) →\n                      motive { K := K, α := α, pos := pos, admissible := admissible }) →\n              (t : FPW.WallSolution.Window hL hs a) → motive t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.mk",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.recOn",
+  "type": "{L : ℝ} →\n  {s : ℕ} →\n    {hL : 0 < L} →\n      {hs : 1 ≤ s} →\n        {a : ℝ} →\n          {motive : FPW.WallSolution.Window hL hs a → Sort u} →\n            (t : FPW.WallSolution.Window hL hs a) →\n              ((K : ℕ) →\n                  (α : ℝ) →\n                    (pos : 0 < α) →\n                      (admissible :\n                          ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0,\n                            FPW.StripPacked.MixedAdmissible ⋯ hs K pos a ((FPW.WallSolution.shapeMap ⋯ (s + 1)) g)) →\n                        motive { K := K, α := α, pos := pos, admissible := admissible }) →\n                motive t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.mk",
+   "FPW.WallSolution.Window.rec",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.K",
+  "type": "{L : ℝ} → {s : ℕ} → {hL : 0 < L} → {hs : 1 ≤ s} → {a : ℝ} → FPW.WallSolution.Window hL hs a → ℕ",
+  "uses": [
+   "FPW.WallSolution.Window"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 24,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.α",
+  "type": "{L : ℝ} → {s : ℕ} → {hL : 0 < L} → {hs : 1 ≤ s} → {a : ℝ} → FPW.WallSolution.Window hL hs a → ℝ",
+  "uses": [
+   "FPW.WallSolution.Window"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.pos",
+  "type": "∀ {L : ℝ} {s : ℕ} {hL : 0 < L} {hs : 1 ≤ s} {a : ℝ} (self : FPW.WallSolution.Window hL hs a), 0 < self.α",
+  "uses": [
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.α"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.admissible",
+  "type": "∀ {L : ℝ} {s : ℕ} {hL : 0 < L} {hs : 1 ≤ s} {a : ℝ} (self : FPW.WallSolution.Window hL hs a),\n  ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0, FPW.StripPacked.MixedAdmissible ⋯ hs self.K ⋯ a ((FPW.WallSolution.shapeMap ⋯ (s + 1)) g)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.K",
+   "FPW.WallSolution.Window.pos",
+   "FPW.WallSolution.Window.α",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.window_exists",
+  "type": "∀ {L : ℝ} {s : ℕ} (hL : 0 < L) (hs : 1 ≤ s) (a : ℝ), Nonempty (FPW.WallSolution.Window hL hs a)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.StripPacked.cauchy_neighborhood",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.mk",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap",
+   "FPW.WallSolution.shapeMap_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 39,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.field",
+  "type": "{L a : ℝ} →\n  {s : ℕ} →\n    {V : Type u_1} →\n      {hL : 0 < L} →\n        {hs : 1 ≤ s} →\n          FPW.WallSolution.Window hL hs a →\n            (FPW.ModeBanach.Space × V → ↥FPW.StripEndpoint) →\n              (FPW.ModeBanach.Space × V → ℤ → ℝ → ℂ) → FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked.cauchySolution",
+   "FPW.StripPacked.slopeDatum",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.K",
+   "FPW.WallSolution.Window.field._proof_1",
+   "FPW.WallSolution.Window.field._proof_2",
+   "FPW.WallSolution.Window.field._proof_3",
+   "FPW.WallSolution.Window.field._proof_4",
+   "FPW.WallSolution.Window.pos",
+   "FPW.WallSolution.Window.α",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 47,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Terminal",
+  "type": "ℝ → ℝ → ℕ → ℕ → FPW.ModeBanach.Space → ↥FPW.StripEndpoint → (ℤ → ℝ → ℂ) → (ℤ → ℝ → ℂ) → Prop",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.StripEndpoint",
+   "FPW.WallSolution.Terminal.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 47,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Terminal.casesOn",
+  "type": "{L a : ℝ} →\n  {q K : ℕ} →\n    {g : FPW.ModeBanach.Space} →\n      {z : ↥FPW.StripEndpoint} →\n        {u du : ℤ → ℝ → ℂ} →\n          {motive : FPW.WallSolution.Terminal L a q K g z u du → Sort u} →\n            (t : FPW.WallSolution.Terminal L a q K g z u du) →\n              ((physical : FPW.WallSolution.Physical L a q g u du) →\n                  (value : FPW.StripPacked.endpoint q z = fun n => u n (2 * L)) →\n                    (left : ∀ (n : ℤ), n.natAbs ≤ K → ContinuousWithinAt (du n) (Set.Ioc 0 (2 * L)) (2 * L)) → motive ⋯) →\n                motive t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.WallSolution.Physical",
+   "FPW.WallSolution.Terminal",
+   "FPW.WallSolution.Terminal.mk",
+   "FPW.WallSolution.Terminal.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 47,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Terminal.mk",
+  "type": "∀ {L a : ℝ} {q K : ℕ} {g : FPW.ModeBanach.Space} {z : ↥FPW.StripEndpoint} {u du : ℤ → ℝ → ℂ},\n  FPW.WallSolution.Physical L a q g u du →\n    (FPW.StripPacked.endpoint q z = fun n => u n (2 * L)) →\n      (∀ (n : ℤ), n.natAbs ≤ K → ContinuousWithinAt (du n) (Set.Ioc 0 (2 * L)) (2 * L)) → FPW.WallSolution.Terminal L a q K g z u du",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.WallSolution.Physical",
+   "FPW.WallSolution.Terminal",
+   "FPW.WallSolution.Terminal.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 47,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Terminal.rec",
+  "type": "{L a : ℝ} →\n  {q K : ℕ} →\n    {g : FPW.ModeBanach.Space} →\n      {z : ↥FPW.StripEndpoint} →\n        {u du : ℤ → ℝ → ℂ} →\n          {motive : FPW.WallSolution.Terminal L a q K g z u du → Sort u} →\n            ((physical : FPW.WallSolution.Physical L a q g u du) →\n                (value : FPW.StripPacked.endpoint q z = fun n => u n (2 * L)) →\n                  (left : ∀ (n : ℤ), n.natAbs ≤ K → ContinuousWithinAt (du n) (Set.Ioc 0 (2 * L)) (2 * L)) → motive ⋯) →\n              (t : FPW.WallSolution.Terminal L a q K g z u du) → motive t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.WallSolution.Physical",
+   "FPW.WallSolution.Terminal",
+   "FPW.WallSolution.Terminal.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 47,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Terminal.recOn",
+  "type": "{L a : ℝ} →\n  {q K : ℕ} →\n    {g : FPW.ModeBanach.Space} →\n      {z : ↥FPW.StripEndpoint} →\n        {u du : ℤ → ℝ → ℂ} →\n          {motive : FPW.WallSolution.Terminal L a q K g z u du → Sort u} →\n            (t : FPW.WallSolution.Terminal L a q K g z u du) →\n              ((physical : FPW.WallSolution.Physical L a q g u du) →\n                  (value : FPW.StripPacked.endpoint q z = fun n => u n (2 * L)) →\n                    (left : ∀ (n : ℤ), n.natAbs ≤ K → ContinuousWithinAt (du n) (Set.Ioc 0 (2 * L)) (2 * L)) → motive ⋯) →\n                motive t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.WallSolution.Physical",
+   "FPW.WallSolution.Terminal",
+   "FPW.WallSolution.Terminal.mk",
+   "FPW.WallSolution.Terminal.rec"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Terminal.physical",
+  "type": "∀ {L a : ℝ} {q K : ℕ} {g : FPW.ModeBanach.Space} {z : ↥FPW.StripEndpoint} {u du : ℤ → ℝ → ℂ},\n  FPW.WallSolution.Terminal L a q K g z u du → FPW.WallSolution.Physical L a q g u du",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.StripEndpoint",
+   "FPW.WallSolution.Physical",
+   "FPW.WallSolution.Terminal"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 50,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Terminal.value",
+  "type": "∀ {L a : ℝ} {q K : ℕ} {g : FPW.ModeBanach.Space} {z : ↥FPW.StripEndpoint} {u du : ℤ → ℝ → ℂ},\n  FPW.WallSolution.Terminal L a q K g z u du → FPW.StripPacked.endpoint q z = fun n => u n (2 * L)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.WallSolution.Terminal"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 51,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Terminal.left",
+  "type": "∀ {L a : ℝ} {q K : ℕ} {g : FPW.ModeBanach.Space} {z : ↥FPW.StripEndpoint} {u du : ℤ → ℝ → ℂ},\n  FPW.WallSolution.Terminal L a q K g z u du → ∀ (n : ℤ), n.natAbs ≤ K → ContinuousWithinAt (du n) (Set.Ioc 0 (2 * L)) (2 * L)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.StripEndpoint",
+   "FPW.WallSolution.Terminal"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 53,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Terminal.continuous",
+  "type": "∀ {L a : ℝ} {q K : ℕ} {g : FPW.ModeBanach.Space} {z : ↥FPW.StripEndpoint} {u du : ℤ → ℝ → ℂ},\n  FPW.WallSolution.Terminal L a q K g z u du → ∀ (n : ℤ), n.natAbs ≤ K → ContinuousOn (du n) (Set.Ioc 0 (2 * L))",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.StripEndpoint",
+   "FPW.WallSolution.Physical.equation",
+   "FPW.WallSolution.Terminal",
+   "FPW.WallSolution.Terminal.left",
+   "FPW.WallSolution.Terminal.physical",
+   "FPW.WarpCylinder.coeff",
+   "FPW.stripAngularProduct",
+   "FPW.stripFreq",
+   "FPW.stripPotential"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 65,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.field_analyticAt",
+  "type": "∀ {L a : ℝ} {s : ℕ} {V : Type u_1} {hL : 0 < L} {hs : 1 ≤ s} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {v₀ : V}\n  {z : FPW.ModeBanach.Space × V → ↥FPW.StripEndpoint} {du : FPW.ModeBanach.Space × V → ℤ → ℝ → ℂ} (w : FPW.WallSolution.Window hL hs a),\n  AnalyticAt ℝ z (0, v₀) → (∀ (n : ℤ), n.natAbs ≤ w.K → AnalyticAt ℝ (fun p => du p n (2 * L)) (0, v₀)) → AnalyticAt ℝ (w.field z du) (0, v₀)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.cauchySolution_finite_analyticAt",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.K",
+   "FPW.WallSolution.Window.admissible",
+   "FPW.WallSolution.Window.field",
+   "FPW.WallSolution.Window.field._proof_2",
+   "FPW.WallSolution.Window.field._proof_3",
+   "FPW.WallSolution.Window.field._proof_4",
+   "FPW.WallSolution.Window.pos",
+   "FPW.WallSolution.Window.α",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 75,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.matches",
+  "type": "∀ {L a : ℝ} {s : ℕ} {V : Type u_1} {hL : 0 < L} {hs : 1 ≤ s} [inst : NormedAddCommGroup V] {v₀ : V}\n  {z : FPW.ModeBanach.Space × V → ↥FPW.StripEndpoint} {u du : FPW.ModeBanach.Space × V → ℤ → ℝ → ℂ} (w : FPW.WallSolution.Window hL hs a),\n  (∀ᶠ (p : FPW.ModeBanach.Space × V) in nhds (0, v₀), FPW.WallSolution.Terminal L a (s + 1) w.K p.1 (z p) (u p) (du p)) →\n    ∀ᶠ (p : FPW.ModeBanach.Space × V) in nhds (0, v₀), FPW.WallSolution.Matches L a (s + 1) p.1 (w.field z du p) (u p) (du p)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.StripPacked.cauchySolution",
+   "FPW.StripPacked.cauchySolution_recover",
+   "FPW.StripPacked.endpoint_slopeDatum",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.slopeDatum",
+   "FPW.WallSolution.Matches",
+   "FPW.WallSolution.Matches.mk",
+   "FPW.WallSolution.Physical.bounded",
+   "FPW.WallSolution.Physical.cont",
+   "FPW.WallSolution.Physical.deriv",
+   "FPW.WallSolution.Physical.equation",
+   "FPW.WallSolution.Physical.inner_zero",
+   "FPW.WallSolution.Terminal",
+   "FPW.WallSolution.Terminal.continuous",
+   "FPW.WallSolution.Terminal.physical",
+   "FPW.WallSolution.Terminal.value",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.K",
+   "FPW.WallSolution.Window.admissible",
+   "FPW.WallSolution.Window.field",
+   "FPW.WallSolution.Window.pos",
+   "FPW.WallSolution.Window.α",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap",
+   "FPW.WallSolution.shapeMap_coeff",
+   "FPW.WarpCylinder.coeff",
+   "FPW.stripAngularProduct",
+   "FPW.stripB",
+   "FPW.stripFreq",
+   "FPW.stripPotential"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 96,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.implicit",
+  "type": "∀ {L a b C d : ℝ} {s : ℕ} {R : ℕ → ℂ} {V : Type u_1} {hs : 1 ≤ s} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {v₀ : V}\n  {z : FPW.ModeBanach.Space × V → ↥FPW.StripEndpoint} {u du : FPW.ModeBanach.Space × V → ℤ → ℝ → ℂ} [CompleteSpace V]\n  (h : FPW.ModeBanach.Transfer L b C R) (w : FPW.WallSolution.Window ⋯ hs a),\n  d ≠ 0 →\n    AnalyticAt ℝ z (0, v₀) →\n      (∀ (n : ℤ), n.natAbs ≤ w.K → AnalyticAt ℝ (fun p => du p n (2 * L)) (0, v₀)) →\n        (∀ᶠ (p : FPW.ModeBanach.Space × V) in nhds (0, v₀), FPW.WallSolution.Terminal L a (s + 1) w.K p.1 (z p) (u p) (du p)) →\n          (∀ (j : ℤ), u (0, v₀) j L = 0) →\n            (du (0, v₀) 1 L).re ≠ 0 →\n              FPW.WallSolution.PhysicalDirections L b C d R (s + 1) u v₀ →\n                ∃ G r δ k, FPW.WallSolution.Solved ⋯ a d (s + 1) v₀ (w.field z du) u du G r δ k",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.gap",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.WallSolution.PhysicalDirections",
+   "FPW.WallSolution.Solved",
+   "FPW.WallSolution.Terminal",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.K",
+   "FPW.WallSolution.Window.field",
+   "FPW.WallSolution.Window.field_analyticAt",
+   "FPW.WallSolution.Window.matches",
+   "FPW.WallSolution.implicit_of_physical"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 109,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.implicit_of_terminal",
+  "type": "∀ {L a b C d : ℝ} {s : ℕ} {R : ℕ → ℂ} {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {v₀ : V}\n  {z : FPW.ModeBanach.Space × V → ↥FPW.StripEndpoint} {u du : FPW.ModeBanach.Space × V → ℤ → ℝ → ℂ} [CompleteSpace V]\n  (h : FPW.ModeBanach.Transfer L b C R) (hs : 1 ≤ s),\n  d ≠ 0 →\n    AnalyticAt ℝ z (0, v₀) →\n      (∀ (n : ℤ), AnalyticAt ℝ (fun p => du p n (2 * L)) (0, v₀)) →\n        (∀ᶠ (p : FPW.ModeBanach.Space × V) in nhds (0, v₀),\n            FPW.WallSolution.Physical L a (s + 1) p.1 (u p) (du p) ∧\n              (FPW.StripPacked.endpoint (s + 1) (z p) = fun n => u p n (2 * L)) ∧\n                ∀ (n : ℤ), ContinuousWithinAt (du p n) (Set.Ioc 0 (2 * L)) (2 * L)) →\n          (∀ (j : ℤ), u (0, v₀) j L = 0) →\n            (du (0, v₀) 1 L).re ≠ 0 →\n              FPW.WallSolution.PhysicalDirections L b C d R (s + 1) u v₀ →\n                ∃ w G r δ k, FPW.WallSolution.Solved ⋯ a d (s + 1) v₀ (w.field z du) u du G r δ k",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.gap",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.WallSolution.Physical",
+   "FPW.WallSolution.PhysicalDirections",
+   "FPW.WallSolution.Solved",
+   "FPW.WallSolution.Terminal",
+   "FPW.WallSolution.Terminal.mk",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.K",
+   "FPW.WallSolution.Window.field",
+   "FPW.WallSolution.Window.implicit",
+   "FPW.WallSolution.window_exists"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Terminal.mk._flat_ctor",
+  "type": "∀ {L a : ℝ} {q K : ℕ} {g : FPW.ModeBanach.Space} {z : ↥FPW.StripEndpoint} {u du : ℤ → ℝ → ℂ},\n  FPW.WallSolution.Physical L a q g u du →\n    (FPW.StripPacked.endpoint q z = fun n => u n (2 * L)) →\n      (∀ (n : ℤ), n.natAbs ≤ K → ContinuousWithinAt (du n) (Set.Ioc 0 (2 * L)) (2 * L)) → FPW.WallSolution.Terminal L a q K g z u du",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.WallSolution.Physical",
+   "FPW.WallSolution.Terminal",
+   "FPW.WallSolution.Terminal.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window._sizeOf_1",
+  "type": "{L : ℝ} → {s : ℕ} → {hL : 0 < L} → {hs : 1 ≤ s} → {a : ℝ} → FPW.WallSolution.Window hL hs a → ℕ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.rec",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window._sizeOf_inst",
+  "type": "{L : ℝ} → {s : ℕ} → (hL : 0 < L) → (hs : 1 ≤ s) → (a : ℝ) → SizeOf (FPW.WallSolution.Window hL hs a)",
+  "uses": [
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window._sizeOf_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.ctorIdx",
+  "type": "{L : ℝ} → {s : ℕ} → {hL : 0 < L} → {hs : 1 ≤ s} → {a : ℝ} → FPW.WallSolution.Window hL hs a → ℕ",
+  "uses": [
+   "FPW.WallSolution.Window"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.field._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.field._proof_2",
+  "type": "∀ (i : ℕ), IsBoundedSMul ℝ (ℂ × ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.field._proof_3",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.field._proof_4",
+  "type": "∀ {L : ℝ} {hL : 0 < L}, 0 ≤ L",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.mk._flat_ctor",
+  "type": "{L : ℝ} →\n  {s : ℕ} →\n    {hL : 0 < L} →\n      {hs : 1 ≤ s} →\n        {a : ℝ} →\n          (K : ℕ) →\n            (α : ℝ) →\n              (pos : 0 < α) →\n                (∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0,\n                    FPW.StripPacked.MixedAdmissible ⋯ hs K pos a ((FPW.WallSolution.shapeMap ⋯ (s + 1)) g)) →\n                  FPW.WallSolution.Window hL hs a",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.mk",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.mk.inj",
+  "type": "∀ {L : ℝ} {s : ℕ} {hL : 0 < L} {hs : 1 ≤ s} {a : ℝ} {K : ℕ} {α : ℝ} {pos : 0 < α}\n  {admissible : ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0, FPW.StripPacked.MixedAdmissible ⋯ hs K pos a ((FPW.WallSolution.shapeMap ⋯ (s + 1)) g)}\n  {K_1 : ℕ} {α_1 : ℝ} {pos_1 : 0 < α_1}\n  {admissible_1 :\n    ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0, FPW.StripPacked.MixedAdmissible ⋯ hs K_1 pos_1 a ((FPW.WallSolution.shapeMap ⋯ (s + 1)) g)},\n  { K := K, α := α, pos := pos, admissible := admissible } = { K := K_1, α := α_1, pos := pos_1, admissible := admissible_1 } → K = K_1 ∧ α = α_1",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.mk",
+   "FPW.WallSolution.Window.mk.noConfusion",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.mk.injEq",
+  "type": "∀ {L : ℝ} {s : ℕ} {hL : 0 < L} {hs : 1 ≤ s} {a : ℝ} (K : ℕ) (α : ℝ) (pos : 0 < α)\n  (admissible : ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0, FPW.StripPacked.MixedAdmissible ⋯ hs K pos a ((FPW.WallSolution.shapeMap ⋯ (s + 1)) g))\n  (K_1 : ℕ) (α_1 : ℝ) (pos_1 : 0 < α_1)\n  (admissible_1 :\n    ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0, FPW.StripPacked.MixedAdmissible ⋯ hs K_1 pos_1 a ((FPW.WallSolution.shapeMap ⋯ (s + 1)) g)),\n  ({ K := K, α := α, pos := pos, admissible := admissible } = { K := K_1, α := α_1, pos := pos_1, admissible := admissible_1 }) =\n    (K = K_1 ∧ α = α_1)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.mk",
+   "FPW.WallSolution.Window.mk.inj",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.mk.sizeOf_spec",
+  "type": "∀ {L : ℝ} {s : ℕ} {hL : 0 < L} {hs : 1 ≤ s} {a : ℝ} (K : ℕ) (α : ℝ) (pos : 0 < α)\n  (admissible : ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0, FPW.StripPacked.MixedAdmissible ⋯ hs K pos a ((FPW.WallSolution.shapeMap ⋯ (s + 1)) g)),\n  sizeOf { K := K, α := α, pos := pos, admissible := admissible } = 1 + sizeOf K + sizeOf α + sizeOf pos + sizeOf admissible",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window._sizeOf_inst",
+   "FPW.WallSolution.Window.mk",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallCauchy",
+  "module": "FPW.WallCauchy",
+  "name": "FPW.WallSolution.Window.noConfusionType",
+  "type": "Sort u →\n  {L : ℝ} →\n    {s : ℕ} →\n      {hL : 0 < L} →\n        {hs : 1 ≤ s} →\n          {a : ℝ} →\n            FPW.WallSolution.Window hL hs a →\n              {L' : ℝ} → {s' : ℕ} → {hL' : 0 < L'} → {hs' : 1 ≤ s'} → {a' : ℝ} → FPW.WallSolution.Window hL' hs' a' → Sort u",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.WallSolution.Window",
+   "FPW.WallSolution.Window.casesOn",
+   "FPW.WallSolution.length_pos",
+   "FPW.WallSolution.shapeMap"
+  ]
+ }
+]

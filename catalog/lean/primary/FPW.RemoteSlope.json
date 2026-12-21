@@ -1,0 +1,208 @@
+[
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.RemoteSlope",
+  "module": "FPW.RemoteSlope",
+  "name": "FPW.RemoteLayer.eval_liftPoint",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (θ : ℝ) (z : ℂ), (FPW.EndpointAlg.eval q θ) ((FPW.RemoteLayer.liftPoint q) z) = z",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.RemoteLayer.liftPoint"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.RemoteSlope",
+  "module": "FPW.RemoteSlope",
+  "name": "FPW.RemoteLayer.analytic_of_eval",
+  "type": "∀ {q : ℕ} [inst : NeZero q] {F : ↥(FPW.EndpointAlg q) → ↥(FPW.EndpointAlg q)} {X : ↥(FPW.EndpointAlg q)} {g : ℂ → ℂ} {θ : ℝ},\n  AnalyticAt ℝ F X →\n    (∀ᶠ (W : ↥(FPW.EndpointAlg q)) in nhds X, (FPW.EndpointAlg.eval q θ) (F W) = g ((FPW.EndpointAlg.eval q θ) W)) →\n      AnalyticAt ℝ g ((FPW.EndpointAlg.eval q θ) X)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.evalCLM",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instCompleteSpaceSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instIsScalarTowerRealComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.RemoteLayer.eval_liftPoint",
+   "FPW.RemoteLayer.liftPoint"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.RemoteSlope",
+  "module": "FPW.RemoteSlope",
+  "name": "FPW.RemoteLayer.fderiv_eval",
+  "type": "∀ {q : ℕ} [inst : NeZero q] {F : ↥(FPW.EndpointAlg q) → ↥(FPW.EndpointAlg q)} {X : ↥(FPW.EndpointAlg q)} {g : ℂ → ℂ} {θ : ℝ},\n  AnalyticAt ℝ F X →\n    (∀ᶠ (W : ↥(FPW.EndpointAlg q)) in nhds X, (FPW.EndpointAlg.eval q θ) (F W) = g ((FPW.EndpointAlg.eval q θ) W)) →\n      ∀ (V : ↥(FPW.EndpointAlg q)),\n        (FPW.EndpointAlg.eval q θ) ((fderiv ℝ F X) V) = (fderiv ℝ g ((FPW.EndpointAlg.eval q θ) X)) ((FPW.EndpointAlg.eval q θ) V)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.evalCLM",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instIsScalarTowerRealComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.RemoteLayer.analytic_of_eval"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 69,
+  "lookup": "FPW.RemoteSlope",
+  "module": "FPW.RemoteSlope",
+  "name": "FPW.RemoteLayer.slope",
+  "type": "{α : Type u_1} →\n  [inst : TopologicalSpace α] →\n    [inst_1 : MeasurableSpace α] →\n      [OpensMeasurableSpace α] →\n        [SecondCountableTopology α] →\n          (q : ℕ) →\n            [NeZero q] →\n              (μ : MeasureTheory.Measure α) →\n                [MeasureTheory.IsFiniteMeasure μ] →\n                  ℝ → BoundedContinuousFunction α ℂ → FPW.RemoteLayer.Inputs q μ → ↥(FPW.EndpointAlg q) → ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.RemoteLayer.Inputs",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.integrate._proof_1",
+   "FPW.RemoteLayer.layer",
+   "FPW.RemoteLayer.slope._proof_1",
+   "FPW.RemoteLayer.slope._proof_2",
+   "FPW.RemoteLayer.slope._proof_3",
+   "FPW.RemoteLayer.slope._proof_4",
+   "FPW.RemoteLayer.slope._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 75,
+  "lookup": "FPW.RemoteSlope",
+  "module": "FPW.RemoteSlope",
+  "name": "FPW.RemoteLayer.slope_analytic",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] [inst_2 : OpensMeasurableSpace α] [inst_3 : SecondCountableTopology α]\n  {μ : MeasureTheory.Measure α} [inst_4 : MeasureTheory.IsFiniteMeasure μ] {R : ℝ} {Y : BoundedContinuousFunction α ℂ} (q : ℕ)\n  [inst_5 : NeZero q],\n  ‖Y‖ < R →\n    ∀ (ρ : ↥(MeasureTheory.Lp ℂ 2 μ)) (V : ↥(FPW.EndpointAlg q)),\n      AnalyticAt ℝ (fun t => FPW.RemoteLayer.slope q μ R Y t.1 t.2) ((FPW.EndpointAlg.mode q 1 ↑R, Y, ρ), V)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instCompleteSpaceSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.RemoteLayer.Inputs",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.integrate._proof_1",
+   "FPW.RemoteLayer.layer",
+   "FPW.RemoteLayer.layer_analytic",
+   "FPW.RemoteLayer.slope"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 90,
+  "lookup": "FPW.RemoteSlope",
+  "module": "FPW.RemoteSlope",
+  "name": "FPW.RemoteLayer.eventually_slope_data",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] [inst_2 : OpensMeasurableSpace α] [inst_3 : SecondCountableTopology α]\n  {μ : MeasureTheory.Measure α} [inst_4 : MeasureTheory.IsFiniteMeasure μ] {R : ℝ} {Y : BoundedContinuousFunction α ℂ} (q : ℕ)\n  [inst_5 : NeZero q],\n  ‖Y‖ < R →\n    ∀ (ρ : ↥(MeasureTheory.Lp ℂ 2 μ)),\n      ∀ᶠ (p : FPW.RemoteLayer.Inputs q μ) in nhds (FPW.EndpointAlg.mode q 1 ↑R, Y, ρ),\n        ∀ (θ : ℝ),\n          AnalyticAt ℝ (FPW.layerField μ (⇑p.2.1) (↑↑p.2.2) FPW.physicalH0) ((FPW.EndpointAlg.eval q θ) p.1) ∧\n            ∀ (V : ↥(FPW.EndpointAlg q)),\n              (FPW.EndpointAlg.eval q θ) (FPW.RemoteLayer.slope q μ R Y p V) =\n                (fderiv ℝ (FPW.layerField μ (⇑p.2.1) (↑↑p.2.2) FPW.physicalH0) ((FPW.EndpointAlg.eval q θ) p.1)) ((FPW.EndpointAlg.eval q θ) V)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instCompleteSpaceSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.RemoteLayer.Inputs",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.analytic_of_eval",
+   "FPW.RemoteLayer.eventually_layer_eval",
+   "FPW.RemoteLayer.fderiv_eval",
+   "FPW.RemoteLayer.integrate._proof_1",
+   "FPW.RemoteLayer.layer",
+   "FPW.RemoteLayer.layer_analytic",
+   "FPW.RemoteLayer.slope",
+   "FPW.layerField",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 113,
+  "lookup": "FPW.RemoteSlope",
+  "module": "FPW.RemoteSlope",
+  "name": "FPW.RemoteLayer.eventually_slope_eval",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] [inst_2 : OpensMeasurableSpace α] [inst_3 : SecondCountableTopology α]\n  {μ : MeasureTheory.Measure α} [inst_4 : MeasureTheory.IsFiniteMeasure μ] {R : ℝ} {Y : BoundedContinuousFunction α ℂ} (q : ℕ)\n  [inst_5 : NeZero q],\n  ‖Y‖ < R →\n    ∀ (ρ : ↥(MeasureTheory.Lp ℂ 2 μ)),\n      ∀ᶠ (p : FPW.RemoteLayer.Inputs q μ) in nhds (FPW.EndpointAlg.mode q 1 ↑R, Y, ρ),\n        ∀ (θ : ℝ) (V : ↥(FPW.EndpointAlg q)),\n          (FPW.EndpointAlg.eval q θ) (FPW.RemoteLayer.slope q μ R Y p V) =\n            (fderiv ℝ (FPW.layerField μ (⇑p.2.1) (↑↑p.2.2) FPW.physicalH0) ((FPW.EndpointAlg.eval q θ) p.1)) ((FPW.EndpointAlg.eval q θ) V)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.RemoteLayer.Inputs",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.eventually_slope_data",
+   "FPW.RemoteLayer.integrate._proof_1",
+   "FPW.RemoteLayer.slope",
+   "FPW.layerField",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteSlope",
+  "module": "FPW.RemoteSlope",
+  "name": "FPW.RemoteLayer.slope._proof_1",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteSlope",
+  "module": "FPW.RemoteSlope",
+  "name": "FPW.RemoteLayer.slope._proof_2",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteSlope",
+  "module": "FPW.RemoteSlope",
+  "name": "FPW.RemoteLayer.slope._proof_3",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteSlope",
+  "module": "FPW.RemoteSlope",
+  "name": "FPW.RemoteLayer.slope._proof_4",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteSlope",
+  "module": "FPW.RemoteSlope",
+  "name": "FPW.RemoteLayer.slope._proof_5",
+  "type": "IsBoundedSMul ℝ ℂ",
+  "uses": []
+ }
+]

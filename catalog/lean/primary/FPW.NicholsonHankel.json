@@ -1,0 +1,371 @@
+[
+ {
+  "kind": "other",
+  "line": 13,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.OutgoingBessel",
+  "type": "ℕ → (ℝ → ℂ) → (ℝ → ℂ) → Prop",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 13,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.OutgoingBessel.casesOn",
+  "type": "{n : ℕ} →\n  {H P : ℝ → ℂ} →\n    {motive : FPW.Nicholson.OutgoingBessel n H P → Sort u} →\n      (t : FPW.Nicholson.OutgoingBessel n H P) →\n        ((first : ∀ r > 0, HasDerivAt H (P r) r) →\n            (second : ∀ r > 0, HasDerivAt P ((-1 / r) • P r - (1 - ↑n ^ 2 / r ^ 2) • H r) r) →\n              (amplitude : Filter.Tendsto (fun r => √r * ‖H r‖) Filter.atTop (nhds √(2 / Real.pi))) →\n                (outgoing : Filter.Tendsto (fun r => √r * ‖P r - Complex.I * H r‖) Filter.atTop (nhds 0)) → motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.mk",
+   "FPW.Nicholson.OutgoingBessel.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 13,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.OutgoingBessel.mk",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  (∀ r > 0, HasDerivAt H (P r) r) →\n    (∀ r > 0, HasDerivAt P ((-1 / r) • P r - (1 - ↑n ^ 2 / r ^ 2) • H r) r) →\n      Filter.Tendsto (fun r => √r * ‖H r‖) Filter.atTop (nhds √(2 / Real.pi)) →\n        Filter.Tendsto (fun r => √r * ‖P r - Complex.I * H r‖) Filter.atTop (nhds 0) → FPW.Nicholson.OutgoingBessel n H P",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 13,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.OutgoingBessel.rec",
+  "type": "{n : ℕ} →\n  {H P : ℝ → ℂ} →\n    {motive : FPW.Nicholson.OutgoingBessel n H P → Sort u} →\n      ((first : ∀ r > 0, HasDerivAt H (P r) r) →\n          (second : ∀ r > 0, HasDerivAt P ((-1 / r) • P r - (1 - ↑n ^ 2 / r ^ 2) • H r) r) →\n            (amplitude : Filter.Tendsto (fun r => √r * ‖H r‖) Filter.atTop (nhds √(2 / Real.pi))) →\n              (outgoing : Filter.Tendsto (fun r => √r * ‖P r - Complex.I * H r‖) Filter.atTop (nhds 0)) → motive ⋯) →\n        (t : FPW.Nicholson.OutgoingBessel n H P) → motive t",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 13,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.OutgoingBessel.recOn",
+  "type": "{n : ℕ} →\n  {H P : ℝ → ℂ} →\n    {motive : FPW.Nicholson.OutgoingBessel n H P → Sort u} →\n      (t : FPW.Nicholson.OutgoingBessel n H P) →\n        ((first : ∀ r > 0, HasDerivAt H (P r) r) →\n            (second : ∀ r > 0, HasDerivAt P ((-1 / r) • P r - (1 - ↑n ^ 2 / r ^ 2) • H r) r) →\n              (amplitude : Filter.Tendsto (fun r => √r * ‖H r‖) Filter.atTop (nhds √(2 / Real.pi))) →\n                (outgoing : Filter.Tendsto (fun r => √r * ‖P r - Complex.I * H r‖) Filter.atTop (nhds 0)) → motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.mk",
+   "FPW.Nicholson.OutgoingBessel.rec"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 14,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.OutgoingBessel.first",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ}, FPW.Nicholson.OutgoingBessel n H P → ∀ r > 0, HasDerivAt H (P r) r",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 15,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.OutgoingBessel.second",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ}, FPW.Nicholson.OutgoingBessel n H P → ∀ r > 0, HasDerivAt P ((-1 / r) • P r - (1 - ↑n ^ 2 / r ^ 2) • H r) r",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 17,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.OutgoingBessel.amplitude",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ}, FPW.Nicholson.OutgoingBessel n H P → Filter.Tendsto (fun r => √r * ‖H r‖) Filter.atTop (nhds √(2 / Real.pi))",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 18,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.OutgoingBessel.outgoing",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ}, FPW.Nicholson.OutgoingBessel n H P → Filter.Tendsto (fun r => √r * ‖P r - Complex.I * H r‖) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.wave",
+  "type": "(ℝ → ℂ) → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 21,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.velocity",
+  "type": "(ℝ → ℂ) → (ℝ → ℂ) → ℝ → ℂ",
+  "uses": [
+   "FPW.Nicholson.velocity._proof_1",
+   "FPW.Nicholson.wave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 24,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.phasePair",
+  "type": "ℂ → ℂ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 30,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.sqrt_deriv",
+  "type": "∀ {r : ℝ}, 0 < r → HasDerivAt (fun x => √x) (1 / 2 / r * √r) r",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 39,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.wave_deriv",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  FPW.Nicholson.OutgoingBessel n H P →\n    ∀ {r : ℝ}, 0 < r → ∀ (L : ℂ →L[ℝ] ℝ), HasDerivAt (fun t => L (FPW.Nicholson.wave H t)) (L (FPW.Nicholson.velocity H P r)) r",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.first",
+   "FPW.Nicholson.velocity",
+   "FPW.Nicholson.velocity._proof_1",
+   "FPW.Nicholson.wave",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.sqrt_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 48,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.velocity_deriv",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  FPW.Nicholson.OutgoingBessel n H P →\n    ∀ {r : ℝ},\n      0 < r →\n        ∀ (L : ℂ →L[ℝ] ℝ),\n          HasDerivAt (fun t => L (FPW.Nicholson.velocity H P t)) (-(1 + FPW.Nicholson.potential n / r ^ 2) * L (FPW.Nicholson.wave H r)) r",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.second",
+   "FPW.Nicholson.order._proof_1",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.potential._proof_1",
+   "FPW.Nicholson.velocity",
+   "FPW.Nicholson.velocity._proof_1",
+   "FPW.Nicholson.wave",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.sqrt_deriv",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.wave_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 62,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.amp",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  FPW.Nicholson.OutgoingBessel n H P → Filter.Tendsto (fun r => ‖FPW.Nicholson.wave H r‖) Filter.atTop (nhds √(2 / Real.pi))",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.amplitude",
+   "FPW.Nicholson.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 66,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.residual",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  FPW.Nicholson.OutgoingBessel n H P →\n    Filter.Tendsto (fun r => ‖FPW.Nicholson.velocity H P r - Complex.I * FPW.Nicholson.wave H r‖) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.outgoing",
+   "FPW.Nicholson.velocity",
+   "FPW.Nicholson.velocity._proof_1",
+   "FPW.Nicholson.wave",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.amp",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.residual._abel_1_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 83,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.velocity_limit",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  FPW.Nicholson.OutgoingBessel n H P → Filter.Tendsto (fun r => ‖FPW.Nicholson.velocity H P r‖) Filter.atTop (nhds √(2 / Real.pi))",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.velocity",
+   "FPW.Nicholson.wave",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.amp",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.residual"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 91,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.pair_limit",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  FPW.Nicholson.OutgoingBessel n H P →\n    Filter.Tendsto (fun r => FPW.Nicholson.phasePair (FPW.Nicholson.wave H r) (FPW.Nicholson.velocity H P r)) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.phasePair",
+   "FPW.Nicholson.velocity",
+   "FPW.Nicholson.wave",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.amp",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.residual"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 104,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.pair_sq",
+  "type": "∀ (z : ℂ), FPW.Nicholson.phasePair z z = ‖z‖ ^ 2",
+  "uses": [
+   "FPW.Nicholson.phasePair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 109,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.OutgoingBessel.transport",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  FPW.Nicholson.OutgoingBessel n H P →\n    FPW.Nicholson.Transport (FPW.Nicholson.potential n) (2 / Real.pi)\n      (fun r => FPW.Nicholson.phasePair (FPW.Nicholson.wave H r) (FPW.Nicholson.wave H r))\n      (fun r => FPW.Nicholson.phasePair (FPW.Nicholson.wave H r) (FPW.Nicholson.velocity H P r)) fun r =>\n      FPW.Nicholson.phasePair (FPW.Nicholson.velocity H P r) (FPW.Nicholson.velocity H P r)",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.Transport",
+   "FPW.Nicholson.Transport.mk",
+   "FPW.Nicholson.phasePair",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.velocity",
+   "FPW.Nicholson.wave",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.amp",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.pair_limit",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.pair_sq",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.velocity_deriv",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.velocity_limit",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.wave_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 139,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.OutgoingBessel.wave_sq",
+  "type": "∀ (H : ℝ → ℂ) {r : ℝ}, 0 < r → FPW.Nicholson.phasePair (FPW.Nicholson.wave H r) (FPW.Nicholson.wave H r) = r * ‖H r‖ ^ 2",
+  "uses": [
+   "FPW.Nicholson.phasePair",
+   "FPW.Nicholson.wave",
+   "FPW.Nicholson.wave.eq_1",
+   "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.pair_sq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.OutgoingBessel.mk._flat_ctor",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  (∀ r > 0, HasDerivAt H (P r) r) →\n    (∀ r > 0, HasDerivAt P ((-1 / r) • P r - (1 - ↑n ^ 2 / r ^ 2) • H r) r) →\n      Filter.Tendsto (fun r => √r * ‖H r‖) Filter.atTop (nhds √(2 / Real.pi)) →\n        Filter.Tendsto (fun r => √r * ‖P r - Complex.I * H r‖) Filter.atTop (nhds 0) → FPW.Nicholson.OutgoingBessel n H P",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.phasePair.eq_1",
+  "type": "∀ (u v : ℂ), FPW.Nicholson.phasePair u v = u.re * v.re + u.im * v.im",
+  "uses": [
+   "FPW.Nicholson.phasePair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.potential.eq_1",
+  "type": "∀ (n : ℕ), FPW.Nicholson.potential n = (1 - FPW.Nicholson.order n ^ 2) / 4",
+  "uses": [
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.potential._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.velocity._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.velocity.eq_1",
+  "type": "∀ (H P : ℝ → ℂ) (r : ℝ), FPW.Nicholson.velocity H P r = √r • P r + (1 / 2 / r) • FPW.Nicholson.wave H r",
+  "uses": [
+   "FPW.Nicholson.velocity",
+   "FPW.Nicholson.velocity._proof_1",
+   "FPW.Nicholson.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "FPW.Nicholson.wave.eq_1",
+  "type": "∀ (H : ℝ → ℂ) (r : ℝ), FPW.Nicholson.wave H r = √r • H r",
+  "uses": [
+   "FPW.Nicholson.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonHankel",
+  "module": "FPW.NicholsonHankel",
+  "name": "_private.FPW.NicholsonHankel.0.FPW.Nicholson.OutgoingBessel.residual._abel_1_3",
+  "type": "∀ {H P : ℝ → ℂ} (r : ℝ), √r • P r + (1 / 2 / r) • √r • H r - √r • (Complex.I * H r) = √r • P r - √r • (Complex.I * H r) + (1 / 2 / r) • √r • H r",
+  "uses": [
+   "FPW.Nicholson.velocity._proof_1"
+  ]
+ }
+]

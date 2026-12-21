@@ -1,0 +1,54 @@
+[
+ {
+  "kind": "theorem",
+  "line": 15,
+  "lookup": "FPW.RealPlane",
+  "module": "FPW.RealPlane",
+  "name": "_private.FPW.RealPlane.0.FPW.coord_strict",
+  "type": "∀ {D E : Set ℂ}, D ⊂ E → ⇑FPW.Cartesian.xy '' D ⊂ ⇑FPW.Cartesian.xy '' E",
+  "uses": [
+   "FPW.Cartesian.xy"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.RealPlane",
+  "module": "FPW.RealPlane",
+  "name": "FPW.real_plane_counterexamples",
+  "type": "∀ (k : ℝ),\n  0 < k →\n    ∀ (d : ℝ × ℝ),\n      d.1 ^ 2 + d.2 ^ 2 = 1 →\n        ∃ D E s F u,\n          D.Nonempty ∧\n            E.Nonempty ∧\n              D ⊂ E ∧\n                closure D ⊂ closure E ∧\n                  (∀ (x : ℝ × ℝ), u x = Complex.exp (Complex.I * ↑(k * (d.1 * x.1 + d.2 * x.2))) + s x) ∧\n                    (∀ (H : Set (ℝ × ℝ)),\n                        H = D ∨ H = E →\n                          IsConnected (closure H)ᶜ ∧\n                            (∃ n U,\n                                H = ⋃ i, U i ∧\n                                  (∀ (i : Fin n),\n                                      IsOpen (U i) ∧\n                                        IsConnected (U i) ∧\n                                          Bornology.IsBounded (U i) ∧\n                                            ∃ c,\n                                              Set.range c = frontier (U i) ∧\n                                                (∀ (t : ℝ), AnalyticAt ℝ c t ∧ deriv c t ≠ 0) ∧\n                                                  ∀ (t r : ℝ), c t = c r ↔ ∃ m, t - r = ↑m * (2 * Real.pi)) ∧\n                                    ∀ (i j : Fin n), i ≠ j → Disjoint (closure (U i)) (closure (U j))) ∧\n                              ContDiffOn ℝ 2 u (closure H)ᶜ ∧\n                                (∀ x ∈ (closure H)ᶜ,\n                                    (fderiv ℝ (fun y => (fderiv ℝ u y) (1, 0)) x) (1, 0) + (fderiv ℝ (fun y => (fderiv ℝ u y) (0, 1)) x) (0, 1) +\n                                        ↑k ^ 2 * u x =\n                                      0) ∧\n                                  ContinuousOn u Hᶜ ∧ ∀ x ∈ frontier H, u x = 0) ∧\n                      (∀ (ε : ℝ),\n                          0 < ε →\n                            ∃ R,\n                              0 < R ∧\n                                ∀ r ≥ R,\n                                  ∀ (e : ℝ × ℝ), e.1 ^ 2 + e.2 ^ 2 = 1 → √r * ‖deriv (fun t => s (t • e)) r - Complex.I * ↑k * s (r • e)‖ < ε) ∧\n                        ∃ C R,\n                          0 < C ∧\n                            0 < R ∧\n                              ∀ r ≥ R, ∀ (e : ℝ × ℝ), e.1 ^ 2 + e.2 ^ 2 = 1 → ‖↑√r * Complex.exp (-Complex.I * ↑k * ↑r) * s (r • e) - F e‖ ≤ C / r",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Admissible.protected",
+   "FPW.Cartesian.boundary",
+   "FPW.Cartesian.diff2",
+   "FPW.Cartesian.domain",
+   "FPW.Cartesian.dot",
+   "FPW.Cartesian.ext",
+   "FPW.Cartesian.radial",
+   "FPW.Cartesian.unit",
+   "FPW.Cartesian.xy",
+   "FPW.Cartesian.z",
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Helmholtz._proof_1",
+   "FPW.SameData",
+   "FPW.SharedGeometry",
+   "FPW.Solution",
+   "FPW.Solution.far",
+   "FPW.Solution.outgoing",
+   "FPW.Solution.pde",
+   "FPW.Solution.trace",
+   "FPW.Solution.wall",
+   "FPW.contDiff_planeWave",
+   "FPW.exterior",
+   "FPW.exterior_open",
+   "FPW.farTrace",
+   "FPW.physical_counterexamples",
+   "FPW.planeWave",
+   "FPW.second",
+   "FPW.total",
+   "_private.FPW.RealPlane.0.FPW.coord_strict"
+  ]
+ }
+]

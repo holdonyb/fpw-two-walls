@@ -1,0 +1,200 @@
+[
+ {
+  "kind": "other",
+  "line": 17,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "_private.FPW.HankelBeta.0.FPW.Hankel.root",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.z",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "_private.FPW.HankelBeta.0.FPW.Hankel.root_amp",
+  "type": "∀ (s : ℝ), FPW.Hankel.root✝ s * FPW.Hankel.amp s = 1",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.amp.eq_1",
+   "FPW.Hankel.z",
+   "FPW.Hankel.z._proof_1",
+   "FPW.Hankel.z_ne",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root._proof_1",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "_private.FPW.HankelBeta.0.FPW.Hankel.root_sq",
+  "type": "∀ (s : ℝ), FPW.Hankel.root✝ s ^ 2 = FPW.Hankel.z s",
+  "uses": [
+   "FPW.Hankel.z",
+   "FPW.Hankel.z_ne",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root._proof_1",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 27,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "_private.FPW.HankelBeta.0.FPW.Hankel.root_re",
+  "type": "∀ (s : ℝ), 0 ≤ (FPW.Hankel.root✝ s).re",
+  "uses": [
+   "FPW.Hankel.z",
+   "FPW.Hankel.z_ne",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root._proof_1",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "_private.FPW.HankelBeta.0.FPW.Hankel.amp_tail",
+  "type": "∀ (t : ℝ), ‖↑t ^ 2 * FPW.Hankel.amp (t ^ 2) - (1 - Complex.I) * ↑|t|‖ ≤ 2 * ‖1 - Complex.I‖",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.amp_norm",
+   "FPW.Hankel.z",
+   "FPW.Hankel.z._proof_1",
+   "FPW.Hankel.z.eq_1",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root_amp",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root_re",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root_sq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 83,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "_private.FPW.HankelBeta.0.FPW.Hankel.absGauss",
+  "type": "ℝ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 85,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "_private.FPW.HankelBeta.0.FPW.Hankel.absGauss_integrable",
+  "type": "∀ {r : ℝ}, 0 < r → MeasureTheory.Integrable (FPW.Hankel.absGauss✝ r) MeasureTheory.volume",
+  "uses": [
+   "_private.FPW.HankelBeta.0.FPW.Hankel.absGauss"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 90,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "_private.FPW.HankelBeta.0.FPW.Hankel.absGauss_integral",
+  "type": "∀ {r : ℝ}, 0 < r → ∫ (t : ℝ), FPW.Hankel.absGauss✝ r t = r⁻¹",
+  "uses": [
+   "_private.FPW.HankelBeta.0.FPW.Hankel.absGauss"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 104,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "FPW.Hankel.moment_one_error",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.Hankel.moment 1 r - (1 - Complex.I) * ↑r⁻¹‖ ≤ 2 * ‖1 - Complex.I‖ * √Real.pi / √r",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.gauss",
+   "FPW.Hankel.gauss_integrable",
+   "FPW.Hankel.gauss_zero_integral",
+   "FPW.Hankel.kernel",
+   "FPW.Hankel.kernel_integrable",
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment.eq_1",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.absGauss",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.absGauss_integrable",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.absGauss_integral",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.amp_tail"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 126,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "FPW.Hankel.moment_one_scaled",
+  "type": "Filter.Tendsto (fun r => ↑r * FPW.Hankel.moment 1 r) (nhdsWithin 0 (Set.Ioi 0)) (nhds (1 - Complex.I))",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment_one_error",
+   "FPW.Hankel.scaled_bound_limit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 139,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "FPW.Hankel.beta_eq",
+  "type": "FPW.Hankel.beta = -1 + Complex.I",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.flux",
+   "FPW.Hankel.flux_limit",
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment_one_scaled",
+   "FPW.Hankel.moment_zero_le",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.scaled_bound_limit",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "FPW.Hankel.wave.eq_1",
+  "type": "∀ (r : ℝ), FPW.Hankel.wave r = Complex.exp (↑r * Complex.I)",
+  "uses": [
+   "FPW.Hankel.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "_private.FPW.HankelBeta.0.FPW.Hankel.root._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelBeta",
+  "module": "FPW.HankelBeta",
+  "name": "_private.FPW.HankelBeta.0.FPW.Hankel.root.eq_1",
+  "type": "∀ (s : ℝ), FPW.Hankel.root✝ s = FPW.Hankel.z s ^ ↑(1 / 2)",
+  "uses": [
+   "FPW.Hankel.z",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root",
+   "_private.FPW.HankelBeta.0.FPW.Hankel.root._proof_1"
+  ]
+ }
+]

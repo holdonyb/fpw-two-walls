@@ -1,0 +1,2086 @@
+[
+ {
+  "kind": "other",
+  "line": 31,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Tail",
+  "type": "AddSubgroup (PreLp fun x => FPW.ModeBlock.Pair)",
+  "uses": [
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 34,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Space",
+  "type": "Type",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.complete",
+  "type": "CompleteSpace FPW.ModeBanach.Space",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 38,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.tail_norm_sq",
+  "type": "∀ (x : ↥FPW.ModeBanach.Tail), ‖x‖ ^ 2 = ∑' (n : ℕ), ‖↑x n‖ ^ 2",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.tail_iff",
+  "type": "∀ {f : ℕ → FPW.ModeBlock.Pair}, Memℓp f 2 ↔ Summable fun n => ‖f n‖ ^ 2",
+  "uses": [
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 48,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.absorb",
+  "type": "{w : ℕ → ℝ} → (∀ (n : ℕ), 0 < w n) → ↥(FPW.ModeBlock.coeffSubmodule w) ≃ₗ[ℝ] ↥FPW.ModeBanach.Tail",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.absorb._proof_11",
+   "FPW.ModeBanach.absorb._proof_2",
+   "FPW.ModeBanach.absorb._proof_4",
+   "FPW.ModeBanach.absorb._proof_6",
+   "FPW.ModeBanach.absorb._proof_7",
+   "FPW.ModeBanach.absorb._proof_9",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.coeffSubmodule"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 72,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.absorb_norm_sq",
+  "type": "∀ {w : ℕ → ℝ} (hw : ∀ (n : ℕ), 0 < w n) (x : ↥(FPW.ModeBlock.coeffSubmodule w)),\n  ‖(FPW.ModeBanach.absorb hw) x‖ ^ 2 = ∑' (n : ℕ), (w n * ‖↑x n‖) ^ 2",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb",
+   "FPW.ModeBanach.tail_norm_sq",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.coeffSubmodule"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 82,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.block_bound",
+  "type": "∀ {D : ℕ → FPW.ModeBlock.Pair →L[ℂ] FPW.ModeBlock.Pair} {K : ℝ},\n  0 < K → (∀ (n : ℕ), ‖D n‖ ≤ K) → ∀ (x : ↥FPW.ModeBanach.Tail) (n : ℕ), ‖(D n) (↑x n)‖ ≤ ‖↑(K • x) n‖",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 89,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.diagonal",
+  "type": "(D : ℕ → FPW.ModeBlock.Pair →L[ℂ] FPW.ModeBlock.Pair) → (∃ K, 0 < K ∧ ∀ (n : ℕ), ‖D n‖ ≤ K) → ↥FPW.ModeBanach.Tail →L[ℂ] ↥FPW.ModeBanach.Tail",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.diagonal._proof_1",
+   "FPW.ModeBanach.diagonal._proof_2",
+   "FPW.ModeBanach.diagonal._proof_4",
+   "FPW.ModeBanach.diagonal._proof_6",
+   "FPW.ModeBanach.diagonal._proof_7",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 104,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.diagonal_apply",
+  "type": "∀ (D : ℕ → FPW.ModeBlock.Pair →L[ℂ] FPW.ModeBlock.Pair) (hu : ∃ K, 0 < K ∧ ∀ (n : ℕ), ‖D n‖ ≤ K) (x : ↥FPW.ModeBanach.Tail) (n : ℕ),\n  ↑((FPW.ModeBanach.diagonal D hu) x) n = (D n) (↑x n)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.diagonal",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 109,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.onTail",
+  "type": "{E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair} → FPW.ModeBlock.Uniform E → ↥FPW.ModeBanach.Tail ≃L[ℂ] ↥FPW.ModeBanach.Tail",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.diagonal",
+   "FPW.ModeBanach.diagonal._proof_1",
+   "FPW.ModeBanach.onTail._proof_1",
+   "FPW.ModeBanach.onTail._proof_2",
+   "FPW.ModeBanach.onTail._proof_3",
+   "FPW.ModeBanach.onTail._proof_4",
+   "FPW.ModeBanach.onTail._proof_5",
+   "FPW.ModeBanach.onTail._proof_6",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 125,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.onTail_apply",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair} (hu : FPW.ModeBlock.Uniform E) (x : ↥FPW.ModeBanach.Tail) (n : ℕ),\n  ↑((FPW.ModeBanach.onTail hu) x) n = (E n) (↑x n)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.onTail",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 128,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.onTail_symm_apply",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair} (hu : FPW.ModeBlock.Uniform E) (x : ↥FPW.ModeBanach.Tail) (n : ℕ),\n  ↑((FPW.ModeBanach.onTail hu).symm x) n = (E n).symm (↑x n)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.onTail",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer",
+  "type": "ℝ → ℝ → ℝ → (ℕ → ℂ) → Prop",
+  "uses": [
+   "FPW.ModeBanach.Transfer.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer.casesOn",
+  "type": "{L b C : ℝ} →\n  {R : ℕ → ℂ} →\n    {motive : FPW.ModeBanach.Transfer L b C R → Sort u} →\n      (t : FPW.ModeBanach.Transfer L b C R) →\n        ((gap : 0 < L) →\n            (radius : 0 < b) →\n              (strict : FPW.ModeBlock.StrictRatios R) →\n                (asymptotic : FPW.ModeBlock.ScaledLimit L R) → (first : R 1 = ↑(C / b)) → (small : ‖R 1‖ < 1) → motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.mk",
+   "FPW.ModeBanach.Transfer.rec",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer.mk",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ},\n  0 < L → 0 < b → FPW.ModeBlock.StrictRatios R → FPW.ModeBlock.ScaledLimit L R → R 1 = ↑(C / b) → ‖R 1‖ < 1 → FPW.ModeBanach.Transfer L b C R",
+  "uses": [
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.mk",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer.rec",
+  "type": "{L b C : ℝ} →\n  {R : ℕ → ℂ} →\n    {motive : FPW.ModeBanach.Transfer L b C R → Sort u} →\n      ((gap : 0 < L) →\n          (radius : 0 < b) →\n            (strict : FPW.ModeBlock.StrictRatios R) →\n              (asymptotic : FPW.ModeBlock.ScaledLimit L R) → (first : R 1 = ↑(C / b)) → (small : ‖R 1‖ < 1) → motive ⋯) →\n        (t : FPW.ModeBanach.Transfer L b C R) → motive t",
+  "uses": [
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.mk",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer.recOn",
+  "type": "{L b C : ℝ} →\n  {R : ℕ → ℂ} →\n    {motive : FPW.ModeBanach.Transfer L b C R → Sort u} →\n      (t : FPW.ModeBanach.Transfer L b C R) →\n        ((gap : 0 < L) →\n            (radius : 0 < b) →\n              (strict : FPW.ModeBlock.StrictRatios R) →\n                (asymptotic : FPW.ModeBlock.ScaledLimit L R) → (first : R 1 = ↑(C / b)) → (small : ‖R 1‖ < 1) → motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.mk",
+   "FPW.ModeBanach.Transfer.rec",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 139,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer.gap",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ}, FPW.ModeBanach.Transfer L b C R → 0 < L",
+  "uses": [
+   "FPW.ModeBanach.Transfer"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 140,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer.radius",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ}, FPW.ModeBanach.Transfer L b C R → 0 < b",
+  "uses": [
+   "FPW.ModeBanach.Transfer"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 141,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer.strict",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ}, FPW.ModeBanach.Transfer L b C R → FPW.ModeBlock.StrictRatios R",
+  "uses": [
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBlock.StrictRatios"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 142,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer.asymptotic",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ}, FPW.ModeBanach.Transfer L b C R → FPW.ModeBlock.ScaledLimit L R",
+  "uses": [
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBlock.ScaledLimit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 143,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer.first",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ}, FPW.ModeBanach.Transfer L b C R → R 1 = ↑(C / b)",
+  "uses": [
+   "FPW.ModeBanach.Transfer"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 144,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer.small",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ}, FPW.ModeBanach.Transfer L b C R → ‖R 1‖ < 1",
+  "uses": [
+   "FPW.ModeBanach.Transfer"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 147,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.shape",
+  "type": "{L b C : ℝ} → {R : ℕ → ℂ} → FPW.ModeBanach.Transfer L b C R → FPW.ModeBanach.Space ≃L[ℝ] FPW.ModeBanach.Space",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.first",
+   "FPW.ModeBanach.Transfer.gap",
+   "FPW.ModeBanach.Transfer.radius",
+   "FPW.ModeBanach.Transfer.small",
+   "FPW.ModeBanach.Transfer.strict",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.diagonal._proof_1",
+   "FPW.ModeBanach.onTail",
+   "FPW.ModeBanach.shape._proof_1",
+   "FPW.ModeBanach.shape._proof_2",
+   "FPW.ModeBanach.shape._proof_3",
+   "FPW.ModeBanach.shape._proof_4",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.mean",
+   "FPW.ModeBlock.paired"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 152,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.shape_mean",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ} (h : FPW.ModeBanach.Transfer L b C R) (x : FPW.ModeBanach.Space),\n  ↑((FPW.ModeBanach.shape h) x).1 = FPW.ModeBlock.meanRaw b C R x.1",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.first",
+   "FPW.ModeBanach.Transfer.radius",
+   "FPW.ModeBanach.Transfer.small",
+   "FPW.ModeBanach.shape",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.mean",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.mean_formulaFive"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 156,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.shape_pair",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ} (h : FPW.ModeBanach.Transfer L b C R) (x : FPW.ModeBanach.Space) (n : ℕ),\n  ↑((FPW.ModeBanach.shape h) x).2 n = (FPW.ModeBlock.paired ⋯ ⋯ ⋯ ⋯ n) (↑x.2 n)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.first",
+   "FPW.ModeBanach.Transfer.gap",
+   "FPW.ModeBanach.Transfer.radius",
+   "FPW.ModeBanach.Transfer.strict",
+   "FPW.ModeBanach.shape",
+   "FPW.ModeBlock.C_ne_zero",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.paired"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 161,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.shape_absorb",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ} (h : FPW.ModeBanach.Transfer L b C R) {w : ℕ → ℝ} (hw : ∀ (n : ℕ), 0 < w n) (x : ℝ × ↥(FPW.ModeBlock.coeffSubmodule w)),\n  (FPW.ModeBanach.shape h) (x.1, (FPW.ModeBanach.absorb hw) x.2) =\n    have y := (FPW.ModeBlock.projectedLinear ⋯ ⋯ ⋯ ⋯ ⋯ ⋯ w) x;\n    (y.1, (FPW.ModeBanach.absorb hw) y.2)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.asymptotic",
+   "FPW.ModeBanach.Transfer.first",
+   "FPW.ModeBanach.Transfer.gap",
+   "FPW.ModeBanach.Transfer.radius",
+   "FPW.ModeBanach.Transfer.small",
+   "FPW.ModeBanach.Transfer.strict",
+   "FPW.ModeBanach.absorb",
+   "FPW.ModeBanach.shape",
+   "FPW.ModeBlock.C_ne_zero",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.coeffSubmodule",
+   "FPW.ModeBlock.paired",
+   "FPW.ModeBlock.projectedLinear"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 174,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.observe",
+  "type": "(ℕ → ℝ) → ℕ → FPW.ModeBanach.Space →L[ℝ] FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.observe._proof_1",
+   "FPW.ModeBanach.observe._proof_2",
+   "FPW.ModeBanach.observe._proof_3",
+   "FPW.ModeBanach.observe._proof_4",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 178,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.input",
+  "type": "ℝ → (ℕ → ℝ) → ℕ → FPW.ModeBanach.Space →L[ℝ] FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.input._proof_1",
+   "FPW.ModeBanach.input._proof_2",
+   "FPW.ModeBanach.observe",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.inputChart",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 181,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.output",
+  "type": "ℝ → (ℕ → ℝ) → ℕ → FPW.ModeBanach.Space →L[ℝ] FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.input._proof_1",
+   "FPW.ModeBanach.input._proof_2",
+   "FPW.ModeBanach.observe",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.outputChart",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 184,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.input_apply",
+  "type": "∀ (L : ℝ) (w : ℕ → ℝ) (n : ℕ) (x : FPW.ModeBanach.Space), (FPW.ModeBanach.input L w n) x = (FPW.ModeBlock.inputChart ⋯).symm ((w n)⁻¹ • ↑x.2 n)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.inputChart",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 188,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.output_apply",
+  "type": "∀ (L : ℝ) (w : ℕ → ℝ) (n : ℕ) (x : FPW.ModeBanach.Space), (FPW.ModeBanach.output L w n) x = (FPW.ModeBlock.outputChart ⋯).symm ((w n)⁻¹ • ↑x.2 n)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.output",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.outputChart",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 192,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.output_ext",
+  "type": "∀ (L : ℝ) {w : ℕ → ℝ},\n  (∀ (n : ℕ), 0 < w n) →\n    ∀ {x y : FPW.ModeBanach.Space}, x.1 = y.1 → (∀ (n : ℕ), (FPW.ModeBanach.output L w n) x = (FPW.ModeBanach.output L w n) y) → x = y",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.output",
+   "FPW.ModeBanach.output_apply",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.outputChart",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 201,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.shape_output",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ} (h : FPW.ModeBanach.Transfer L b C R) (w : ℕ → ℝ) (x : FPW.ModeBanach.Space) (n : ℕ),\n  (FPW.ModeBanach.output L w n) ((FPW.ModeBanach.shape h) x) =\n    FPW.ModeBlock.formulaFive b C R n (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) ((FPW.ModeBanach.input L w n) x))",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.first",
+   "FPW.ModeBanach.Transfer.gap",
+   "FPW.ModeBanach.Transfer.radius",
+   "FPW.ModeBanach.Transfer.strict",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.input_apply",
+   "FPW.ModeBanach.output",
+   "FPW.ModeBanach.output_apply",
+   "FPW.ModeBanach.shape",
+   "FPW.ModeBanach.shape_pair",
+   "FPW.ModeBlock.C_ne_zero",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.inputChart",
+   "FPW.ModeBlock.outputChart",
+   "FPW.ModeBlock.paired",
+   "FPW.ModeBlock.rawEquiv",
+   "FPW.ModeBlock.rawEquiv_apply",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 226,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.DirectionalFormula",
+  "type": "{V : Type u_1} → ℝ → ℝ → ℝ → (ℕ → ℂ) → (ℕ → ℝ) → (FPW.ModeBanach.Space × V → FPW.ModeBanach.Space) → V → Prop",
+  "uses": [
+   "FPW.ModeBanach.DirectionalFormula.mk",
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 226,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.DirectionalFormula.casesOn",
+  "type": "{V : Type u_1} →\n  {L b C : ℝ} →\n    {R : ℕ → ℂ} →\n      {w : ℕ → ℝ} →\n        {F : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space} →\n          {v₀ : V} →\n            {motive : FPW.ModeBanach.DirectionalFormula L b C R w F v₀ → Sort u} →\n              (t : FPW.ModeBanach.DirectionalFormula L b C R w F v₀) →\n                ((mean : ∀ (x : FPW.ModeBanach.Space), HasDerivAt (fun t => ↑(F (t • x, v₀)).1) (FPW.ModeBlock.meanRaw b C R x.1) 0) →\n                    (modes :\n                        ∀ (x : FPW.ModeBanach.Space) (n : ℕ),\n                          HasDerivAt (fun t => (FPW.ModeBanach.output L w n) (F (t • x, v₀)))\n                            (FPW.ModeBlock.formulaFive b C R n\n                              (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) ((FPW.ModeBanach.input L w n) x)))\n                            0) →\n                      motive ⋯) →\n                  motive t",
+  "uses": [
+   "FPW.ModeBanach.DirectionalFormula",
+   "FPW.ModeBanach.DirectionalFormula.mk",
+   "FPW.ModeBanach.DirectionalFormula.rec",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.output",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 226,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.DirectionalFormula.mk",
+  "type": "∀ {V : Type u_1} {L b C : ℝ} {R : ℕ → ℂ} {w : ℕ → ℝ} {F : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space} {v₀ : V},\n  (∀ (x : FPW.ModeBanach.Space), HasDerivAt (fun t => ↑(F (t • x, v₀)).1) (FPW.ModeBlock.meanRaw b C R x.1) 0) →\n    (∀ (x : FPW.ModeBanach.Space) (n : ℕ),\n        HasDerivAt (fun t => (FPW.ModeBanach.output L w n) (F (t • x, v₀)))\n          (FPW.ModeBlock.formulaFive b C R n (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) ((FPW.ModeBanach.input L w n) x))) 0) →\n      FPW.ModeBanach.DirectionalFormula L b C R w F v₀",
+  "uses": [
+   "FPW.ModeBanach.DirectionalFormula",
+   "FPW.ModeBanach.DirectionalFormula.mk",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.output",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 226,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.DirectionalFormula.rec",
+  "type": "{V : Type u_1} →\n  {L b C : ℝ} →\n    {R : ℕ → ℂ} →\n      {w : ℕ → ℝ} →\n        {F : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space} →\n          {v₀ : V} →\n            {motive : FPW.ModeBanach.DirectionalFormula L b C R w F v₀ → Sort u} →\n              ((mean : ∀ (x : FPW.ModeBanach.Space), HasDerivAt (fun t => ↑(F (t • x, v₀)).1) (FPW.ModeBlock.meanRaw b C R x.1) 0) →\n                  (modes :\n                      ∀ (x : FPW.ModeBanach.Space) (n : ℕ),\n                        HasDerivAt (fun t => (FPW.ModeBanach.output L w n) (F (t • x, v₀)))\n                          (FPW.ModeBlock.formulaFive b C R n\n                            (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) ((FPW.ModeBanach.input L w n) x)))\n                          0) →\n                    motive ⋯) →\n                (t : FPW.ModeBanach.DirectionalFormula L b C R w F v₀) → motive t",
+  "uses": [
+   "FPW.ModeBanach.DirectionalFormula",
+   "FPW.ModeBanach.DirectionalFormula.mk",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.output",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 226,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.DirectionalFormula.recOn",
+  "type": "{V : Type u_1} →\n  {L b C : ℝ} →\n    {R : ℕ → ℂ} →\n      {w : ℕ → ℝ} →\n        {F : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space} →\n          {v₀ : V} →\n            {motive : FPW.ModeBanach.DirectionalFormula L b C R w F v₀ → Sort u} →\n              (t : FPW.ModeBanach.DirectionalFormula L b C R w F v₀) →\n                ((mean : ∀ (x : FPW.ModeBanach.Space), HasDerivAt (fun t => ↑(F (t • x, v₀)).1) (FPW.ModeBlock.meanRaw b C R x.1) 0) →\n                    (modes :\n                        ∀ (x : FPW.ModeBanach.Space) (n : ℕ),\n                          HasDerivAt (fun t => (FPW.ModeBanach.output L w n) (F (t • x, v₀)))\n                            (FPW.ModeBlock.formulaFive b C R n\n                              (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) ((FPW.ModeBanach.input L w n) x)))\n                            0) →\n                      motive ⋯) →\n                  motive t",
+  "uses": [
+   "FPW.ModeBanach.DirectionalFormula",
+   "FPW.ModeBanach.DirectionalFormula.mk",
+   "FPW.ModeBanach.DirectionalFormula.rec",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.output",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 228,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.DirectionalFormula.mean",
+  "type": "∀ {V : Type u_1} {L b C : ℝ} {R : ℕ → ℂ} {w : ℕ → ℝ} {F : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space} {v₀ : V},\n  FPW.ModeBanach.DirectionalFormula L b C R w F v₀ →\n    ∀ (x : FPW.ModeBanach.Space), HasDerivAt (fun t => ↑(F (t • x, v₀)).1) (FPW.ModeBlock.meanRaw b C R x.1) 0",
+  "uses": [
+   "FPW.ModeBanach.DirectionalFormula",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.meanRaw"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 230,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.DirectionalFormula.modes",
+  "type": "∀ {V : Type u_1} {L b C : ℝ} {R : ℕ → ℂ} {w : ℕ → ℝ} {F : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space} {v₀ : V},\n  FPW.ModeBanach.DirectionalFormula L b C R w F v₀ →\n    ∀ (x : FPW.ModeBanach.Space) (n : ℕ),\n      HasDerivAt (fun t => (FPW.ModeBanach.output L w n) (F (t • x, v₀)))\n        (FPW.ModeBlock.formulaFive b C R n (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) ((FPW.ModeBanach.input L w n) x))) 0",
+  "uses": [
+   "FPW.ModeBanach.DirectionalFormula",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.output",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 234,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.directional",
+  "type": "∀ {f : FPW.ModeBanach.Space → FPW.ModeBanach.Space} {D : FPW.ModeBanach.Space →L[ℝ] FPW.ModeBanach.Space},\n  HasFDerivAt f D 0 → ∀ (x : FPW.ModeBanach.Space), HasDerivAt (fun t => f (t • x)) (D x) 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 241,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.shape_hasFDerivAt",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ} {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]\n  {F : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space} {v₀ : V} {w : ℕ → ℝ} (h : FPW.ModeBanach.Transfer L b C R),\n  (∀ (n : ℕ), 0 < w n) →\n    AnalyticAt ℝ F (0, v₀) → FPW.ModeBanach.DirectionalFormula L b C R w F v₀ → HasFDerivAt (fun x => F (x, v₀)) (↑(FPW.ModeBanach.shape h)) 0",
+  "uses": [
+   "FPW.ModeBanach.DirectionalFormula",
+   "FPW.ModeBanach.DirectionalFormula.mean",
+   "FPW.ModeBanach.DirectionalFormula.modes",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.output",
+   "FPW.ModeBanach.output_ext",
+   "FPW.ModeBanach.shape",
+   "FPW.ModeBanach.shape_mean",
+   "FPW.ModeBanach.shape_output",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.scale",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.directional"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 267,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.implicitWall_of_modes",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ} {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V]\n  {F : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space} {v₀ : V} {w : ℕ → ℝ} [CompleteSpace V],\n  FPW.ModeBanach.Transfer L b C R →\n    (∀ (n : ℕ), 0 < w n) →\n      AnalyticAt ℝ F (0, v₀) → F (0, v₀) = 0 → FPW.ModeBanach.DirectionalFormula L b C R w F v₀ → ∃ G r δ K, FPW.IsImplicitWall F v₀ G r δ K",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.ModeBanach.DirectionalFormula",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.shape",
+   "FPW.ModeBanach.shape_hasFDerivAt",
+   "FPW.ModeBlock.Pair",
+   "FPW.implicitWall_exists"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 278,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.energy",
+  "type": "(ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 281,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.energy_hasDerivAt",
+  "type": "∀ {J J' : ℝ → ℝ} {r z : ℝ},\n  HasDerivAt J (J' r) r →\n    HasDerivAt J' z r → r ^ 2 * z + r * J' r + (r ^ 2 - 1) * J r = 0 → HasDerivAt (FPW.ModeBanach.energy J J') (2 * r * J r ^ 2) r",
+  "uses": [
+   "FPW.ModeBanach.energy"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 294,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.zero_comparison",
+  "type": "∀ {J J' : ℝ → ℝ} {a b : ℝ},\n  0 < a →\n    a < b →\n      J a = 0 →\n        J b = 0 →\n          J' a ≠ 0 →\n            (∀ r ∈ Set.Icc a b, HasDerivAt J (J' r) r) →\n              (∀ r ∈ Set.Icc a b, ∃ z, HasDerivAt J' z r ∧ r ^ 2 * z + r * J' r + (r ^ 2 - 1) * J r = 0) → |a * J' a| < |b * J' b|",
+  "uses": [
+   "FPW.ModeBanach.energy",
+   "FPW.ModeBanach.energy_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 332,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.meanCoeff_pos_of_zeros",
+  "type": "∀ {J J' : ℝ → ℝ} {a b : ℝ},\n  0 < a →\n    a < b →\n      J a = 0 →\n        J b = 0 →\n          J' a ≠ 0 →\n            (∀ r ∈ Set.Icc a b, HasDerivAt J (J' r) r) →\n              (∀ r ∈ Set.Icc a b, ∃ z, HasDerivAt J' z r ∧ r ^ 2 * z + r * J' r + (r ^ 2 - 1) * J r = 0) →\n                0 < FPW.ModeBlock.meanCoeff b (a * J' a / J' b)",
+  "uses": [
+   "FPW.ModeBanach.zero_comparison",
+   "FPW.ModeBlock.meanCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 349,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.besselJ1_order_one",
+  "type": "∀ {r : ℝ}, r ≠ 0 → ∃ z, HasDerivAt (deriv FPW.besselJ1) z r ∧ r ^ 2 * z + r * deriv FPW.besselJ1 r + (r ^ 2 - 1) * FPW.besselJ1 r = 0",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.besselJ1_ode",
+   "FPW.deriv_besselJ1",
+   "FPW.hasDerivAt_besselJ0",
+   "FPW.hasDerivAt_besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 362,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.besselJ1_energy",
+  "type": "∀ {r : ℝ}, 0 < r → HasDerivAt (FPW.ModeBanach.energy FPW.besselJ1 (deriv FPW.besselJ1)) (2 * r * FPW.besselJ1 r ^ 2) r",
+  "uses": [
+   "FPW.ModeBanach.energy",
+   "FPW.ModeBanach.energy_hasDerivAt",
+   "FPW.besselJ1",
+   "FPW.hasDerivAt_besselJ1_integral",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.besselJ1_order_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 367,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.besselJ1_first_two_mean",
+  "type": "0 < FPW.ModeBlock.meanCoeff FPW.besselJ1Second (FPW.besselJ1First * deriv FPW.besselJ1 FPW.besselJ1First / deriv FPW.besselJ1 FPW.besselJ1Second)",
+  "uses": [
+   "FPW.ModeBanach.meanCoeff_pos_of_zeros",
+   "FPW.ModeBlock.meanCoeff",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Second",
+   "FPW.besselJ1_first_two",
+   "FPW.hasDerivAt_besselJ1_integral",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.besselJ1_order_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 380,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer.ofNicholson",
+  "type": "∀ {a b C : ℝ} {H : ℕ → ℝ → ℂ},\n  0 < a →\n    a < b →\n      FPW.NicholsonFormula (FPW.macdonaldMoment 0) H →\n        (FPW.ModeBlock.ScaledLimit (Real.log (b / a)) fun n => H n b / H n a) →\n          H 1 b / H 1 a = ↑(C / b) → FPW.ModeBanach.Transfer (Real.log (b / a)) b C fun n => H n b / H n a",
+  "uses": [
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.mk",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.NicholsonFormula",
+   "FPW.NicholsonFormula.norm_ratio_lt_one",
+   "FPW.NicholsonFormula.strictAnti",
+   "FPW.macdonaldMoment"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 394,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer.ofWronskian",
+  "type": "∀ {a b ja jb ya yb k : ℝ} {H : ℕ → ℝ → ℂ},\n  0 < a →\n    a < b →\n      FPW.NicholsonFormula (FPW.macdonaldMoment 0) H →\n        (FPW.ModeBlock.ScaledLimit (Real.log (b / a)) fun n => H n b / H n a) →\n          H 1 a = Complex.I * ↑ya →\n            H 1 b = Complex.I * ↑yb →\n              k ≠ 0 → a * ja * ya = k → b * jb * yb = k → FPW.ModeBanach.Transfer (Real.log (b / a)) b (a * ja / jb) fun n => H n b / H n a",
+  "uses": [
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.ofNicholson",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.wronskian_ratio",
+   "FPW.NicholsonFormula",
+   "FPW.macdonaldMoment"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 410,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.weight",
+  "type": "ℕ → ℕ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 412,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.weight_pos",
+  "type": "∀ (s n : ℕ), 0 < FPW.ModeBanach.weight s n",
+  "uses": [
+   "FPW.ModeBanach.weight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 414,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant",
+  "type": "ℕ → ℕ → ℝ",
+  "uses": [
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 416,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant_nonneg",
+  "type": "∀ (s n : ℕ), 0 ≤ FPW.ModeBanach.majorant✝ s n",
+  "uses": [
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBanach.weight_pos",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 421,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant_summable",
+  "type": "∀ {s : ℕ}, 3 ≤ s → Summable (FPW.ModeBanach.majorant✝ s)",
+  "uses": [
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBanach.weight_pos",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant_nonneg"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 441,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.traceBound",
+  "type": "ℕ → ℝ",
+  "uses": [
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 443,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.traceBound_pos",
+  "type": "∀ (s : ℕ), 0 < FPW.ModeBanach.traceBound s",
+  "uses": [
+   "FPW.ModeBanach.traceBound",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 446,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.phase_norm",
+  "type": "∀ (t : ℝ), ‖FPW.wallPhase t‖ = 1",
+  "uses": [
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 449,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.phase_pow_diff",
+  "type": "∀ (t u : ℝ) (m : ℕ), ‖FPW.wallPhase t ^ m - FPW.wallPhase u ^ m‖ ≤ ↑m * ‖FPW.wallPhase t - FPW.wallPhase u‖",
+  "uses": [
+   "FPW.wallPhase",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.phase_norm"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 464,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.tracePair",
+  "type": "ℝ → ℝ → ℕ → ℕ → FPW.ModeBanach.Space →L[ℝ] FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.input._proof_1",
+   "FPW.ModeBanach.observe",
+   "FPW.ModeBanach.tracePair._proof_1",
+   "FPW.ModeBanach.tracePair._proof_2",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 470,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.tracePair_apply",
+  "type": "∀ (L x : ℝ) (s n : ℕ) (g : FPW.ModeBanach.Space),\n  (FPW.ModeBanach.tracePair L x s n) g =\n    (FPW.ModeBlock.scale (x - 2 * L) (n + 1) • (FPW.ModeBanach.weight s n)⁻¹ • (↑g.2 n).2,\n      FPW.ModeBlock.scale (-x) (n + 1) • (starRingEnd ℂ) ((FPW.ModeBanach.weight s n)⁻¹ • (↑g.2 n).1))",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 475,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.tracePair_bound",
+  "type": "∀ {L x : ℝ},\n  x ∈ Set.Icc 0 (2 * L) → ∀ (s n : ℕ) (g : FPW.ModeBanach.Space), ‖(FPW.ModeBanach.tracePair L x s n) g‖ ≤ (FPW.ModeBanach.weight s n)⁻¹ * ‖g‖",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBanach.tracePair_apply",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBanach.weight_pos",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 494,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.term",
+  "type": "ℝ → ℝ → ℕ → ℕ → ℂ → FPW.ModeBanach.Space →L[ℝ] ℂ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.input._proof_1",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term._proof_1",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term._proof_2",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 498,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.term_apply",
+  "type": "∀ (L x : ℝ) (s n : ℕ) (z : ℂ) (g : FPW.ModeBanach.Space),\n  (FPW.ModeBanach.term✝ L x s n z) g = z * ((FPW.ModeBanach.tracePair L x s n) g).1 + (starRingEnd ℂ) z * ((FPW.ModeBanach.tracePair L x s n) g).2",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 501,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.term_bound",
+  "type": "∀ {L x : ℝ}, x ∈ Set.Icc 0 (2 * L) → ∀ (s n : ℕ) (z : ℂ), ‖FPW.ModeBanach.term✝ L x s n z‖ ≤ 2 * (FPW.ModeBanach.weight s n)⁻¹ * ‖z‖",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBanach.weight_pos",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term_apply",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.tracePair_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 513,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic",
+  "type": "ℝ → ℝ → ℕ → ℝ → ℕ → FPW.ModeBanach.Space →L[ℝ] ℂ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.wallPhase",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 516,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic_bound",
+  "type": "∀ {L x : ℝ}, x ∈ Set.Icc 0 (2 * L) → ∀ (s : ℕ) (t : ℝ) (n : ℕ), ‖FPW.ModeBanach.harmonic✝ L x s t n‖ ≤ FPW.ModeBanach.majorant✝ s n",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBanach.weight_pos",
+   "FPW.ModeBlock.Pair",
+   "FPW.wallPhase",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.phase_norm",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 523,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic_summable",
+  "type": "∀ {L x : ℝ}, x ∈ Set.Icc 0 (2 * L) → ∀ {s : ℕ}, 3 ≤ s → ∀ (t : ℝ), Summable (FPW.ModeBanach.harmonic✝ L x s t)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic_bound",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant_summable"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 529,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.ev",
+  "type": "ℝ → ℝ → ℕ → ℝ → FPW.ModeBanach.Space →L[ℝ] ℂ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.ev._proof_1",
+   "FPW.ModeBanach.input._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 532,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.ev_apply",
+  "type": "∀ {L x : ℝ} {s : ℕ},\n  x ∈ Set.Icc 0 (2 * L) →\n    3 ≤ s →\n      ∀ (t : ℝ) (g : FPW.ModeBanach.Space),\n        (FPW.ModeBanach.ev L x s t) g =\n          ↑g.1 +\n            ∑' (n : ℕ),\n              (FPW.wallPhase t ^ (n + 1) * ((FPW.ModeBanach.tracePair L x s n) g).1 +\n                (starRingEnd ℂ) (FPW.wallPhase t ^ (n + 1)) * ((FPW.ModeBanach.tracePair L x s n) g).2)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.ev._proof_1",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBlock.Pair",
+   "FPW.wallPhase",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic_summable",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 539,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.ev_bound",
+  "type": "∀ {L x : ℝ} {s : ℕ},\n  x ∈ Set.Icc 0 (2 * L) → 3 ≤ s → ∀ (t : ℝ) (g : FPW.ModeBanach.Space), ‖(FPW.ModeBanach.ev L x s t) g‖ ≤ FPW.ModeBanach.traceBound s * ‖g‖",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.ev._proof_1",
+   "FPW.ModeBanach.input._proof_1",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic_bound",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant_summable",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 552,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.ev_lipschitz",
+  "type": "∀ {L x : ℝ} {s : ℕ},\n  x ∈ Set.Icc 0 (2 * L) →\n    3 ≤ s →\n      ∀ (t u : ℝ) (g : FPW.ModeBanach.Space),\n        ‖(FPW.ModeBanach.ev L x s t) g - (FPW.ModeBanach.ev L x s u) g‖ ≤ FPW.ModeBanach.traceBound s * ‖g‖ * ‖FPW.wallPhase t - FPW.wallPhase u‖",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.ev._proof_1",
+   "FPW.ModeBanach.ev.eq_1",
+   "FPW.ModeBanach.input._proof_1",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBanach.weight_pos",
+   "FPW.ModeBlock.Pair",
+   "FPW.wallPhase",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic_summable",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.majorant_summable",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.phase_pow_diff",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term._proof_1",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 585,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.tracePair_input",
+  "type": "∀ (L x : ℝ) (s n : ℕ) (g : FPW.ModeBanach.Space),\n  (FPW.ModeBanach.tracePair L x s n) g =\n    (FPW.ModeBlock.scale x (n + 1) • ((FPW.ModeBanach.input L (FPW.ModeBanach.weight s) n) g).1,\n      FPW.ModeBlock.scale (-x) (n + 1) • ((FPW.ModeBanach.input L (FPW.ModeBanach.weight s) n) g).2)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.input_apply",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBanach.tracePair_apply",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.inputChart",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 602,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.rotateTail",
+  "type": "ℝ → ↥FPW.ModeBanach.Tail → ↥FPW.ModeBanach.Tail",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.wallPhase",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.rotateTail._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 609,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.rotate",
+  "type": "ℝ → FPW.ModeBanach.Space → FPW.ModeBanach.Space",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.rotateTail"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 611,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.rotate_norm",
+  "type": "∀ (α : ℝ) (g : FPW.ModeBanach.Space), ‖FPW.ModeBanach.rotate α g‖ = ‖g‖",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "FPW.wallPhase",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.phase_norm",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.rotateTail"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 620,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.phase_sub",
+  "type": "∀ (θ α : ℝ), FPW.wallPhase (θ - α) = FPW.wallPhase θ * (starRingEnd ℂ) (FPW.wallPhase α)",
+  "uses": [
+   "FPW.wallPhase",
+   "FPW.wallPhase_conj_mul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 629,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.ev_shift",
+  "type": "∀ {L x : ℝ} {s : ℕ},\n  x ∈ Set.Icc 0 (2 * L) →\n    3 ≤ s → ∀ (α θ : ℝ) (g : FPW.ModeBanach.Space), (FPW.ModeBanach.ev L x s θ) (FPW.ModeBanach.rotate α g) = (FPW.ModeBanach.ev L x s (θ - α)) g",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.ev_apply",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.scale",
+   "FPW.wallPhase",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.phase_sub"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 644,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.analytic_wall",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {F : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space}\n  {G : V → FPW.ModeBanach.Space} {v₀ : V} {r δ : ℝ} {K : NNReal},\n  FPW.IsImplicitWall F v₀ G r δ K →\n    ∀ {v : ℝ → V},\n      v 0 ∈ Metric.ball v₀ δ →\n        AnalyticAt ℝ v 0 →\n          (∀ᶠ (α : ℝ) in nhds 0, ∀ (y : FPW.ModeBanach.Space), ‖y‖ < r → F (y, v 0) = 0 → F (FPW.ModeBanach.rotate α y, v α) = 0) →\n            ∀ {L x : ℝ} {s : ℕ},\n              x ∈ Set.Icc 0 (2 * L) → 3 ≤ s → ∀ (a : ℝ), AnalyticOnNhd ℝ (FPW.recoveredWall a (FPW.ModeBanach.ev L x s) (G (v 0))) Set.univ",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.IsImplicitWall.analytic",
+   "FPW.IsImplicitWall.projected_zero",
+   "FPW.IsImplicitWall.shape_pos",
+   "FPW.IsImplicitWall.small",
+   "FPW.IsImplicitWall.unique",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.ev_shift",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBanach.rotate_norm",
+   "FPW.ModeBlock.Pair",
+   "FPW.recoveredWall",
+   "FPW.recoveredWall_analytic"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.DirectionalFormula.mk._flat_ctor",
+  "type": "∀ {V : Type u_1} {L b C : ℝ} {R : ℕ → ℂ} {w : ℕ → ℝ} {F : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space} {v₀ : V},\n  (∀ (x : FPW.ModeBanach.Space), HasDerivAt (fun t => ↑(F (t • x, v₀)).1) (FPW.ModeBlock.meanRaw b C R x.1) 0) →\n    (∀ (x : FPW.ModeBanach.Space) (n : ℕ),\n        HasDerivAt (fun t => (FPW.ModeBanach.output L w n) (F (t • x, v₀)))\n          (FPW.ModeBlock.formulaFive b C R n (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) ((FPW.ModeBanach.input L w n) x))) 0) →\n      FPW.ModeBanach.DirectionalFormula L b C R w F v₀",
+  "uses": [
+   "FPW.ModeBanach.DirectionalFormula",
+   "FPW.ModeBanach.DirectionalFormula.mk",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.output",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Tail._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.Transfer.mk._flat_ctor",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ},\n  0 < L → 0 < b → FPW.ModeBlock.StrictRatios R → FPW.ModeBlock.ScaledLimit L R → R 1 = ↑(C / b) → ‖R 1‖ < 1 → FPW.ModeBanach.Transfer L b C R",
+  "uses": [
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.mk",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.absorb._proof_1",
+  "type": "∀ (i : ℕ), IsBoundedSMul ℝ (ℂ × ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.absorb._proof_10",
+  "type": "∀ {w : ℕ → ℝ} (hw : ∀ (n : ℕ), 0 < w n) (y : ↥FPW.ModeBanach.Tail), Memℓp (fun n => w n • ↑⟨fun n => (w n)⁻¹ • ↑y n, ⋯⟩ n) 2",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_7",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.coeffSubmodule"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.absorb._proof_11",
+  "type": "∀ {w : ℕ → ℝ} (hw : ∀ (n : ℕ), 0 < w n) (y : ↥FPW.ModeBanach.Tail), ⟨fun n => w n • ↑⟨fun n => (w n)⁻¹ • ↑y n, ⋯⟩ n, ⋯⟩ = y",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_10",
+   "FPW.ModeBanach.absorb._proof_7",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.coeffSubmodule"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.absorb._proof_2",
+  "type": "∀ {w : ℕ → ℝ}, (∀ (n : ℕ), 0 < w n) → ∀ (x : ↥(FPW.ModeBlock.coeffSubmodule w)), Memℓp (fun n => w n • ↑x n) 2",
+  "uses": [
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.coeffSubmodule"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.absorb._proof_3",
+  "type": "∀ {w : ℕ → ℝ}, (∀ (n : ℕ), 0 < w n) → ∀ (x y : ↥(FPW.ModeBlock.coeffSubmodule w)), Memℓp (fun n => w n • ↑(x + y) n) 2",
+  "uses": [
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.coeffSubmodule"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.absorb._proof_4",
+  "type": "∀ {w : ℕ → ℝ} (hw : ∀ (n : ℕ), 0 < w n) (x y : ↥(FPW.ModeBlock.coeffSubmodule w)),\n  ⟨fun n => w n • ↑(x + y) n, ⋯⟩ = ⟨fun n => w n • ↑x n, ⋯⟩ + ⟨fun n => w n • ↑y n, ⋯⟩",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_2",
+   "FPW.ModeBanach.absorb._proof_3",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.coeffSubmodule"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.absorb._proof_5",
+  "type": "∀ {w : ℕ → ℝ}, (∀ (n : ℕ), 0 < w n) → ∀ (r : ℝ) (x : ↥(FPW.ModeBlock.coeffSubmodule w)), Memℓp (fun n => w n • ↑(r • x) n) 2",
+  "uses": [
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.coeffSubmodule"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.absorb._proof_6",
+  "type": "∀ {w : ℕ → ℝ} (hw : ∀ (n : ℕ), 0 < w n) (r : ℝ) (x : ↥(FPW.ModeBlock.coeffSubmodule w)),\n  ⟨fun n => w n • ↑(r • x) n, ⋯⟩ = (RingHom.id ℝ) r • ⟨fun n => w n • ↑x n, ⋯⟩",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.absorb._proof_2",
+   "FPW.ModeBanach.absorb._proof_5",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.coeffSubmodule"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.absorb._proof_7",
+  "type": "∀ {w : ℕ → ℝ}, (∀ (n : ℕ), 0 < w n) → ∀ (y : ↥FPW.ModeBanach.Tail), (fun n => (w n)⁻¹ • ↑y n) ∈ FPW.ModeBlock.coeffSubmodule w",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.coeffSubmodule"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.absorb._proof_8",
+  "type": "∀ {w : ℕ → ℝ} (hw : ∀ (n : ℕ), 0 < w n) (x : ↥(FPW.ModeBlock.coeffSubmodule w)),\n  (fun n => (w n)⁻¹ • ↑⟨fun n => w n • ↑x n, ⋯⟩ n) ∈ FPW.ModeBlock.coeffSubmodule w",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_2",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.coeffSubmodule"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.absorb._proof_9",
+  "type": "∀ {w : ℕ → ℝ} (hw : ∀ (n : ℕ), 0 < w n) (x : ↥(FPW.ModeBlock.coeffSubmodule w)), ⟨fun n => (w n)⁻¹ • ↑⟨fun n => w n • ↑x n, ⋯⟩ n, ⋯⟩ = x",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_2",
+   "FPW.ModeBanach.absorb._proof_8",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.coeffSubmodule"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.diagonal._proof_1",
+  "type": "∀ (i : ℕ), IsBoundedSMul ℂ (ℂ × ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.diagonal._proof_2",
+  "type": "∀ (D : ℕ → FPW.ModeBlock.Pair →L[ℂ] FPW.ModeBlock.Pair),\n  (∃ K, 0 < K ∧ ∀ (n : ℕ), ‖D n‖ ≤ K) → ∀ (x : ↥FPW.ModeBanach.Tail), (fun n => (D n) (↑x n)) ∈ FPW.ModeBanach.Tail",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.block_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.diagonal._proof_3",
+  "type": "∀ (D : ℕ → FPW.ModeBlock.Pair →L[ℂ] FPW.ModeBlock.Pair),\n  (∃ K, 0 < K ∧ ∀ (n : ℕ), ‖D n‖ ≤ K) → ∀ (x y : ↥FPW.ModeBanach.Tail), (fun n => (D n) (↑(x + y) n)) ∈ FPW.ModeBanach.Tail",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.block_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.diagonal._proof_4",
+  "type": "∀ (D : ℕ → FPW.ModeBlock.Pair →L[ℂ] FPW.ModeBlock.Pair) (hu : ∃ K, 0 < K ∧ ∀ (n : ℕ), ‖D n‖ ≤ K) (x y : ↥FPW.ModeBanach.Tail),\n  ⟨fun n => (D n) (↑(x + y) n), ⋯⟩ = ⟨fun n => (D n) (↑x n), ⋯⟩ + ⟨fun n => (D n) (↑y n), ⋯⟩",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.diagonal._proof_2",
+   "FPW.ModeBanach.diagonal._proof_3",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.block_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.diagonal._proof_5",
+  "type": "∀ (D : ℕ → FPW.ModeBlock.Pair →L[ℂ] FPW.ModeBlock.Pair),\n  (∃ K, 0 < K ∧ ∀ (n : ℕ), ‖D n‖ ≤ K) → ∀ (c : ℂ) (x : ↥FPW.ModeBanach.Tail), (fun n => (D n) (↑(c • x) n)) ∈ FPW.ModeBanach.Tail",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.diagonal._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.block_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.diagonal._proof_6",
+  "type": "∀ (D : ℕ → FPW.ModeBlock.Pair →L[ℂ] FPW.ModeBlock.Pair) (hu : ∃ K, 0 < K ∧ ∀ (n : ℕ), ‖D n‖ ≤ K) (c : ℂ) (x : ↥FPW.ModeBanach.Tail),\n  ⟨fun n => (D n) (↑(c • x) n), ⋯⟩ = (RingHom.id ℂ) c • ⟨fun n => (D n) (↑x n), ⋯⟩",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.diagonal._proof_1",
+   "FPW.ModeBanach.diagonal._proof_2",
+   "FPW.ModeBanach.diagonal._proof_5",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.block_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.diagonal._proof_7",
+  "type": "∀ (D : ℕ → FPW.ModeBlock.Pair →L[ℂ] FPW.ModeBlock.Pair) (hu : ∃ K, 0 < K ∧ ∀ (n : ℕ), ‖D n‖ ≤ K),\n  ∃ C, ∀ (x : ↥FPW.ModeBanach.Tail), ‖{ toFun := fun x => ⟨fun n => (D n) (↑x n), ⋯⟩, map_add' := ⋯, map_smul' := ⋯ } x‖ ≤ C * ‖x‖",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.diagonal._proof_1",
+   "FPW.ModeBanach.diagonal._proof_2",
+   "FPW.ModeBanach.diagonal._proof_4",
+   "FPW.ModeBanach.diagonal._proof_6",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.block_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.energy.eq_1",
+  "type": "∀ (J J' : ℝ → ℝ) (r : ℝ), FPW.ModeBanach.energy J J' r = (r * J' r) ^ 2 + (r ^ 2 - 1) * J r ^ 2",
+  "uses": [
+   "FPW.ModeBanach.energy"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.ev._proof_1",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.ev.eq_1",
+  "type": "∀ (L x : ℝ) (s : ℕ) (t : ℝ),\n  FPW.ModeBanach.ev L x s t =\n    Complex.ofRealCLM ∘SL ContinuousLinearMap.fst ℝ ℝ ↥FPW.ModeBanach.Tail + ∑' (n : ℕ), FPW.ModeBanach.harmonic✝ L x s t n",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.ev._proof_1",
+   "FPW.ModeBanach.input._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.input._proof_1",
+  "type": "RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.input._proof_2",
+  "type": "∀ (L : ℝ) (n : ℕ), FPW.ModeBlock.scale L (n + 1) ≠ 0",
+  "uses": [
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.observe._proof_1",
+  "type": "SMulCommClass ℝ ℝ (ℂ × ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.observe._proof_2",
+  "type": "ContinuousConstSMul ℝ (ℂ × ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.observe._proof_3",
+  "type": "∀ (i : ℕ), IsBoundedSMul ℝ (ℂ × ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.observe._proof_4",
+  "type": "RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.onTail._proof_1",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair}, FPW.ModeBlock.Uniform E → ∃ K, 0 < K ∧ ∀ (n : ℕ), ‖↑(E n)‖ ≤ K",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.onTail._proof_2",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair}, FPW.ModeBlock.Uniform E → ∃ K, 0 < K ∧ ∀ (n : ℕ), ‖↑(E n).symm‖ ≤ K",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.diagonal",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.onTail._proof_3",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair} (hu : FPW.ModeBlock.Uniform E) (x : ↥FPW.ModeBanach.Tail),\n  (FPW.ModeBanach.diagonal (fun n => ↑(E n).symm) ⋯) ((↑(FPW.ModeBanach.diagonal (fun n => ↑(E n)) ⋯)).toFun x) = x",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.diagonal",
+   "FPW.ModeBanach.diagonal._proof_1",
+   "FPW.ModeBanach.onTail._proof_1",
+   "FPW.ModeBanach.onTail._proof_2",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.onTail._proof_4",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair} (hu : FPW.ModeBlock.Uniform E) (x : ↥FPW.ModeBanach.Tail),\n  (↑(FPW.ModeBanach.diagonal (fun n => ↑(E n)) ⋯)).toFun ((FPW.ModeBanach.diagonal (fun n => ↑(E n).symm) ⋯) x) = x",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.diagonal",
+   "FPW.ModeBanach.diagonal._proof_1",
+   "FPW.ModeBanach.onTail._proof_1",
+   "FPW.ModeBanach.onTail._proof_2",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.onTail._proof_5",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair} (hu : FPW.ModeBlock.Uniform E), Continuous ⇑(FPW.ModeBanach.diagonal (fun n => ↑(E n)) ⋯)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.diagonal",
+   "FPW.ModeBanach.diagonal._proof_1",
+   "FPW.ModeBanach.onTail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.onTail._proof_6",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair} (hu : FPW.ModeBlock.Uniform E),\n  Continuous ⇑(FPW.ModeBanach.diagonal (fun n => ↑(E n).symm) ⋯)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.diagonal",
+   "FPW.ModeBanach.diagonal._proof_1",
+   "FPW.ModeBanach.onTail._proof_2",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.rotate.eq_1",
+  "type": "∀ (α : ℝ) (g : FPW.ModeBanach.Space), FPW.ModeBanach.rotate α g = (g.1, FPW.ModeBanach.rotateTail✝ α g.2)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.rotateTail"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.shape._proof_1",
+  "type": "LinearMap.CompatibleSMul ↥FPW.ModeBanach.Tail ↥FPW.ModeBanach.Tail ℝ ℂ",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.absorb._proof_1",
+   "FPW.ModeBanach.diagonal._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.shape._proof_2",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ}, FPW.ModeBanach.Transfer L b C R → b ≠ 0",
+  "uses": [
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.radius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.shape._proof_3",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ}, FPW.ModeBanach.Transfer L b C R → C ≠ 0",
+  "uses": [
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.first",
+   "FPW.ModeBanach.Transfer.strict",
+   "FPW.ModeBlock.C_ne_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.shape._proof_4",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ} (h : FPW.ModeBanach.Transfer L b C R), FPW.ModeBlock.Uniform (FPW.ModeBlock.paired ⋯ ⋯ ⋯ ⋯)",
+  "uses": [
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.asymptotic",
+   "FPW.ModeBanach.Transfer.first",
+   "FPW.ModeBanach.Transfer.gap",
+   "FPW.ModeBanach.Transfer.radius",
+   "FPW.ModeBanach.Transfer.strict",
+   "FPW.ModeBanach.shape._proof_2",
+   "FPW.ModeBanach.shape._proof_3",
+   "FPW.ModeBlock.C_ne_zero",
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.paired",
+   "FPW.ModeBlock.paired_uniform"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.tracePair._proof_1",
+  "type": "SMulCommClass ℝ ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "FPW.ModeBanach.tracePair._proof_2",
+  "type": "ContinuousConstSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic.eq_1",
+  "type": "∀ (L x : ℝ) (s : ℕ) (t : ℝ) (n : ℕ), FPW.ModeBanach.harmonic✝ L x s t n = FPW.ModeBanach.term✝ L x s n (FPW.wallPhase t ^ (n + 1))",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.wallPhase",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.harmonic",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.term"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.rotateTail._proof_1",
+  "type": "∀ (α : ℝ) (z : ↥FPW.ModeBanach.Tail), Memℓp (fun n => (starRingEnd ℂ) (FPW.wallPhase α) ^ (n + 1) • ↑z n) 2",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.wallPhase",
+   "_private.FPW.ModeBanach.0.FPW.ModeBanach.phase_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.term._proof_1",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.term._proof_2",
+  "type": "SMulCommClass ℝ ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBanach",
+  "module": "FPW.ModeBanach",
+  "name": "_private.FPW.ModeBanach.0.FPW.ModeBanach.term._proof_3",
+  "type": "ContinuousConstSMul ℂ ℂ",
+  "uses": []
+ }
+]

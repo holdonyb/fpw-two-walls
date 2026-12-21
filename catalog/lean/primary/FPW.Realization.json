@@ -1,0 +1,1532 @@
+[
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem",
+  "type": "(V : Type u_3) → [inst : NormedAddCommGroup V] → [NormedSpace ℝ V] → Type u_3",
+  "uses": [
+   "FPW.WallProblem.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.casesOn",
+  "type": "{V : Type u_3} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {motive : FPW.WallProblem V → Sort u} →\n        (t : FPW.WallProblem V) →\n          ((a b A L : ℝ) →\n              (s : ℕ) →\n                (gRadius vRadius : ℝ) →\n                  (v₀ : V) →\n                    (J : V →ₗ[ℝ] FPW.Field) →\n                      (σ : FPW.ModeBanach.Space → V → FPW.Field) →\n                        (Φ : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space) →\n                          (rot : ℝ → V →ₗ[ℝ] V) →\n                            motive\n                              { a := a, b := b, A := A, L := L, s := s, gRadius := gRadius, vRadius := vRadius, v₀ := v₀, J := J, σ := σ, Φ := Φ,\n                                rot := rot }) →\n            motive t",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.mk",
+   "FPW.WallProblem.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.mk",
+  "type": "{V : Type u_3} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      ℝ →\n        ℝ →\n          ℝ →\n            ℝ →\n              ℕ →\n                ℝ →\n                  ℝ →\n                    V →\n                      (V →ₗ[ℝ] FPW.Field) →\n                        (FPW.ModeBanach.Space → V → FPW.Field) →\n                          (FPW.ModeBanach.Space × V → FPW.ModeBanach.Space) → (ℝ → V →ₗ[ℝ] V) → FPW.WallProblem V",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.mk.noConfusion",
+  "type": "{V : Type u_3} →\n  {inst : NormedAddCommGroup V} →\n    {inst_1 : NormedSpace ℝ V} →\n      {P : Sort u} →\n        {a b A L : ℝ} →\n          {s : ℕ} →\n            {gRadius vRadius : ℝ} →\n              {v₀ : V} →\n                {J : V →ₗ[ℝ] FPW.Field} →\n                  {σ : FPW.ModeBanach.Space → V → FPW.Field} →\n                    {Φ : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space} →\n                      {rot : ℝ → V →ₗ[ℝ] V} →\n                        {a' b' A' L' : ℝ} →\n                          {s' : ℕ} →\n                            {gRadius' vRadius' : ℝ} →\n                              {v₀' : V} →\n                                {J' : V →ₗ[ℝ] FPW.Field} →\n                                  {σ' : FPW.ModeBanach.Space → V → FPW.Field} →\n                                    {Φ' : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space} →\n                                      {rot' : ℝ → V →ₗ[ℝ] V} →\n                                        { a := a, b := b, A := A, L := L, s := s, gRadius := gRadius, vRadius := vRadius, v₀ := v₀, J := J,\n                                              σ := σ, Φ := Φ, rot := rot } =\n                                            { a := a', b := b', A := A', L := L', s := s', gRadius := gRadius', vRadius := vRadius', v₀ := v₀',\n                                              J := J', σ := σ', Φ := Φ', rot := rot' } →\n                                          (a = a' →\n                                              b = b' →\n                                                A = A' →\n                                                  L = L' →\n                                                    s = s' →\n                                                      gRadius = gRadius' →\n                                                        vRadius = vRadius' → v₀ ≍ v₀' → J ≍ J' → σ ≍ σ' → Φ ≍ Φ' → rot ≍ rot' → P) →\n                                            P",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.mk",
+   "FPW.WallProblem.noConfusion"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.noConfusion",
+  "type": "{P : Sort u} →\n  {V : Type u_3} →\n    {inst : NormedAddCommGroup V} →\n      {inst_1 : NormedSpace ℝ V} →\n        {t : FPW.WallProblem V} →\n          {V' : Type u_3} →\n            {inst' : NormedAddCommGroup V'} →\n              {inst'_1 : NormedSpace ℝ V'} →\n                {t' : FPW.WallProblem V'} → V = V' → inst ≍ inst' → inst_1 ≍ inst'_1 → t ≍ t' → FPW.WallProblem.noConfusionType P t t'",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.casesOn",
+   "FPW.WallProblem.noConfusionType"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.rec",
+  "type": "{V : Type u_3} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {motive : FPW.WallProblem V → Sort u} →\n        ((a b A L : ℝ) →\n            (s : ℕ) →\n              (gRadius vRadius : ℝ) →\n                (v₀ : V) →\n                  (J : V →ₗ[ℝ] FPW.Field) →\n                    (σ : FPW.ModeBanach.Space → V → FPW.Field) →\n                      (Φ : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space) →\n                        (rot : ℝ → V →ₗ[ℝ] V) →\n                          motive\n                            { a := a, b := b, A := A, L := L, s := s, gRadius := gRadius, vRadius := vRadius, v₀ := v₀, J := J, σ := σ, Φ := Φ,\n                              rot := rot }) →\n          (t : FPW.WallProblem V) → motive t",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.recOn",
+  "type": "{V : Type u_3} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {motive : FPW.WallProblem V → Sort u} →\n        (t : FPW.WallProblem V) →\n          ((a b A L : ℝ) →\n              (s : ℕ) →\n                (gRadius vRadius : ℝ) →\n                  (v₀ : V) →\n                    (J : V →ₗ[ℝ] FPW.Field) →\n                      (σ : FPW.ModeBanach.Space → V → FPW.Field) →\n                        (Φ : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space) →\n                          (rot : ℝ → V →ₗ[ℝ] V) →\n                            motive\n                              { a := a, b := b, A := A, L := L, s := s, gRadius := gRadius, vRadius := vRadius, v₀ := v₀, J := J, σ := σ, Φ := Φ,\n                                rot := rot }) →\n            motive t",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.mk",
+   "FPW.WallProblem.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 21,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.a",
+  "type": "{V : Type u_3} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → ℝ",
+  "uses": [
+   "FPW.WallProblem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.b",
+  "type": "{V : Type u_3} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → ℝ",
+  "uses": [
+   "FPW.WallProblem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.A",
+  "type": "{V : Type u_3} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → ℝ",
+  "uses": [
+   "FPW.WallProblem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 24,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.L",
+  "type": "{V : Type u_3} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → ℝ",
+  "uses": [
+   "FPW.WallProblem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 25,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.s",
+  "type": "{V : Type u_3} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → ℕ",
+  "uses": [
+   "FPW.WallProblem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 26,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.gRadius",
+  "type": "{V : Type u_3} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → ℝ",
+  "uses": [
+   "FPW.WallProblem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 27,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.vRadius",
+  "type": "{V : Type u_3} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → ℝ",
+  "uses": [
+   "FPW.WallProblem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 28,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.v₀",
+  "type": "{V : Type u_3} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → V",
+  "uses": [
+   "FPW.WallProblem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 29,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.J",
+  "type": "{V : Type u_3} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → V →ₗ[ℝ] FPW.Field",
+  "uses": [
+   "FPW.Field",
+   "FPW.WallProblem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 30,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.σ",
+  "type": "{V : Type u_3} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → FPW.ModeBanach.Space → V → FPW.Field",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 31,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.Φ",
+  "type": "{V : Type u_3} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → FPW.ModeBanach.Space × V → FPW.ModeBanach.Space",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 32,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.rot",
+  "type": "{V : Type u_3} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → ℝ → V →ₗ[ℝ] V",
+  "uses": [
+   "FPW.WallProblem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 38,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.inner",
+  "type": "{V : Type u_1} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → FPW.ModeBanach.Space → ℝ → ℂ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProblem",
+   "FPW.WallProblem.L",
+   "FPW.WallProblem.a",
+   "FPW.WallProblem.s",
+   "FPW.recoveredWall"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 39,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.outer",
+  "type": "{V : Type u_1} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → FPW.ModeBanach.Space → ℝ → ℂ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProblem",
+   "FPW.WallProblem.L",
+   "FPW.WallProblem.b",
+   "FPW.WallProblem.s",
+   "FPW.recoveredWall"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 41,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws",
+  "type": "{V : Type u_1} → [inst : NormedAddCommGroup V] → [inst_1 : NormedSpace ℝ V] → FPW.WallProblem V → Prop",
+  "uses": [
+   "FPW.WallProblem",
+   "FPW.WallProblem.LocalLaws.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 41,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.casesOn",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {w : FPW.WallProblem V} →\n        {motive : w.LocalLaws → Sort u} →\n          (t : w.LocalLaws) →\n            ((a_pos : 0 < w.a) →\n                (ab : w.a < w.b) →\n                  (bA : w.b ≤ w.A) →\n                    (L_pos : 0 < w.L) →\n                      (regularity : 3 ≤ w.s) →\n                        (g_pos : 0 < w.gRadius) →\n                          (v_pos : 0 < w.vRadius) →\n                            (rot_zero : ∀ (v : V), (w.rot 0) v = v) →\n                              (covariance :\n                                  ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                    ∀ᶠ (α : ℝ) in nhds 0,\n                                      ∀ g ∈ Metric.closedBall 0 w.gRadius, w.Φ (g, v) = 0 → w.Φ (FPW.ModeBanach.rotate α g, (w.rot α) v) = 0) →\n                                (inner_trace :\n                                    ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                      ∀ v ∈ Metric.ball w.v₀ w.vRadius, ∀ (t : ℝ), w.J v (w.inner g t) + w.σ g v (w.inner g t) = 0) →\n                                  (outer_trace :\n                                      ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                        ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                          w.Φ (g, v) = 0 → ∀ (t : ℝ), w.J v (w.outer g t) + w.σ g v (w.outer g t) = 0) →\n                                    (radiation :\n                                        ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                          ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                            ∀ (H : Set ℂ),\n                                              FPW.Jordan H → frontier H = Set.range (w.inner g) → ∃ F, FPW.Radiator 1 H (w.σ g v) F) →\n                                      motive ⋯) →\n              motive t",
+  "uses": [
+   "FPW.Field",
+   "FPW.Jordan",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.L",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.LocalLaws.mk",
+   "FPW.WallProblem.LocalLaws.rec",
+   "FPW.WallProblem.a",
+   "FPW.WallProblem.b",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.inner",
+   "FPW.WallProblem.outer",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.s",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.Φ",
+   "FPW.WallProblem.σ"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 41,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.mk",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V},\n  0 < w.a →\n    w.a < w.b →\n      w.b ≤ w.A →\n        0 < w.L →\n          3 ≤ w.s →\n            0 < w.gRadius →\n              0 < w.vRadius →\n                (∀ (v : V), (w.rot 0) v = v) →\n                  (∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                      ∀ᶠ (α : ℝ) in nhds 0,\n                        ∀ g ∈ Metric.closedBall 0 w.gRadius, w.Φ (g, v) = 0 → w.Φ (FPW.ModeBanach.rotate α g, (w.rot α) v) = 0) →\n                    (∀ g ∈ Metric.closedBall 0 w.gRadius,\n                        ∀ v ∈ Metric.ball w.v₀ w.vRadius, ∀ (t : ℝ), w.J v (w.inner g t) + w.σ g v (w.inner g t) = 0) →\n                      (∀ g ∈ Metric.closedBall 0 w.gRadius,\n                          ∀ v ∈ Metric.ball w.v₀ w.vRadius, w.Φ (g, v) = 0 → ∀ (t : ℝ), w.J v (w.outer g t) + w.σ g v (w.outer g t) = 0) →\n                        (∀ g ∈ Metric.closedBall 0 w.gRadius,\n                            ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                              ∀ (H : Set ℂ), FPW.Jordan H → frontier H = Set.range (w.inner g) → ∃ F, FPW.Radiator 1 H (w.σ g v) F) →\n                          w.LocalLaws",
+  "uses": [
+   "FPW.Field",
+   "FPW.Jordan",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.L",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.LocalLaws.mk",
+   "FPW.WallProblem.a",
+   "FPW.WallProblem.b",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.inner",
+   "FPW.WallProblem.outer",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.s",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.Φ",
+   "FPW.WallProblem.σ"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 41,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.rec",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {w : FPW.WallProblem V} →\n        {motive : w.LocalLaws → Sort u} →\n          ((a_pos : 0 < w.a) →\n              (ab : w.a < w.b) →\n                (bA : w.b ≤ w.A) →\n                  (L_pos : 0 < w.L) →\n                    (regularity : 3 ≤ w.s) →\n                      (g_pos : 0 < w.gRadius) →\n                        (v_pos : 0 < w.vRadius) →\n                          (rot_zero : ∀ (v : V), (w.rot 0) v = v) →\n                            (covariance :\n                                ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                  ∀ᶠ (α : ℝ) in nhds 0,\n                                    ∀ g ∈ Metric.closedBall 0 w.gRadius, w.Φ (g, v) = 0 → w.Φ (FPW.ModeBanach.rotate α g, (w.rot α) v) = 0) →\n                              (inner_trace :\n                                  ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                    ∀ v ∈ Metric.ball w.v₀ w.vRadius, ∀ (t : ℝ), w.J v (w.inner g t) + w.σ g v (w.inner g t) = 0) →\n                                (outer_trace :\n                                    ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                      ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                        w.Φ (g, v) = 0 → ∀ (t : ℝ), w.J v (w.outer g t) + w.σ g v (w.outer g t) = 0) →\n                                  (radiation :\n                                      ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                        ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                          ∀ (H : Set ℂ), FPW.Jordan H → frontier H = Set.range (w.inner g) → ∃ F, FPW.Radiator 1 H (w.σ g v) F) →\n                                    motive ⋯) →\n            (t : w.LocalLaws) → motive t",
+  "uses": [
+   "FPW.Field",
+   "FPW.Jordan",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.L",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.LocalLaws.mk",
+   "FPW.WallProblem.a",
+   "FPW.WallProblem.b",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.inner",
+   "FPW.WallProblem.outer",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.s",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.Φ",
+   "FPW.WallProblem.σ"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 41,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.recOn",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {w : FPW.WallProblem V} →\n        {motive : w.LocalLaws → Sort u} →\n          (t : w.LocalLaws) →\n            ((a_pos : 0 < w.a) →\n                (ab : w.a < w.b) →\n                  (bA : w.b ≤ w.A) →\n                    (L_pos : 0 < w.L) →\n                      (regularity : 3 ≤ w.s) →\n                        (g_pos : 0 < w.gRadius) →\n                          (v_pos : 0 < w.vRadius) →\n                            (rot_zero : ∀ (v : V), (w.rot 0) v = v) →\n                              (covariance :\n                                  ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                    ∀ᶠ (α : ℝ) in nhds 0,\n                                      ∀ g ∈ Metric.closedBall 0 w.gRadius, w.Φ (g, v) = 0 → w.Φ (FPW.ModeBanach.rotate α g, (w.rot α) v) = 0) →\n                                (inner_trace :\n                                    ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                      ∀ v ∈ Metric.ball w.v₀ w.vRadius, ∀ (t : ℝ), w.J v (w.inner g t) + w.σ g v (w.inner g t) = 0) →\n                                  (outer_trace :\n                                      ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                        ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                          w.Φ (g, v) = 0 → ∀ (t : ℝ), w.J v (w.outer g t) + w.σ g v (w.outer g t) = 0) →\n                                    (radiation :\n                                        ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                          ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                            ∀ (H : Set ℂ),\n                                              FPW.Jordan H → frontier H = Set.range (w.inner g) → ∃ F, FPW.Radiator 1 H (w.σ g v) F) →\n                                      motive ⋯) →\n              motive t",
+  "uses": [
+   "FPW.Field",
+   "FPW.Jordan",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.L",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.LocalLaws.mk",
+   "FPW.WallProblem.LocalLaws.rec",
+   "FPW.WallProblem.a",
+   "FPW.WallProblem.b",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.inner",
+   "FPW.WallProblem.outer",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.s",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.Φ",
+   "FPW.WallProblem.σ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.a_pos",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V}, w.LocalLaws → 0 < w.a",
+  "uses": [
+   "FPW.WallProblem",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.a"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.ab",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V}, w.LocalLaws → w.a < w.b",
+  "uses": [
+   "FPW.WallProblem",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.a",
+   "FPW.WallProblem.b"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.bA",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V}, w.LocalLaws → w.b ≤ w.A",
+  "uses": [
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.b"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 45,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.L_pos",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V}, w.LocalLaws → 0 < w.L",
+  "uses": [
+   "FPW.WallProblem",
+   "FPW.WallProblem.L",
+   "FPW.WallProblem.LocalLaws"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 46,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.regularity",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V}, w.LocalLaws → 3 ≤ w.s",
+  "uses": [
+   "FPW.WallProblem",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.s"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.g_pos",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V}, w.LocalLaws → 0 < w.gRadius",
+  "uses": [
+   "FPW.WallProblem",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.gRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 48,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.v_pos",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V}, w.LocalLaws → 0 < w.vRadius",
+  "uses": [
+   "FPW.WallProblem",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.vRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.rot_zero",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V}, w.LocalLaws → ∀ (v : V), (w.rot 0) v = v",
+  "uses": [
+   "FPW.WallProblem",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.rot"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 50,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.covariance",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V},\n  w.LocalLaws →\n    ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n      ∀ᶠ (α : ℝ) in nhds 0, ∀ g ∈ Metric.closedBall 0 w.gRadius, w.Φ (g, v) = 0 → w.Φ (FPW.ModeBanach.rotate α g, (w.rot α) v) = 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProblem",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.Φ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 53,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.inner_trace",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V},\n  w.LocalLaws → ∀ g ∈ Metric.closedBall 0 w.gRadius, ∀ v ∈ Metric.ball w.v₀ w.vRadius, ∀ (t : ℝ), w.J v (w.inner g t) + w.σ g v (w.inner g t) = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProblem",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.inner",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 55,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.outer_trace",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V},\n  w.LocalLaws →\n    ∀ g ∈ Metric.closedBall 0 w.gRadius,\n      ∀ v ∈ Metric.ball w.v₀ w.vRadius, w.Φ (g, v) = 0 → ∀ (t : ℝ), w.J v (w.outer g t) + w.σ g v (w.outer g t) = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProblem",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.outer",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.Φ",
+   "FPW.WallProblem.σ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.radiation",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V},\n  w.LocalLaws →\n    ∀ g ∈ Metric.closedBall 0 w.gRadius,\n      ∀ v ∈ Metric.ball w.v₀ w.vRadius, ∀ (H : Set ℂ), FPW.Jordan H → frontier H = Set.range (w.inner g) → ∃ F, FPW.Radiator 1 H (w.σ g v) F",
+  "uses": [
+   "FPW.Field",
+   "FPW.Jordan",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.inner",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 62,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {Y : Type u_2} →\n        [inst_2 : NormedAddCommGroup Y] →\n          [inst_3 : NormedSpace ℝ Y] →\n            [NormedSpace ℂ Y] → FPW.WallProblem V → ℕ → ℕ → (Y →L[ℝ] V) → (FPW.ModeBanach.Space → V →L[ℝ] Y) → V → Type u_2",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 62,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.casesOn",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {Y : Type u_2} →\n        [inst_2 : NormedAddCommGroup Y] →\n          [inst_3 : NormedSpace ℝ Y] →\n            [inst_4 : NormedSpace ℂ Y] →\n              {w : FPW.WallProblem V} →\n                {M N : ℕ} →\n                  {K : Y →L[ℝ] V} →\n                    {P : FPW.ModeBanach.Space → V →L[ℝ] Y} →\n                      {f : V} →\n                        {motive : w.ArrayLaws M N K P f → Sort u} →\n                          (t : w.ArrayLaws M N K P f) →\n                            ((gain : ℂ) →\n                                (nonzero : gain ≠ 0) →\n                                  (p₀ : Y) →\n                                    (B W : Y →ₗ[ℂ] FPW.Field) →\n                                      (outgoing : ∀ (y : Y), ∃ G, FPW.Radiator 1 (FPW.microArray (↑M) N) (W y) G) →\n                                        (trace : ∀ (y : Y), ∀ x ∈ frontier (FPW.microArray (↑M) N), W y x = -B y x) →\n                                          (plane : Set.EqOn (B p₀) (FPW.planeWave 1 1) (frontier (FPW.microArray (↑M) N))) →\n                                            (central :\n                                                ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                                  ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                                    Set.EqOn (B ((P g) v)) (w.σ g v) (frontier (FPW.microArray (↑M) N))) →\n                                              (restriction : ∀ (y : Y), Set.EqOn (w.J (K y)) (W y) (Metric.closedBall 0 (2 * w.A))) →\n                                                (free : Set.EqOn (gain • w.J f) (FPW.planeWave 1 1 + W p₀) (Metric.closedBall 0 (2 * w.A))) →\n                                                  (rotated_free : AnalyticAt ℝ (fun α => (w.rot α) f) 0) →\n                                                    (rotated_layer : ∀ (y : Y), AnalyticAt ℝ (fun α => (w.rot α) (K y)) 0) →\n                                                      motive\n                                                        { gain := gain, nonzero := nonzero, p₀ := p₀, B := B, W := W, outgoing := outgoing,\n                                                          trace := trace, plane := plane, central := central, restriction := restriction,\n                                                          free := free, rotated_free := rotated_free, rotated_layer := rotated_layer }) →\n                              motive t",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.mk",
+   "FPW.WallProblem.ArrayLaws.rec",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 62,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.mk",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {Y : Type u_2} →\n        [inst_2 : NormedAddCommGroup Y] →\n          [inst_3 : NormedSpace ℝ Y] →\n            [inst_4 : NormedSpace ℂ Y] →\n              {w : FPW.WallProblem V} →\n                {M N : ℕ} →\n                  {K : Y →L[ℝ] V} →\n                    {P : FPW.ModeBanach.Space → V →L[ℝ] Y} →\n                      {f : V} →\n                        (gain : ℂ) →\n                          gain ≠ 0 →\n                            (p₀ : Y) →\n                              (B W : Y →ₗ[ℂ] FPW.Field) →\n                                (∀ (y : Y), ∃ G, FPW.Radiator 1 (FPW.microArray (↑M) N) (W y) G) →\n                                  (∀ (y : Y), ∀ x ∈ frontier (FPW.microArray (↑M) N), W y x = -B y x) →\n                                    Set.EqOn (B p₀) (FPW.planeWave 1 1) (frontier (FPW.microArray (↑M) N)) →\n                                      (∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                          ∀ v ∈ Metric.ball w.v₀ w.vRadius, Set.EqOn (B ((P g) v)) (w.σ g v) (frontier (FPW.microArray (↑M) N))) →\n                                        (∀ (y : Y), Set.EqOn (w.J (K y)) (W y) (Metric.closedBall 0 (2 * w.A))) →\n                                          Set.EqOn (gain • w.J f) (FPW.planeWave 1 1 + W p₀) (Metric.closedBall 0 (2 * w.A)) →\n                                            AnalyticAt ℝ (fun α => (w.rot α) f) 0 →\n                                              (∀ (y : Y), AnalyticAt ℝ (fun α => (w.rot α) (K y)) 0) → w.ArrayLaws M N K P f",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.mk",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 62,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.mk.noConfusion",
+  "type": "{V : Type u_1} →\n  {inst : NormedAddCommGroup V} →\n    {inst_1 : NormedSpace ℝ V} →\n      {Y : Type u_2} →\n        {inst_2 : NormedAddCommGroup Y} →\n          {inst_3 : NormedSpace ℝ Y} →\n            {inst_4 : NormedSpace ℂ Y} →\n              {w : FPW.WallProblem V} →\n                {M N : ℕ} →\n                  {K : Y →L[ℝ] V} →\n                    {P : FPW.ModeBanach.Space → V →L[ℝ] Y} →\n                      {f : V} →\n                        {P_1 : Sort u} →\n                          {gain : ℂ} →\n                            {nonzero : gain ≠ 0} →\n                              {p₀ : Y} →\n                                {B W : Y →ₗ[ℂ] FPW.Field} →\n                                  {outgoing : ∀ (y : Y), ∃ G, FPW.Radiator 1 (FPW.microArray (↑M) N) (W y) G} →\n                                    {trace : ∀ (y : Y), ∀ x ∈ frontier (FPW.microArray (↑M) N), W y x = -B y x} →\n                                      {plane : Set.EqOn (B p₀) (FPW.planeWave 1 1) (frontier (FPW.microArray (↑M) N))} →\n                                        {central :\n                                            ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                              ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                                Set.EqOn (B ((P g) v)) (w.σ g v) (frontier (FPW.microArray (↑M) N))} →\n                                          {restriction : ∀ (y : Y), Set.EqOn (w.J (K y)) (W y) (Metric.closedBall 0 (2 * w.A))} →\n                                            {free : Set.EqOn (gain • w.J f) (FPW.planeWave 1 1 + W p₀) (Metric.closedBall 0 (2 * w.A))} →\n                                              {rotated_free : AnalyticAt ℝ (fun α => (w.rot α) f) 0} →\n                                                {rotated_layer : ∀ (y : Y), AnalyticAt ℝ (fun α => (w.rot α) (K y)) 0} →\n                                                  {gain' : ℂ} →\n                                                    {nonzero' : gain' ≠ 0} →\n                                                      {p₀' : Y} →\n                                                        {B' W' : Y →ₗ[ℂ] FPW.Field} →\n                                                          {outgoing' : ∀ (y : Y), ∃ G, FPW.Radiator 1 (FPW.microArray (↑M) N) (W' y) G} →\n                                                            {trace' : ∀ (y : Y), ∀ x ∈ frontier (FPW.microArray (↑M) N), W' y x = -B' y x} →\n                                                              {plane' :\n                                                                  Set.EqOn (B' p₀') (FPW.planeWave 1 1) (frontier (FPW.microArray (↑M) N))} →\n                                                                {central' :\n                                                                    ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                                                      ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                                                        Set.EqOn (B' ((P g) v)) (w.σ g v) (frontier (FPW.microArray (↑M) N))} →\n                                                                  {restriction' :\n                                                                      ∀ (y : Y), Set.EqOn (w.J (K y)) (W' y) (Metric.closedBall 0 (2 * w.A))} →\n                                                                    {free' :\n                                                                        Set.EqOn (gain' • w.J f) (FPW.planeWave 1 1 + W' p₀')\n                                                                          (Metric.closedBall 0 (2 * w.A))} →\n                                                                      {rotated_free' : AnalyticAt ℝ (fun α => (w.rot α) f) 0} →\n                                                                        {rotated_layer' : ∀ (y : Y), AnalyticAt ℝ (fun α => (w.rot α) (K y)) 0} →\n                                                                          { gain := gain, nonzero := nonzero, p₀ := p₀, B := B, W := W,\n                                                                                outgoing := outgoing, trace := trace, plane := plane,\n                                                                                central := central, restriction := restriction, free := free,\n                                                                                rotated_free := rotated_free, rotated_layer := rotated_layer } =\n                                                                              { gain := gain', nonzero := nonzero', p₀ := p₀', B := B', W := W',\n                                                                                outgoing := outgoing', trace := trace', plane := plane',\n                                                                                central := central', restriction := restriction', free := free',\n                                                                                rotated_free := rotated_free', rotated_layer := rotated_layer' } →\n                                                                            (gain = gain' → p₀ ≍ p₀' → B ≍ B' → W ≍ W' → P_1) → P_1",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.mk",
+   "FPW.WallProblem.ArrayLaws.noConfusion",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 62,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.noConfusion",
+  "type": "{P : Sort u} →\n  {V : Type u_1} →\n    {inst : NormedAddCommGroup V} →\n      {inst_1 : NormedSpace ℝ V} →\n        {Y : Type u_2} →\n          {inst_2 : NormedAddCommGroup Y} →\n            {inst_3 : NormedSpace ℝ Y} →\n              {inst_4 : NormedSpace ℂ Y} →\n                {w : FPW.WallProblem V} →\n                  {M N : ℕ} →\n                    {K : Y →L[ℝ] V} →\n                      {P_1 : FPW.ModeBanach.Space → V →L[ℝ] Y} →\n                        {f : V} →\n                          {t : w.ArrayLaws M N K P_1 f} →\n                            {V' : Type u_1} →\n                              {inst' : NormedAddCommGroup V'} →\n                                {inst'_1 : NormedSpace ℝ V'} →\n                                  {Y' : Type u_2} →\n                                    {inst'_2 : NormedAddCommGroup Y'} →\n                                      {inst'_3 : NormedSpace ℝ Y'} →\n                                        {inst'_4 : NormedSpace ℂ Y'} →\n                                          {w' : FPW.WallProblem V'} →\n                                            {M' N' : ℕ} →\n                                              {K' : Y' →L[ℝ] V'} →\n                                                {P' : FPW.ModeBanach.Space → V' →L[ℝ] Y'} →\n                                                  {f' : V'} →\n                                                    {t' : w'.ArrayLaws M' N' K' P' f'} →\n                                                      V = V' →\n                                                        inst ≍ inst' →\n                                                          inst_1 ≍ inst'_1 →\n                                                            Y = Y' →\n                                                              inst_2 ≍ inst'_2 →\n                                                                inst_3 ≍ inst'_3 →\n                                                                  inst_4 ≍ inst'_4 →\n                                                                    w ≍ w' →\n                                                                      M = M' →\n                                                                        N = N' →\n                                                                          K ≍ K' →\n                                                                            P_1 ≍ P' →\n                                                                              f ≍ f' → t ≍ t' → FPW.WallProblem.ArrayLaws.noConfusionType P t t'",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.casesOn",
+   "FPW.WallProblem.ArrayLaws.noConfusionType",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 62,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.rec",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {Y : Type u_2} →\n        [inst_2 : NormedAddCommGroup Y] →\n          [inst_3 : NormedSpace ℝ Y] →\n            [inst_4 : NormedSpace ℂ Y] →\n              {w : FPW.WallProblem V} →\n                {M N : ℕ} →\n                  {K : Y →L[ℝ] V} →\n                    {P : FPW.ModeBanach.Space → V →L[ℝ] Y} →\n                      {f : V} →\n                        {motive : w.ArrayLaws M N K P f → Sort u} →\n                          ((gain : ℂ) →\n                              (nonzero : gain ≠ 0) →\n                                (p₀ : Y) →\n                                  (B W : Y →ₗ[ℂ] FPW.Field) →\n                                    (outgoing : ∀ (y : Y), ∃ G, FPW.Radiator 1 (FPW.microArray (↑M) N) (W y) G) →\n                                      (trace : ∀ (y : Y), ∀ x ∈ frontier (FPW.microArray (↑M) N), W y x = -B y x) →\n                                        (plane : Set.EqOn (B p₀) (FPW.planeWave 1 1) (frontier (FPW.microArray (↑M) N))) →\n                                          (central :\n                                              ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                                ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                                  Set.EqOn (B ((P g) v)) (w.σ g v) (frontier (FPW.microArray (↑M) N))) →\n                                            (restriction : ∀ (y : Y), Set.EqOn (w.J (K y)) (W y) (Metric.closedBall 0 (2 * w.A))) →\n                                              (free : Set.EqOn (gain • w.J f) (FPW.planeWave 1 1 + W p₀) (Metric.closedBall 0 (2 * w.A))) →\n                                                (rotated_free : AnalyticAt ℝ (fun α => (w.rot α) f) 0) →\n                                                  (rotated_layer : ∀ (y : Y), AnalyticAt ℝ (fun α => (w.rot α) (K y)) 0) →\n                                                    motive\n                                                      { gain := gain, nonzero := nonzero, p₀ := p₀, B := B, W := W, outgoing := outgoing,\n                                                        trace := trace, plane := plane, central := central, restriction := restriction,\n                                                        free := free, rotated_free := rotated_free, rotated_layer := rotated_layer }) →\n                            (t : w.ArrayLaws M N K P f) → motive t",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.mk",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 62,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.recOn",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {Y : Type u_2} →\n        [inst_2 : NormedAddCommGroup Y] →\n          [inst_3 : NormedSpace ℝ Y] →\n            [inst_4 : NormedSpace ℂ Y] →\n              {w : FPW.WallProblem V} →\n                {M N : ℕ} →\n                  {K : Y →L[ℝ] V} →\n                    {P : FPW.ModeBanach.Space → V →L[ℝ] Y} →\n                      {f : V} →\n                        {motive : w.ArrayLaws M N K P f → Sort u} →\n                          (t : w.ArrayLaws M N K P f) →\n                            ((gain : ℂ) →\n                                (nonzero : gain ≠ 0) →\n                                  (p₀ : Y) →\n                                    (B W : Y →ₗ[ℂ] FPW.Field) →\n                                      (outgoing : ∀ (y : Y), ∃ G, FPW.Radiator 1 (FPW.microArray (↑M) N) (W y) G) →\n                                        (trace : ∀ (y : Y), ∀ x ∈ frontier (FPW.microArray (↑M) N), W y x = -B y x) →\n                                          (plane : Set.EqOn (B p₀) (FPW.planeWave 1 1) (frontier (FPW.microArray (↑M) N))) →\n                                            (central :\n                                                ∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                                  ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                                                    Set.EqOn (B ((P g) v)) (w.σ g v) (frontier (FPW.microArray (↑M) N))) →\n                                              (restriction : ∀ (y : Y), Set.EqOn (w.J (K y)) (W y) (Metric.closedBall 0 (2 * w.A))) →\n                                                (free : Set.EqOn (gain • w.J f) (FPW.planeWave 1 1 + W p₀) (Metric.closedBall 0 (2 * w.A))) →\n                                                  (rotated_free : AnalyticAt ℝ (fun α => (w.rot α) f) 0) →\n                                                    (rotated_layer : ∀ (y : Y), AnalyticAt ℝ (fun α => (w.rot α) (K y)) 0) →\n                                                      motive\n                                                        { gain := gain, nonzero := nonzero, p₀ := p₀, B := B, W := W, outgoing := outgoing,\n                                                          trace := trace, plane := plane, central := central, restriction := restriction,\n                                                          free := free, rotated_free := rotated_free, rotated_layer := rotated_layer }) →\n                              motive t",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.mk",
+   "FPW.WallProblem.ArrayLaws.rec",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 64,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.gain",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {Y : Type u_2} →\n        [inst_2 : NormedAddCommGroup Y] →\n          [inst_3 : NormedSpace ℝ Y] →\n            [inst_4 : NormedSpace ℂ Y] →\n              {w : FPW.WallProblem V} → {M N : ℕ} → {K : Y →L[ℝ] V} → {P : FPW.ModeBanach.Space → V →L[ℝ] Y} → {f : V} → w.ArrayLaws M N K P f → ℂ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 65,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.nonzero",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {M N : ℕ} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {f : V} (self : w.ArrayLaws M N K P f), self.gain ≠ 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.gain"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 66,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.p₀",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {Y : Type u_2} →\n        [inst_2 : NormedAddCommGroup Y] →\n          [inst_3 : NormedSpace ℝ Y] →\n            [inst_4 : NormedSpace ℂ Y] →\n              {w : FPW.WallProblem V} → {M N : ℕ} → {K : Y →L[ℝ] V} → {P : FPW.ModeBanach.Space → V →L[ℝ] Y} → {f : V} → w.ArrayLaws M N K P f → Y",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 67,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.B",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {Y : Type u_2} →\n        [inst_2 : NormedAddCommGroup Y] →\n          [inst_3 : NormedSpace ℝ Y] →\n            [inst_4 : NormedSpace ℂ Y] →\n              {w : FPW.WallProblem V} →\n                {M N : ℕ} → {K : Y →L[ℝ] V} → {P : FPW.ModeBanach.Space → V →L[ℝ] Y} → {f : V} → w.ArrayLaws M N K P f → Y →ₗ[ℂ] FPW.Field",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 68,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.W",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {Y : Type u_2} →\n        [inst_2 : NormedAddCommGroup Y] →\n          [inst_3 : NormedSpace ℝ Y] →\n            [inst_4 : NormedSpace ℂ Y] →\n              {w : FPW.WallProblem V} →\n                {M N : ℕ} → {K : Y →L[ℝ] V} → {P : FPW.ModeBanach.Space → V →L[ℝ] Y} → {f : V} → w.ArrayLaws M N K P f → Y →ₗ[ℂ] FPW.Field",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 69,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.outgoing",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {M N : ℕ} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {f : V} (self : w.ArrayLaws M N K P f) (y : Y), ∃ G, FPW.Radiator 1 (FPW.microArray (↑M) N) (self.W y) G",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.W",
+   "FPW.microArray"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 70,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.trace",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {M N : ℕ} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {f : V} (self : w.ArrayLaws M N K P f) (y : Y), ∀ x ∈ frontier (FPW.microArray (↑M) N), self.W y x = -self.B y x",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.B",
+   "FPW.WallProblem.ArrayLaws.W",
+   "FPW.microArray"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 71,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.plane",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {M N : ℕ} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {f : V} (self : w.ArrayLaws M N K P f), Set.EqOn (self.B self.p₀) (FPW.planeWave 1 1) (frontier (FPW.microArray (↑M) N))",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.B",
+   "FPW.WallProblem.ArrayLaws.p₀",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 72,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.central",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {M N : ℕ} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {f : V} (self : w.ArrayLaws M N K P f),\n  ∀ g ∈ Metric.closedBall 0 w.gRadius, ∀ v ∈ Metric.ball w.v₀ w.vRadius, Set.EqOn (self.B ((P g) v)) (w.σ g v) (frontier (FPW.microArray (↑M) N))",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.B",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 74,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.restriction",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {M N : ℕ} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {f : V} (self : w.ArrayLaws M N K P f) (y : Y), Set.EqOn (w.J (K y)) (self.W y) (Metric.closedBall 0 (2 * w.A))",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.W",
+   "FPW.WallProblem.J"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 75,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.free",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {M N : ℕ} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {f : V} (self : w.ArrayLaws M N K P f), Set.EqOn (self.gain • w.J f) (FPW.planeWave 1 1 + self.W self.p₀) (Metric.closedBall 0 (2 * w.A))",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.W",
+   "FPW.WallProblem.ArrayLaws.gain",
+   "FPW.WallProblem.ArrayLaws.p₀",
+   "FPW.WallProblem.J",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 76,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.rotated_free",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {M N : ℕ} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {f : V} (self : w.ArrayLaws M N K P f), AnalyticAt ℝ (fun α => (w.rot α) f) 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.rot"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 77,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.rotated_layer",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {M N : ℕ} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {f : V} (self : w.ArrayLaws M N K P f) (y : Y), AnalyticAt ℝ (fun α => (w.rot α) (K y)) 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.rot"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 82,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.feedback",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {g : FPW.ModeBanach.Space} {v f : V} {M N : ℕ} (a : w.ArrayLaws M N K P f),\n  v = f + K ((P g) v) → Set.EqOn (a.gain • w.J v) (FPW.planeWave 1 1 + a.W (a.p₀ + a.gain • (P g) v)) (Metric.closedBall 0 (2 * w.A))",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.W",
+   "FPW.WallProblem.ArrayLaws.free",
+   "FPW.WallProblem.ArrayLaws.gain",
+   "FPW.WallProblem.ArrayLaws.p₀",
+   "FPW.WallProblem.ArrayLaws.restriction",
+   "FPW.WallProblem.J",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 96,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.rotated",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {g : FPW.ModeBanach.Space} {v f : V} {M N : ℕ} (a : w.ArrayLaws M N K P f), v = f + K ((P g) v) → AnalyticAt ℝ (fun α => (w.rot α) v) 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.rotated_free",
+   "FPW.WallProblem.ArrayLaws.rotated_layer",
+   "FPW.WallProblem.rot"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 105,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.micro_trace",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {g : FPW.ModeBanach.Space} {v f : V} {M N : ℕ} (a : w.ArrayLaws M N K P f),\n  g ∈ Metric.closedBall 0 w.gRadius →\n    v ∈ Metric.ball w.v₀ w.vRadius →\n      ∀ x ∈ frontier (FPW.microArray (↑M) N), a.W (a.p₀ + a.gain • (P g) v) x = -(FPW.planeWave 1 1 x + a.gain * w.σ g v x)",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.B",
+   "FPW.WallProblem.ArrayLaws.W",
+   "FPW.WallProblem.ArrayLaws.central",
+   "FPW.WallProblem.ArrayLaws.gain",
+   "FPW.WallProblem.ArrayLaws.plane",
+   "FPW.WallProblem.ArrayLaws.p₀",
+   "FPW.WallProblem.ArrayLaws.trace",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 116,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.recover",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V} {v : V},\n  w.LocalLaws →\n    ∀ {G : V → FPW.ModeBanach.Space} {r δ : ℝ} {l : NNReal},\n      FPW.IsImplicitWall w.Φ w.v₀ G r δ l →\n        v ∈ Metric.ball w.v₀ w.vRadius →\n          v ∈ Metric.ball w.v₀ δ →\n            G v ∈ Metric.closedBall 0 w.gRadius →\n              AnalyticAt ℝ (fun α => (w.rot α) v) 0 →\n                FPW.ModeBanach.traceBound w.s * ‖G v‖ ≤ 1 / 8 →\n                  (w.a + w.b) * (FPW.ModeBanach.traceBound w.s * ‖G v‖) ≤ (w.b - w.a) / 4 →\n                    ∃ H O, FPW.ShapeGeometry w.A H O ∧ frontier H = Set.range (w.inner (G v)) ∧ frontier O = Set.range (w.outer (G v))",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.IsImplicitWall.projected_zero",
+   "FPW.IsImplicitWall.unique",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBanach.shapeGeometry_of_implicit",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair",
+   "FPW.ShapeGeometry",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.L",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.LocalLaws.L_pos",
+   "FPW.WallProblem.LocalLaws.a_pos",
+   "FPW.WallProblem.LocalLaws.ab",
+   "FPW.WallProblem.LocalLaws.bA",
+   "FPW.WallProblem.LocalLaws.covariance",
+   "FPW.WallProblem.LocalLaws.regularity",
+   "FPW.WallProblem.LocalLaws.rot_zero",
+   "FPW.WallProblem.a",
+   "FPW.WallProblem.b",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.inner",
+   "FPW.WallProblem.outer",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.s",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.Φ",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeWall",
+   "FPW.shapeWall_range"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 141,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.realize",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y} {v f : V}\n  {M N : ℕ},\n  w.LocalLaws →\n    ∀ (a : w.ArrayLaws M N K P f),\n      FPW.RingGeometry (↑M) (2 * w.A) N →\n        ∀ {G : V → FPW.ModeBanach.Space} {r δ : ℝ} {l : NNReal},\n          FPW.IsImplicitWall w.Φ w.v₀ G r δ l →\n            v ∈ Metric.ball w.v₀ w.vRadius →\n              v ∈ Metric.ball w.v₀ δ →\n                G v ∈ Metric.closedBall 0 w.gRadius →\n                  FPW.ModeBanach.traceBound w.s * ‖G v‖ ≤ 1 / 8 →\n                    (w.a + w.b) * (FPW.ModeBanach.traceBound w.s * ‖G v‖) ≤ (w.b - w.a) / 4 → v = f + K ((P (G v)) v) → FPW.NestedCollision 1 1",
+  "uses": [
+   "FPW.Field",
+   "FPW.IsImplicitWall",
+   "FPW.IsImplicitWall.projected_zero",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair",
+   "FPW.NestedCollision",
+   "FPW.Radiator",
+   "FPW.RingGeometry",
+   "FPW.ShapeGeometry",
+   "FPW.ShapeGeometry.inner_jordan",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.W",
+   "FPW.WallProblem.ArrayLaws.feedback",
+   "FPW.WallProblem.ArrayLaws.gain",
+   "FPW.WallProblem.ArrayLaws.micro_trace",
+   "FPW.WallProblem.ArrayLaws.outgoing",
+   "FPW.WallProblem.ArrayLaws.p₀",
+   "FPW.WallProblem.ArrayLaws.rotated",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.LocalLaws.inner_trace",
+   "FPW.WallProblem.LocalLaws.outer_trace",
+   "FPW.WallProblem.LocalLaws.radiation",
+   "FPW.WallProblem.LocalLaws.recover",
+   "FPW.WallProblem.a",
+   "FPW.WallProblem.b",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.inner",
+   "FPW.WallProblem.outer",
+   "FPW.WallProblem.s",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.Φ",
+   "FPW.WallProblem.σ",
+   "FPW.assemble_normalized",
+   "FPW.microArray"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws._sizeOf_1",
+  "type": "{V : Type u_1} →\n  {inst : NormedAddCommGroup V} →\n    {inst_1 : NormedSpace ℝ V} →\n      {Y : Type u_2} →\n        {inst_2 : NormedAddCommGroup Y} →\n          {inst_3 : NormedSpace ℝ Y} →\n            {inst_4 : NormedSpace ℂ Y} →\n              {w : FPW.WallProblem V} →\n                {M N : ℕ} →\n                  {K : Y →L[ℝ] V} → {P : FPW.ModeBanach.Space → V →L[ℝ] Y} → {f : V} → [SizeOf V] → [SizeOf Y] → w.ArrayLaws M N K P f → ℕ",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.rec",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws._sizeOf_inst",
+  "type": "{V : Type u_1} →\n  {inst : NormedAddCommGroup V} →\n    {inst_1 : NormedSpace ℝ V} →\n      {Y : Type u_2} →\n        {inst_2 : NormedAddCommGroup Y} →\n          {inst_3 : NormedSpace ℝ Y} →\n            {inst_4 : NormedSpace ℂ Y} →\n              (w : FPW.WallProblem V) →\n                (M N : ℕ) →\n                  (K : Y →L[ℝ] V) → (P : FPW.ModeBanach.Space → V →L[ℝ] Y) → (f : V) → [SizeOf V] → [SizeOf Y] → SizeOf (w.ArrayLaws M N K P f)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws._sizeOf_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.ctorIdx",
+  "type": "{V : Type u_1} →\n  {inst : NormedAddCommGroup V} →\n    {inst_1 : NormedSpace ℝ V} →\n      {Y : Type u_2} →\n        {inst_2 : NormedAddCommGroup Y} →\n          {inst_3 : NormedSpace ℝ Y} →\n            {inst_4 : NormedSpace ℂ Y} →\n              {w : FPW.WallProblem V} → {M N : ℕ} → {K : Y →L[ℝ] V} → {P : FPW.ModeBanach.Space → V →L[ℝ] Y} → {f : V} → w.ArrayLaws M N K P f → ℕ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.ArrayLaws"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.mk._flat_ctor",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      {Y : Type u_2} →\n        [inst_2 : NormedAddCommGroup Y] →\n          [inst_3 : NormedSpace ℝ Y] →\n            [inst_4 : NormedSpace ℂ Y] →\n              {w : FPW.WallProblem V} →\n                {M N : ℕ} →\n                  {K : Y →L[ℝ] V} →\n                    {P : FPW.ModeBanach.Space → V →L[ℝ] Y} →\n                      {f : V} →\n                        (gain : ℂ) →\n                          gain ≠ 0 →\n                            (p₀ : Y) →\n                              (B W : Y →ₗ[ℂ] FPW.Field) →\n                                (∀ (y : Y), ∃ G, FPW.Radiator 1 (FPW.microArray (↑M) N) (W y) G) →\n                                  (∀ (y : Y), ∀ x ∈ frontier (FPW.microArray (↑M) N), W y x = -B y x) →\n                                    Set.EqOn (B p₀) (FPW.planeWave 1 1) (frontier (FPW.microArray (↑M) N)) →\n                                      (∀ g ∈ Metric.closedBall 0 w.gRadius,\n                                          ∀ v ∈ Metric.ball w.v₀ w.vRadius, Set.EqOn (B ((P g) v)) (w.σ g v) (frontier (FPW.microArray (↑M) N))) →\n                                        (∀ (y : Y), Set.EqOn (w.J (K y)) (W y) (Metric.closedBall 0 (2 * w.A))) →\n                                          Set.EqOn (gain • w.J f) (FPW.planeWave 1 1 + W p₀) (Metric.closedBall 0 (2 * w.A)) →\n                                            AnalyticAt ℝ (fun α => (w.rot α) f) 0 →\n                                              (∀ (y : Y), AnalyticAt ℝ (fun α => (w.rot α) (K y)) 0) → w.ArrayLaws M N K P f",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.mk",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.mk.inj",
+  "type": "∀ {V : Type u_1} {inst : NormedAddCommGroup V} {inst_1 : NormedSpace ℝ V} {Y : Type u_2} {inst_2 : NormedAddCommGroup Y}\n  {inst_3 : NormedSpace ℝ Y} {inst_4 : NormedSpace ℂ Y} {w : FPW.WallProblem V} {M N : ℕ} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {f : V} {gain : ℂ} {nonzero : gain ≠ 0} {p₀ : Y} {B W : Y →ₗ[ℂ] FPW.Field}\n  {outgoing : ∀ (y : Y), ∃ G, FPW.Radiator 1 (FPW.microArray (↑M) N) (W y) G}\n  {trace : ∀ (y : Y), ∀ x ∈ frontier (FPW.microArray (↑M) N), W y x = -B y x}\n  {plane : Set.EqOn (B p₀) (FPW.planeWave 1 1) (frontier (FPW.microArray (↑M) N))}\n  {central :\n    ∀ g ∈ Metric.closedBall 0 w.gRadius, ∀ v ∈ Metric.ball w.v₀ w.vRadius, Set.EqOn (B ((P g) v)) (w.σ g v) (frontier (FPW.microArray (↑M) N))}\n  {restriction : ∀ (y : Y), Set.EqOn (w.J (K y)) (W y) (Metric.closedBall 0 (2 * w.A))}\n  {free : Set.EqOn (gain • w.J f) (FPW.planeWave 1 1 + W p₀) (Metric.closedBall 0 (2 * w.A))}\n  {rotated_free : AnalyticAt ℝ (fun α => (w.rot α) f) 0} {rotated_layer : ∀ (y : Y), AnalyticAt ℝ (fun α => (w.rot α) (K y)) 0} {gain_1 : ℂ}\n  {nonzero_1 : gain_1 ≠ 0} {p₀_1 : Y} {B_1 W_1 : Y →ₗ[ℂ] FPW.Field}\n  {outgoing_1 : ∀ (y : Y), ∃ G, FPW.Radiator 1 (FPW.microArray (↑M) N) (W_1 y) G}\n  {trace_1 : ∀ (y : Y), ∀ x ∈ frontier (FPW.microArray (↑M) N), W_1 y x = -B_1 y x}\n  {plane_1 : Set.EqOn (B_1 p₀_1) (FPW.planeWave 1 1) (frontier (FPW.microArray (↑M) N))}\n  {central_1 :\n    ∀ g ∈ Metric.closedBall 0 w.gRadius, ∀ v ∈ Metric.ball w.v₀ w.vRadius, Set.EqOn (B_1 ((P g) v)) (w.σ g v) (frontier (FPW.microArray (↑M) N))}\n  {restriction_1 : ∀ (y : Y), Set.EqOn (w.J (K y)) (W_1 y) (Metric.closedBall 0 (2 * w.A))}\n  {free_1 : Set.EqOn (gain_1 • w.J f) (FPW.planeWave 1 1 + W_1 p₀_1) (Metric.closedBall 0 (2 * w.A))}\n  {rotated_free_1 : AnalyticAt ℝ (fun α => (w.rot α) f) 0} {rotated_layer_1 : ∀ (y : Y), AnalyticAt ℝ (fun α => (w.rot α) (K y)) 0},\n  { gain := gain, nonzero := nonzero, p₀ := p₀, B := B, W := W, outgoing := outgoing, trace := trace, plane := plane, central := central,\n        restriction := restriction, free := free, rotated_free := rotated_free, rotated_layer := rotated_layer } =\n      { gain := gain_1, nonzero := nonzero_1, p₀ := p₀_1, B := B_1, W := W_1, outgoing := outgoing_1, trace := trace_1, plane := plane_1,\n        central := central_1, restriction := restriction_1, free := free_1, rotated_free := rotated_free_1, rotated_layer := rotated_layer_1 } →\n    gain = gain_1 ∧ p₀ = p₀_1 ∧ B = B_1 ∧ W = W_1",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.mk",
+   "FPW.WallProblem.ArrayLaws.mk.noConfusion",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.mk.injEq",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {M N : ℕ} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {f : V} (gain : ℂ) (nonzero : gain ≠ 0) (p₀ : Y) (B W : Y →ₗ[ℂ] FPW.Field)\n  (outgoing : ∀ (y : Y), ∃ G, FPW.Radiator 1 (FPW.microArray (↑M) N) (W y) G)\n  (trace : ∀ (y : Y), ∀ x ∈ frontier (FPW.microArray (↑M) N), W y x = -B y x)\n  (plane : Set.EqOn (B p₀) (FPW.planeWave 1 1) (frontier (FPW.microArray (↑M) N)))\n  (central :\n    ∀ g ∈ Metric.closedBall 0 w.gRadius, ∀ v ∈ Metric.ball w.v₀ w.vRadius, Set.EqOn (B ((P g) v)) (w.σ g v) (frontier (FPW.microArray (↑M) N)))\n  (restriction : ∀ (y : Y), Set.EqOn (w.J (K y)) (W y) (Metric.closedBall 0 (2 * w.A)))\n  (free : Set.EqOn (gain • w.J f) (FPW.planeWave 1 1 + W p₀) (Metric.closedBall 0 (2 * w.A)))\n  (rotated_free : AnalyticAt ℝ (fun α => (w.rot α) f) 0) (rotated_layer : ∀ (y : Y), AnalyticAt ℝ (fun α => (w.rot α) (K y)) 0) (gain_1 : ℂ)\n  (nonzero_1 : gain_1 ≠ 0) (p₀_1 : Y) (B_1 W_1 : Y →ₗ[ℂ] FPW.Field)\n  (outgoing_1 : ∀ (y : Y), ∃ G, FPW.Radiator 1 (FPW.microArray (↑M) N) (W_1 y) G)\n  (trace_1 : ∀ (y : Y), ∀ x ∈ frontier (FPW.microArray (↑M) N), W_1 y x = -B_1 y x)\n  (plane_1 : Set.EqOn (B_1 p₀_1) (FPW.planeWave 1 1) (frontier (FPW.microArray (↑M) N)))\n  (central_1 :\n    ∀ g ∈ Metric.closedBall 0 w.gRadius, ∀ v ∈ Metric.ball w.v₀ w.vRadius, Set.EqOn (B_1 ((P g) v)) (w.σ g v) (frontier (FPW.microArray (↑M) N)))\n  (restriction_1 : ∀ (y : Y), Set.EqOn (w.J (K y)) (W_1 y) (Metric.closedBall 0 (2 * w.A)))\n  (free_1 : Set.EqOn (gain_1 • w.J f) (FPW.planeWave 1 1 + W_1 p₀_1) (Metric.closedBall 0 (2 * w.A)))\n  (rotated_free_1 : AnalyticAt ℝ (fun α => (w.rot α) f) 0) (rotated_layer_1 : ∀ (y : Y), AnalyticAt ℝ (fun α => (w.rot α) (K y)) 0),\n  ({ gain := gain, nonzero := nonzero, p₀ := p₀, B := B, W := W, outgoing := outgoing, trace := trace, plane := plane, central := central,\n        restriction := restriction, free := free, rotated_free := rotated_free, rotated_layer := rotated_layer } =\n      { gain := gain_1, nonzero := nonzero_1, p₀ := p₀_1, B := B_1, W := W_1, outgoing := outgoing_1, trace := trace_1, plane := plane_1,\n        central := central_1, restriction := restriction_1, free := free_1, rotated_free := rotated_free_1, rotated_layer := rotated_layer_1 }) =\n    (gain = gain_1 ∧ p₀ = p₀_1 ∧ B = B_1 ∧ W = W_1)",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.mk",
+   "FPW.WallProblem.ArrayLaws.mk.inj",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.mk.sizeOf_spec",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {Y : Type u_2} [inst_2 : NormedAddCommGroup Y]\n  [inst_3 : NormedSpace ℝ Y] [inst_4 : NormedSpace ℂ Y] {w : FPW.WallProblem V} {M N : ℕ} {K : Y →L[ℝ] V} {P : FPW.ModeBanach.Space → V →L[ℝ] Y}\n  {f : V} [inst_5 : SizeOf V] [inst_6 : SizeOf Y] (gain : ℂ) (nonzero : gain ≠ 0) (p₀ : Y) (B W : Y →ₗ[ℂ] FPW.Field)\n  (outgoing : ∀ (y : Y), ∃ G, FPW.Radiator 1 (FPW.microArray (↑M) N) (W y) G)\n  (trace : ∀ (y : Y), ∀ x ∈ frontier (FPW.microArray (↑M) N), W y x = -B y x)\n  (plane : Set.EqOn (B p₀) (FPW.planeWave 1 1) (frontier (FPW.microArray (↑M) N)))\n  (central :\n    ∀ g ∈ Metric.closedBall 0 w.gRadius, ∀ v ∈ Metric.ball w.v₀ w.vRadius, Set.EqOn (B ((P g) v)) (w.σ g v) (frontier (FPW.microArray (↑M) N)))\n  (restriction : ∀ (y : Y), Set.EqOn (w.J (K y)) (W y) (Metric.closedBall 0 (2 * w.A)))\n  (free : Set.EqOn (gain • w.J f) (FPW.planeWave 1 1 + W p₀) (Metric.closedBall 0 (2 * w.A)))\n  (rotated_free : AnalyticAt ℝ (fun α => (w.rot α) f) 0) (rotated_layer : ∀ (y : Y), AnalyticAt ℝ (fun α => (w.rot α) (K y)) 0),\n  sizeOf\n      { gain := gain, nonzero := nonzero, p₀ := p₀, B := B, W := W, outgoing := outgoing, trace := trace, plane := plane, central := central,\n        restriction := restriction, free := free, rotated_free := rotated_free, rotated_layer := rotated_layer } =\n    1 + sizeOf gain + sizeOf p₀ + sizeOf B + sizeOf W + sizeOf rotated_free",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws._sizeOf_inst",
+   "FPW.WallProblem.ArrayLaws.mk",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ArrayLaws.noConfusionType",
+  "type": "Sort u →\n  {V : Type u_1} →\n    [inst : NormedAddCommGroup V] →\n      [inst_1 : NormedSpace ℝ V] →\n        {Y : Type u_2} →\n          [inst_2 : NormedAddCommGroup Y] →\n            [inst_3 : NormedSpace ℝ Y] →\n              [inst_4 : NormedSpace ℂ Y] →\n                {w : FPW.WallProblem V} →\n                  {M N : ℕ} →\n                    {K : Y →L[ℝ] V} →\n                      {P : FPW.ModeBanach.Space → V →L[ℝ] Y} →\n                        {f : V} →\n                          w.ArrayLaws M N K P f →\n                            {V' : Type u_1} →\n                              [inst' : NormedAddCommGroup V'] →\n                                [inst'_1 : NormedSpace ℝ V'] →\n                                  {Y' : Type u_2} →\n                                    [inst'_2 : NormedAddCommGroup Y'] →\n                                      [inst'_3 : NormedSpace ℝ Y'] →\n                                        [inst'_4 : NormedSpace ℂ Y'] →\n                                          {w' : FPW.WallProblem V'} →\n                                            {M' N' : ℕ} →\n                                              {K' : Y' →L[ℝ] V'} →\n                                                {P' : FPW.ModeBanach.Space → V' →L[ℝ] Y'} → {f' : V'} → w'.ArrayLaws M' N' K' P' f' → Sort u",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.ArrayLaws",
+   "FPW.WallProblem.ArrayLaws.casesOn",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.σ",
+   "FPW.microArray",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.LocalLaws.mk._flat_ctor",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {w : FPW.WallProblem V},\n  0 < w.a →\n    w.a < w.b →\n      w.b ≤ w.A →\n        0 < w.L →\n          3 ≤ w.s →\n            0 < w.gRadius →\n              0 < w.vRadius →\n                (∀ (v : V), (w.rot 0) v = v) →\n                  (∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                      ∀ᶠ (α : ℝ) in nhds 0,\n                        ∀ g ∈ Metric.closedBall 0 w.gRadius, w.Φ (g, v) = 0 → w.Φ (FPW.ModeBanach.rotate α g, (w.rot α) v) = 0) →\n                    (∀ g ∈ Metric.closedBall 0 w.gRadius,\n                        ∀ v ∈ Metric.ball w.v₀ w.vRadius, ∀ (t : ℝ), w.J v (w.inner g t) + w.σ g v (w.inner g t) = 0) →\n                      (∀ g ∈ Metric.closedBall 0 w.gRadius,\n                          ∀ v ∈ Metric.ball w.v₀ w.vRadius, w.Φ (g, v) = 0 → ∀ (t : ℝ), w.J v (w.outer g t) + w.σ g v (w.outer g t) = 0) →\n                        (∀ g ∈ Metric.closedBall 0 w.gRadius,\n                            ∀ v ∈ Metric.ball w.v₀ w.vRadius,\n                              ∀ (H : Set ℂ), FPW.Jordan H → frontier H = Set.range (w.inner g) → ∃ F, FPW.Radiator 1 H (w.σ g v) F) →\n                          w.LocalLaws",
+  "uses": [
+   "FPW.Field",
+   "FPW.Jordan",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallProblem",
+   "FPW.WallProblem.A",
+   "FPW.WallProblem.J",
+   "FPW.WallProblem.L",
+   "FPW.WallProblem.LocalLaws",
+   "FPW.WallProblem.LocalLaws.mk",
+   "FPW.WallProblem.a",
+   "FPW.WallProblem.b",
+   "FPW.WallProblem.gRadius",
+   "FPW.WallProblem.inner",
+   "FPW.WallProblem.outer",
+   "FPW.WallProblem.rot",
+   "FPW.WallProblem.s",
+   "FPW.WallProblem.vRadius",
+   "FPW.WallProblem.v₀",
+   "FPW.WallProblem.Φ",
+   "FPW.WallProblem.σ"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem._sizeOf_1",
+  "type": "{V : Type u_3} → {inst : NormedAddCommGroup V} → {inst_1 : NormedSpace ℝ V} → [SizeOf V] → FPW.WallProblem V → ℕ",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem._sizeOf_inst",
+  "type": "(V : Type u_3) → {inst : NormedAddCommGroup V} → {inst_1 : NormedSpace ℝ V} → [SizeOf V] → SizeOf (FPW.WallProblem V)",
+  "uses": [
+   "FPW.WallProblem",
+   "FPW.WallProblem._sizeOf_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.ctorIdx",
+  "type": "{V : Type u_3} → {inst : NormedAddCommGroup V} → {inst_1 : NormedSpace ℝ V} → FPW.WallProblem V → ℕ",
+  "uses": [
+   "FPW.WallProblem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.mk._flat_ctor",
+  "type": "{V : Type u_3} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℝ V] →\n      ℝ →\n        ℝ →\n          ℝ →\n            ℝ →\n              ℕ →\n                ℝ →\n                  ℝ →\n                    V →\n                      (V →ₗ[ℝ] FPW.Field) →\n                        (FPW.ModeBanach.Space → V → FPW.Field) →\n                          (FPW.ModeBanach.Space × V → FPW.ModeBanach.Space) → (ℝ → V →ₗ[ℝ] V) → FPW.WallProblem V",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.mk.inj",
+  "type": "∀ {V : Type u_3} {inst : NormedAddCommGroup V} {inst_1 : NormedSpace ℝ V} {a b A L : ℝ} {s : ℕ} {gRadius vRadius : ℝ} {v₀ : V}\n  {J : V →ₗ[ℝ] FPW.Field} {σ : FPW.ModeBanach.Space → V → FPW.Field} {Φ : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space} {rot : ℝ → V →ₗ[ℝ] V}\n  {a_1 b_1 A_1 L_1 : ℝ} {s_1 : ℕ} {gRadius_1 vRadius_1 : ℝ} {v₀_1 : V} {J_1 : V →ₗ[ℝ] FPW.Field} {σ_1 : FPW.ModeBanach.Space → V → FPW.Field}\n  {Φ_1 : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space} {rot_1 : ℝ → V →ₗ[ℝ] V},\n  { a := a, b := b, A := A, L := L, s := s, gRadius := gRadius, vRadius := vRadius, v₀ := v₀, J := J, σ := σ, Φ := Φ, rot := rot } =\n      { a := a_1, b := b_1, A := A_1, L := L_1, s := s_1, gRadius := gRadius_1, vRadius := vRadius_1, v₀ := v₀_1, J := J_1, σ := σ_1, Φ := Φ_1,\n        rot := rot_1 } →\n    a = a_1 ∧\n      b = b_1 ∧ A = A_1 ∧ L = L_1 ∧ s = s_1 ∧ gRadius = gRadius_1 ∧ vRadius = vRadius_1 ∧ v₀ = v₀_1 ∧ J = J_1 ∧ σ = σ_1 ∧ Φ = Φ_1 ∧ rot = rot_1",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.mk",
+   "FPW.WallProblem.mk.noConfusion"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.mk.injEq",
+  "type": "∀ {V : Type u_3} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] (a b A L : ℝ) (s : ℕ) (gRadius vRadius : ℝ) (v₀ : V)\n  (J : V →ₗ[ℝ] FPW.Field) (σ : FPW.ModeBanach.Space → V → FPW.Field) (Φ : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space) (rot : ℝ → V →ₗ[ℝ] V)\n  (a_1 b_1 A_1 L_1 : ℝ) (s_1 : ℕ) (gRadius_1 vRadius_1 : ℝ) (v₀_1 : V) (J_1 : V →ₗ[ℝ] FPW.Field) (σ_1 : FPW.ModeBanach.Space → V → FPW.Field)\n  (Φ_1 : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space) (rot_1 : ℝ → V →ₗ[ℝ] V),\n  ({ a := a, b := b, A := A, L := L, s := s, gRadius := gRadius, vRadius := vRadius, v₀ := v₀, J := J, σ := σ, Φ := Φ, rot := rot } =\n      { a := a_1, b := b_1, A := A_1, L := L_1, s := s_1, gRadius := gRadius_1, vRadius := vRadius_1, v₀ := v₀_1, J := J_1, σ := σ_1, Φ := Φ_1,\n        rot := rot_1 }) =\n    (a = a_1 ∧\n      b = b_1 ∧ A = A_1 ∧ L = L_1 ∧ s = s_1 ∧ gRadius = gRadius_1 ∧ vRadius = vRadius_1 ∧ v₀ = v₀_1 ∧ J = J_1 ∧ σ = σ_1 ∧ Φ = Φ_1 ∧ rot = rot_1)",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.mk",
+   "FPW.WallProblem.mk.inj"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.mk.sizeOf_spec",
+  "type": "∀ {V : Type u_3} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : SizeOf V] (a b A L : ℝ) (s : ℕ) (gRadius vRadius : ℝ) (v₀ : V)\n  (J : V →ₗ[ℝ] FPW.Field) (σ : FPW.ModeBanach.Space → V → FPW.Field) (Φ : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space) (rot : ℝ → V →ₗ[ℝ] V),\n  sizeOf { a := a, b := b, A := A, L := L, s := s, gRadius := gRadius, vRadius := vRadius, v₀ := v₀, J := J, σ := σ, Φ := Φ, rot := rot } =\n    1 + sizeOf a + sizeOf b + sizeOf A + sizeOf L + sizeOf s + sizeOf gRadius + sizeOf vRadius + sizeOf v₀ + sizeOf J",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem._sizeOf_inst",
+   "FPW.WallProblem.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Realization",
+  "module": "FPW.Realization",
+  "name": "FPW.WallProblem.noConfusionType",
+  "type": "Sort u →\n  {V : Type u_3} →\n    [inst : NormedAddCommGroup V] →\n      [inst_1 : NormedSpace ℝ V] →\n        FPW.WallProblem V → {V' : Type u_3} → [inst' : NormedAddCommGroup V'] → [inst'_1 : NormedSpace ℝ V'] → FPW.WallProblem V' → Sort u",
+  "uses": [
+   "FPW.Field",
+   "FPW.ModeBanach.Space",
+   "FPW.WallProblem",
+   "FPW.WallProblem.casesOn"
+  ]
+ }
+]

@@ -1,0 +1,3265 @@
+[
+ {
+  "kind": "theorem",
+  "line": 24,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 27,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Small",
+  "type": "ℝ → Prop",
+  "uses": [
+   "FPW.CircleSelf.Small.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 27,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Small.casesOn",
+  "type": "{a : ℝ} → {motive : FPW.CircleSelf.Small a → Sort u} → (t : FPW.CircleSelf.Small a) → ((pos : 0 < a) → (diam : 2 * a ≤ 1) → motive ⋯) → motive t",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.Small.mk",
+   "FPW.CircleSelf.Small.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 27,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Small.mk",
+  "type": "∀ {a : ℝ}, 0 < a → 2 * a ≤ 1 → FPW.CircleSelf.Small a",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.Small.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 27,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Small.rec",
+  "type": "{a : ℝ} → {motive : FPW.CircleSelf.Small a → Sort u} → ((pos : 0 < a) → (diam : 2 * a ≤ 1) → motive ⋯) → (t : FPW.CircleSelf.Small a) → motive t",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.Small.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 27,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Small.recOn",
+  "type": "{a : ℝ} → {motive : FPW.CircleSelf.Small a → Sort u} → (t : FPW.CircleSelf.Small a) → ((pos : 0 < a) → (diam : 2 * a ≤ 1) → motive ⋯) → motive t",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.Small.mk",
+   "FPW.CircleSelf.Small.rec"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Small.pos",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Small a → 0 < a",
+  "uses": [
+   "FPW.CircleSelf.Small"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Small.diam",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Small a → 2 * a ≤ 1",
+  "uses": [
+   "FPW.CircleSelf.Small"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 33,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.L",
+  "type": "ℝ",
+  "uses": [
+   "FPW.CircleSelf.L._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.L_pos",
+  "type": "0 < FPW.CircleSelf.L",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.L._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 38,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.tail",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.constant",
+   "FPW.Hankel.part"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.part_lip_pos",
+  "type": "∀ {x y : ℝ}, x ∈ Set.Ioc 0 1 → y ∈ Set.Ioc 0 1 → ‖FPW.Hankel.part x - FPW.Hankel.part y‖ ≤ FPW.CircleSelf.L * |x - y|",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.Hankel.part",
+   "FPW.Hankel.partD",
+   "FPW.Hankel.partD_coarse",
+   "FPW.Hankel.part_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.part_at_zero",
+  "type": "∀ {x : ℝ}, x ∈ Set.Ioc 0 1 → ‖FPW.Hankel.part x - FPW.Hankel.constant‖ ≤ FPW.CircleSelf.L * x",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.L_pos",
+   "FPW.Hankel.constant",
+   "FPW.Hankel.part",
+   "FPW.Hankel.part_limit",
+   "_private.FPW.CircleSelf.0.FPW.CircleSelf.part_lip_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.tail_lip",
+  "type": "∀ {x y : ℝ}, x ∈ Set.Icc 0 1 → y ∈ Set.Icc 0 1 → ‖FPW.CircleSelf.tail x - FPW.CircleSelf.tail y‖ ≤ FPW.CircleSelf.L * |x - y|",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.tail",
+   "FPW.Hankel.constant",
+   "FPW.Hankel.part",
+   "_private.FPW.CircleSelf.0.FPW.CircleSelf.part_at_zero",
+   "_private.FPW.CircleSelf.0.FPW.CircleSelf.part_lip_pos"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 72,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.chord",
+  "type": "ℝ → FPW.LogTheta → ℝ",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 74,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remKernel",
+  "type": "ℝ → FPW.LogTheta → ℂ",
+  "uses": [
+   "FPW.CircleSelf.chord",
+   "FPW.CircleSelf.tail",
+   "FPW.LogTheta"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 76,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.chord_mem",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Small a → ∀ (t : FPW.LogTheta), FPW.CircleSelf.chord a t ∈ Set.Icc 0 1",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.Small.diam",
+   "FPW.CircleSelf.Small.pos",
+   "FPW.CircleSelf.chord",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 82,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.rem_continuous",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Small a → Continuous (FPW.CircleSelf.remKernel a)",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.L_pos",
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.chord",
+   "FPW.CircleSelf.chord_mem",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.tail",
+   "FPW.CircleSelf.tail_lip",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 91,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.rem_sup",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Small a → ∀ (t : FPW.LogTheta), ‖FPW.CircleSelf.remKernel a t‖ ≤ FPW.CircleSelf.L * (2 * a)",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.L_pos",
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.Small.pos",
+   "FPW.CircleSelf.chord",
+   "FPW.CircleSelf.chord_mem",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.tail",
+   "FPW.CircleSelf.tail_lip",
+   "FPW.Hankel.constant",
+   "FPW.Hankel.part",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 100,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.point_shift",
+  "type": "∀ (t : FPW.LogTheta) (h : ℝ), ‖(fourier 1) t - (fourier 1) (t + ↑h)‖ ≤ ‖h‖",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 114,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.rem_shift",
+  "type": "∀ {a : ℝ},\n  FPW.CircleSelf.Small a →\n    ∀ (t : FPW.LogTheta) (h : ℝ), ‖FPW.CircleSelf.remKernel a t - FPW.CircleSelf.remKernel a (t + ↑h)‖ ≤ FPW.CircleSelf.L * a * ‖h‖",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.L_pos",
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.Small.pos",
+   "FPW.CircleSelf.chord",
+   "FPW.CircleSelf.chord_mem",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.tail",
+   "FPW.CircleSelf.tail_lip",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "_private.FPW.CircleSelf.0.FPW.CircleSelf.point_shift"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 124,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.errBound",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.errBound._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 126,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.errBound_nonneg",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Small a → 0 ≤ FPW.CircleSelf.errBound a",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.L_pos",
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.Small.pos",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.errBound._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 130,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.rem_coeff",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Small a → ∀ (n : ℤ), ↑n.natAbs * ‖fourierCoeff (FPW.CircleSelf.remKernel a) n‖ ≤ FPW.CircleSelf.errBound a",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.errBound_nonneg",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.rem_coeff._proof_1_1",
+   "FPW.CircleSelf.rem_continuous",
+   "FPW.CircleSelf.rem_shift",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 164,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.rem_integrable",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Small a → MeasureTheory.Integrable (FPW.CircleSelf.remKernel a) FPW.logCircleMeasure",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.rem_continuous",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 167,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remConv",
+  "type": "ℝ → ↥FPW.LogCircleL2 → FPW.LogTheta → ℂ",
+  "uses": [
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remConv._proof_2",
+   "FPW.CircleSelf.remKernel",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 170,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remConv_memLp",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Small a → ∀ (f : ↥FPW.LogCircleL2), MeasureTheory.MemLp (FPW.CircleSelf.remConv a f) 2 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.remConv",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.rem_continuous",
+   "FPW.CircleSelf.rem_sup",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 179,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remLp",
+  "type": "{a : ℝ} → FPW.CircleSelf.Small a → ↥FPW.LogCircleL2 → ↥FPW.LogCircleL2",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.remConv",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remConv_memLp",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 181,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remLp_coeff",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Small a) (f : ↥FPW.LogCircleL2) (n : ℤ),\n  fourierCoeff (↑↑(FPW.CircleSelf.remLp ha f)) n = fourierCoeff (↑↑f) n * fourierCoeff (FPW.CircleSelf.remKernel a) n",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.remConv",
+   "FPW.CircleSelf.remConv._proof_2",
+   "FPW.CircleSelf.remConv.eq_1",
+   "FPW.CircleSelf.remConv_memLp",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.remLp",
+   "FPW.CircleSelf.remLp.eq_1",
+   "FPW.CircleSelf.rem_integrable",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 200,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.rem_bound_seq",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Small a) (f : ↥FPW.LogCircleL2) (n : ℤ),\n  ‖FPW.logCircleWeighted (FPW.CircleSelf.remLp ha f) n‖ ≤ ‖↑(↑(FPW.CircleSelf.errBound a) • fourierBasis.repr f) n‖",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.errBound_nonneg",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.remLp",
+   "FPW.CircleSelf.remLp_coeff",
+   "FPW.CircleSelf.rem_coeff",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleWeighted",
+   "FPW.logCircleWeighted.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 210,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.rem_H1",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Small a) (f : ↥FPW.logCircleSources), FPW.LogCircleH1Zero (FPW.CircleSelf.remLp ha ↑f)",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.remLp",
+   "FPW.CircleSelf.remLp_coeff",
+   "FPW.CircleSelf.rem_bound_seq",
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSource_zero",
+   "FPW.logCircleSources",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 215,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remTrace",
+  "type": "{a : ℝ} → FPW.CircleSelf.Small a → ↥FPW.logCircleSources → ↥FPW.logCircleTraces",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remLp",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.remTrace._proof_4",
+   "FPW.CircleSelf.rem_H1",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleGradient",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 218,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remTrace_bound",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Small a) (f : ↥FPW.logCircleSources), ‖FPW.CircleSelf.remTrace ha f‖ ≤ FPW.CircleSelf.errBound a * ‖f‖",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.errBound_nonneg",
+   "FPW.CircleSelf.remTrace",
+   "FPW.CircleSelf.rem_bound_seq",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTrace_norm",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 229,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.coeff_add",
+  "type": "∀ (f g : ↥FPW.LogCircleL2) (n : ℤ), fourierCoeff (↑↑(f + g)) n = fourierCoeff (↑↑f) n + fourierCoeff (↑↑g) n",
+  "uses": [
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 234,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.coeff_smul",
+  "type": "∀ (c : ℂ) (f : ↥FPW.LogCircleL2) (n : ℤ), fourierCoeff (↑↑(c • f)) n = c * fourierCoeff (↑↑f) n",
+  "uses": [
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 239,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remLinear",
+  "type": "{a : ℝ} → FPW.CircleSelf.Small a → ↥FPW.logCircleSources →ₗ[ℂ] ↥FPW.logCircleTraces",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remLinear._proof_1",
+   "FPW.CircleSelf.remLinear._proof_2",
+   "FPW.CircleSelf.remTrace",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 258,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remOperator",
+  "type": "{a : ℝ} → FPW.CircleSelf.Small a → ↥FPW.logCircleSources →L[ℂ] ↥FPW.logCircleTraces",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remLinear",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.remTrace_bound",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 261,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.rem_opNorm",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Small a), ‖FPW.CircleSelf.remOperator ha‖ ≤ FPW.CircleSelf.L * Real.pi / 2 * a",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.errBound_nonneg",
+   "FPW.CircleSelf.remOperator",
+   "FPW.CircleSelf.remTrace_bound",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 264,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remOperator_ae",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Small a) (f : ↥FPW.logCircleSources),\n  ↑↑(↑((FPW.CircleSelf.remOperator ha) f)).1 =ᵐ[FPW.logCircleMeasure] FPW.CircleSelf.remConv a ↑f",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.remConv",
+   "FPW.CircleSelf.remConv_memLp",
+   "FPW.CircleSelf.remOperator",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 270,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Density",
+  "type": "Type",
+  "uses": [
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 271,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Trace",
+  "type": "Type",
+  "uses": [
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 273,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.density",
+  "type": "FPW.CircleSelf.Density → FPW.LogTheta → ℂ",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 274,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.trace",
+  "type": "FPW.CircleSelf.Trace → FPW.LogTheta → ℂ",
+  "uses": [
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 276,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.density_memLp",
+  "type": "∀ (p : FPW.CircleSelf.Density), MeasureTheory.MemLp (FPW.CircleSelf.density p) 2 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.density",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 279,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.density_mean",
+  "type": "∀ (p : FPW.CircleSelf.Density), ∫ (t : FPW.LogTheta), FPW.CircleSelf.density p t ∂FPW.logCircleMeasure = p.1",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.density",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSource_zero",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 286,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.density_norm_le",
+  "type": "∀ (p : FPW.CircleSelf.Density), ‖MeasureTheory.MemLp.toLp (FPW.CircleSelf.density p) ⋯‖ ≤ 2 * ‖p‖",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.density",
+   "FPW.CircleSelf.density_memLp",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 307,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.lead",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.beta"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 309,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.mean",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.remKernel",
+   "FPW.Hankel.constant",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 312,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.meanBound",
+  "type": "ℝ",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.Hankel.constant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 314,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.meanBound_pos",
+  "type": "0 < FPW.CircleSelf.meanBound",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.L_pos",
+   "FPW.CircleSelf.meanBound",
+   "FPW.Hankel.constant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 316,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.mean_error",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Small a → ‖FPW.CircleSelf.mean a - (FPW.CircleSelf.lead a + FPW.Hankel.constant)‖ ≤ FPW.CircleSelf.L * (2 * a)",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.mean.eq_1",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.rem_sup",
+   "FPW.Hankel.constant",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 322,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.mean_lead_error",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Small a → ‖FPW.CircleSelf.mean a - FPW.CircleSelf.lead a‖ ≤ FPW.CircleSelf.meanBound",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.L_pos",
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.Small.diam",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.meanBound",
+   "FPW.CircleSelf.meanBound.eq_1",
+   "FPW.CircleSelf.mean_error",
+   "FPW.Hankel.constant"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 331,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Good",
+  "type": "ℝ → Prop",
+  "uses": [
+   "FPW.CircleSelf.Good.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 331,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Good.casesOn",
+  "type": "{a : ℝ} →\n  {motive : FPW.CircleSelf.Good a → Sort u} →\n    (t : FPW.CircleSelf.Good a) →\n      ((toSmall : FPW.CircleSelf.Small a) →\n          (gap : 2 * FPW.CircleSelf.meanBound ≤ ‖FPW.CircleSelf.lead a‖) →\n            (perturb : 4 * FPW.CircleSelf.errBound a ≤ ‖FPW.Hankel.beta‖) → motive ⋯) →\n        motive t",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.mk",
+   "FPW.CircleSelf.Good.rec",
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.meanBound",
+   "FPW.Hankel.beta"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 331,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Good.mk",
+  "type": "∀ {a : ℝ},\n  FPW.CircleSelf.Small a →\n    2 * FPW.CircleSelf.meanBound ≤ ‖FPW.CircleSelf.lead a‖ → 4 * FPW.CircleSelf.errBound a ≤ ‖FPW.Hankel.beta‖ → FPW.CircleSelf.Good a",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.mk",
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.meanBound",
+   "FPW.Hankel.beta"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 331,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Good.rec",
+  "type": "{a : ℝ} →\n  {motive : FPW.CircleSelf.Good a → Sort u} →\n    ((toSmall : FPW.CircleSelf.Small a) →\n        (gap : 2 * FPW.CircleSelf.meanBound ≤ ‖FPW.CircleSelf.lead a‖) →\n          (perturb : 4 * FPW.CircleSelf.errBound a ≤ ‖FPW.Hankel.beta‖) → motive ⋯) →\n      (t : FPW.CircleSelf.Good a) → motive t",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.mk",
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.meanBound",
+   "FPW.Hankel.beta"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 331,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Good.recOn",
+  "type": "{a : ℝ} →\n  {motive : FPW.CircleSelf.Good a → Sort u} →\n    (t : FPW.CircleSelf.Good a) →\n      ((toSmall : FPW.CircleSelf.Small a) →\n          (gap : 2 * FPW.CircleSelf.meanBound ≤ ‖FPW.CircleSelf.lead a‖) →\n            (perturb : 4 * FPW.CircleSelf.errBound a ≤ ‖FPW.Hankel.beta‖) → motive ⋯) →\n        motive t",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.mk",
+   "FPW.CircleSelf.Good.rec",
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.meanBound",
+   "FPW.Hankel.beta"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 331,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Good.toSmall",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Good a → FPW.CircleSelf.Small a",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Small"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 332,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Good.gap",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Good a → 2 * FPW.CircleSelf.meanBound ≤ ‖FPW.CircleSelf.lead a‖",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.meanBound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 333,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Good.perturb",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Good a → 4 * FPW.CircleSelf.errBound a ≤ ‖FPW.Hankel.beta‖",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.errBound",
+   "FPW.Hankel.beta"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 335,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.lead_pos",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Good a → 0 < ‖FPW.CircleSelf.lead a‖",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.gap",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.meanBound",
+   "FPW.CircleSelf.meanBound_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 338,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.mean_lower",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Good a → ‖FPW.CircleSelf.lead a‖ / 2 ≤ ‖FPW.CircleSelf.mean a‖",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.gap",
+   "FPW.CircleSelf.Good.toSmall",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.meanBound",
+   "FPW.CircleSelf.mean_lead_error"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 343,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.mean_ne",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Good a → FPW.CircleSelf.mean a ≠ 0",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.lead_pos",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.mean_lower"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 347,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.eventually_good",
+  "type": "∀ {M : ℝ}, 0 < M → ∀ᶠ (N : ℕ) in Filter.atTop, ∀ (j : Fin N), FPW.CircleSelf.Good (FPW.microRadius M j)",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.mk",
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.L_pos",
+   "FPW.CircleSelf.Small.mk",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.lead.eq_1",
+   "FPW.CircleSelf.meanBound",
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.eventually_microRadius_lt",
+   "FPW.microRadius",
+   "FPW.microRadius_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 366,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.inverse_mean_error",
+  "type": "∀ {a : ℝ},\n  FPW.CircleSelf.Good a → ‖(FPW.CircleSelf.mean a)⁻¹ - (FPW.CircleSelf.lead a)⁻¹‖ ≤ 2 * FPW.CircleSelf.meanBound / ‖FPW.CircleSelf.lead a‖ ^ 2",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.toSmall",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.lead_pos",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.meanBound",
+   "FPW.CircleSelf.meanBound_pos",
+   "FPW.CircleSelf.mean_lead_error",
+   "FPW.CircleSelf.mean_lower",
+   "FPW.CircleSelf.mean_ne"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 383,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.principal",
+  "type": "↥FPW.logCircleSources ≃L[ℂ] ↥FPW.logCircleTraces",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleEquiv",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 385,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.defect",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.Hankel.beta"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 387,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.defect_le_half",
+  "type": "∀ {a : ℝ}, FPW.CircleSelf.Good a → FPW.CircleSelf.defect a ≤ 1 / 2",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.perturb",
+   "FPW.CircleSelf.defect",
+   "FPW.CircleSelf.defect.eq_1",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 392,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.preconditioned",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Small a), ‖↑FPW.CircleSelf.principal.symm ∘SL FPW.CircleSelf.remOperator ha‖ ≤ FPW.CircleSelf.defect a",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.defect",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.principal",
+   "FPW.CircleSelf.remOperator",
+   "FPW.CircleSelf.rem_opNorm",
+   "FPW.Hankel.beta",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleFromTraces",
+   "FPW.logCircleFromTraces_norm",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 400,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restOp",
+  "type": "{a : ℝ} → FPW.CircleSelf.Small a → ↥FPW.logCircleSources →L[ℂ] ↥FPW.logCircleTraces",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.principal",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remOperator",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.restOp._proof_1",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 403,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restEquiv",
+  "type": "{a : ℝ} → FPW.CircleSelf.Good a → ↥FPW.logCircleSources ≃L[ℂ] ↥FPW.logCircleTraces",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.toSmall",
+   "FPW.CircleSelf.principal",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remOperator",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.restEquiv._proof_1",
+   "FPW.CircleSelf.restEquiv._proof_3",
+   "FPW.CircleSelf.restEquiv._proof_4",
+   "FPW.CircleSelf.restEquiv._proof_5",
+   "FPW.CircleSelf.restEquiv._proof_6",
+   "FPW.CircleSelf.restEquiv._proof_7",
+   "FPW.CircleSelf.restEquiv._proof_9",
+   "FPW.CircleSelf.restOp",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources_complete",
+   "FPW.logCircleTraces",
+   "FPW.logCircleTraces_complete"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 410,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restEquiv_apply",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Good a) (f : ↥FPW.logCircleSources),\n  (FPW.CircleSelf.restEquiv ha) f = FPW.CircleSelf.principal f + (FPW.CircleSelf.remOperator ⋯) f",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.toSmall",
+   "FPW.CircleSelf.principal",
+   "FPW.CircleSelf.remOperator",
+   "FPW.CircleSelf.restEquiv",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 413,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.rest_inverse_bounds",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Good a) (g : ↥FPW.logCircleTraces),\n  ‖(FPW.CircleSelf.restEquiv ha).symm g‖ ≤ ‖FPW.CircleSelf.principal.symm g‖ / (1 - FPW.CircleSelf.defect a) ∧\n    ‖(FPW.CircleSelf.restEquiv ha).symm g - FPW.CircleSelf.principal.symm g‖ ≤\n      FPW.CircleSelf.defect a / (1 - FPW.CircleSelf.defect a) * ‖FPW.CircleSelf.principal.symm g‖",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.toSmall",
+   "FPW.CircleSelf.defect",
+   "FPW.CircleSelf.defect_le_half",
+   "FPW.CircleSelf.preconditioned",
+   "FPW.CircleSelf.principal",
+   "FPW.CircleSelf.remOperator",
+   "FPW.CircleSelf.restEquiv",
+   "FPW.CircleSelf.restEquiv_apply",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.layer_solution_bounds",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 421,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.rest_inverse_le",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Good a) (g : ↥FPW.logCircleTraces), ‖(FPW.CircleSelf.restEquiv ha).symm g‖ ≤ 4 / ‖FPW.Hankel.beta‖ * ‖g‖",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.defect",
+   "FPW.CircleSelf.defect_le_half",
+   "FPW.CircleSelf.principal",
+   "FPW.CircleSelf.restEquiv",
+   "FPW.CircleSelf.rest_inverse_bounds",
+   "FPW.Hankel.beta",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleFromTraces_norm",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 433,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scalarIso",
+  "type": "(X : Type u_1) → [inst : NormedAddCommGroup X] → [inst_1 : NormedSpace ℂ X] → (z : ℂ) → z ≠ 0 → X ≃L[ℂ] X",
+  "uses": [
+   "FPW.CircleSelf.scalarIso._proof_1",
+   "FPW.CircleSelf.scalarIso._proof_2",
+   "FPW.CircleSelf.scalarIso._proof_3",
+   "FPW.CircleSelf.scalarIso._proof_4",
+   "FPW.CircleSelf.scalarIso._proof_5",
+   "FPW.CircleSelf.scalarIso._proof_6"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 446,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaledEquiv",
+  "type": "(z : ℂ) → z ≠ 0 → {a : ℝ} → FPW.CircleSelf.Good a → FPW.CircleSelf.Density ≃L[ℂ] FPW.CircleSelf.Trace",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.restEquiv",
+   "FPW.CircleSelf.scalarIso",
+   "FPW.CircleSelf.scaledEquiv._proof_1",
+   "FPW.CircleSelf.scaledEquiv._proof_2",
+   "FPW.CircleSelf.scaledEquiv._proof_3",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 450,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaledEquiv_mean",
+  "type": "∀ {a : ℝ} (z : ℂ) (hz : z ≠ 0) (ha : FPW.CircleSelf.Good a) (p : FPW.CircleSelf.Density),\n  ((FPW.CircleSelf.scaledEquiv z hz ha) p).1 = z * FPW.CircleSelf.mean a * p.1",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.scaledEquiv",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 453,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaledEquiv_symm_mean",
+  "type": "∀ {a : ℝ} (z : ℂ) (hz : z ≠ 0) (ha : FPW.CircleSelf.Good a) (q : FPW.CircleSelf.Trace),\n  ((FPW.CircleSelf.scaledEquiv z hz ha).symm q).1 = (z * FPW.CircleSelf.mean a)⁻¹ * q.1",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.scaledEquiv",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 456,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaledEquiv_symm_rest",
+  "type": "∀ {a : ℝ} (z : ℂ) (hz : z ≠ 0) (ha : FPW.CircleSelf.Good a) (q : FPW.CircleSelf.Trace),\n  ‖((FPW.CircleSelf.scaledEquiv z hz ha).symm q).2‖ ≤ 4 / (‖z‖ * ‖FPW.Hankel.beta‖) * ‖q.2‖",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.restEquiv",
+   "FPW.CircleSelf.rest_inverse_le",
+   "FPW.CircleSelf.scaledEquiv",
+   "FPW.Hankel.beta",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 463,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.micro_lead_lower",
+  "type": "∀ {M : ℝ}, 0 < M → ∀ {N : ℕ} (j : Fin N), ‖FPW.Hankel.beta‖ * (Real.pi * √↑N / (6 * M)) ≤ ‖FPW.CircleSelf.lead (FPW.microRadius M j)‖",
+  "uses": [
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.lead.eq_1",
+   "FPW.Hankel.beta",
+   "FPW.microRadius",
+   "FPW.microRadius.eq_1",
+   "FPW.ringAngle._proof_1",
+   "FPW.ringRadius",
+   "FPW.ringRadius._proof_1",
+   "FPW.ringRadius_pos",
+   "FPW.ringWeight",
+   "FPW.ringWeight_bounds"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 482,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.meanScale",
+  "type": "ℝ → ℂ → ℝ",
+  "uses": [
+   "FPW.CircleSelf.meanScale._proof_1",
+   "FPW.Hankel.beta"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 485,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaled_mean_micro_bound",
+  "type": "∀ (z : ℂ),\n  z ≠ 0 →\n    ∀ {M : ℝ},\n      0 < M →\n        ∀ {N : ℕ} (j : Fin N),\n          FPW.CircleSelf.Good (FPW.microRadius M j) → ‖(z * FPW.CircleSelf.mean (FPW.microRadius M j))⁻¹‖ ≤ FPW.CircleSelf.meanScale M z / √↑N",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.meanScale",
+   "FPW.CircleSelf.meanScale._proof_1",
+   "FPW.CircleSelf.mean_lower",
+   "FPW.CircleSelf.micro_lead_lower",
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.microRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 499,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaledEquiv_symm_mean_micro",
+  "type": "∀ (z : ℂ) (hz : z ≠ 0) {M : ℝ},\n  0 < M →\n    ∀ {N : ℕ} (j : Fin N) (ha : FPW.CircleSelf.Good (FPW.microRadius M j)) (q : FPW.CircleSelf.Trace),\n      ‖((FPW.CircleSelf.scaledEquiv z hz ha).symm q).1‖ ≤ FPW.CircleSelf.meanScale M z / √↑N * ‖q.1‖",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.meanScale",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.scaledEquiv",
+   "FPW.CircleSelf.scaledEquiv_symm_mean",
+   "FPW.CircleSelf.scaled_mean_micro_bound",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces",
+   "FPW.microRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 506,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaled_reciprocal_error",
+  "type": "∀ {a : ℝ} (z : ℂ),\n  FPW.CircleSelf.Good a →\n    ‖(z * FPW.CircleSelf.mean a)⁻¹ - (z * FPW.CircleSelf.lead a)⁻¹‖ ≤ ‖z⁻¹‖ * (2 * FPW.CircleSelf.meanBound / ‖FPW.CircleSelf.lead a‖ ^ 2)",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.inverse_mean_error",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.meanBound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 516,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.kernel_off_diagonal",
+  "type": "∀ {a : ℝ},\n  FPW.CircleSelf.Small a →\n    ∀ (c : ℂ) {x y : FPW.LogTheta},\n      y ≠ x →\n        FPW.Hankel.raw ‖FPW.diskSource c a x - FPW.diskSource c a y‖ =\n          FPW.CircleSelf.lead a + FPW.Hankel.constant + FPW.Hankel.beta * FPW.logCircleKernel (x - y) + FPW.CircleSelf.remKernel a (x - y)",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.Small.pos",
+   "FPW.CircleSelf.chord",
+   "FPW.CircleSelf.chord.eq_1",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.lead.eq_1",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.remKernel.eq_1",
+   "FPW.CircleSelf.tail",
+   "FPW.CircleSelf.tail.eq_1",
+   "FPW.Hankel.beta",
+   "FPW.Hankel.constant",
+   "FPW.Hankel.part",
+   "FPW.Hankel.part.eq_1",
+   "FPW.Hankel.raw",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.diskSource.eq_1",
+   "FPW.logCircleKernel",
+   "FPW.logCircleKernel_sub"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 539,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.density_kernel_integral",
+  "type": "∀ (p : FPW.CircleSelf.Density) (K : FPW.LogTheta → ℂ),\n  MeasureTheory.Integrable K FPW.logCircleMeasure →\n    ∀ (x : FPW.LogTheta),\n      MeasureTheory.Integrable (fun y => ↑↑↑p.2 y * K (x - y)) FPW.logCircleMeasure →\n        ∫ (y : FPW.LogTheta), FPW.CircleSelf.density p y * K (x - y) ∂FPW.logCircleMeasure =\n          p.1 * ∫ (y : FPW.LogTheta), K y ∂FPW.logCircleMeasure + ∫ (y : FPW.LogTheta), ↑↑↑p.2 y * K (x - y) ∂FPW.logCircleMeasure",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.density",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 549,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.log_mean_zero",
+  "type": "∫ (y : FPW.LogTheta), FPW.logCircleKernel y ∂FPW.logCircleMeasure = 0",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleCoeff",
+   "FPW.logCircleCoeff_zero",
+   "FPW.logCircleKernel",
+   "FPW.logCircleKernel_coeff",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 554,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restEquiv_ae",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Good a) (f : ↥FPW.logCircleSources),\n  ↑↑(↑((FPW.CircleSelf.restEquiv ha) f)).1 =ᵐ[FPW.logCircleMeasure] fun x =>\n    FPW.Hankel.beta * ∫ (y : FPW.LogTheta), ↑↑↑f y * FPW.logCircleKernel (x - y) ∂FPW.logCircleMeasure + FPW.CircleSelf.remConv a (↑f) x",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.toSmall",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.principal",
+   "FPW.CircleSelf.principal.eq_1",
+   "FPW.CircleSelf.remConv",
+   "FPW.CircleSelf.remOperator",
+   "FPW.CircleSelf.remOperator_ae",
+   "FPW.CircleSelf.restEquiv",
+   "FPW.CircleSelf.restEquiv_apply",
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleEquiv",
+   "FPW.logCircleEquiv_ae",
+   "FPW.logCircleKernel",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 566,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaledEquiv_boundary_ae",
+  "type": "∀ {a : ℝ} (z : ℂ) (hz : z ≠ 0) (ha : FPW.CircleSelf.Good a) (c : ℂ) (p : FPW.CircleSelf.Density),\n  FPW.CircleSelf.trace ((FPW.CircleSelf.scaledEquiv z hz ha) p) =ᵐ[FPW.logCircleMeasure] fun x =>\n    FPW.layerField FPW.logCircleMeasure (FPW.diskSource c a) (FPW.CircleSelf.density p) (fun r => z * FPW.Hankel.raw r) (FPW.diskSource c a x)",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.toSmall",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.density",
+   "FPW.CircleSelf.density_mean",
+   "FPW.CircleSelf.density_memLp",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.kernel_off_diagonal",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.remConv",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remConv._proof_2",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.rem_integrable",
+   "FPW.CircleSelf.restEquiv",
+   "FPW.CircleSelf.restEquiv_ae",
+   "FPW.CircleSelf.scaledEquiv",
+   "FPW.CircleSelf.trace",
+   "FPW.Hankel.beta",
+   "FPW.Hankel.constant",
+   "FPW.Hankel.raw",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.layerField",
+   "FPW.logCircleKernel",
+   "FPW.logCircleKernel_integrable",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces",
+   "FPW.logCircle_ae_ne",
+   "_private.FPW.CircleSelf.0.FPW.CircleSelf.density_kernel_integral",
+   "_private.FPW.CircleSelf.0.FPW.CircleSelf.log_mean_zero"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 609,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.reciprocalScale",
+  "type": "ℝ → ℂ → ℝ",
+  "uses": [
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.meanBound",
+   "FPW.CircleSelf.reciprocalScale._proof_1",
+   "FPW.Hankel.beta"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 612,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaled_reciprocal_micro",
+  "type": "∀ (z : ℂ) {M : ℝ},\n  0 < M →\n    ∀ {N : ℕ} (j : Fin N),\n      FPW.CircleSelf.Good (FPW.microRadius M j) →\n        ‖(z * FPW.CircleSelf.mean (FPW.microRadius M j))⁻¹ - (z * FPW.CircleSelf.lead (FPW.microRadius M j))⁻¹‖ ≤\n          FPW.CircleSelf.reciprocalScale M z / ↑N",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.meanBound",
+   "FPW.CircleSelf.meanBound_pos",
+   "FPW.CircleSelf.micro_lead_lower",
+   "FPW.CircleSelf.reciprocalScale",
+   "FPW.CircleSelf.reciprocalScale._proof_1",
+   "FPW.CircleSelf.scaled_reciprocal_error",
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.microRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 628,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.physicalScale",
+  "type": "ℂ",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 630,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.physicalScale_ne",
+  "type": "FPW.CircleSelf.physicalScale ≠ 0",
+  "uses": [
+   "FPW.CircleSelf.physicalScale",
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.hankelLogFactor",
+   "FPW.hankelLogFactor_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 632,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.physicalScale_raw",
+  "type": "∀ (r : ℝ), FPW.CircleSelf.physicalScale * FPW.Hankel.raw r = FPW.hankelLogFactor * FPW.hankel0 r",
+  "uses": [
+   "FPW.CircleSelf.physicalScale",
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw",
+   "FPW.hankel0",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 638,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.physical_lead_inv",
+  "type": "∀ {M : ℝ},\n  0 < M →\n    ∀ {N : ℕ} (j : Fin N),\n      (FPW.CircleSelf.physicalScale * FPW.CircleSelf.lead (FPW.microRadius M j))⁻¹ =\n        Complex.I * ↑(M * √(FPW.ringRadius N) * FPW.ringWeight j / ↑N)",
+  "uses": [
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.lead.eq_1",
+   "FPW.CircleSelf.physicalScale",
+   "FPW.CircleSelf.physicalScale.eq_1",
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.LogTheta._proof_1",
+   "FPW.hankelLogFactor",
+   "FPW.hankelLogFactor.eq_1",
+   "FPW.microRadius",
+   "FPW.microRadius.eq_1",
+   "FPW.ringAngle._proof_1",
+   "FPW.ringRadius",
+   "FPW.ringRadius_pos",
+   "FPW.ringWeight",
+   "FPW.ringWeight_bounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 652,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.physical_reciprocal_micro",
+  "type": "∀ {M : ℝ},\n  0 < M →\n    ∀ {N : ℕ} (j : Fin N),\n      FPW.CircleSelf.Good (FPW.microRadius M j) →\n        ‖(FPW.CircleSelf.physicalScale * FPW.CircleSelf.mean (FPW.microRadius M j))⁻¹ -\n              Complex.I * ↑(M * √(FPW.ringRadius N) * FPW.ringWeight j / ↑N)‖ ≤\n          FPW.CircleSelf.reciprocalScale M FPW.CircleSelf.physicalScale / ↑N",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.physicalScale",
+   "FPW.CircleSelf.physical_lead_inv",
+   "FPW.CircleSelf.reciprocalScale",
+   "FPW.CircleSelf.scaled_reciprocal_micro",
+   "FPW.microRadius",
+   "FPW.ringRadius",
+   "FPW.ringWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 662,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.const_zero_mode",
+  "type": "∀ (z : ℂ), fourierCoeff (↑↑((MeasureTheory.Lp.const 2 FPW.logCircleMeasure) z)) 0 = z",
+  "uses": [
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 668,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.splitSource",
+  "type": "↥FPW.LogCircleL2 → FPW.CircleSelf.Density",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.splitSource._proof_1",
+   "FPW.CircleSelf.splitSource._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 674,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.splitSource_norm_le",
+  "type": "∀ (f : ↥FPW.LogCircleL2), ‖FPW.CircleSelf.splitSource f‖ ≤ 2 * ‖f‖",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.splitSource",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 686,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.densityLinearEquiv",
+  "type": "FPW.CircleSelf.Density ≃ₗ[ℂ] ↥FPW.LogCircleL2",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.densityLinearEquiv._proof_1",
+   "FPW.CircleSelf.densityLinearEquiv._proof_2",
+   "FPW.CircleSelf.densityLinearEquiv._proof_3",
+   "FPW.CircleSelf.densityLinearEquiv._proof_4",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.splitSource",
+   "FPW.CircleSelf.splitSource._proof_1",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 710,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.densityLinearEquiv_ae",
+  "type": "∀ (p : FPW.CircleSelf.Density), ↑↑(FPW.CircleSelf.densityLinearEquiv p) =ᵐ[FPW.logCircleMeasure] FPW.CircleSelf.density p",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.density",
+   "FPW.CircleSelf.densityLinearEquiv",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 717,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.densityEquiv",
+  "type": "FPW.CircleSelf.Density ≃L[ℂ] ↥FPW.LogCircleL2",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.densityEquiv._proof_1",
+   "FPW.CircleSelf.densityLinearEquiv",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.splitSource_norm_le",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 724,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.densityEquiv_ae",
+  "type": "∀ (p : FPW.CircleSelf.Density), ↑↑(FPW.CircleSelf.densityEquiv p) =ᵐ[FPW.logCircleMeasure] FPW.CircleSelf.density p",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.density",
+   "FPW.CircleSelf.densityEquiv",
+   "FPW.CircleSelf.densityLinearEquiv_ae",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 728,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.trace_mean",
+  "type": "∀ (q : FPW.CircleSelf.Trace), ∫ (t : FPW.LogTheta), FPW.CircleSelf.trace q t ∂FPW.logCircleMeasure = q.1",
+  "uses": [
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.trace",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTrace_H1",
+   "FPW.logCircleTraces",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 735,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.trace_ext",
+  "type": "∀ {q q' : FPW.CircleSelf.Trace}, FPW.CircleSelf.trace q =ᵐ[FPW.logCircleMeasure] FPW.CircleSelf.trace q' → q = q'",
+  "uses": [
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.trace",
+   "FPW.CircleSelf.trace_mean",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTrace_ext",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 747,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.selfLayer",
+  "type": "{a : ℝ} → (z : ℂ) → z ≠ 0 → FPW.CircleSelf.Good a → ↥FPW.LogCircleL2 ≃L[ℂ] FPW.CircleSelf.Trace",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.densityEquiv",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.scaledEquiv",
+   "FPW.CircleSelf.scaledEquiv._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 750,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.selfLayer_ae",
+  "type": "∀ {a : ℝ} (z : ℂ) (hz : z ≠ 0) (ha : FPW.CircleSelf.Good a) (c : ℂ) (f : ↥FPW.LogCircleL2),\n  FPW.CircleSelf.trace ((FPW.CircleSelf.selfLayer z hz ha) f) =ᵐ[FPW.logCircleMeasure] fun x =>\n    FPW.layerField FPW.logCircleMeasure (FPW.diskSource c a) (↑↑f) (fun r => z * FPW.Hankel.raw r) (FPW.diskSource c a x)",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.density",
+   "FPW.CircleSelf.densityEquiv",
+   "FPW.CircleSelf.densityEquiv_ae",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.scaledEquiv",
+   "FPW.CircleSelf.scaledEquiv_boundary_ae",
+   "FPW.CircleSelf.selfLayer",
+   "FPW.CircleSelf.trace",
+   "FPW.Hankel.raw",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 760,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.selfLayer_existsUnique",
+  "type": "∀ {a : ℝ} (z : ℂ),\n  z ≠ 0 →\n    FPW.CircleSelf.Good a →\n      ∀ (c : ℂ) (q : FPW.CircleSelf.Trace),\n        ∃! f,\n          FPW.CircleSelf.trace q =ᵐ[FPW.logCircleMeasure] fun x =>\n            FPW.layerField FPW.logCircleMeasure (FPW.diskSource c a) (↑↑f) (fun r => z * FPW.Hankel.raw r) (FPW.diskSource c a x)",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.selfLayer",
+   "FPW.CircleSelf.selfLayer_ae",
+   "FPW.CircleSelf.trace",
+   "FPW.CircleSelf.trace_ext",
+   "FPW.Hankel.raw",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Good.mk._flat_ctor",
+  "type": "∀ {a : ℝ},\n  0 < a →\n    2 * a ≤ 1 → 2 * FPW.CircleSelf.meanBound ≤ ‖FPW.CircleSelf.lead a‖ → 4 * FPW.CircleSelf.errBound a ≤ ‖FPW.Hankel.beta‖ → FPW.CircleSelf.Good a",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.mk",
+   "FPW.CircleSelf.Small.mk",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.meanBound",
+   "FPW.Hankel.beta"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.L._proof_1",
+  "type": "(2 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.Small.mk._flat_ctor",
+  "type": "∀ {a : ℝ}, 0 < a → 2 * a ≤ 1 → FPW.CircleSelf.Small a",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.Small.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.chord.eq_1",
+  "type": "∀ (a : ℝ) (t : FPW.LogTheta), FPW.CircleSelf.chord a t = a * ‖(fourier 1) t - 1‖",
+  "uses": [
+   "FPW.CircleSelf.chord",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.defect.eq_1",
+  "type": "∀ (a : ℝ), FPW.CircleSelf.defect a = 2 / ‖FPW.Hankel.beta‖ * FPW.CircleSelf.errBound a",
+  "uses": [
+   "FPW.CircleSelf.defect",
+   "FPW.CircleSelf.errBound",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.Hankel.beta"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.density.eq_1",
+  "type": "∀ (p : FPW.CircleSelf.Density) (t : FPW.LogTheta), FPW.CircleSelf.density p t = p.1 + ↑↑↑p.2 t",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.density",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.densityEquiv._proof_1",
+  "type": "∀ (p : FPW.CircleSelf.Density), ‖FPW.CircleSelf.densityLinearEquiv p‖ ≤ 2 * ‖p‖",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.density",
+   "FPW.CircleSelf.densityLinearEquiv",
+   "FPW.CircleSelf.densityLinearEquiv_ae",
+   "FPW.CircleSelf.density_memLp",
+   "FPW.CircleSelf.density_norm_le",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.densityLinearEquiv._abel_1",
+  "type": "∀ (p q : FPW.CircleSelf.Density),\n  (MeasureTheory.Lp.constₗ 2 FPW.logCircleMeasure ℂ) p.1 + (MeasureTheory.Lp.constₗ 2 FPW.logCircleMeasure ℂ) q.1 + (↑p.2 + ↑q.2) =\n    (MeasureTheory.Lp.constₗ 2 FPW.logCircleMeasure ℂ) p.1 + ↑p.2 + ((MeasureTheory.Lp.constₗ 2 FPW.logCircleMeasure ℂ) q.1 + ↑q.2)",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.densityLinearEquiv._proof_1",
+  "type": "∀ (p q : FPW.CircleSelf.Density),\n  (MeasureTheory.Lp.constₗ 2 FPW.logCircleMeasure ℂ) (p + q).1 + ↑(p + q).2 =\n    (MeasureTheory.Lp.constₗ 2 FPW.logCircleMeasure ℂ) p.1 + ↑p.2 + ((MeasureTheory.Lp.constₗ 2 FPW.logCircleMeasure ℂ) q.1 + ↑q.2)",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.densityLinearEquiv._abel_1",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.splitSource._proof_1",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.densityLinearEquiv._proof_2",
+  "type": "∀ (z : ℂ) (p : FPW.CircleSelf.Density),\n  (MeasureTheory.Lp.constₗ 2 FPW.logCircleMeasure ℂ) (z • p).1 + ↑(z • p).2 =\n    (RingHom.id ℂ) z • ((MeasureTheory.Lp.constₗ 2 FPW.logCircleMeasure ℂ) p.1 + ↑p.2)",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.splitSource._proof_1",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.densityLinearEquiv._proof_3",
+  "type": "∀ (p : FPW.CircleSelf.Density), FPW.CircleSelf.splitSource ((MeasureTheory.Lp.constₗ 2 FPW.logCircleMeasure ℂ) p.1 + ↑p.2) = p",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.splitSource",
+   "FPW.CircleSelf.splitSource._proof_1",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSource_zero",
+   "FPW.logCircleSources",
+   "_private.FPW.CircleSelf.0.FPW.CircleSelf.coeff_add",
+   "_private.FPW.CircleSelf.0.FPW.CircleSelf.const_zero_mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.densityLinearEquiv._proof_4",
+  "type": "∀ (f : ↥FPW.LogCircleL2),\n  (MeasureTheory.Lp.constₗ 2 FPW.logCircleMeasure ℂ) (FPW.CircleSelf.splitSource f).1 +\n      (f - (MeasureTheory.Lp.constₗ 2 FPW.logCircleMeasure ℂ) (FPW.CircleSelf.splitSource f).1) =\n    f",
+  "uses": [
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.splitSource",
+   "FPW.CircleSelf.splitSource._proof_1",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.errBound._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.inverse_mean_error._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.inverse_mean_error._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.inverse_mean_error._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.inverse_mean_error._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.inverse_mean_error._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.inverse_mean_error._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.inverse_mean_error._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.lead.eq_1",
+  "type": "∀ (a : ℝ), FPW.CircleSelf.lead a = FPW.Hankel.beta * ↑(Real.log a)",
+  "uses": [
+   "FPW.CircleSelf.lead",
+   "FPW.Hankel.beta"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.mean.eq_1",
+  "type": "∀ (a : ℝ),\n  FPW.CircleSelf.mean a = FPW.CircleSelf.lead a + FPW.Hankel.constant + ∫ (t : FPW.LogTheta), FPW.CircleSelf.remKernel a t ∂FPW.logCircleMeasure",
+  "uses": [
+   "FPW.CircleSelf.lead",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.remKernel",
+   "FPW.Hankel.constant",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.meanBound.eq_1",
+  "type": "FPW.CircleSelf.meanBound = ‖FPW.Hankel.constant‖ + FPW.CircleSelf.L",
+  "uses": [
+   "FPW.CircleSelf.L",
+   "FPW.CircleSelf.meanBound",
+   "FPW.Hankel.constant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.meanScale._proof_1",
+  "type": "(11 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.physicalScale.eq_1",
+  "type": "FPW.CircleSelf.physicalScale = FPW.hankelLogFactor / FPW.Hankel.beta",
+  "uses": [
+   "FPW.CircleSelf.physicalScale",
+   "FPW.Hankel.beta",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.physical_lead_inv._simp_1_10",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.physical_lead_inv._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.physical_lead_inv._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.physical_lead_inv._simp_1_6",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.physical_lead_inv._simp_1_7",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.physical_lead_inv._simp_1_8",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.physical_lead_inv._simp_1_9",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.principal.eq_1",
+  "type": "FPW.CircleSelf.principal = FPW.logCircleEquiv FPW.Hankel.beta FPW.Hankel.beta_ne",
+  "uses": [
+   "FPW.CircleSelf.principal",
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleEquiv",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.reciprocalScale._proof_1",
+  "type": "(5 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remConv._proof_1",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remConv._proof_2",
+  "type": "(AddSubgroup.zmultiples (2 * Real.pi)).Normal",
+  "uses": [
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remConv.eq_1",
+  "type": "∀ (a : ℝ) (f : ↥FPW.LogCircleL2) (x : FPW.LogTheta),\n  FPW.CircleSelf.remConv a f x = ∫ (t : FPW.LogTheta), ↑↑f t * FPW.CircleSelf.remKernel a (x - t) ∂FPW.logCircleMeasure",
+  "uses": [
+   "FPW.CircleSelf.remConv",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remConv._proof_2",
+   "FPW.CircleSelf.remKernel",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remKernel.eq_1",
+  "type": "∀ (a : ℝ) (t : FPW.LogTheta), FPW.CircleSelf.remKernel a t = FPW.CircleSelf.tail (FPW.CircleSelf.chord a t)",
+  "uses": [
+   "FPW.CircleSelf.chord",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.tail",
+   "FPW.LogTheta"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remLinear._proof_1",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Small a) (f g : ↥FPW.logCircleSources),\n  FPW.CircleSelf.remTrace ha (f + g) = FPW.CircleSelf.remTrace ha f + FPW.CircleSelf.remTrace ha g",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.remLp",
+   "FPW.CircleSelf.remLp_coeff",
+   "FPW.CircleSelf.remTrace",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTrace_ext",
+   "FPW.logCircleTraces",
+   "_private.FPW.CircleSelf.0.FPW.CircleSelf.coeff_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remLinear._proof_2",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Small a) (c : ℂ) (f : ↥FPW.logCircleSources),\n  FPW.CircleSelf.remTrace ha (c • f) = (RingHom.id ℂ) c • FPW.CircleSelf.remTrace ha f",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remKernel",
+   "FPW.CircleSelf.remLp",
+   "FPW.CircleSelf.remLp_coeff",
+   "FPW.CircleSelf.remTrace",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTrace_ext",
+   "FPW.logCircleTraces",
+   "_private.FPW.CircleSelf.0.FPW.CircleSelf.coeff_smul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remLp.eq_1",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Small a) (f : ↥FPW.LogCircleL2),\n  FPW.CircleSelf.remLp ha f = MeasureTheory.MemLp.toLp (FPW.CircleSelf.remConv a f) ⋯",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.remConv",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remConv_memLp",
+   "FPW.CircleSelf.remLp",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remTrace._proof_1",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remTrace._proof_2",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remTrace._proof_3",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.remTrace._proof_4",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Small a) (f : ↥FPW.logCircleSources),\n  fourierCoeff (↑↑(FPW.CircleSelf.remLp ha ↑f, FPW.logCircleGradient (FPW.CircleSelf.remLp ha ↑f) ⋯).1) 0 = 0 ∧\n    ∀ (n : ℤ),\n      ↑(FPW.CircleSelf.remLp ha ↑f, FPW.logCircleGradient (FPW.CircleSelf.remLp ha ↑f) ⋯).2 n =\n        FPW.logCircleWeighted (FPW.CircleSelf.remLp ha ↑f, FPW.logCircleGradient (FPW.CircleSelf.remLp ha ↑f) ⋯).1 n",
+  "uses": [
+   "FPW.CircleSelf.Small",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remLp",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.rem_H1",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleGradient",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleSources",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.rem_coeff._proof_1_1",
+  "type": "∀ (n : ℤ), ¬n = 0 → ¬0 < n.natAbs → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restEquiv._proof_1",
+  "type": "RingHomInvPair (RingHom.id ℂ) (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restEquiv._proof_2",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restEquiv._proof_3",
+  "type": "IsScalarTower ℂ ℂ ↥(MeasureTheory.Lp ℂ 2 FPW.logCircleMeasure)",
+  "uses": [
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.restEquiv._proof_2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restEquiv._proof_4",
+  "type": "IsScalarTower ℂ ℂ (↥FPW.LogCircleL2 × ↥FPW.LogCircleSeq)",
+  "uses": [
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restEquiv._proof_5",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Good a) (f : ↥FPW.logCircleTraces), ∃! x, FPW.CircleSelf.principal x + (FPW.CircleSelf.remOperator ⋯) x = f",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.toSmall",
+   "FPW.CircleSelf.defect",
+   "FPW.CircleSelf.defect_le_half",
+   "FPW.CircleSelf.preconditioned",
+   "FPW.CircleSelf.principal",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remOperator",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.restEquiv._proof_1",
+   "FPW.CircleSelf.restEquiv._proof_3",
+   "FPW.CircleSelf.restEquiv._proof_4",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.layer_existsUnique",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources_complete",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restEquiv._proof_6",
+  "type": "RingHomIsometric (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restEquiv._proof_7",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Good a), (↑(FPW.CircleSelf.restOp ⋯)).ker = ⊥",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.toSmall",
+   "FPW.CircleSelf.principal",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remOperator",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.restEquiv._proof_3",
+   "FPW.CircleSelf.restEquiv._proof_4",
+   "FPW.CircleSelf.restEquiv._proof_5",
+   "FPW.CircleSelf.restOp",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restEquiv._proof_8",
+  "type": "RingHomSurjective (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restEquiv._proof_9",
+  "type": "∀ {a : ℝ} (ha : FPW.CircleSelf.Good a), (↑(FPW.CircleSelf.restOp ⋯)).range = ⊤",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Good.toSmall",
+   "FPW.CircleSelf.principal",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remOperator",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.restEquiv._proof_3",
+   "FPW.CircleSelf.restEquiv._proof_4",
+   "FPW.CircleSelf.restEquiv._proof_5",
+   "FPW.CircleSelf.restEquiv._proof_8",
+   "FPW.CircleSelf.restOp",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.restOp._proof_1",
+  "type": "ContinuousAdd ↥FPW.logCircleTraces",
+  "uses": [
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scalarIso._proof_1",
+  "type": "∀ (X : Type u_1) [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X] (z : ℂ) (x y : X), z • (x + y) = z • x + z • y",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scalarIso._proof_2",
+  "type": "∀ (X : Type u_1) [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X] (z w : ℂ) (x : X), z • w • x = w • z • x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scalarIso._proof_3",
+  "type": "∀ (X : Type u_1) [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X] (z : ℂ), z ≠ 0 → ∀ (x : X), z⁻¹ • z • x = x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scalarIso._proof_4",
+  "type": "∀ (X : Type u_1) [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X] (z : ℂ), z ≠ 0 → ∀ (y : X), z • z⁻¹ • y = y",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scalarIso._proof_5",
+  "type": "∀ (X : Type u_1) [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X] (z : ℂ), Continuous fun x => z • x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scalarIso._proof_6",
+  "type": "∀ (X : Type u_1) [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℂ X] (z : ℂ), Continuous fun x => z⁻¹ • x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaledEquiv._proof_1",
+  "type": "∀ (z : ℂ), z ≠ 0 → ∀ {a : ℝ}, FPW.CircleSelf.Good a → z * FPW.CircleSelf.mean a ≠ 0",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.mean_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaledEquiv._proof_2",
+  "type": "RingHomCompTriple (RingHom.id ℂ) (RingHom.id ℂ) (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaledEquiv._proof_3",
+  "type": "IsScalarTower ℂ ℂ (↥FPW.LogCircleL2 × ↥FPW.LogCircleSeq)",
+  "uses": [
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaled_reciprocal_micro._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaled_reciprocal_micro._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaled_reciprocal_micro._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaled_reciprocal_micro._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaled_reciprocal_micro._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaled_reciprocal_micro._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.scaled_reciprocal_micro._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.selfLayer.congr_simp",
+  "type": "∀ {a a_1 : ℝ} (e_a : a = a_1) (z z_1 : ℂ) (e_z : z = z_1) (hz : z ≠ 0) (ha : FPW.CircleSelf.Good a),\n  FPW.CircleSelf.selfLayer z hz ha = FPW.CircleSelf.selfLayer z_1 ⋯ ⋯",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.selfLayer",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.splitSource._proof_1",
+  "type": "MeasureTheory.IsFiniteMeasure FPW.logCircleMeasure",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.splitSource._proof_2",
+  "type": "∀ (f : ↥FPW.LogCircleL2), f - (MeasureTheory.Lp.const 2 FPW.logCircleMeasure) (fourierCoeff (↑↑f) 0) ∈ FPW.logCircleSources",
+  "uses": [
+   "FPW.CircleSelf.errBound._proof_1",
+   "FPW.CircleSelf.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.splitSource._proof_1",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "_private.FPW.CircleSelf.0.FPW.CircleSelf.const_zero_mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.CircleSelf.tail.eq_1",
+  "type": "∀ (r : ℝ), FPW.CircleSelf.tail r = if r = 0 then 0 else FPW.Hankel.part r - FPW.Hankel.constant",
+  "uses": [
+   "FPW.CircleSelf.tail",
+   "FPW.Hankel.constant",
+   "FPW.Hankel.part"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "FPW.microRadius.eq_1",
+  "type": "∀ (M : ℝ) {N : ℕ} (j : Fin N), FPW.microRadius M j = Real.exp (-(Real.pi * ↑N / (2 * M * √(FPW.ringRadius N) * FPW.ringWeight j)))",
+  "uses": [
+   "FPW.microRadius",
+   "FPW.ringAngle._proof_1",
+   "FPW.ringRadius",
+   "FPW.ringWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.point_shift._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.point_shift._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.point_shift._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.point_shift._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.point_shift._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.point_shift._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CircleSelf",
+  "module": "FPW.CircleSelf",
+  "name": "_private.FPW.CircleSelf.0.FPW.CircleSelf.point_shift._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

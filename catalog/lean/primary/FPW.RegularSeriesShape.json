@@ -1,0 +1,283 @@
+[
+ {
+  "kind": "other",
+  "line": 19,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.d",
+  "type": "ℕ → ℕ → ℝ",
+  "uses": [
+   "FPW.RegularSeriesShape.d._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.d_zero",
+  "type": "∀ (n : ℕ), FPW.RegularSeriesShape.d n 0 = 1",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.d._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.norm_d_le",
+  "type": "∀ (n m : ℕ), ‖FPW.RegularSeriesShape.d n m‖ ≤ 1 / ↑m.factorial",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.d._proof_1",
+   "FPW.RegularSeriesShape.d.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.d_step",
+  "type": "∀ (n m : ℕ), (↑m + 1) * FPW.RegularSeriesShape.d n (m + 1) = -(FPW.RegularSeriesShape.d (n + 1) m / (4 * (↑n + 1)))",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.d._proof_1",
+   "FPW.RegularSeriesShape.d.eq_1",
+   "FPW.RegularSeriesShape.d_step._proof_1_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.summable_norm_d_pow",
+  "type": "∀ (n : ℕ) (r : ℝ), Summable fun m => ‖FPW.RegularSeriesShape.d n m * r ^ m‖",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.norm_d_le"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 51,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.taylor",
+  "type": "ℕ → ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.RegularSeriesShape.d"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 53,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.remainder",
+  "type": "ℕ → ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.RegularSeriesShape.taylor",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 55,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.taylor_zero",
+  "type": "∀ (n m : ℕ), FPW.RegularSeriesShape.taylor n (m + 1) 0 = 1",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.d_zero",
+   "FPW.RegularSeriesShape.taylor",
+   "FPW.RegularSeriesShape.taylor.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 59,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.remainder_zero",
+  "type": "∀ (n m : ℕ), FPW.RegularSeriesShape.remainder n (m + 1) 0 = 0",
+  "uses": [
+   "FPW.RegularSeriesShape.remainder",
+   "FPW.RegularSeriesShape.remainder.eq_1",
+   "FPW.RegularSeriesShape.taylor",
+   "FPW.RegularSeriesShape.taylor_zero",
+   "FPW.besselShape",
+   "FPW.besselShape_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 62,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "_private.FPW.RegularSeriesShape.0.FPW.RegularSeriesShape.hasDerivAt_term",
+  "type": "∀ (n k : ℕ) (r : ℝ),\n  HasDerivAt (fun x => FPW.RegularSeriesShape.d n (k + 1) * (x ^ 2) ^ (k + 1))\n    (-(r / (2 * (↑n + 1))) * (FPW.RegularSeriesShape.d (n + 1) k * (r ^ 2) ^ k)) r",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.d_step"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 70,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.hasDerivAt_taylor",
+  "type": "∀ (n m : ℕ) (r : ℝ), HasDerivAt (FPW.RegularSeriesShape.taylor n (m + 1)) (-(r / (2 * (↑n + 1))) * FPW.RegularSeriesShape.taylor (n + 1) m r) r",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.taylor",
+   "_private.FPW.RegularSeriesShape.0.FPW.RegularSeriesShape.hasDerivAt_term"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.hasDerivAt_remainder",
+  "type": "∀ (n m : ℕ) (r : ℝ),\n  HasDerivAt (FPW.RegularSeriesShape.remainder n (m + 1)) (-(r / (2 * (↑n + 1))) * FPW.RegularSeriesShape.remainder (n + 1) m r) r",
+  "uses": [
+   "FPW.RegularSeriesShape.hasDerivAt_taylor",
+   "FPW.RegularSeriesShape.remainder",
+   "FPW.RegularSeriesShape.taylor",
+   "FPW.besselShape",
+   "FPW.hasDerivAt_besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 87,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.remainder_bound_nonneg",
+  "type": "∀ (n m : ℕ) {r : ℝ}, 0 ≤ r → |FPW.RegularSeriesShape.remainder n m r| ≤ (r ^ 2) ^ m * ↑n.factorial / ↑(m + n).factorial",
+  "uses": [
+   "FPW.RegularFourier.shape_abs_le_one",
+   "FPW.RegularSeriesShape.hasDerivAt_remainder",
+   "FPW.RegularSeriesShape.remainder",
+   "FPW.RegularSeriesShape.remainder_bound_nonneg._proof_1_3",
+   "FPW.RegularSeriesShape.remainder_zero",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 124,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.remainder_bound",
+  "type": "∀ (n m : ℕ) (r : ℝ), |FPW.RegularSeriesShape.remainder n m r| ≤ (r ^ 2) ^ m * ↑n.factorial / ↑(m + n).factorial",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.remainder",
+   "FPW.RegularSeriesShape.remainder_bound_nonneg",
+   "FPW.RegularSeriesShape.taylor",
+   "FPW.besselMoment",
+   "FPW.besselMoment._proof_1",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 132,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.hasSum_besselShape",
+  "type": "∀ (n : ℕ) (r : ℝ), HasSum (fun m => FPW.RegularSeriesShape.d n m * (r ^ 2) ^ m) (FPW.besselShape n r)",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.remainder",
+   "FPW.RegularSeriesShape.remainder_bound",
+   "FPW.RegularSeriesShape.summable_norm_d_pow",
+   "FPW.RegularSeriesShape.taylor",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 144,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.besselShape_eq_tsum",
+  "type": "∀ (n : ℕ) (r : ℝ), FPW.besselShape n r = ∑' (m : ℕ), FPW.RegularSeriesShape.d n m * (r ^ 2) ^ m",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.hasSum_besselShape",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.d._proof_1",
+  "type": "(3 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.d.eq_1",
+  "type": "∀ (n m : ℕ), FPW.RegularSeriesShape.d n m = (-1 / 4) ^ m * ↑n.factorial / (↑m.factorial * ↑(m + n).factorial)",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.d._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.d_step._proof_1_2",
+  "type": "∀ (n m : ℕ), ¬m + 1 + n = m + (n + 1) → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.remainder.eq_1",
+  "type": "∀ (n m : ℕ) (r : ℝ), FPW.RegularSeriesShape.remainder n m r = FPW.besselShape n r - FPW.RegularSeriesShape.taylor n m r",
+  "uses": [
+   "FPW.RegularSeriesShape.remainder",
+   "FPW.RegularSeriesShape.taylor",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.remainder_bound_nonneg._proof_1_3",
+  "type": "∀ (m n : ℕ), ¬m + 1 + n = m + (n + 1) → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeriesShape",
+  "module": "FPW.RegularSeriesShape",
+  "name": "FPW.RegularSeriesShape.taylor.eq_1",
+  "type": "∀ (n m : ℕ) (r : ℝ), FPW.RegularSeriesShape.taylor n m r = ∑ k ∈ Finset.range m, FPW.RegularSeriesShape.d n k * (r ^ 2) ^ k",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.taylor"
+  ]
+ }
+]

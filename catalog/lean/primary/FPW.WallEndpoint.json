@@ -1,0 +1,2824 @@
+[
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg",
+  "type": "ℕ → AddSubgroup (PreLp fun x => ℂ)",
+  "uses": [
+   "FPW.StripEndpoint"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 26,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+  "type": "{q : ℕ} → NormedAddCommGroup ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_1",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_16",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_22",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_3",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_8",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_10",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_13",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_14",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_15",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_18",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_19",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_20",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_21",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_24",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_25",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_26",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_27",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_5",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_6",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_7"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCompleteSpaceSubtypePreLpIntComplexMemAddSubgroup",
+  "type": "∀ {q : ℕ}, CompleteSpace ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCompleteSpaceSubtypePreLpIntComplexMemAddSubgroup._proof_1",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 32,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+  "type": "{q : ℕ} → NormedSpace ℂ ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._aux_1",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_3",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_4",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_5",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_6",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_7",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_8",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_9"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 35,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+  "type": "{q : ℕ} → NormedSpace ℝ ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 38,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instIsScalarTowerRealComplexSubtypePreLpIntMemAddSubgroup",
+  "type": "∀ {q : ℕ}, IsScalarTower ℝ ℂ ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instIsScalarTowerRealComplexSubtypePreLpIntMemAddSubgroup._proof_1",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 41,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.factor",
+  "type": "(q : ℕ) → [NeZero q] → ℝ",
+  "uses": [
+   "FPW.EndpointAlg.factor._proof_1",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.factor_pos",
+  "type": "∀ (q : ℕ) [inst : NeZero q], 0 < FPW.EndpointAlg.factor q",
+  "uses": [
+   "FPW.EndpointAlg.factor",
+   "FPW.stripBracket",
+   "FPW.strip_weighted_young"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.endpoint_ext",
+  "type": "∀ (q : ℕ) {U V : ↥FPW.StripEndpoint}, (∀ (n : ℤ), FPW.StripPacked.endpoint q U n = FPW.StripPacked.endpoint q V n) → U = V",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.stripBracket",
+   "FPW.stripBracket_pos'"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.summable_endpoint",
+  "type": "∀ (q : ℕ) [NeZero q] (U : ↥FPW.StripEndpoint), Summable fun n => ‖FPW.StripPacked.endpoint q U n‖",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_summable",
+   "FPW.strip_summable_of_weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.summable_convolution",
+  "type": "∀ (q : ℕ) [NeZero q] (U V : ↥FPW.StripEndpoint) (n : ℤ), Summable fun k => FPW.StripPacked.endpoint q U k * FPW.StripPacked.endpoint q V (n - k)",
+  "uses": [
+   "FPW.EndpointAlg.summable_endpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.strip_summable_convolution"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 66,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.convolution",
+  "type": "ℕ → ↥FPW.StripEndpoint → ↥FPW.StripEndpoint → ℤ → ℂ",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 69,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.convolution_bound",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U V : ↥FPW.StripEndpoint),\n  (Summable fun n => (FPW.stripBracket n ^ q * ‖FPW.EndpointAlg.convolution✝ q U V n‖) ^ 2) ∧\n    √(∑' (n : ℤ), (FPW.stripBracket n ^ q * ‖FPW.EndpointAlg.convolution✝ q U V n‖) ^ 2) ≤ FPW.EndpointAlg.factor q * ‖U‖ * ‖V‖",
+  "uses": [
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.summable_convolution",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_norm",
+   "FPW.StripPacked.endpoint_summable",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.strip_weighted_young",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.convolution"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 89,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+  "type": "(q : ℕ) → [NeZero q] → ↥FPW.StripEndpoint → ↥FPW.StripEndpoint → ↥FPW.StripEndpoint",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.packEnd",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.convolution",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 92,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.endpoint_product",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U V : ↥FPW.StripEndpoint) (n : ℤ),\n  FPW.StripPacked.endpoint q (FPW.EndpointAlg.product✝ q U V) n =\n    ∑' (k : ℤ), FPW.StripPacked.endpoint q U k * FPW.StripPacked.endpoint q V (n - k)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_packEnd",
+   "FPW.StripPacked.packEnd",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.convolution",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 97,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_norm",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U V : ↥FPW.StripEndpoint), ‖FPW.EndpointAlg.product✝ q U V‖ ≤ FPW.EndpointAlg.factor q * ‖U‖ * ‖V‖",
+  "uses": [
+   "FPW.EndpointAlg.factor",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_norm",
+   "FPW.StripPacked.endpoint_packEnd",
+   "FPW.StripPacked.packEnd",
+   "FPW.stripBracket",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.convolution",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.convolution_bound",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 102,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_comm",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U V : ↥FPW.StripEndpoint), FPW.EndpointAlg.product✝ q U V = FPW.EndpointAlg.product✝ q V U",
+  "uses": [
+   "FPW.EndpointAlg.endpoint_ext",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.endpoint_product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 113,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_add_left",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U V W : ↥FPW.StripEndpoint),\n  FPW.EndpointAlg.product✝ q (U + V) W = FPW.EndpointAlg.product✝ q U W + FPW.EndpointAlg.product✝ q V W",
+  "uses": [
+   "FPW.EndpointAlg.endpoint_ext",
+   "FPW.EndpointAlg.summable_convolution",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_add",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.endpoint_product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 120,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_smul_left",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (c : ℂ) (U V : ↥FPW.StripEndpoint), FPW.EndpointAlg.product✝ q (c • U) V = c • FPW.EndpointAlg.product✝ q U V",
+  "uses": [
+   "FPW.EndpointAlg.endpoint_ext",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_smul",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.endpoint_product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 126,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_add_right",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U V W : ↥FPW.StripEndpoint),\n  FPW.EndpointAlg.product✝ q U (V + W) = FPW.EndpointAlg.product✝ q U V + FPW.EndpointAlg.product✝ q U W",
+  "uses": [
+   "FPW.StripEndpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_add_left",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_comm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 130,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_smul_right",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (c : ℂ) (U V : ↥FPW.StripEndpoint), FPW.EndpointAlg.product✝ q U (c • V) = c • FPW.EndpointAlg.product✝ q U V",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_comm",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_smul_left"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 134,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_zero",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (V : ↥FPW.StripEndpoint), FPW.EndpointAlg.product✝ q 0 V = 0",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_smul_left"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 142,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_assoc_aux",
+  "type": "∀ (u v w : ℤ → ℂ),\n  (Summable fun k => ‖u k‖) →\n    (Summable fun k => ‖v k‖) →\n      (Summable fun k => ‖w k‖) →\n        ∀ (n : ℤ), ∑' (k : ℤ), (∑' (j : ℤ), u j * v (k - j)) * w (n - k) = ∑' (j : ℤ), u j * ∑' (k : ℤ), v k * w (n - j - k)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 180,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_assoc",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U V W : ↥FPW.StripEndpoint),\n  FPW.EndpointAlg.product✝ q (FPW.EndpointAlg.product✝ q U V) W = FPW.EndpointAlg.product✝ q U (FPW.EndpointAlg.product✝ q V W)",
+  "uses": [
+   "FPW.EndpointAlg.endpoint_ext",
+   "FPW.EndpointAlg.summable_endpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.endpoint_product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_assoc_aux"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 188,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode",
+  "type": "↥FPW.StripEndpoint",
+  "uses": [
+   "FPW.StripEndpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 190,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.endpoint_unitMode",
+  "type": "∀ (q : ℕ) (n : ℤ), FPW.StripPacked.endpoint q FPW.EndpointAlg.unitMode✝ n = if n = 0 then 1 else 0",
+  "uses": [
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.stripBracket",
+   "FPW.stripFreq",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 197,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_unit",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U : ↥FPW.StripEndpoint), FPW.EndpointAlg.product✝ q FPW.EndpointAlg.unitMode✝ U = U",
+  "uses": [
+   "FPW.EndpointAlg.endpoint_ext",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.endpoint_product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.endpoint_unitMode",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 208,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+  "type": "(q : ℕ) → [NeZero q] → ℂ",
+  "uses": [
+   "FPW.EndpointAlg.factor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 210,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale_ne",
+  "type": "∀ (q : ℕ) [inst : NeZero q], FPW.EndpointAlg.scale✝ q ≠ 0",
+  "uses": [
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.factor_pos",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 213,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale_norm",
+  "type": "∀ (q : ℕ) [inst : NeZero q], ‖FPW.EndpointAlg.scale✝ q‖ = FPW.EndpointAlg.factor q",
+  "uses": [
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.factor_pos",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 216,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+  "type": "(q : ℕ) → [NeZero q] → ↥FPW.StripEndpoint → ↥FPW.StripEndpoint → ↥FPW.StripEndpoint",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 219,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.identity",
+  "type": "(q : ℕ) → [NeZero q] → ↥FPW.StripEndpoint",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 222,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_comm",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U V : ↥FPW.StripEndpoint), FPW.EndpointAlg.times✝ q U V = FPW.EndpointAlg.times✝ q V U",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_comm",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 227,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_one",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U : ↥FPW.StripEndpoint), FPW.EndpointAlg.times✝ q (FPW.EndpointAlg.identity✝ q) U = U",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.identity",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_smul_left",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_unit",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale_ne",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 232,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_zero",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U : ↥FPW.StripEndpoint), FPW.EndpointAlg.times✝ q 0 U = 0",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_zero",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 237,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_assoc",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U V W : ↥FPW.StripEndpoint),\n  FPW.EndpointAlg.times✝ q (FPW.EndpointAlg.times✝ q U V) W = FPW.EndpointAlg.times✝ q U (FPW.EndpointAlg.times✝ q V W)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_assoc",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_smul_left",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_smul_right",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 242,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_add",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U V W : ↥FPW.StripEndpoint),\n  FPW.EndpointAlg.times✝ q U (V + W) = FPW.EndpointAlg.times✝ q U V + FPW.EndpointAlg.times✝ q U W",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_add_right",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 247,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_add_left",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U V W : ↥FPW.StripEndpoint),\n  FPW.EndpointAlg.times✝ q (U + V) W = FPW.EndpointAlg.times✝ q U W + FPW.EndpointAlg.times✝ q V W",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_add_left",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 252,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_smul_left",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (c : ℂ) (U V : ↥FPW.StripEndpoint), FPW.EndpointAlg.times✝ q (c • U) V = c • FPW.EndpointAlg.times✝ q U V",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_smul_left",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 257,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_smul_right",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (c : ℂ) (U V : ↥FPW.StripEndpoint), FPW.EndpointAlg.times✝ q U (c • V) = c • FPW.EndpointAlg.times✝ q U V",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_smul_right",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 262,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_unpack",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U V : ↥FPW.StripEndpoint),\n  (FPW.EndpointAlg.scale✝ q)⁻¹ • FPW.EndpointAlg.times✝ q U V =\n    FPW.EndpointAlg.product✝ q ((FPW.EndpointAlg.scale✝ q)⁻¹ • U) ((FPW.EndpointAlg.scale✝ q)⁻¹ • V)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_smul_left",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_smul_right",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 268,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+  "type": "{q : ℕ} → [NeZero q] → CommRing ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_1",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_10",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_11",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_12",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_13",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_14",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_2",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_3",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_4",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_5",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_6",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_7",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_8",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_9",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.identity",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_add",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_add_left",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_assoc",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_comm",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_one",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_zero"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 280,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+  "type": "{q : ℕ} → [NeZero q] → NormedCommRing ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_1",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_2",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_3"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 287,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+  "type": "{q : ℕ} → [inst : NeZero q] → Algebra ℂ ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_smul_left",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_smul_right"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 290,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+  "type": "{q : ℕ} → [inst : NeZero q] → NormedAlgebra ℂ ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup._proof_1",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 294,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.unpack",
+  "type": "{q : ℕ} → [NeZero q] → ↥(FPW.EndpointAlg q) → ↥FPW.StripEndpoint",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.StripEndpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 296,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.embed",
+  "type": "(q : ℕ) → [NeZero q] → ↥FPW.StripEndpoint → ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 299,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.unpack_embed",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U : ↥FPW.StripEndpoint), FPW.EndpointAlg.unpack (FPW.EndpointAlg.embed q U) = U",
+  "uses": [
+   "FPW.EndpointAlg.embed",
+   "FPW.EndpointAlg.unpack",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 302,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.embed_unpack",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)), FPW.EndpointAlg.embed q (FPW.EndpointAlg.unpack U) = U",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.embed",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.unpack",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 305,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unpack_mul",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U V : ↥(FPW.EndpointAlg q)),\n  FPW.EndpointAlg.unpack (U * V) = FPW.EndpointAlg.product✝ q (FPW.EndpointAlg.unpack U) (FPW.EndpointAlg.unpack V)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.unpack",
+   "FPW.StripEndpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_unpack"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 309,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unpack_one",
+  "type": "∀ {q : ℕ} [inst : NeZero q], FPW.EndpointAlg.unpack 1 = FPW.EndpointAlg.unitMode✝",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.unpack",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale_ne",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 314,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.norm_eq",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)), ‖U‖ = FPW.EndpointAlg.factor q * ‖FPW.EndpointAlg.unpack U‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.embed",
+   "FPW.EndpointAlg.embed_unpack",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.unpack",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale_norm"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 319,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.ofEndpoint",
+  "type": "(q : ℕ) → [inst : NeZero q] → ↥FPW.StripEndpoint →L[ℂ] ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.embed",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.ofEndpoint._proof_1",
+   "FPW.EndpointAlg.ofEndpoint._proof_3",
+   "FPW.EndpointAlg.ofEndpoint._proof_4",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 328,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.toEndpoint",
+  "type": "(q : ℕ) → [inst : NeZero q] → ↥(FPW.EndpointAlg q) →L[ℂ] ↥FPW.StripEndpoint",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.toEndpoint._proof_1",
+   "FPW.EndpointAlg.toEndpoint._proof_2",
+   "FPW.EndpointAlg.toEndpoint._proof_3",
+   "FPW.EndpointAlg.unpack",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 337,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.toEndpoint_ofEndpoint",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (V : ↥FPW.StripEndpoint), (FPW.EndpointAlg.toEndpoint q) ((FPW.EndpointAlg.ofEndpoint q) V) = V",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.ofEndpoint",
+   "FPW.EndpointAlg.toEndpoint",
+   "FPW.EndpointAlg.unpack_embed",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 340,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.ofEndpoint_toEndpoint",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)), (FPW.EndpointAlg.ofEndpoint q) ((FPW.EndpointAlg.toEndpoint q) U) = U",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.embed_unpack",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.ofEndpoint",
+   "FPW.EndpointAlg.toEndpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 343,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.norm_ofEndpoint",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (V : ↥FPW.StripEndpoint), ‖(FPW.EndpointAlg.ofEndpoint q) V‖ = FPW.EndpointAlg.factor q * ‖V‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.embed",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.norm_eq",
+   "FPW.EndpointAlg.ofEndpoint",
+   "FPW.EndpointAlg.unpack",
+   "FPW.EndpointAlg.unpack_embed",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 349,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.coeff",
+  "type": "{q : ℕ} → [NeZero q] → ↥(FPW.EndpointAlg q) → ℤ → ℂ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.toEndpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 351,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.coeff_ofEndpoint",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (V : ↥FPW.StripEndpoint), FPW.EndpointAlg.coeff ((FPW.EndpointAlg.ofEndpoint q) V) = FPW.StripPacked.endpoint q V",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.coeff.eq_1",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.ofEndpoint",
+   "FPW.EndpointAlg.toEndpoint",
+   "FPW.EndpointAlg.toEndpoint_ofEndpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 355,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.ext",
+  "type": "∀ {q : ℕ} [inst : NeZero q] {U V : ↥(FPW.EndpointAlg q)}, (∀ (n : ℤ), FPW.EndpointAlg.coeff U n = FPW.EndpointAlg.coeff V n) → U = V",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.endpoint_ext",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.ofEndpoint",
+   "FPW.EndpointAlg.ofEndpoint_toEndpoint",
+   "FPW.EndpointAlg.toEndpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 355,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.ext_iff",
+  "type": "∀ {q : ℕ} [inst : NeZero q] {U V : ↥(FPW.EndpointAlg q)}, U = V ↔ ∀ (n : ℤ), FPW.EndpointAlg.coeff U n = FPW.EndpointAlg.coeff V n",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.ext"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 360,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.coeff_mul",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U V : ↥(FPW.EndpointAlg q)) (n : ℤ),\n  FPW.EndpointAlg.coeff (U * V) n = ∑' (k : ℤ), FPW.EndpointAlg.coeff U k * FPW.EndpointAlg.coeff V (n - k)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.unpack",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.endpoint_product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unpack_mul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 366,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.coeff_one",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (n : ℤ), FPW.EndpointAlg.coeff 1 n = if n = 0 then 1 else 0",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.unpack",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.endpoint_unitMode",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unpack_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 371,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.coeff_add",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U V : ↥(FPW.EndpointAlg q)) (n : ℤ),\n  FPW.EndpointAlg.coeff (U + V) n = FPW.EndpointAlg.coeff U n + FPW.EndpointAlg.coeff V n",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.toEndpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_add",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 375,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.coeff_smul",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (c : ℂ) (U : ↥(FPW.EndpointAlg q)) (n : ℤ), FPW.EndpointAlg.coeff (c • U) n = c * FPW.EndpointAlg.coeff U n",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.toEndpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_smul",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 380,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.mode",
+  "type": "(q : ℕ) → [NeZero q] → ℤ → ℂ → ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.ofEndpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.stripBracket",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 383,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.coeff_mode",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (m : ℤ) (z : ℂ) (n : ℤ), FPW.EndpointAlg.coeff (FPW.EndpointAlg.mode q m z) n = if n = m then z else 0",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.coeff_ofEndpoint",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode.eq_1",
+   "FPW.EndpointAlg.ofEndpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint.eq_1",
+   "FPW.stripBracket",
+   "FPW.stripBracket_pos'",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 391,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.norm_mode",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (m : ℤ) (z : ℂ), ‖FPW.EndpointAlg.mode q m z‖ = FPW.EndpointAlg.factor q * (FPW.stripBracket m ^ q * ‖z‖)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode.eq_1",
+   "FPW.EndpointAlg.norm_ofEndpoint",
+   "FPW.EndpointAlg.ofEndpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 396,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.mode_mul_mode",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (m n : ℤ) (z w : ℂ), FPW.EndpointAlg.mode q m z * FPW.EndpointAlg.mode q n w = FPW.EndpointAlg.mode q (m + n) (z * w)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.coeff_mode",
+   "FPW.EndpointAlg.coeff_mul",
+   "FPW.EndpointAlg.ext",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode_mul_mode._proof_1_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 407,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.mode_one",
+  "type": "∀ (q : ℕ) [inst : NeZero q], FPW.EndpointAlg.mode q 0 1 = 1",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.coeff_mode",
+   "FPW.EndpointAlg.coeff_one",
+   "FPW.EndpointAlg.ext",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 412,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.algebraMap_eq_mode",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (z : ℂ), (algebraMap ℂ ↥(FPW.EndpointAlg q)) z = FPW.EndpointAlg.mode q 0 z",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.coeff_mode",
+   "FPW.EndpointAlg.coeff_one",
+   "FPW.EndpointAlg.coeff_smul",
+   "FPW.EndpointAlg.ext",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 419,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.mode_pow",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (m : ℤ) (z : ℂ) (n : ℕ), FPW.EndpointAlg.mode q m z ^ n = FPW.EndpointAlg.mode q (↑n * m) (z ^ n)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode.congr_simp",
+   "FPW.EndpointAlg.mode_mul_mode",
+   "FPW.EndpointAlg.mode_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 426,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.mode_unit",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (m : ℤ) {z : ℂ}, z ≠ 0 → FPW.EndpointAlg.mode q m z * FPW.EndpointAlg.mode q (-m) z⁻¹ = 1",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode_mul_mode",
+   "FPW.EndpointAlg.mode_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 430,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.mode_isUnit",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (m : ℤ) {z : ℂ}, z ≠ 0 → IsUnit (FPW.EndpointAlg.mode q m z)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode_unit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 435,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.mode_inverse",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (m : ℤ) {z : ℂ}, z ≠ 0 → Ring.inverse (FPW.EndpointAlg.mode q m z) = FPW.EndpointAlg.mode q (-m) z⁻¹",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode_isUnit",
+   "FPW.EndpointAlg.mode_unit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 441,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.norm_mode_pow",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (z : ℂ) (n : ℕ), ‖FPW.EndpointAlg.mode q 1 z ^ n‖ = FPW.EndpointAlg.factor q * (FPW.stripBracket ↑n ^ q * ‖z‖ ^ n)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode_pow",
+   "FPW.EndpointAlg.norm_mode",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 445,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.norm_mode_inverse_pow",
+  "type": "∀ (q : ℕ) [inst : NeZero q] {z : ℂ},\n  z ≠ 0 → ∀ (n : ℕ), ‖Ring.inverse (FPW.EndpointAlg.mode q 1 z) ^ n‖ = FPW.EndpointAlg.factor q * (FPW.stripBracket ↑n ^ q * ‖z‖⁻¹ ^ n)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode_inverse",
+   "FPW.EndpointAlg.mode_pow",
+   "FPW.EndpointAlg.norm_mode",
+   "FPW.stripBracket",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 453,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.phase",
+  "type": "ℤ → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 455,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.norm_phase",
+  "type": "∀ (n : ℤ) (θ : ℝ), ‖FPW.EndpointAlg.phase n θ‖ = 1",
+  "uses": [
+   "FPW.EndpointAlg.phase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 458,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.phase_add",
+  "type": "∀ (n m : ℤ) (θ : ℝ), FPW.EndpointAlg.phase (n + m) θ = FPW.EndpointAlg.phase n θ * FPW.EndpointAlg.phase m θ",
+  "uses": [
+   "FPW.EndpointAlg.phase",
+   "FPW.EndpointAlg.phase.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 463,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.phase_zero",
+  "type": "∀ (θ : ℝ), FPW.EndpointAlg.phase 0 θ = 1",
+  "uses": [
+   "FPW.EndpointAlg.phase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 465,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.summable_coeff",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)), Summable fun n => ‖FPW.EndpointAlg.coeff U n‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.summable_endpoint",
+   "FPW.EndpointAlg.toEndpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 468,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.summable_eval",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)) (θ : ℝ), Summable fun n => ‖FPW.EndpointAlg.coeff U n * FPW.EndpointAlg.phase n θ‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.norm_phase",
+   "FPW.EndpointAlg.phase",
+   "FPW.EndpointAlg.summable_coeff"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 473,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.value",
+  "type": "{q : ℕ} → [NeZero q] → ↥(FPW.EndpointAlg q) → ℝ → ℂ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.phase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 476,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.value_mode",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (m : ℤ) (z : ℂ) (θ : ℝ), FPW.EndpointAlg.value (FPW.EndpointAlg.mode q m z) θ = z * FPW.EndpointAlg.phase m θ",
+  "uses": [
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.coeff_mode",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.phase",
+   "FPW.EndpointAlg.value",
+   "FPW.EndpointAlg.value.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 483,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.value_one",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (θ : ℝ), FPW.EndpointAlg.value 1 θ = 1",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode_one",
+   "FPW.EndpointAlg.phase",
+   "FPW.EndpointAlg.phase_zero",
+   "FPW.EndpointAlg.value",
+   "FPW.EndpointAlg.value_mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 486,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.value_add",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U V : ↥(FPW.EndpointAlg q)) (θ : ℝ),\n  FPW.EndpointAlg.value (U + V) θ = FPW.EndpointAlg.value U θ + FPW.EndpointAlg.value V θ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.coeff_add",
+   "FPW.EndpointAlg.phase",
+   "FPW.EndpointAlg.summable_eval",
+   "FPW.EndpointAlg.value"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 491,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.value_smul",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (c : ℂ) (U : ↥(FPW.EndpointAlg q)) (θ : ℝ), FPW.EndpointAlg.value (c • U) θ = c * FPW.EndpointAlg.value U θ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.coeff_smul",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.phase",
+   "FPW.EndpointAlg.value"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 495,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.reindex",
+  "type": "ℤ × ℤ ≃ ℤ × ℤ",
+  "uses": [
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.reindex._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.reindex._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 501,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.value_mul",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U V : ↥(FPW.EndpointAlg q)) (θ : ℝ),\n  FPW.EndpointAlg.value (U * V) θ = FPW.EndpointAlg.value U θ * FPW.EndpointAlg.value V θ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.coeff_mul",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.phase",
+   "FPW.EndpointAlg.phase_add",
+   "FPW.EndpointAlg.summable_eval",
+   "FPW.EndpointAlg.value",
+   "FPW.EndpointAlg.value.eq_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.reindex"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 519,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.eval",
+  "type": "(q : ℕ) → [inst : NeZero q] → ℝ → ↥(FPW.EndpointAlg q) →ₐ[ℂ] ℂ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval._proof_1",
+   "FPW.EndpointAlg.eval._proof_2",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.value",
+   "FPW.EndpointAlg.value_add",
+   "FPW.EndpointAlg.value_mul",
+   "FPW.EndpointAlg.value_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 531,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.eval_apply",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (θ : ℝ) (U : ↥(FPW.EndpointAlg q)),\n  (FPW.EndpointAlg.eval q θ) U = ∑' (n : ℤ), FPW.EndpointAlg.coeff U n * FPW.EndpointAlg.phase n θ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.phase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 534,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.eval_mode",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (θ : ℝ) (m : ℤ) (z : ℂ), (FPW.EndpointAlg.eval q θ) (FPW.EndpointAlg.mode q m z) = z * FPW.EndpointAlg.phase m θ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.phase",
+   "FPW.EndpointAlg.value_mode"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 538,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.evalCLM",
+  "type": "(q : ℕ) → [inst : NeZero q] → ℝ → ↥(FPW.EndpointAlg q) →L[ℂ] ℂ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instCompleteSpaceSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 541,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.evalCLM_apply",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (θ : ℝ) (U : ↥(FPW.EndpointAlg q)), (FPW.EndpointAlg.evalCLM q θ) U = (FPW.EndpointAlg.eval q θ) U",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.evalCLM",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 544,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.norm_one",
+  "type": "∀ (q : ℕ) [inst : NeZero q], ‖1‖ = FPW.EndpointAlg.factor q",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode_one",
+   "FPW.EndpointAlg.norm_mode",
+   "FPW.stripBracket",
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 548,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.norm_eval_le",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (θ : ℝ) (U : ↥(FPW.EndpointAlg q)), ‖(FPW.EndpointAlg.eval q θ) U‖ ≤ ‖U‖ * FPW.EndpointAlg.factor q",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instCompleteSpaceSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.norm_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 553,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.norm_evalCLM_le",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (θ : ℝ), ‖FPW.EndpointAlg.evalCLM q θ‖ ≤ FPW.EndpointAlg.factor q",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.evalCLM",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.factor_pos",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.norm_eval_le"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 558,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAlgebraRealSubtypePreLpIntComplexMemAddSubgroup",
+  "type": "{q : ℕ} → [inst : NeZero q] → NormedAlgebra ℝ ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 562,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.analyticAt_mul",
+  "type": "∀ {q : ℕ} [inst : NeZero q] {P : Type u_1} [inst_1 : NormedAddCommGroup P] [inst_2 : NormedSpace ℝ P] {p : P} {U V : P → ↥(FPW.EndpointAlg q)},\n  AnalyticAt ℝ U p → AnalyticAt ℝ V p → AnalyticAt ℝ (fun y => U y * V y) p",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.coeff.congr_simp",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U U_1 : ↥(FPW.EndpointAlg q)),\n  U = U_1 → ∀ (a a_1 : ℤ), a = a_1 → FPW.EndpointAlg.coeff U a = FPW.EndpointAlg.coeff U_1 a_1",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.coeff.eq_1",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)), FPW.EndpointAlg.coeff U = FPW.StripPacked.endpoint q ((FPW.EndpointAlg.toEndpoint q) U)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.toEndpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.eval._proof_1",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (θ : ℝ), FPW.EndpointAlg.value 0 θ = 0",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.value",
+   "FPW.EndpointAlg.value_smul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.eval._proof_2",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (θ : ℝ) (z : ℂ), FPW.EndpointAlg.value ((algebraMap ℂ ↥(FPW.EndpointAlg q)) z) θ = (algebraMap ℂ ℂ) z",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.algebraMap_eq_mode",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.phase",
+   "FPW.EndpointAlg.phase_zero",
+   "FPW.EndpointAlg.value",
+   "FPW.EndpointAlg.value_mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.factor._proof_1",
+  "type": "∀ (q : ℕ) [NeZero q],\n  ∃ C,\n    0 < C ∧\n      ∀ (a b : ℤ → ℝ),\n        (∀ (n : ℤ), 0 ≤ a n) →\n          (∀ (n : ℤ), 0 ≤ b n) →\n            (Summable fun n => (FPW.stripBracket n ^ q * a n) ^ 2) →\n              (Summable fun n => (FPW.stripBracket n ^ q * b n) ^ 2) →\n                (Summable fun n => (FPW.stripBracket n ^ q * ∑' (k : ℤ), a k * b (n - k)) ^ 2) ∧\n                  √(∑' (n : ℤ), (FPW.stripBracket n ^ q * ∑' (k : ℤ), a k * b (n - k)) ^ 2) ≤\n                    C * √(∑' (n : ℤ), (FPW.stripBracket n ^ q * a n) ^ 2) * √(∑' (n : ℤ), (FPW.stripBracket n ^ q * b n) ^ 2)",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.strip_weighted_young"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.factor.congr_simp",
+  "type": "∀ (q q_1 : ℕ) (e_q : q = q_1) [inst : NeZero q], FPW.EndpointAlg.factor q = FPW.EndpointAlg.factor q_1",
+  "uses": [
+   "FPW.EndpointAlg.factor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.factor.eq_1",
+  "type": "∀ (q : ℕ) [inst : NeZero q], FPW.EndpointAlg.factor q = ⋯.choose",
+  "uses": [
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.factor._proof_1",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_1",
+  "type": "∀ {q : ℕ} (a b : ↥(FPW.EndpointAlg q)), a + b = b + a",
+  "uses": [
+   "FPW.EndpointAlg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_10",
+  "type": "∀ {q : ℕ} (n : ℕ) (a : ↥(FPW.EndpointAlg q)), SubNegMonoid.zsmul (↑n.succ) a = SubNegMonoid.zsmul (↑n) a + a",
+  "uses": [
+   "FPW.EndpointAlg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_11",
+  "type": "∀ {q : ℕ} (n : ℕ) (a : ↥(FPW.EndpointAlg q)), SubNegMonoid.zsmul (Int.negSucc n) a = -SubNegMonoid.zsmul (↑n.succ) a",
+  "uses": [
+   "FPW.EndpointAlg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_12",
+  "type": "∀ {q : ℕ} (a : ↥(FPW.EndpointAlg q)), -a + a = 0",
+  "uses": [
+   "FPW.EndpointAlg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_13",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (n : ℕ), (↑n).castDef = (↑n).castDef",
+  "uses": [
+   "FPW.EndpointAlg",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.identity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_14",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (n : ℕ), (Int.negSucc n).castDef = (Int.negSucc n).castDef",
+  "uses": [
+   "FPW.EndpointAlg",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.identity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_2",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (x : ↥(FPW.EndpointAlg q)), FPW.EndpointAlg.times✝ q x 1 = x",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.StripEndpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.identity",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_comm",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_3",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (x : ↥(FPW.EndpointAlg q)), npowRecAuto 0 x = npowRecAuto 0 x",
+  "uses": [
+   "FPW.EndpointAlg",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.identity",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_assoc"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_4",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (n : ℕ) (x : ↥(FPW.EndpointAlg q)), npowRecAuto (n + 1) x = npowRecAuto (n + 1) x",
+  "uses": [
+   "FPW.EndpointAlg",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.identity",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_assoc"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_5",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (x : ↥(FPW.EndpointAlg q)), FPW.EndpointAlg.times✝ q x 0 = 0",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.StripEndpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_comm",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_6",
+  "type": "∀ {q : ℕ} [inst : NeZero q], Nat.unaryCast 0 = Nat.unaryCast 0",
+  "uses": [
+   "FPW.EndpointAlg",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.identity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_7",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (n : ℕ), (n + 1).unaryCast = (n + 1).unaryCast",
+  "uses": [
+   "FPW.EndpointAlg",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.identity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_8",
+  "type": "∀ {q : ℕ} (a b : ↥(FPW.EndpointAlg q)), a - b = a + -b",
+  "uses": [
+   "FPW.EndpointAlg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_9",
+  "type": "∀ {q : ℕ} (a : ↥(FPW.EndpointAlg q)), SubNegMonoid.zsmul 0 a = 0",
+  "uses": [
+   "FPW.EndpointAlg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instCompleteSpaceSubtypePreLpIntComplexMemAddSubgroup._proof_1",
+  "type": "∀ {q : ℕ}, CompleteSpace ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instIsScalarTowerRealComplexSubtypePreLpIntMemAddSubgroup._proof_1",
+  "type": "∀ {q : ℕ}, IsScalarTower ℝ ℂ ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_1",
+  "type": "{q : ℕ} → ↥(FPW.EndpointAlg q) → ℝ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11",
+  "type": "{q : ℕ} → Set ↥(FPW.EndpointAlg q) → Prop",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_16",
+  "type": "{q : ℕ} → Filter (↥(FPW.EndpointAlg q) × ↥(FPW.EndpointAlg q))",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_22",
+  "type": "{q : ℕ} → Filter ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_3",
+  "type": "{q : ℕ} → ↥(FPW.EndpointAlg q) → ↥(FPW.EndpointAlg q) → ℝ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_8",
+  "type": "{q : ℕ} → ↥(FPW.EndpointAlg q) → ↥(FPW.EndpointAlg q) → ENNReal",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_10",
+  "type": "∀ {q : ℕ},\n  autoParam\n    (∀ (x y : ↥(FPW.EndpointAlg q)),\n      FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_8 x y = ENNReal.ofReal (dist x y))\n    PseudoMetricSpace.edist_dist._autoParam",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_3",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_8",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_13",
+  "type": "∀ {q : ℕ}, FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11 Set.univ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_14",
+  "type": "∀ {q : ℕ} (s t : Set ↥(FPW.EndpointAlg q)),\n  FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11 s →\n    FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11 t →\n      FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11 (s ∩ t)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_15",
+  "type": "∀ {q : ℕ} (s : Set (Set ↥(FPW.EndpointAlg q))),\n  (∀ t ∈ s, FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11 t) →\n    FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11 (⋃₀ s)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_18",
+  "type": "∀ {q : ℕ},\n  Filter.Tendsto Prod.swap FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_16\n    FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_16",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_16",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_19",
+  "type": "∀ {q : ℕ},\n  (FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_16.lift' fun s => SetRel.comp s s) ≤\n    FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_16",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_16",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_20",
+  "type": "∀ {q : ℕ} (x : ↥(FPW.EndpointAlg q)),\n  nhds x = Filter.comap (Prod.mk x) FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_16",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_16",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_13",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_14",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_15",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_21",
+  "type": "∀ {q : ℕ},\n  autoParam (uniformity ↥(FPW.EndpointAlg q) = ⨅ ε, ⨅ (_ : ε > 0), Filter.principal {p | dist p.1 p.2 < ε})\n    PseudoMetricSpace.uniformity_dist._autoParam",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_16",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_3",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_13",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_14",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_15",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_18",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_19",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_20",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_24",
+  "type": "∀ {q : ℕ}, FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_22 ≤ Filter.cofinite",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_22",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_25",
+  "type": "∀ {q : ℕ},\n  autoParam ((Bornology.cobounded ↥(FPW.EndpointAlg q)).sets = {s | ∃ C, ∀ x ∈ sᶜ, ∀ y ∈ sᶜ, dist x y ≤ C})\n    PseudoMetricSpace.cobounded_sets._autoParam",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_22",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_3",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_24",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_26",
+  "type": "∀ {q : ℕ} {x y : ↥(FPW.EndpointAlg q)}, dist x y = 0 → x = y",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_16",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_22",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_3",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_8",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_10",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_13",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_14",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_15",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_18",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_19",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_20",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_21",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_24",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_25",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_5",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_6",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_7",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_27",
+  "type": "∀ {q : ℕ}, autoParam (∀ (x y : ↥(FPW.EndpointAlg q)), dist x y = ‖-x + y‖) NormedAddCommGroup.dist_eq._autoParam",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_1",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_11",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_16",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_22",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_3",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_8",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_10",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_13",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_14",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_15",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_18",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_19",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_20",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_21",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_24",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_25",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_26",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_5",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_6",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_7",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_5",
+  "type": "∀ {q : ℕ} (x : ↥(FPW.EndpointAlg q)), dist x x = 0",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_3",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_6",
+  "type": "∀ {q : ℕ} (x y : ↥(FPW.EndpointAlg q)), dist x y = dist y x",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_3",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._proof_7",
+  "type": "∀ {q : ℕ} (x y z : ↥(FPW.EndpointAlg q)), dist x z ≤ dist x y + dist y z",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup._aux_3",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup._proof_1",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (r : ℂ) (x : ↥(FPW.EndpointAlg q)), ‖r • x‖ ≤ ‖r‖ * ‖x‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_1",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U V : ↥(FPW.EndpointAlg q)), dist U V = ‖-U + V‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_2",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U V : ↥(FPW.EndpointAlg q)), ‖U * V‖ ≤ ‖U‖ * ‖V‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.factor_pos",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product_norm",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup._proof_3",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (a b : ↥(FPW.EndpointAlg q)), a * b = b * a",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._aux_1",
+  "type": "{q : ℕ} → ℂ → ↥(FPW.EndpointAlg q) → ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_3",
+  "type": "∀ {q : ℕ} (x y : ℂ) (b : ↥(FPW.EndpointAlg q)), (x * y) • b = x • y • b",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._aux_1",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_4",
+  "type": "∀ {q : ℕ} (b : ↥(FPW.EndpointAlg q)), 1 • b = b",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._aux_1",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_3",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_5",
+  "type": "∀ {q : ℕ} (a : ℂ), a • 0 = 0",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._aux_1",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_3",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_4",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_6",
+  "type": "∀ {q : ℕ} (a : ℂ) (x y : ↥(FPW.EndpointAlg q)), a • (x + y) = a • x + a • y",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._aux_1",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_3",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_4",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_7",
+  "type": "∀ {q : ℕ} (r s : ℂ) (x : ↥(FPW.EndpointAlg q)), (r + s) • x = r • x + s • x",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._aux_1",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_3",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_4",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_5",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_6",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_8",
+  "type": "∀ {q : ℕ} (x : ↥(FPW.EndpointAlg q)), 0 • x = 0",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._aux_1",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_3",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_4",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_5",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_6",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_9",
+  "type": "∀ {q : ℕ} (a : ℂ) (b : ↥(FPW.EndpointAlg q)), ‖a • b‖ ≤ ‖a‖ * ‖b‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._aux_1",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_3",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_4",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_5",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_6",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_7",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup._proof_8",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup._proof_1",
+  "type": "∀ {q : ℕ} (a : ℝ) (b : ↥(FPW.EndpointAlg q)), ‖a • b‖ ≤ ‖a‖ * ‖b‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.mode.congr_simp",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (m m_1 : ℤ), m = m_1 → ∀ (z z_1 : ℂ), z = z_1 → FPW.EndpointAlg.mode q m z = FPW.EndpointAlg.mode q m_1 z_1",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.mode.eq_1",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (m : ℤ) (z : ℂ),\n  FPW.EndpointAlg.mode q m z = (FPW.EndpointAlg.ofEndpoint q) (lp.single 2 m (FPW.stripBracket m ^ q • z))",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.ofEndpoint",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.stripBracket",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.mode_mul_mode._proof_1_1",
+  "type": "∀ (m n k : ℤ), ¬k = m + n → k - m = n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.ofEndpoint._proof_1",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (x y : ↥FPW.StripEndpoint),\n  FPW.EndpointAlg.scale✝ q • (x + y) = FPW.EndpointAlg.scale✝ q • x + FPW.EndpointAlg.scale✝ q • y",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.ofEndpoint._proof_2",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.ofEndpoint._proof_3",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (c : ℂ) (x : ↥FPW.StripEndpoint), FPW.EndpointAlg.scale✝ q • c • x = c • FPW.EndpointAlg.scale✝ q • x",
+  "uses": [
+   "FPW.EndpointAlg.ofEndpoint._proof_2",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.ofEndpoint._proof_4",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (x : ↥FPW.StripEndpoint),\n  ‖{ toFun := FPW.EndpointAlg.embed q, map_add' := ⋯, map_smul' := ⋯ } x‖ ≤ FPW.EndpointAlg.factor q * ‖x‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.embed",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.ofEndpoint._proof_1",
+   "FPW.EndpointAlg.ofEndpoint._proof_3",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale_norm",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.phase.eq_1",
+  "type": "∀ (n : ℤ) (θ : ℝ), FPW.EndpointAlg.phase n θ = Complex.exp (↑(↑n * θ) * Complex.I)",
+  "uses": [
+   "FPW.EndpointAlg.phase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.toEndpoint._proof_1",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (x y : ↥(FPW.EndpointAlg q)),\n  (FPW.EndpointAlg.scale✝ q)⁻¹ • (x + y) = (FPW.EndpointAlg.scale✝ q)⁻¹ • x + (FPW.EndpointAlg.scale✝ q)⁻¹ • y",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.toEndpoint._proof_2",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (c : ℂ) (x : ↥(FPW.EndpointAlg q)), (FPW.EndpointAlg.scale✝ q)⁻¹ • c • x = c • (FPW.EndpointAlg.scale✝ q)⁻¹ • x",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.toEndpoint._proof_3",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (x : ↥(FPW.EndpointAlg q)),\n  ‖{ toFun := FPW.EndpointAlg.unpack, map_add' := ⋯, map_smul' := ⋯ } x‖ ≤ (FPW.EndpointAlg.factor q)⁻¹ * ‖x‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.toEndpoint._proof_1",
+   "FPW.EndpointAlg.toEndpoint._proof_2",
+   "FPW.EndpointAlg.unpack",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.scale_norm",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.EndpointAlg.value.eq_1",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)) (θ : ℝ),\n  FPW.EndpointAlg.value U θ = ∑' (n : ℤ), FPW.EndpointAlg.coeff U n * FPW.EndpointAlg.phase n θ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.phase",
+   "FPW.EndpointAlg.value"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripTerminal",
+  "module": "FPW.WallEndpoint",
+  "name": "FPW.StripPacked.endpoint.eq_1",
+  "type": "∀ (s : ℕ) (z : ↥FPW.StripEndpoint) (n : ℤ), FPW.StripPacked.endpoint s z n = (FPW.stripBracket n ^ s)⁻¹ • ↑z n",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.convolution.eq_1",
+  "type": "∀ (q : ℕ) (U V : ↥FPW.StripEndpoint) (n : ℤ),\n  FPW.EndpointAlg.convolution✝ q U V n = ∑' (k : ℤ), FPW.StripPacked.endpoint q U k * FPW.StripPacked.endpoint q V (n - k)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.convolution"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product._proof_1",
+  "type": "∀ (q : ℕ) [NeZero q] (U V : ↥FPW.StripEndpoint), Summable fun n => (FPW.stripBracket n ^ q * ‖FPW.EndpointAlg.convolution✝ q U V n‖) ^ 2",
+  "uses": [
+   "FPW.EndpointAlg.factor",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.stripBracket",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.convolution",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.convolution_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product.congr_simp",
+  "type": "∀ (q q_1 : ℕ) (e_q : q = q_1) [inst : NeZero q] (U U_1 : ↥FPW.StripEndpoint),\n  U = U_1 → ∀ (V V_1 : ↥FPW.StripEndpoint), V = V_1 → FPW.EndpointAlg.product✝ q U V = FPW.EndpointAlg.product✝ q_1 U_1 V_1",
+  "uses": [
+   "FPW.StripEndpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product.eq_1",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (U V : ↥FPW.StripEndpoint), FPW.EndpointAlg.product✝ q U V = FPW.StripPacked.packEnd q ⋯",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.packEnd",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.convolution",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.product._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.reindex._proof_1",
+  "type": "∀ (x : ℤ × ℤ), ((x.2, x.1 - x.2).1 + (x.2, x.1 - x.2).2, (x.2, x.1 - x.2).1) = x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.reindex._proof_2",
+  "type": "∀ (x : ℤ × ℤ), ((x.1 + x.2, x.1).2, (x.1 + x.2, x.1).1 - (x.1 + x.2, x.1).2) = x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.times._proof_1",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpoint",
+  "module": "FPW.WallEndpoint",
+  "name": "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode.eq_1",
+  "type": "FPW.EndpointAlg.unitMode✝ = lp.single 2 0 1",
+  "uses": [
+   "FPW.StripEndpoint",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode",
+   "_private.FPW.WallEndpoint.0.FPW.EndpointAlg.unitMode._proof_1"
+  ]
+ }
+]

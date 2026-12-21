@@ -1,0 +1,400 @@
+[
+ {
+  "kind": "other",
+  "line": 28,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerInverse",
+  "type": "{𝕜 : Type u_1} →\n  [inst : NontriviallyNormedField 𝕜] →\n    {X : Type u_2} →\n      {Y : Type u_3} →\n        [inst_1 : NormedAddCommGroup X] →\n          [inst_2 : NormedSpace 𝕜 X] →\n            [inst_3 : NormedAddCommGroup Y] → [inst_4 : NormedSpace 𝕜 Y] → (X ≃L[𝕜] Y) → (X →L[𝕜] Y) → ℝ → (Y →L[𝕜] X) → Prop",
+  "uses": [
+   "FPW.LayerInverse.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 28,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerInverse.casesOn",
+  "type": "{𝕜 : Type u_1} →\n  [inst : NontriviallyNormedField 𝕜] →\n    {X : Type u_2} →\n      {Y : Type u_3} →\n        [inst_1 : NormedAddCommGroup X] →\n          [inst_2 : NormedSpace 𝕜 X] →\n            [inst_3 : NormedAddCommGroup Y] →\n              [inst_4 : NormedSpace 𝕜 Y] →\n                {A : X ≃L[𝕜] Y} →\n                  {E : X →L[𝕜] Y} →\n                    {δ : ℝ} →\n                      {B : Y →L[𝕜] X} →\n                        {motive : FPW.LayerInverse A E δ B → Sort u} →\n                          (t : FPW.LayerInverse A E δ B) →\n                            ((left_inv : ∀ (x : X), B (A x + E x) = x) →\n                                (right_inv : ∀ (f : Y), A (B f) + E (B f) = f) →\n                                  (norm_le : ‖B‖ ≤ ‖↑A.symm‖ / (1 - δ)) →\n                                    (apply_le : ∀ (f : Y), ‖B f‖ ≤ ‖A.symm f‖ / (1 - δ)) →\n                                      (error_le : ∀ (f : Y), ‖B f - A.symm f‖ ≤ δ / (1 - δ) * ‖A.symm f‖) → motive ⋯) →\n                              motive t",
+  "uses": [
+   "FPW.LayerInverse",
+   "FPW.LayerInverse.mk",
+   "FPW.LayerInverse.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 28,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerInverse.mk",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {E : X →L[𝕜] Y} {δ : ℝ} {B : Y →L[𝕜] X},\n  (∀ (x : X), B (A x + E x) = x) →\n    (∀ (f : Y), A (B f) + E (B f) = f) →\n      ‖B‖ ≤ ‖↑A.symm‖ / (1 - δ) →\n        (∀ (f : Y), ‖B f‖ ≤ ‖A.symm f‖ / (1 - δ)) → (∀ (f : Y), ‖B f - A.symm f‖ ≤ δ / (1 - δ) * ‖A.symm f‖) → FPW.LayerInverse A E δ B",
+  "uses": [
+   "FPW.LayerInverse",
+   "FPW.LayerInverse.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 28,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerInverse.rec",
+  "type": "{𝕜 : Type u_1} →\n  [inst : NontriviallyNormedField 𝕜] →\n    {X : Type u_2} →\n      {Y : Type u_3} →\n        [inst_1 : NormedAddCommGroup X] →\n          [inst_2 : NormedSpace 𝕜 X] →\n            [inst_3 : NormedAddCommGroup Y] →\n              [inst_4 : NormedSpace 𝕜 Y] →\n                {A : X ≃L[𝕜] Y} →\n                  {E : X →L[𝕜] Y} →\n                    {δ : ℝ} →\n                      {B : Y →L[𝕜] X} →\n                        {motive : FPW.LayerInverse A E δ B → Sort u} →\n                          ((left_inv : ∀ (x : X), B (A x + E x) = x) →\n                              (right_inv : ∀ (f : Y), A (B f) + E (B f) = f) →\n                                (norm_le : ‖B‖ ≤ ‖↑A.symm‖ / (1 - δ)) →\n                                  (apply_le : ∀ (f : Y), ‖B f‖ ≤ ‖A.symm f‖ / (1 - δ)) →\n                                    (error_le : ∀ (f : Y), ‖B f - A.symm f‖ ≤ δ / (1 - δ) * ‖A.symm f‖) → motive ⋯) →\n                            (t : FPW.LayerInverse A E δ B) → motive t",
+  "uses": [
+   "FPW.LayerInverse",
+   "FPW.LayerInverse.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 28,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerInverse.recOn",
+  "type": "{𝕜 : Type u_1} →\n  [inst : NontriviallyNormedField 𝕜] →\n    {X : Type u_2} →\n      {Y : Type u_3} →\n        [inst_1 : NormedAddCommGroup X] →\n          [inst_2 : NormedSpace 𝕜 X] →\n            [inst_3 : NormedAddCommGroup Y] →\n              [inst_4 : NormedSpace 𝕜 Y] →\n                {A : X ≃L[𝕜] Y} →\n                  {E : X →L[𝕜] Y} →\n                    {δ : ℝ} →\n                      {B : Y →L[𝕜] X} →\n                        {motive : FPW.LayerInverse A E δ B → Sort u} →\n                          (t : FPW.LayerInverse A E δ B) →\n                            ((left_inv : ∀ (x : X), B (A x + E x) = x) →\n                                (right_inv : ∀ (f : Y), A (B f) + E (B f) = f) →\n                                  (norm_le : ‖B‖ ≤ ‖↑A.symm‖ / (1 - δ)) →\n                                    (apply_le : ∀ (f : Y), ‖B f‖ ≤ ‖A.symm f‖ / (1 - δ)) →\n                                      (error_le : ∀ (f : Y), ‖B f - A.symm f‖ ≤ δ / (1 - δ) * ‖A.symm f‖) → motive ⋯) →\n                              motive t",
+  "uses": [
+   "FPW.LayerInverse",
+   "FPW.LayerInverse.mk",
+   "FPW.LayerInverse.rec"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 30,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerInverse.left_inv",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {E : X →L[𝕜] Y} {δ : ℝ} {B : Y →L[𝕜] X},\n  FPW.LayerInverse A E δ B → ∀ (x : X), B (A x + E x) = x",
+  "uses": [
+   "FPW.LayerInverse"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerInverse.right_inv",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {E : X →L[𝕜] Y} {δ : ℝ} {B : Y →L[𝕜] X},\n  FPW.LayerInverse A E δ B → ∀ (f : Y), A (B f) + E (B f) = f",
+  "uses": [
+   "FPW.LayerInverse"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerInverse.norm_le",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {E : X →L[𝕜] Y} {δ : ℝ} {B : Y →L[𝕜] X},\n  FPW.LayerInverse A E δ B → ‖B‖ ≤ ‖↑A.symm‖ / (1 - δ)",
+  "uses": [
+   "FPW.LayerInverse"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 33,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerInverse.apply_le",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {E : X →L[𝕜] Y} {δ : ℝ} {B : Y →L[𝕜] X},\n  FPW.LayerInverse A E δ B → ∀ (f : Y), ‖B f‖ ≤ ‖A.symm f‖ / (1 - δ)",
+  "uses": [
+   "FPW.LayerInverse"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerInverse.error_le",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {E : X →L[𝕜] Y} {δ : ℝ} {B : Y →L[𝕜] X},\n  FPW.LayerInverse A E δ B → ∀ (f : Y), ‖B f - A.symm f‖ ≤ δ / (1 - δ) * ‖A.symm f‖",
+  "uses": [
+   "FPW.LayerInverse"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.layer_solution_bounds",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {E : X →L[𝕜] Y} {δ : ℝ},\n  ‖↑A.symm ∘SL E‖ ≤ δ → δ < 1 → ∀ {x : X} {f : Y}, A x + E x = f → ‖x‖ ≤ ‖A.symm f‖ / (1 - δ) ∧ ‖x - A.symm f‖ ≤ δ / (1 - δ) * ‖A.symm f‖",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.layer_existsUnique",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {E : X →L[𝕜] Y} {δ : ℝ} [CompleteSpace X],\n  ‖↑A.symm ∘SL E‖ ≤ δ → δ < 1 → ∀ (f : Y), ∃! x, A x + E x = f",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.layer_inverse",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {E : X →L[𝕜] Y} {δ : ℝ} [CompleteSpace X] [CompleteSpace Y],\n  ‖↑A.symm ∘SL E‖ ≤ δ → δ < 1 → ∃ B, FPW.LayerInverse A E δ B",
+  "uses": [
+   "FPW.LayerInverse",
+   "FPW.LayerInverse.mk",
+   "FPW.layer_existsUnique",
+   "FPW.layer_solution_bounds"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 112,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.layerDelta",
+  "type": "ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → ℝ",
+  "uses": [
+   "FPW.layerDelta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 116,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.layerDelta_tendsto",
+  "type": "∀ {a b d u c : ℝ}, 0 < c → Filter.Tendsto (FPW.layerDelta a b d u c) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.layerDelta"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerBounds",
+  "type": "{𝕜 : Type u_1} →\n  [inst : NontriviallyNormedField 𝕜] →\n    {X : Type u_2} →\n      {Y : Type u_3} →\n        [inst_1 : NormedAddCommGroup X] →\n          [inst_2 : NormedSpace 𝕜 X] →\n            [inst_3 : NormedAddCommGroup Y] →\n              [inst_4 : NormedSpace 𝕜 Y] → (X ≃L[𝕜] Y) → (Y →L[𝕜] Y) → (X →L[𝕜] Y) → (X →L[𝕜] Y) → ℝ → ℝ → ℝ → ℝ → ℝ → ℕ → Prop",
+  "uses": [
+   "FPW.LayerBounds.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerBounds.casesOn",
+  "type": "{𝕜 : Type u_1} →\n  [inst : NontriviallyNormedField 𝕜] →\n    {X : Type u_2} →\n      {Y : Type u_3} →\n        [inst_1 : NormedAddCommGroup X] →\n          [inst_2 : NormedSpace 𝕜 X] →\n            [inst_3 : NormedAddCommGroup Y] →\n              [inst_4 : NormedSpace 𝕜 Y] →\n                {A : X ≃L[𝕜] Y} →\n                  {P : Y →L[𝕜] Y} →\n                    {J R : X →L[𝕜] Y} →\n                      {a b d u c : ℝ} →\n                        {N : ℕ} →\n                          {motive : FPW.LayerBounds A P J R a b d u c N → Sort u} →\n                            (t : FPW.LayerBounds A P J R a b d u c N) →\n                              ((mean : ‖↑A.symm ∘SL P‖ ≤ a / √↑N) →\n                                  (rest : ‖↑A.symm ∘SL (ContinuousLinearMap.id 𝕜 Y - P)‖ ≤ b) →\n                                    (output : P ∘SL J = J) →\n                                      (interaction : ‖J‖ ≤ d * ↑N ^ (1 / 3)) → (remainder : ‖R‖ ≤ u * (↑N * Real.exp (-c * √↑N))) → motive ⋯) →\n                                motive t",
+  "uses": [
+   "FPW.LayerBounds",
+   "FPW.LayerBounds.mk",
+   "FPW.LayerBounds.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerBounds.mk",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {P : Y →L[𝕜] Y} {J R : X →L[𝕜] Y} {a b d u c : ℝ} {N : ℕ},\n  ‖↑A.symm ∘SL P‖ ≤ a / √↑N →\n    ‖↑A.symm ∘SL (ContinuousLinearMap.id 𝕜 Y - P)‖ ≤ b →\n      P ∘SL J = J → ‖J‖ ≤ d * ↑N ^ (1 / 3) → ‖R‖ ≤ u * (↑N * Real.exp (-c * √↑N)) → FPW.LayerBounds A P J R a b d u c N",
+  "uses": [
+   "FPW.LayerBounds",
+   "FPW.LayerBounds.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerBounds.rec",
+  "type": "{𝕜 : Type u_1} →\n  [inst : NontriviallyNormedField 𝕜] →\n    {X : Type u_2} →\n      {Y : Type u_3} →\n        [inst_1 : NormedAddCommGroup X] →\n          [inst_2 : NormedSpace 𝕜 X] →\n            [inst_3 : NormedAddCommGroup Y] →\n              [inst_4 : NormedSpace 𝕜 Y] →\n                {A : X ≃L[𝕜] Y} →\n                  {P : Y →L[𝕜] Y} →\n                    {J R : X →L[𝕜] Y} →\n                      {a b d u c : ℝ} →\n                        {N : ℕ} →\n                          {motive : FPW.LayerBounds A P J R a b d u c N → Sort u} →\n                            ((mean : ‖↑A.symm ∘SL P‖ ≤ a / √↑N) →\n                                (rest : ‖↑A.symm ∘SL (ContinuousLinearMap.id 𝕜 Y - P)‖ ≤ b) →\n                                  (output : P ∘SL J = J) →\n                                    (interaction : ‖J‖ ≤ d * ↑N ^ (1 / 3)) → (remainder : ‖R‖ ≤ u * (↑N * Real.exp (-c * √↑N))) → motive ⋯) →\n                              (t : FPW.LayerBounds A P J R a b d u c N) → motive t",
+  "uses": [
+   "FPW.LayerBounds",
+   "FPW.LayerBounds.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerBounds.recOn",
+  "type": "{𝕜 : Type u_1} →\n  [inst : NontriviallyNormedField 𝕜] →\n    {X : Type u_2} →\n      {Y : Type u_3} →\n        [inst_1 : NormedAddCommGroup X] →\n          [inst_2 : NormedSpace 𝕜 X] →\n            [inst_3 : NormedAddCommGroup Y] →\n              [inst_4 : NormedSpace 𝕜 Y] →\n                {A : X ≃L[𝕜] Y} →\n                  {P : Y →L[𝕜] Y} →\n                    {J R : X →L[𝕜] Y} →\n                      {a b d u c : ℝ} →\n                        {N : ℕ} →\n                          {motive : FPW.LayerBounds A P J R a b d u c N → Sort u} →\n                            (t : FPW.LayerBounds A P J R a b d u c N) →\n                              ((mean : ‖↑A.symm ∘SL P‖ ≤ a / √↑N) →\n                                  (rest : ‖↑A.symm ∘SL (ContinuousLinearMap.id 𝕜 Y - P)‖ ≤ b) →\n                                    (output : P ∘SL J = J) →\n                                      (interaction : ‖J‖ ≤ d * ↑N ^ (1 / 3)) → (remainder : ‖R‖ ≤ u * (↑N * Real.exp (-c * √↑N))) → motive ⋯) →\n                                motive t",
+  "uses": [
+   "FPW.LayerBounds",
+   "FPW.LayerBounds.mk",
+   "FPW.LayerBounds.rec"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 140,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerBounds.mean",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {P : Y →L[𝕜] Y} {J R : X →L[𝕜] Y} {a b d u c : ℝ} {N : ℕ},\n  FPW.LayerBounds A P J R a b d u c N → ‖↑A.symm ∘SL P‖ ≤ a / √↑N",
+  "uses": [
+   "FPW.LayerBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 141,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerBounds.rest",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {P : Y →L[𝕜] Y} {J R : X →L[𝕜] Y} {a b d u c : ℝ} {N : ℕ},\n  FPW.LayerBounds A P J R a b d u c N → ‖↑A.symm ∘SL (ContinuousLinearMap.id 𝕜 Y - P)‖ ≤ b",
+  "uses": [
+   "FPW.LayerBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 142,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerBounds.output",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {P : Y →L[𝕜] Y} {J R : X →L[𝕜] Y} {a b d u c : ℝ} {N : ℕ},\n  FPW.LayerBounds A P J R a b d u c N → P ∘SL J = J",
+  "uses": [
+   "FPW.LayerBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 143,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerBounds.interaction",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {P : Y →L[𝕜] Y} {J R : X →L[𝕜] Y} {a b d u c : ℝ} {N : ℕ},\n  FPW.LayerBounds A P J R a b d u c N → ‖J‖ ≤ d * ↑N ^ (1 / 3)",
+  "uses": [
+   "FPW.LayerBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 144,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerBounds.remainder",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {P : Y →L[𝕜] Y} {J R : X →L[𝕜] Y} {a b d u c : ℝ} {N : ℕ},\n  FPW.LayerBounds A P J R a b d u c N → ‖R‖ ≤ u * (↑N * Real.exp (-c * √↑N))",
+  "uses": [
+   "FPW.LayerBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 146,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerBounds.self_norm",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {P : Y →L[𝕜] Y} {J R : X →L[𝕜] Y} {a b d u c : ℝ} {N : ℕ},\n  FPW.LayerBounds A P J R a b d u c N → 0 ≤ a → 0 < N → ‖↑A.symm‖ ≤ a + b",
+  "uses": [
+   "FPW.LayerBounds",
+   "FPW.LayerBounds.mean",
+   "FPW.LayerBounds.rest"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 157,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.layer_preconditioned_bound",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {P : Y →L[𝕜] Y} {J R : X →L[𝕜] Y} {a b d u c : ℝ} {N : ℕ},\n  0 ≤ a → 0 < N → FPW.LayerBounds A P J R a b d u c N → ‖↑A.symm ∘SL (J + R)‖ ≤ FPW.layerDelta a b d u c N",
+  "uses": [
+   "FPW.LayerBounds",
+   "FPW.LayerBounds.interaction",
+   "FPW.LayerBounds.mean",
+   "FPW.LayerBounds.output",
+   "FPW.LayerBounds.remainder",
+   "FPW.LayerBounds.self_norm",
+   "FPW.layerDelta",
+   "FPW.layerDelta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 181,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.layer_density_bounds",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {P : Y →L[𝕜] Y} {J R : X →L[𝕜] Y} {B : Y →L[𝕜] X} {a b d u c : ℝ}\n  {N : ℕ},\n  0 ≤ a →\n    0 < N →\n      FPW.LayerBounds A P J R a b d u c N →\n        FPW.LayerInverse A (J + R) (FPW.layerDelta a b d u c N) B →\n          FPW.layerDelta a b d u c N < 1 / 2 →\n            ∀ (f g : Y),\n              P g = g →\n                ‖B f‖ ≤ 2 * ((a + b) * ‖f - g‖) + 2 * (a / √↑N * ‖g‖) ∧\n                  ‖B f - A.symm g‖ ≤ 2 * ((a + b) * ‖f - g‖) + 2 * FPW.layerDelta a b d u c N * (a / √↑N * ‖g‖)",
+  "uses": [
+   "FPW.LayerBounds",
+   "FPW.LayerBounds.mean",
+   "FPW.LayerBounds.self_norm",
+   "FPW.LayerInverse",
+   "FPW.LayerInverse.apply_le",
+   "FPW.LayerInverse.error_le",
+   "FPW.layerDelta",
+   "FPW.layer_preconditioned_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 232,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.layer_preconditioned_tendsto",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : ℕ → Type u_2} {Y : ℕ → Type u_3} [inst_1 : (N : ℕ) → NormedAddCommGroup (X N)]\n  [inst_2 : (N : ℕ) → NormedSpace 𝕜 (X N)] [inst_3 : (N : ℕ) → NormedAddCommGroup (Y N)] [inst_4 : (N : ℕ) → NormedSpace 𝕜 (Y N)]\n  {A : (N : ℕ) → X N ≃L[𝕜] Y N} {P : (N : ℕ) → Y N →L[𝕜] Y N} {J R : (N : ℕ) → X N →L[𝕜] Y N} {a b d u c : ℝ},\n  0 ≤ a →\n    0 < c →\n      (∀ᶠ (N : ℕ) in Filter.atTop, FPW.LayerBounds (A N) (P N) (J N) (R N) a b d u c N) →\n        Filter.Tendsto (fun N => ‖↑(A N).symm ∘SL (J N + R N)‖) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.LayerBounds",
+   "FPW.layerDelta",
+   "FPW.layerDelta_tendsto",
+   "FPW.layer_preconditioned_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 243,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.layer_eventually_inverse",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : ℕ → Type u_2} {Y : ℕ → Type u_3} [inst_1 : (N : ℕ) → NormedAddCommGroup (X N)]\n  [inst_2 : (N : ℕ) → NormedSpace 𝕜 (X N)] [inst_3 : (N : ℕ) → NormedAddCommGroup (Y N)] [inst_4 : (N : ℕ) → NormedSpace 𝕜 (Y N)]\n  {A : (N : ℕ) → X N ≃L[𝕜] Y N} {P : (N : ℕ) → Y N →L[𝕜] Y N} {J R : (N : ℕ) → X N →L[𝕜] Y N} {a b d u c : ℝ},\n  0 ≤ a →\n    0 < c →\n      (∀ᶠ (N : ℕ) in Filter.atTop, FPW.LayerBounds (A N) (P N) (J N) (R N) a b d u c N) →\n        ∀ [∀ (N : ℕ), CompleteSpace (X N)] [∀ (N : ℕ), CompleteSpace (Y N)],\n          ∀ᶠ (N : ℕ) in Filter.atTop, FPW.layerDelta a b d u c N < 1 / 2 ∧ ∃ B, FPW.LayerInverse (A N) (J N + R N) (FPW.layerDelta a b d u c N) B",
+  "uses": [
+   "FPW.LayerBounds",
+   "FPW.LayerInverse",
+   "FPW.layerDelta",
+   "FPW.layerDelta_tendsto",
+   "FPW.layer_inverse",
+   "FPW.layer_preconditioned_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerBounds.mk._flat_ctor",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {P : Y →L[𝕜] Y} {J R : X →L[𝕜] Y} {a b d u c : ℝ} {N : ℕ},\n  ‖↑A.symm ∘SL P‖ ≤ a / √↑N →\n    ‖↑A.symm ∘SL (ContinuousLinearMap.id 𝕜 Y - P)‖ ≤ b →\n      P ∘SL J = J → ‖J‖ ≤ d * ↑N ^ (1 / 3) → ‖R‖ ≤ u * (↑N * Real.exp (-c * √↑N)) → FPW.LayerBounds A P J R a b d u c N",
+  "uses": [
+   "FPW.LayerBounds",
+   "FPW.LayerBounds.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.LayerInverse.mk._flat_ctor",
+  "type": "∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {X : Type u_2} {Y : Type u_3} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace 𝕜 X]\n  [inst_3 : NormedAddCommGroup Y] [inst_4 : NormedSpace 𝕜 Y] {A : X ≃L[𝕜] Y} {E : X →L[𝕜] Y} {δ : ℝ} {B : Y →L[𝕜] X},\n  (∀ (x : X), B (A x + E x) = x) →\n    (∀ (f : Y), A (B f) + E (B f) = f) →\n      ‖B‖ ≤ ‖↑A.symm‖ / (1 - δ) →\n        (∀ (f : Y), ‖B f‖ ≤ ‖A.symm f‖ / (1 - δ)) → (∀ (f : Y), ‖B f - A.symm f‖ ≤ δ / (1 - δ) * ‖A.symm f‖) → FPW.LayerInverse A E δ B",
+  "uses": [
+   "FPW.LayerInverse",
+   "FPW.LayerInverse.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LayerInverse",
+  "module": "FPW.LayerInverse",
+  "name": "FPW.layerDelta._proof_1",
+  "type": "(5 + 1).AtLeastTwo",
+  "uses": []
+ }
+]

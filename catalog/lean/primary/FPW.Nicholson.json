@@ -1,0 +1,736 @@
+[
+ {
+  "kind": "theorem",
+  "line": 18,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.integral_strict_of_ae",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} [NeZero μ] {f g : α → ℝ},\n  MeasureTheory.Integrable f μ → MeasureTheory.Integrable g μ → (∀ᵐ (x : α) ∂μ, f x < g x) → ∫ (x : α), f x ∂μ < ∫ (x : α), g x ∂μ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.integral_cross_strict",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} [NeZero μ] [inst_2 : LinearOrder α] [MeasureTheory.NoAtoms μ]\n  {D : Set α},\n  (∀ᵐ (x : α) ∂μ, x ∈ D) →\n    ∀ {a b c d : α → ℝ},\n      MeasureTheory.Integrable a μ →\n        MeasureTheory.Integrable b μ →\n          MeasureTheory.Integrable c μ →\n            MeasureTheory.Integrable d μ →\n              (∀ x ∈ D, ∀ y ∈ D, x < y → a x * d y + d x * a y < b x * c y + c x * b y) →\n                (∫ (x : α), a x ∂μ) * ∫ (x : α), d x ∂μ < (∫ (x : α), b x ∂μ) * ∫ (x : α), c x ∂μ",
+  "uses": [
+   "_private.FPW.Nicholson.0.FPW.integral_strict_of_ae"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 59,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.integral_chebyshev_opposite",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} [NeZero μ] [inst_2 : LinearOrder α] [MeasureTheory.NoAtoms μ]\n  {D : Set α},\n  (∀ᵐ (x : α) ∂μ, x ∈ D) →\n    ∀ {A B L H : α → ℝ},\n      (∀ x ∈ D, 0 < A x) →\n        (∀ x ∈ D, 0 < L x) →\n          StrictAntiOn (fun x => B x / A x) D →\n            StrictMonoOn (fun x => H x / L x) D →\n              MeasureTheory.Integrable (fun x => A x * L x) μ →\n                MeasureTheory.Integrable (fun x => B x * L x) μ →\n                  MeasureTheory.Integrable (fun x => A x * H x) μ →\n                    MeasureTheory.Integrable (fun x => B x * H x) μ →\n                      (∫ (x : α), A x * L x ∂μ) * ∫ (x : α), B x * H x ∂μ < (∫ (x : α), B x * L x ∂μ) * ∫ (x : α), A x * H x ∂μ",
+  "uses": [
+   "FPW.integral_cross_strict"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 82,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.strictMonoOn_cosh_ratio",
+  "type": "∀ {a b : ℝ}, 0 ≤ a → a < b → StrictMonoOn (fun t => Real.cosh (b * t) / Real.cosh (a * t)) (Set.Ioi 0)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 100,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.positive_ray_neZero",
+  "type": "NeZero (MeasureTheory.volume.restrict (Set.Ioi 0))",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 107,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData",
+  "type": "(ℝ → ℝ) → (ℝ → ℝ) → Prop",
+  "uses": [
+   "FPW.MacdonaldData.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 107,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.casesOn",
+  "type": "{K₀ K₁ : ℝ → ℝ} →\n  {motive : FPW.MacdonaldData K₀ K₁ → Sort u} →\n    (t : FPW.MacdonaldData K₀ K₁) →\n      ((integral₀ : ∀ x > 0, K₀ x = ∫ (u : ℝ) in Set.Ioi 0, Real.exp (-x * Real.cosh u)) →\n          (integral₁ : ∀ x > 0, K₁ x = ∫ (u : ℝ) in Set.Ioi 0, Real.exp (-x * Real.cosh u) * Real.cosh u) →\n            (integrable₀ : ∀ x > 0, MeasureTheory.IntegrableOn (fun u => Real.exp (-x * Real.cosh u)) (Set.Ioi 0) MeasureTheory.volume) →\n              (integrable₁ :\n                  ∀ x > 0, MeasureTheory.IntegrableOn (fun u => Real.exp (-x * Real.cosh u) * Real.cosh u) (Set.Ioi 0) MeasureTheory.volume) →\n                (deriv₀ : ∀ x > 0, HasDerivAt K₀ (-K₁ x) x) → (deriv₁ : ∀ x > 0, HasDerivAt K₁ (-K₀ x - K₁ x / x) x) → motive ⋯) →\n        motive t",
+  "uses": [
+   "FPW.MacdonaldData",
+   "FPW.MacdonaldData.mk",
+   "FPW.MacdonaldData.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 107,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.mk",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ},\n  (∀ x > 0, K₀ x = ∫ (u : ℝ) in Set.Ioi 0, Real.exp (-x * Real.cosh u)) →\n    (∀ x > 0, K₁ x = ∫ (u : ℝ) in Set.Ioi 0, Real.exp (-x * Real.cosh u) * Real.cosh u) →\n      (∀ x > 0, MeasureTheory.IntegrableOn (fun u => Real.exp (-x * Real.cosh u)) (Set.Ioi 0) MeasureTheory.volume) →\n        (∀ x > 0, MeasureTheory.IntegrableOn (fun u => Real.exp (-x * Real.cosh u) * Real.cosh u) (Set.Ioi 0) MeasureTheory.volume) →\n          (∀ x > 0, HasDerivAt K₀ (-K₁ x) x) → (∀ x > 0, HasDerivAt K₁ (-K₀ x - K₁ x / x) x) → FPW.MacdonaldData K₀ K₁",
+  "uses": [
+   "FPW.MacdonaldData",
+   "FPW.MacdonaldData.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 107,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.rec",
+  "type": "{K₀ K₁ : ℝ → ℝ} →\n  {motive : FPW.MacdonaldData K₀ K₁ → Sort u} →\n    ((integral₀ : ∀ x > 0, K₀ x = ∫ (u : ℝ) in Set.Ioi 0, Real.exp (-x * Real.cosh u)) →\n        (integral₁ : ∀ x > 0, K₁ x = ∫ (u : ℝ) in Set.Ioi 0, Real.exp (-x * Real.cosh u) * Real.cosh u) →\n          (integrable₀ : ∀ x > 0, MeasureTheory.IntegrableOn (fun u => Real.exp (-x * Real.cosh u)) (Set.Ioi 0) MeasureTheory.volume) →\n            (integrable₁ :\n                ∀ x > 0, MeasureTheory.IntegrableOn (fun u => Real.exp (-x * Real.cosh u) * Real.cosh u) (Set.Ioi 0) MeasureTheory.volume) →\n              (deriv₀ : ∀ x > 0, HasDerivAt K₀ (-K₁ x) x) → (deriv₁ : ∀ x > 0, HasDerivAt K₁ (-K₀ x - K₁ x / x) x) → motive ⋯) →\n      (t : FPW.MacdonaldData K₀ K₁) → motive t",
+  "uses": [
+   "FPW.MacdonaldData",
+   "FPW.MacdonaldData.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 107,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.recOn",
+  "type": "{K₀ K₁ : ℝ → ℝ} →\n  {motive : FPW.MacdonaldData K₀ K₁ → Sort u} →\n    (t : FPW.MacdonaldData K₀ K₁) →\n      ((integral₀ : ∀ x > 0, K₀ x = ∫ (u : ℝ) in Set.Ioi 0, Real.exp (-x * Real.cosh u)) →\n          (integral₁ : ∀ x > 0, K₁ x = ∫ (u : ℝ) in Set.Ioi 0, Real.exp (-x * Real.cosh u) * Real.cosh u) →\n            (integrable₀ : ∀ x > 0, MeasureTheory.IntegrableOn (fun u => Real.exp (-x * Real.cosh u)) (Set.Ioi 0) MeasureTheory.volume) →\n              (integrable₁ :\n                  ∀ x > 0, MeasureTheory.IntegrableOn (fun u => Real.exp (-x * Real.cosh u) * Real.cosh u) (Set.Ioi 0) MeasureTheory.volume) →\n                (deriv₀ : ∀ x > 0, HasDerivAt K₀ (-K₁ x) x) → (deriv₁ : ∀ x > 0, HasDerivAt K₁ (-K₀ x - K₁ x / x) x) → motive ⋯) →\n        motive t",
+  "uses": [
+   "FPW.MacdonaldData",
+   "FPW.MacdonaldData.mk",
+   "FPW.MacdonaldData.rec"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 108,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.integral₀",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ}, FPW.MacdonaldData K₀ K₁ → ∀ x > 0, K₀ x = ∫ (u : ℝ) in Set.Ioi 0, Real.exp (-x * Real.cosh u)",
+  "uses": [
+   "FPW.MacdonaldData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 109,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.integral₁",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ}, FPW.MacdonaldData K₀ K₁ → ∀ x > 0, K₁ x = ∫ (u : ℝ) in Set.Ioi 0, Real.exp (-x * Real.cosh u) * Real.cosh u",
+  "uses": [
+   "FPW.MacdonaldData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 110,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.integrable₀",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ},\n  FPW.MacdonaldData K₀ K₁ → ∀ x > 0, MeasureTheory.IntegrableOn (fun u => Real.exp (-x * Real.cosh u)) (Set.Ioi 0) MeasureTheory.volume",
+  "uses": [
+   "FPW.MacdonaldData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 111,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.integrable₁",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ},\n  FPW.MacdonaldData K₀ K₁ →\n    ∀ x > 0, MeasureTheory.IntegrableOn (fun u => Real.exp (-x * Real.cosh u) * Real.cosh u) (Set.Ioi 0) MeasureTheory.volume",
+  "uses": [
+   "FPW.MacdonaldData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 112,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.deriv₀",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ}, FPW.MacdonaldData K₀ K₁ → ∀ x > 0, HasDerivAt K₀ (-K₁ x) x",
+  "uses": [
+   "FPW.MacdonaldData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 113,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.deriv₁",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ}, FPW.MacdonaldData K₀ K₁ → ∀ x > 0, HasDerivAt K₁ (-K₀ x - K₁ x / x) x",
+  "uses": [
+   "FPW.MacdonaldData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 120,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.pos₀",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ}, FPW.MacdonaldData K₀ K₁ → ∀ {x : ℝ}, 0 < x → 0 < K₀ x",
+  "uses": [
+   "FPW.MacdonaldData",
+   "FPW.MacdonaldData.integrable₀",
+   "FPW.MacdonaldData.integral₀",
+   "_private.FPW.Nicholson.0.FPW.positive_ray_neZero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 125,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.lt₁",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ}, FPW.MacdonaldData K₀ K₁ → ∀ {x : ℝ}, 0 < x → K₀ x < K₁ x",
+  "uses": [
+   "FPW.MacdonaldData",
+   "FPW.MacdonaldData.integrable₀",
+   "FPW.MacdonaldData.integrable₁",
+   "FPW.MacdonaldData.integral₀",
+   "FPW.MacdonaldData.integral₁",
+   "_private.FPW.Nicholson.0.FPW.integral_strict_of_ae",
+   "_private.FPW.Nicholson.0.FPW.positive_ray_neZero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 133,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.logSlope_strictMono",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ}, FPW.MacdonaldData K₀ K₁ → StrictMonoOn (fun t => t * K₁ t / K₀ t) (Set.Ioi 0)",
+  "uses": [
+   "FPW.MacdonaldData",
+   "FPW.MacdonaldData.deriv₀",
+   "FPW.MacdonaldData.deriv₁",
+   "FPW.MacdonaldData.lt₁",
+   "FPW.MacdonaldData.pos₀"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 153,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.ratio_strictAnti",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ}, FPW.MacdonaldData K₀ K₁ → ∀ {a b : ℝ}, 0 < a → a < b → StrictAntiOn (fun t => K₀ (b * t) / K₀ (a * t)) (Set.Ioi 0)",
+  "uses": [
+   "FPW.MacdonaldData",
+   "FPW.MacdonaldData.deriv₀",
+   "FPW.MacdonaldData.logSlope_strictMono",
+   "FPW.MacdonaldData.pos₀"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 177,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.nicholsonIntegrand",
+  "type": "(ℝ → ℝ) → ℝ → ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.nicholsonIntegrand._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 181,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.nicholson_integral_cross",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ},\n  FPW.MacdonaldData K₀ K₁ →\n    ∀ {a b : ℝ},\n      0 < a →\n        a < b →\n          ∀ {n m : ℕ},\n            n < m →\n              MeasureTheory.IntegrableOn (FPW.nicholsonIntegrand K₀ a n) (Set.Ioi 0) MeasureTheory.volume →\n                MeasureTheory.IntegrableOn (FPW.nicholsonIntegrand K₀ b n) (Set.Ioi 0) MeasureTheory.volume →\n                  MeasureTheory.IntegrableOn (FPW.nicholsonIntegrand K₀ a m) (Set.Ioi 0) MeasureTheory.volume →\n                    MeasureTheory.IntegrableOn (FPW.nicholsonIntegrand K₀ b m) (Set.Ioi 0) MeasureTheory.volume →\n                      (∫ (t : ℝ) in Set.Ioi 0, FPW.nicholsonIntegrand K₀ a n t) * ∫ (t : ℝ) in Set.Ioi 0, FPW.nicholsonIntegrand K₀ b m t <\n                        (∫ (t : ℝ) in Set.Ioi 0, FPW.nicholsonIntegrand K₀ b n t) * ∫ (t : ℝ) in Set.Ioi 0, FPW.nicholsonIntegrand K₀ a m t",
+  "uses": [
+   "FPW.MacdonaldData",
+   "FPW.MacdonaldData.pos₀",
+   "FPW.MacdonaldData.ratio_strictAnti",
+   "FPW.integral_chebyshev_opposite",
+   "FPW.nicholsonIntegrand",
+   "FPW.strictMonoOn_cosh_ratio",
+   "_private.FPW.Nicholson.0.FPW.positive_ray_neZero"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 207,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.NicholsonFormula",
+  "type": "(ℝ → ℝ) → (ℕ → ℝ → ℂ) → Prop",
+  "uses": [
+   "FPW.NicholsonFormula._proof_1",
+   "FPW.nicholsonIntegrand"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 213,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.NicholsonFormula.integrable",
+  "type": "∀ {K₀ : ℝ → ℝ} {H : ℕ → ℝ → ℂ},\n  FPW.NicholsonFormula K₀ H →\n    ∀ {n : ℕ} {r : ℝ}, 0 < r → H n r ≠ 0 → MeasureTheory.IntegrableOn (FPW.nicholsonIntegrand K₀ r n) (Set.Ioi 0) MeasureTheory.volume",
+  "uses": [
+   "FPW.NicholsonFormula",
+   "FPW.NicholsonFormula._proof_1",
+   "FPW.nicholsonIntegrand"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 223,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.strictAnti_hankel_ratio",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ} {H : ℕ → ℝ → ℂ},\n  FPW.MacdonaldData K₀ K₁ →\n    FPW.NicholsonFormula K₀ H → (∀ (n : ℕ), ∀ r > 0, H n r ≠ 0) → ∀ {a b : ℝ}, 0 < a → a < b → StrictAnti fun n => ‖H n b / H n a‖",
+  "uses": [
+   "FPW.MacdonaldData",
+   "FPW.NicholsonFormula",
+   "FPW.NicholsonFormula._proof_1",
+   "FPW.NicholsonFormula.integrable",
+   "FPW.nicholsonIntegrand",
+   "FPW.nicholson_integral_cross"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 250,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.macdonaldDensity",
+  "type": "ℕ → ℝ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 253,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.macdonaldMoment",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.macdonaldDensity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 256,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.density_nonneg",
+  "type": "∀ (n : ℕ) (x t : ℝ), 0 ≤ FPW.macdonaldDensity n x t",
+  "uses": [
+   "FPW.macdonaldDensity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 259,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.density_continuous",
+  "type": "∀ (n : ℕ) (x : ℝ), Continuous (FPW.macdonaldDensity n x)",
+  "uses": [
+   "FPW.macdonaldDensity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 264,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.density_zero_bound",
+  "type": "∀ {x t : ℝ}, 0 < x → 0 ≤ t → FPW.macdonaldDensity 0 x t ≤ Real.exp (-x * t)",
+  "uses": [
+   "FPW.macdonaldDensity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 270,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.density_succ_bound",
+  "type": "∀ (n : ℕ) {x : ℝ}, 0 < x → ∀ (t : ℝ), FPW.macdonaldDensity (n + 1) x t ≤ 2 / x * FPW.macdonaldDensity n (x / 2) t",
+  "uses": [
+   "FPW.macdonaldDensity",
+   "_private.FPW.Nicholson.0.FPW.density_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 283,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.macdonaldDensity_integrable",
+  "type": "∀ (n : ℕ) {x : ℝ}, 0 < x → MeasureTheory.IntegrableOn (FPW.macdonaldDensity n x) (Set.Ioi 0) MeasureTheory.volume",
+  "uses": [
+   "FPW.macdonaldDensity",
+   "_private.FPW.Nicholson.0.FPW.density_continuous",
+   "_private.FPW.Nicholson.0.FPW.density_nonneg",
+   "_private.FPW.Nicholson.0.FPW.density_succ_bound",
+   "_private.FPW.Nicholson.0.FPW.density_zero_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 299,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.density_deriv_param",
+  "type": "∀ (n : ℕ) (x t : ℝ), HasDerivAt (fun y => FPW.macdonaldDensity n y t) (-FPW.macdonaldDensity (n + 1) x t) x",
+  "uses": [
+   "FPW.macdonaldDensity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 307,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.macdonaldMoment_deriv",
+  "type": "∀ (n : ℕ) {x : ℝ}, 0 < x → HasDerivAt (FPW.macdonaldMoment n) (-FPW.macdonaldMoment (n + 1) x) x",
+  "uses": [
+   "FPW.macdonaldDensity",
+   "FPW.macdonaldDensity_integrable",
+   "FPW.macdonaldMoment",
+   "_private.FPW.Nicholson.0.FPW.density_continuous",
+   "_private.FPW.Nicholson.0.FPW.density_deriv_param",
+   "_private.FPW.Nicholson.0.FPW.density_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 331,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.density_boundary_limit",
+  "type": "∀ {x : ℝ}, 0 < x → Filter.Tendsto (fun t => Real.exp (-x * Real.cosh t) * Real.sinh t) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.macdonaldDensity",
+   "FPW.macdonaldDensity.eq_1",
+   "_private.FPW.Nicholson.0.FPW.density_succ_bound",
+   "_private.FPW.Nicholson.0.FPW.density_zero_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 350,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.density_boundary_deriv",
+  "type": "∀ (x t : ℝ),\n  HasDerivAt (fun s => Real.exp (-x * Real.cosh s) * Real.sinh s)\n    (FPW.macdonaldDensity 1 x t - x * (FPW.macdonaldDensity 2 x t - FPW.macdonaldDensity 0 x t)) t",
+  "uses": [
+   "FPW.macdonaldDensity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 362,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.macdonaldMoment_recurrence",
+  "type": "∀ {x : ℝ}, 0 < x → FPW.macdonaldMoment 1 x / x = FPW.macdonaldMoment 2 x - FPW.macdonaldMoment 0 x",
+  "uses": [
+   "FPW.macdonaldDensity",
+   "FPW.macdonaldDensity_integrable",
+   "FPW.macdonaldMoment",
+   "_private.FPW.Nicholson.0.FPW.density_boundary_deriv",
+   "_private.FPW.Nicholson.0.FPW.density_boundary_limit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 382,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.macdonaldMoment_data",
+  "type": "FPW.MacdonaldData (FPW.macdonaldMoment 0) (FPW.macdonaldMoment 1)",
+  "uses": [
+   "FPW.MacdonaldData",
+   "FPW.MacdonaldData.mk",
+   "FPW.macdonaldDensity",
+   "FPW.macdonaldDensity_integrable",
+   "FPW.macdonaldMoment",
+   "FPW.macdonaldMoment_deriv",
+   "FPW.macdonaldMoment_recurrence"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 403,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.one_add_sq_half_le_cosh",
+  "type": "∀ {t : ℝ}, 0 ≤ t → 1 + t ^ 2 / 2 ≤ Real.cosh t",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 410,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.sq_half_le_sinh",
+  "type": "∀ {t : ℝ}, 0 ≤ t → t ^ 2 / 2 ≤ Real.sinh t",
+  "uses": [
+   "_private.FPW.Nicholson.0.FPW.one_add_sq_half_le_cosh"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 416,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.macdonald_gaussian_bound",
+  "type": "∀ {r t : ℝ}, 0 < r → 0 < t → FPW.macdonaldMoment 0 (r * (2 * Real.sinh t)) ≤ Real.exp (-2 * r * Real.sinh t) * (√(Real.pi / (r * t)) / 2)",
+  "uses": [
+   "FPW.MacdonaldData.integrable₀",
+   "FPW.MacdonaldData.integral₀",
+   "FPW.macdonaldMoment",
+   "FPW.macdonaldMoment_data",
+   "_private.FPW.Nicholson.0.FPW.one_add_sq_half_le_cosh"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 431,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.angular_exp_bound",
+  "type": "∀ {r t : ℝ},\n  0 < r → 0 < t → ∀ (n : ℕ), Real.exp (-2 * r * Real.sinh t) * Real.cosh (2 * ↑n * t) ≤ Real.exp ((2 * ↑n + 1) ^ 2 / (4 * r)) * Real.exp (-t)",
+  "uses": [
+   "_private.FPW.Nicholson.0.FPW.sq_half_le_sinh"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 446,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.nicholson_integrand_pos",
+  "type": "∀ {r t : ℝ}, 0 < r → 0 < t → ∀ (n : ℕ), 0 < FPW.nicholsonIntegrand (FPW.macdonaldMoment 0) r n t",
+  "uses": [
+   "FPW.MacdonaldData.pos₀",
+   "FPW.macdonaldMoment",
+   "FPW.macdonaldMoment_data",
+   "FPW.nicholsonIntegrand",
+   "FPW.nicholsonIntegrand._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 452,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.nicholson_integrand_bound",
+  "type": "∀ {r t : ℝ},\n  0 < r →\n    0 < t →\n      ∀ (n : ℕ),\n        FPW.nicholsonIntegrand (FPW.macdonaldMoment 0) r n t ≤\n          Real.exp ((2 * ↑n + 1) ^ 2 / (4 * r)) * (√(Real.pi / r) / 2) * (Real.exp (-t) * t ^ (1 / 2 - 1))",
+  "uses": [
+   "FPW.macdonaldMoment",
+   "FPW.nicholsonIntegrand",
+   "FPW.nicholsonIntegrand._proof_1",
+   "_private.FPW.Nicholson.0.FPW.angular_exp_bound",
+   "_private.FPW.Nicholson.0.FPW.macdonald_gaussian_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 469,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.nicholson_integrable",
+  "type": "∀ {r : ℝ}, 0 < r → ∀ (n : ℕ), MeasureTheory.IntegrableOn (FPW.nicholsonIntegrand (FPW.macdonaldMoment 0) r n) (Set.Ioi 0) MeasureTheory.volume",
+  "uses": [
+   "FPW.MacdonaldData.deriv₀",
+   "FPW.macdonaldMoment",
+   "FPW.macdonaldMoment_data",
+   "FPW.nicholsonIntegrand",
+   "FPW.nicholson_integrand_bound",
+   "FPW.nicholson_integrand_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 485,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.nicholson_integral_pos",
+  "type": "∀ {r : ℝ}, 0 < r → ∀ (n : ℕ), 0 < ∫ (t : ℝ) in Set.Ioi 0, FPW.nicholsonIntegrand (FPW.macdonaldMoment 0) r n t",
+  "uses": [
+   "FPW.macdonaldMoment",
+   "FPW.nicholsonIntegrand",
+   "FPW.nicholson_integrable",
+   "FPW.nicholson_integrand_pos",
+   "_private.FPW.Nicholson.0.FPW.integral_strict_of_ae",
+   "_private.FPW.Nicholson.0.FPW.positive_ray_neZero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 493,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.strictAnti_nicholson_integral_ratio",
+  "type": "∀ {a b : ℝ},\n  0 < a →\n    a < b →\n      StrictAnti fun n =>\n        (∫ (t : ℝ) in Set.Ioi 0, FPW.nicholsonIntegrand (FPW.macdonaldMoment 0) b n t) /\n          ∫ (t : ℝ) in Set.Ioi 0, FPW.nicholsonIntegrand (FPW.macdonaldMoment 0) a n t",
+  "uses": [
+   "FPW.macdonaldMoment",
+   "FPW.macdonaldMoment_data",
+   "FPW.nicholsonIntegrand",
+   "FPW.nicholson_integrable",
+   "FPW.nicholson_integral_cross",
+   "FPW.nicholson_integral_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 506,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.strictAntiOn_nicholson_integral",
+  "type": "∀ (n : ℕ), StrictAntiOn (fun r => ∫ (t : ℝ) in Set.Ioi 0, FPW.nicholsonIntegrand (FPW.macdonaldMoment 0) r n t) (Set.Ioi 0)",
+  "uses": [
+   "FPW.MacdonaldData.deriv₀",
+   "FPW.MacdonaldData.lt₁",
+   "FPW.MacdonaldData.pos₀",
+   "FPW.macdonaldMoment",
+   "FPW.macdonaldMoment_data",
+   "FPW.nicholsonIntegrand",
+   "FPW.nicholsonIntegrand._proof_1",
+   "FPW.nicholson_integrable",
+   "_private.FPW.Nicholson.0.FPW.integral_strict_of_ae",
+   "_private.FPW.Nicholson.0.FPW.positive_ray_neZero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 531,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.NicholsonFormula.ne_zero",
+  "type": "∀ {H : ℕ → ℝ → ℂ}, FPW.NicholsonFormula (FPW.macdonaldMoment 0) H → ∀ (n : ℕ) {r : ℝ}, 0 < r → H n r ≠ 0",
+  "uses": [
+   "FPW.NicholsonFormula",
+   "FPW.NicholsonFormula._proof_1",
+   "FPW.macdonaldMoment",
+   "FPW.nicholsonIntegrand",
+   "FPW.nicholson_integral_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 539,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.NicholsonFormula.norm_ratio_lt_one",
+  "type": "∀ {H : ℕ → ℝ → ℂ}, FPW.NicholsonFormula (FPW.macdonaldMoment 0) H → ∀ {a b : ℝ}, 0 < a → a < b → ∀ (n : ℕ), ‖H n b / H n a‖ < 1",
+  "uses": [
+   "FPW.NicholsonFormula",
+   "FPW.NicholsonFormula._proof_1",
+   "FPW.NicholsonFormula.ne_zero",
+   "FPW.macdonaldMoment",
+   "FPW.nicholsonIntegrand",
+   "FPW.strictAntiOn_nicholson_integral"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 548,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.NicholsonFormula.strictAnti",
+  "type": "∀ {H : ℕ → ℝ → ℂ}, FPW.NicholsonFormula (FPW.macdonaldMoment 0) H → ∀ {a b : ℝ}, 0 < a → a < b → StrictAnti fun n => ‖H n b / H n a‖",
+  "uses": [
+   "FPW.NicholsonFormula",
+   "FPW.NicholsonFormula.ne_zero",
+   "FPW.macdonaldMoment",
+   "FPW.macdonaldMoment_data",
+   "FPW.strictAnti_hankel_ratio"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 553,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.NicholsonFormula.pair_ne",
+  "type": "∀ {H : ℕ → ℝ → ℂ},\n  FPW.NicholsonFormula (FPW.macdonaldMoment 0) H →\n    ∀ {a b : ℝ}, 0 < a → a < b → ∀ (n : ℕ), H (n + 1) b / H (n + 1) a ≠ star (H (n - 1) b / H (n - 1) a)",
+  "uses": [
+   "FPW.NicholsonFormula",
+   "FPW.NicholsonFormula.strictAnti",
+   "FPW.macdonaldMoment"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.MacdonaldData.mk._flat_ctor",
+  "type": "∀ {K₀ K₁ : ℝ → ℝ},\n  (∀ x > 0, K₀ x = ∫ (u : ℝ) in Set.Ioi 0, Real.exp (-x * Real.cosh u)) →\n    (∀ x > 0, K₁ x = ∫ (u : ℝ) in Set.Ioi 0, Real.exp (-x * Real.cosh u) * Real.cosh u) →\n      (∀ x > 0, MeasureTheory.IntegrableOn (fun u => Real.exp (-x * Real.cosh u)) (Set.Ioi 0) MeasureTheory.volume) →\n        (∀ x > 0, MeasureTheory.IntegrableOn (fun u => Real.exp (-x * Real.cosh u) * Real.cosh u) (Set.Ioi 0) MeasureTheory.volume) →\n          (∀ x > 0, HasDerivAt K₀ (-K₁ x) x) → (∀ x > 0, HasDerivAt K₁ (-K₀ x - K₁ x / x) x) → FPW.MacdonaldData K₀ K₁",
+  "uses": [
+   "FPW.MacdonaldData",
+   "FPW.MacdonaldData.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.NicholsonFormula._proof_1",
+  "type": "(7 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.macdonaldDensity.eq_1",
+  "type": "∀ (n : ℕ) (x t : ℝ), FPW.macdonaldDensity n x t = Real.exp (-x * Real.cosh t) * Real.cosh t ^ n",
+  "uses": [
+   "FPW.macdonaldDensity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.macdonaldMoment.eq_1",
+  "type": "∀ (n : ℕ) (x : ℝ), FPW.macdonaldMoment n x = ∫ (t : ℝ) in Set.Ioi 0, FPW.macdonaldDensity n x t",
+  "uses": [
+   "FPW.macdonaldDensity",
+   "FPW.macdonaldMoment"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "FPW.nicholsonIntegrand._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Nicholson",
+  "module": "FPW.Nicholson",
+  "name": "_private.FPW.Nicholson.0.FPW.positive_ray_neZero._simp_1_1",
+  "type": "∀ {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {s : Set α}, (μ.restrict s = 0) = (μ s = 0)",
+  "uses": []
+ }
+]

@@ -1,0 +1,258 @@
+[
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.coeff_norm_le",
+  "type": "∀ {v : ℂ → ℂ} {r b B : ℝ} (n : ℤ), (∀ z ∈ Metric.closedBall 0 b, ‖v z‖ ≤ B) → r ∈ Set.Icc 0 b → ‖FPW.RegularFourier.coeff v n r‖ ≤ B",
+  "uses": [
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.mean_norm_le",
+   "FPW.RegularFourier.norm_point",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.trace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.leading_nonneg",
+  "type": "∀ {r : ℝ} (m : ℕ), 0 ≤ r → 0 ≤ FPW.besselLeading m r",
+  "uses": [
+   "FPW.besselLeading",
+   "FPW.besselMoment._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 33,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.leading_scale",
+  "type": "∀ {b : ℝ} (m : ℕ), 0 < b → ∀ (r : ℝ), FPW.besselLeading m r = FPW.besselLeading m b * (r / b) ^ m",
+  "uses": [
+   "FPW.besselLeading",
+   "FPW.besselLeading.eq_1",
+   "FPW.besselMoment._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 38,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.shape_abs_le_one",
+  "type": "∀ (m : ℕ) (r : ℝ), |FPW.besselShape m r| ≤ 1",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselMoment._proof_1",
+   "FPW.besselMoment.eq_1",
+   "FPW.besselMoment_zero",
+   "FPW.besselMoment_zero_pos",
+   "FPW.besselShape",
+   "FPW.besselShape_le_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 50,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.abs_besselJ_le_leading",
+  "type": "∀ {r : ℝ} (m : ℕ), 0 ≤ r → |FPW.besselJ m r| ≤ FPW.besselLeading m r",
+  "uses": [
+   "FPW.RegularFourier.leading_nonneg",
+   "FPW.RegularFourier.shape_abs_le_one",
+   "FPW.besselJ",
+   "FPW.besselJ.eq_1",
+   "FPW.besselLeading",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "_private.FPW.RegularDecay.0.FPW.RegularFourier.test_circle",
+  "type": "∀ {v : ℂ → ℂ} {R r b B : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ (n : ℤ),\n      b < R →\n        (∀ z ∈ Metric.closedBall 0 b, ‖v z‖ ≤ B) →\n          r ∈ Set.Ioc 0 b → r ^ 2 ≤ 2 * (↑n.natAbs + 1) → ‖FPW.RegularFourier.scalar v R n‖ * FPW.besselLeading n.natAbs r ≤ 2 * B",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeff_eq_besselJ",
+   "FPW.RegularFourier.coeff_norm_le",
+   "FPW.RegularFourier.leading_nonneg",
+   "FPW.RegularFourier.scalar",
+   "FPW.besselJ",
+   "FPW.besselJ.eq_1",
+   "FPW.besselLeading",
+   "FPW.besselShape",
+   "FPW.besselShape_lower"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 71,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.evalConstant",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.RegularFourier.evalConstant._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 73,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.evalConstant_pos",
+  "type": "∀ {b : ℝ}, 0 < b → 0 < FPW.RegularFourier.evalConstant b",
+  "uses": [
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.evalConstant._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 77,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.scalar_bound",
+  "type": "∀ {v : ℂ → ℂ} {R b B : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ (n : ℤ),\n      0 < b →\n        b < R →\n          (∀ z ∈ Metric.closedBall 0 b, ‖v z‖ ≤ B) →\n            ‖FPW.RegularFourier.scalar v R n‖ * FPW.besselLeading n.natAbs b ≤ FPW.RegularFourier.evalConstant b * B",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.evalConstant._proof_1",
+   "FPW.RegularFourier.leading_scale",
+   "FPW.RegularFourier.scalar",
+   "FPW.besselLeading",
+   "_private.FPW.RegularDecay.0.FPW.RegularFourier.test_circle"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 95,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.scalar_scaled_bound",
+  "type": "∀ {v : ℂ → ℂ} {R r b B : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ (n : ℤ),\n      0 < b →\n        b < R →\n          (∀ z ∈ Metric.closedBall 0 b, ‖v z‖ ≤ B) →\n            0 ≤ r → ‖FPW.RegularFourier.scalar v R n‖ * FPW.besselLeading n.natAbs r ≤ FPW.RegularFourier.evalConstant b * B * (r / b) ^ n.natAbs",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.leading_scale",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularFourier.scalar_bound",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 103,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.coeff_decay",
+  "type": "∀ {v : ℂ → ℂ} {R r b B : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ (n : ℤ),\n      0 < b →\n        b < R →\n          (∀ z ∈ Metric.closedBall 0 b, ‖v z‖ ≤ B) →\n            r ∈ Set.Ico 0 R → ‖FPW.RegularFourier.coeff v n r‖ ≤ FPW.RegularFourier.evalConstant b * B * (r / b) ^ n.natAbs",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.abs_besselJ_le_leading",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeff_eq_besselJ_nonneg",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularFourier.scalar_scaled_bound",
+   "FPW.besselJ",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 111,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.scalar_4A_bound",
+  "type": "∀ {v : ℂ → ℂ} {B A : ℝ},\n  0 < A →\n    FPW.Helmholtz 1 v (Metric.ball 0 (5 * A)) →\n      ∀ (n : ℤ),\n        (∀ z ∈ Metric.closedBall 0 (9 / 2 * A), ‖v z‖ ≤ B) →\n          ‖FPW.RegularFourier.scalar v (5 * A) n‖ * FPW.besselLeading n.natAbs (4 * A) ≤\n            FPW.RegularFourier.evalConstant (9 / 2 * A) * B * (8 / 9) ^ n.natAbs",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularFourier.scalar_scaled_bound",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.evalConstant._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.leading_scale._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.leading_scale._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.leading_scale._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.leading_scale._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.leading_scale._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.leading_scale._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularDecay",
+  "module": "FPW.RegularDecay",
+  "name": "FPW.RegularFourier.leading_scale._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

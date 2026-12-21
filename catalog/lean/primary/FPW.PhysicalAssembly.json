@@ -1,0 +1,77 @@
+[
+ {
+  "kind": "theorem",
+  "line": 10,
+  "lookup": "FPW.PhysicalAssembly",
+  "module": "FPW.PhysicalAssembly",
+  "name": "FPW.ShapeGeometry.shared",
+  "type": "∀ {A M : ℝ} {N : ℕ} {H O : Set ℂ},\n  FPW.ShapeGeometry A H O → FPW.RingGeometry M (2 * A) N → FPW.SharedGeometry (H ∪ FPW.microArray M N) (O ∪ FPW.microArray M N)",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.center_disjoint",
+   "FPW.RingGeometry.n_pos",
+   "FPW.RingGeometry.pairwise_disjoint",
+   "FPW.RingGeometry.radius_pos",
+   "FPW.ShapeGeometry",
+   "FPW.ShapeGeometry.gap",
+   "FPW.ShapeGeometry.inner_jordan",
+   "FPW.ShapeGeometry.nested",
+   "FPW.ShapeGeometry.outer_bound",
+   "FPW.ShapeGeometry.outer_jordan",
+   "FPW.SharedGeometry",
+   "FPW.microArray",
+   "FPW.microClosedDisk",
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.PhysicalAssembly",
+  "module": "FPW.PhysicalAssembly",
+  "name": "FPW.assemble_normalized",
+  "type": "∀ {M A : ℝ} {N : ℕ} {H O : Set ℂ} {v s W F G : FPW.Field} {z : ℂ},\n  FPW.ShapeGeometry A H O →\n    FPW.RingGeometry M (2 * A) N →\n      FPW.Radiator 1 H s F →\n        FPW.Radiator 1 (FPW.microArray M N) W G →\n          (∀ x ∈ frontier H, v x + s x = 0) →\n            (∀ x ∈ frontier O, v x + s x = 0) →\n              (∀ x ∈ frontier (FPW.microArray M N), W x = -(FPW.planeWave 1 1 x + z * s x)) →\n                (∀ x ∈ Metric.closedBall 0 (2 * A), z * v x = FPW.planeWave 1 1 x + W x) → FPW.NestedCollision 1 1",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Field",
+   "FPW.Jordan._proof_1",
+   "FPW.NestedCollision",
+   "FPW.Radiator",
+   "FPW.Radiator.add",
+   "FPW.Radiator.smul",
+   "FPW.Radiator.solution",
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.admissible",
+   "FPW.RingGeometry.strict",
+   "FPW.ShapeGeometry",
+   "FPW.ShapeGeometry.inner_bound",
+   "FPW.ShapeGeometry.inner_connected",
+   "FPW.ShapeGeometry.inner_jordan",
+   "FPW.ShapeGeometry.outer_bound",
+   "FPW.ShapeGeometry.outer_connected",
+   "FPW.ShapeGeometry.outer_jordan",
+   "FPW.ShapeGeometry.shared",
+   "FPW.ShapeGeometry.strict",
+   "FPW.SharedGeometry",
+   "FPW.Solution",
+   "FPW.Solution.enlarge",
+   "FPW.microArray",
+   "FPW.microArray_bounded",
+   "FPW.planeWave",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 65,
+  "lookup": "FPW.PhysicalAssembly",
+  "module": "FPW.PhysicalAssembly",
+  "name": "FPW.resolve_array_input",
+  "type": "∀ {V : Type u_1} {Y : Type u_2} [inst : AddCommGroup V] [inst_1 : _root_.Module ℂ V] [inst_2 : AddCommGroup Y] [inst_3 : _root_.Module ℂ Y]\n  (J : V →ₗ[ℂ] FPW.Field) (K : Y →ₗ[ℂ] V) (W : Y →ₗ[ℂ] FPW.Field) {p : FPW.Field} {f v : V} {p₀ s₀ : Y} {z : ℂ} {D : Set ℂ},\n  (∀ (g : Y), Set.EqOn (J (K g)) (W g) D) → Set.EqOn (z • J f) (p + W p₀) D → v = f + K s₀ → Set.EqOn (z • J v) (p + W (p₀ + z • s₀)) D",
+  "uses": [
+   "FPW.Field"
+  ]
+ }
+]

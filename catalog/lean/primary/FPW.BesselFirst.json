@@ -1,0 +1,98 @@
+[
+ {
+  "kind": "theorem",
+  "line": 17,
+  "lookup": "FPW.BesselFirst",
+  "module": "FPW.BesselFirst",
+  "name": "FPW.besselJ1_pos_before_first",
+  "type": "∀ {x : ℝ}, x ∈ Set.Ioo 0 FPW.besselJ1First → 0 < FPW.besselJ1 x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Next",
+   "FPW.besselJ1Next_spec",
+   "FPW.besselJ1_zero",
+   "FPW.besselJ_one_eq",
+   "FPW.besselJ_pos_of_order",
+   "FPW.continuous_besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 33,
+  "lookup": "FPW.BesselFirst",
+  "module": "FPW.BesselFirst",
+  "name": "FPW.hasDerivAt_besselJ_scaled_succ",
+  "type": "∀ (n : ℕ) {x : ℝ}, 0 < x → HasDerivAt (fun r => r ^ (n + 1) * FPW.besselJ (n + 1) r) (x ^ (n + 1) * FPW.besselJ n x) x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.hasDerivAt_besselJ_succ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.BesselFirst",
+  "module": "FPW.BesselFirst",
+  "name": "FPW.besselJ_succ_pos",
+  "type": "∀ (n : ℕ) {x : ℝ}, 0 < x → (∀ r ∈ Set.Ioo 0 x, 0 < FPW.besselJ n r) → 0 < FPW.besselJ (n + 1) x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.continuous_besselJ",
+   "FPW.hasDerivAt_besselJ_scaled_succ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 55,
+  "lookup": "FPW.BesselFirst",
+  "module": "FPW.BesselFirst",
+  "name": "FPW.besselJ_pos_through_first",
+  "type": "∀ {n : ℕ}, 2 ≤ n → ∀ {x : ℝ}, x ∈ Set.Ioc 0 FPW.besselJ1First → 0 < FPW.besselJ n x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1_pos_before_first",
+   "FPW.besselJ_one_eq",
+   "FPW.besselJ_succ_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 66,
+  "lookup": "FPW.BesselFirst",
+  "module": "FPW.BesselFirst",
+  "name": "FPW.besselJ_pos_at_first",
+  "type": "∀ {n : ℕ}, 2 ≤ n → 0 < FPW.besselJ n FPW.besselJ1First",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Second",
+   "FPW.besselJ1_first_two",
+   "FPW.besselJ_pos_through_first"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 69,
+  "lookup": "FPW.BesselFirst",
+  "module": "FPW.BesselFirst",
+  "name": "FPW.besselJ0_neg_at_first",
+  "type": "FPW.besselJ0 FPW.besselJ1First < 0",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Second",
+   "FPW.besselJ1_first_two",
+   "FPW.besselJ_one_eq",
+   "FPW.besselJ_pos_at_first",
+   "FPW.besselJ_rec",
+   "FPW.besselJ_zero_eq"
+  ]
+ }
+]

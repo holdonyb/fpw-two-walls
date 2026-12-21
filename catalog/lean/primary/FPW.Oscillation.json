@@ -1,0 +1,955 @@
+[
+ {
+  "kind": "other",
+  "line": 17,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscExp",
+  "type": "ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.norm_oscExp",
+  "type": "∀ (x : ℝ), ‖FPW.oscExp x‖ = 1",
+  "uses": [
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscExp_add",
+  "type": "∀ (x y : ℝ), FPW.oscExp (x + y) = FPW.oscExp x * FPW.oscExp y",
+  "uses": [
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscExp_add_period",
+  "type": "∀ (x : ℝ), FPW.oscExp (x + 2 * Real.pi) = FPW.oscExp x",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_summation_by_parts",
+  "type": "∀ (a z : ℕ → ℂ) {m n : ℕ},\n  m ≤ n → ∑ i ∈ Finset.Ico m (n + 1), a i * (z (i + 1) - z i) = a n * z (n + 1) - a m * z m - ∑ i ∈ Finset.Ico m n, (a (i + 1) - a i) * z (i + 1)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_weighted_bound",
+  "type": "∀ (a : ℕ → ℝ) (f : ℕ → ℂ) {m n : ℕ} {B : ℝ},\n  m ≤ n →\n    (∀ (i : ℕ), m ≤ i → i < n → 0 ≤ a i) →\n      (∀ (i : ℕ), m ≤ i → i + 1 < n → a (i + 1) ≤ a i) →\n        0 ≤ B → 0 ≤ a m → (∀ (k : ℕ), m ≤ k → k ≤ n → ‖∑ i ∈ Finset.Ico m k, f i‖ ≤ B) → ‖∑ i ∈ Finset.Ico m n, ↑(a i) * f i‖ ≤ a m * B",
+  "uses": [
+   "FPW.osc_summation_by_parts",
+   "FPW.osc_weighted_bound._proof_1_1",
+   "FPW.osc_weighted_bound._proof_1_2",
+   "FPW.osc_weighted_bound._proof_1_3",
+   "FPW.osc_weighted_bound._proof_1_4"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 88,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscCot",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.oscCot._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 91,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscInv",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.oscCot",
+   "FPW.oscCot._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 93,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscInv_mul",
+  "type": "∀ (x : ℝ), 0 < x → x < 2 * Real.pi → FPW.oscInv x * (FPW.oscExp x - 1) = 1",
+  "uses": [
+   "FPW.oscCot",
+   "FPW.oscCot._proof_1",
+   "FPW.oscExp",
+   "FPW.oscInv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 115,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscCot_antitone",
+  "type": "∀ {x y : ℝ}, 0 < x → x ≤ y → y < 2 * Real.pi → FPW.oscCot y ≤ FPW.oscCot x",
+  "uses": [
+   "FPW.oscCot",
+   "FPW.oscCot._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 125,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscCot_bound",
+  "type": "∀ {x η : ℝ}, 0 < η → η ≤ x → x ≤ 2 * Real.pi - η → |FPW.oscCot x| ≤ Real.pi / η",
+  "uses": [
+   "FPW.oscCot",
+   "FPW.oscCot._proof_1",
+   "FPW.oscCot.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 143,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "_private.FPW.Oscillation.0.FPW.osc_norm_two",
+  "type": "‖2‖ = 2",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 146,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscInv_bound",
+  "type": "∀ {x η : ℝ}, 0 < η → η ≤ x → x ≤ 2 * Real.pi - η → ‖FPW.oscInv x‖ ≤ Real.pi / η",
+  "uses": [
+   "FPW.oscCot",
+   "FPW.oscCot._proof_1",
+   "FPW.oscCot_bound",
+   "FPW.oscInv",
+   "FPW.oscInv.eq_1",
+   "_private.FPW.Oscillation.0.FPW.osc_norm_two"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 156,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscInv_variation",
+  "type": "∀ {x y : ℝ}, 0 < y → y ≤ x → x < 2 * Real.pi → ‖FPW.oscInv y - FPW.oscInv x‖ = (FPW.oscCot y - FPW.oscCot x) / 2",
+  "uses": [
+   "FPW.oscCot",
+   "FPW.oscCot._proof_1",
+   "FPW.oscCot_antitone",
+   "FPW.oscInv",
+   "FPW.oscInv.eq_1",
+   "_private.FPW.Oscillation.0.FPW.osc_norm_two"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 166,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_first_difference_lift",
+  "type": "∀ (φ d : ℕ → ℝ) {m n : ℕ} {η : ℝ},\n  m ≤ n →\n    0 < η →\n      (∀ (i : ℕ), m ≤ i → i < n → FPW.oscExp (φ (i + 1)) = FPW.oscExp (d i) * FPW.oscExp (φ i)) →\n        (∀ (i : ℕ), m ≤ i → i < n → η ≤ d i ∧ d i ≤ 2 * Real.pi - η) →\n          (∀ (i : ℕ), m ≤ i → i + 1 < n → d (i + 1) ≤ d i) → ‖∑ i ∈ Finset.Ico m n, FPW.oscExp (φ i)‖ ≤ 3 * (Real.pi / η)",
+  "uses": [
+   "FPW.norm_oscExp",
+   "FPW.oscCot",
+   "FPW.oscCot_bound",
+   "FPW.oscExp",
+   "FPW.oscInv",
+   "FPW.oscInv_bound",
+   "FPW.oscInv_mul",
+   "FPW.oscInv_variation",
+   "FPW.osc_first_difference_lift._proof_1_1",
+   "FPW.osc_first_difference_lift._proof_1_2",
+   "FPW.osc_first_difference_lift._proof_1_3",
+   "FPW.osc_first_difference_lift._proof_1_4",
+   "FPW.osc_first_difference_lift._proof_1_5",
+   "FPW.osc_first_difference_lift._proof_1_7",
+   "FPW.osc_first_difference_lift._simp_1_6",
+   "FPW.osc_summation_by_parts"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 216,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_first_difference",
+  "type": "∀ (φ : ℕ → ℝ) {m n : ℕ} {η : ℝ},\n  m ≤ n →\n    0 < η →\n      (∀ (i : ℕ), m ≤ i → i < n → η ≤ φ (i + 1) - φ i ∧ φ (i + 1) - φ i ≤ 2 * Real.pi - η) →\n        (∀ (i : ℕ), m ≤ i → i + 1 < n → φ (i + 2) - φ (i + 1) ≤ φ (i + 1) - φ i) → ‖∑ i ∈ Finset.Ico m n, FPW.oscExp (φ i)‖ ≤ 3 * (Real.pi / η)",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp_add",
+   "FPW.osc_first_difference_lift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 229,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_cut",
+  "type": "∀ (d : ℕ → ℝ) (t : ℝ) {m n : ℕ},\n  m ≤ n →\n    (∀ (i : ℕ), m ≤ i → i + 1 < n → d (i + 1) ≤ d i) →\n      ∃ c, m ≤ c ∧ c ≤ n ∧ (∀ (i : ℕ), m ≤ i → i < c → t ≤ d i) ∧ ∀ (i : ℕ), c ≤ i → i < n → d i < t",
+  "uses": [
+   "FPW.osc_cut._proof_1_1",
+   "FPW.osc_cut._proof_1_10",
+   "FPW.osc_cut._proof_1_11",
+   "FPW.osc_cut._proof_1_12",
+   "FPW.osc_cut._proof_1_2",
+   "FPW.osc_cut._proof_1_3",
+   "FPW.osc_cut._proof_1_4",
+   "FPW.osc_cut._proof_1_5",
+   "FPW.osc_cut._proof_1_6",
+   "FPW.osc_cut._proof_1_7",
+   "FPW.osc_cut._proof_1_8",
+   "FPW.osc_cut._proof_1_9"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 257,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_bad_count",
+  "type": "∀ (d : ℕ → ℝ) {m n : ℕ} {η δ : ℝ},\n  m ≤ n →\n    0 < η →\n      0 < δ → (∀ (i : ℕ), m ≤ i → i < n → -η ≤ d i ∧ d i ≤ η) → (∀ (i : ℕ), m ≤ i → i + 1 < n → δ ≤ d i - d (i + 1)) → ↑(n - m) ≤ 1 + 2 * η / δ",
+  "uses": [
+   "FPW.osc_bad_count._proof_1_1",
+   "FPW.osc_bad_count._proof_1_2",
+   "FPW.osc_bad_count._proof_1_3",
+   "FPW.osc_bad_count._proof_1_4",
+   "FPW.osc_bad_count._proof_1_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 283,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_length_bound",
+  "type": "∀ (φ : ℕ → ℝ) (m n : ℕ), ‖∑ i ∈ Finset.Ico m n, FPW.oscExp (φ i)‖ ≤ ↑(n - m)",
+  "uses": [
+   "FPW.norm_oscExp",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 290,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_second_difference_lift",
+  "type": "∀ (φ d : ℕ → ℝ) {m n : ℕ} {η δ : ℝ},\n  m ≤ n →\n    0 < η →\n      0 < δ →\n        (∀ (i : ℕ), m ≤ i → i < n → FPW.oscExp (φ (i + 1)) = FPW.oscExp (d i) * FPW.oscExp (φ i)) →\n          (∀ (i : ℕ), m ≤ i → i < n → -(2 * Real.pi) + η ≤ d i ∧ d i ≤ 2 * Real.pi - η) →\n            (∀ (i : ℕ), m ≤ i → i + 1 < n → δ ≤ d i - d (i + 1)) → ‖∑ i ∈ Finset.Ico m n, FPW.oscExp (φ i)‖ ≤ 6 * (Real.pi / η) + 1 + 2 * η / δ",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp_add_period",
+   "FPW.osc_bad_count",
+   "FPW.osc_cut",
+   "FPW.osc_first_difference_lift",
+   "FPW.osc_length_bound",
+   "FPW.osc_second_difference_lift._proof_1_1",
+   "FPW.osc_second_difference_lift._proof_1_2",
+   "FPW.osc_second_difference_lift._proof_1_3",
+   "FPW.osc_second_difference_lift._proof_1_4",
+   "FPW.osc_second_difference_lift._proof_1_5",
+   "FPW.osc_second_difference_lift._proof_1_6",
+   "FPW.osc_second_difference_lift._proof_1_7"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 325,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_second_difference",
+  "type": "∀ (φ : ℕ → ℝ) {m n : ℕ} {η δ : ℝ},\n  m ≤ n →\n    0 < η →\n      0 < δ →\n        (∀ (i : ℕ), m ≤ i → i < n → -(2 * Real.pi) + η ≤ φ (i + 1) - φ i ∧ φ (i + 1) - φ i ≤ 2 * Real.pi - η) →\n          (∀ (i : ℕ), m ≤ i → i + 1 < n → δ ≤ φ (i + 1) - φ i - (φ (i + 2) - φ (i + 1))) →\n            ‖∑ i ∈ Finset.Ico m n, FPW.oscExp (φ i)‖ ≤ 6 * (Real.pi / η) + 1 + 2 * η / δ",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp_add",
+   "FPW.osc_second_difference_lift"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 338,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord",
+  "type": "ℝ → ℕ → ℝ",
+  "uses": [
+   "FPW.oscChord._proof_1",
+   "FPW.oscCot._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 341,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "_private.FPW.Oscillation.0.FPW.osc_angle_le",
+  "type": "∀ {N : ℝ} {i : ℕ}, 0 < N → ↑i ≤ N / 2 → ↑i * (Real.pi / N) ≤ Real.pi / 2",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 347,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord_lower",
+  "type": "∀ {N : ℝ} {i : ℕ}, 0 < N → ↑i ≤ N / 2 → 4 * ↑i / 5 ≤ FPW.oscChord N i",
+  "uses": [
+   "FPW.oscChord",
+   "_private.FPW.Oscillation.0.FPW.osc_angle_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 354,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord_mono",
+  "type": "∀ {N : ℝ} {i j : ℕ}, 0 < N → i ≤ j → ↑j ≤ N / 2 → FPW.oscChord N i ≤ FPW.oscChord N j",
+  "uses": [
+   "FPW.oscChord",
+   "FPW.oscChord._proof_1",
+   "FPW.oscCot._proof_1",
+   "_private.FPW.Oscillation.0.FPW.osc_angle_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 362,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord_step",
+  "type": "∀ {N : ℝ}, 0 < N → ∀ (i : ℕ), |FPW.oscChord N (i + 1) - FPW.oscChord N i| ≤ 2 * Real.pi / 5",
+  "uses": [
+   "FPW.oscChord",
+   "FPW.oscChord._proof_1",
+   "FPW.oscCot._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 372,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "_private.FPW.Oscillation.0.FPW.osc_sin_gap",
+  "type": "∀ (x h : ℝ), Real.sin x - Real.sin (x - h) - (Real.sin (x + h) - Real.sin x) = 4 * Real.sin x * Real.sin (h / 2) ^ 2",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 383,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord_gap",
+  "type": "∀ (N : ℝ) (i : ℕ),\n  FPW.oscChord N (i + 1) - FPW.oscChord N i - (FPW.oscChord N (i + 2) - FPW.oscChord N (i + 1)) =\n    4 * FPW.oscChord N (i + 1) * Real.sin (Real.pi / N / 2) ^ 2",
+  "uses": [
+   "FPW.oscChord",
+   "FPW.oscChord._proof_1",
+   "FPW.oscCot._proof_1",
+   "_private.FPW.Oscillation.0.FPW.osc_sin_gap"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 394,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord_gap_lower",
+  "type": "∀ {N P : ℝ} {i : ℕ},\n  1 ≤ N →\n    0 < P → P ≤ ↑i → ↑(i + 1) ≤ N / 2 → P / N ^ 2 ≤ FPW.oscChord N (i + 1) - FPW.oscChord N i - (FPW.oscChord N (i + 2) - FPW.oscChord N (i + 1))",
+  "uses": [
+   "FPW.oscChord",
+   "FPW.oscChord_gap",
+   "FPW.oscChord_lower"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 415,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_reduce_tilt",
+  "type": "∀ {β : ℝ}, |β| ≤ 2 * Real.pi → ∃ b, |b| ≤ Real.pi ∧ FPW.oscExp b = FPW.oscExp β",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp_add_period"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 429,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_ring_unweighted",
+  "type": "∀ {N P β : ℝ} {m n : ℕ},\n  1 ≤ N →\n    0 < P →\n      P ≤ N →\n        |β| ≤ 2 * Real.pi →\n          m ≤ n → P ≤ ↑m → (∀ i < n, ↑i ≤ N / 2) → ‖∑ i ∈ Finset.Ico m n, FPW.oscExp (FPW.oscChord N i + β * ↑i)‖ ≤ (6 * Real.pi + 3) * (N / √P)",
+  "uses": [
+   "FPW.oscChord",
+   "FPW.oscChord_gap_lower",
+   "FPW.oscChord_step",
+   "FPW.oscExp",
+   "FPW.oscExp_add",
+   "FPW.osc_reduce_tilt",
+   "FPW.osc_second_difference_lift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 474,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_ring_weighted",
+  "type": "∀ {N P β : ℝ} {m n : ℕ},\n  1 ≤ N →\n    0 < P →\n      P ≤ N →\n        |β| ≤ 2 * Real.pi →\n          m ≤ n →\n            P ≤ ↑m →\n              ↑m ≤ N / 2 →\n                (∀ i < n, ↑i ≤ N / 2) →\n                  ‖∑ i ∈ Finset.Ico m n, ↑(1 / √(FPW.oscChord N i)) * FPW.oscExp (FPW.oscChord N i + β * ↑i)‖ ≤ (12 * Real.pi + 6) * (N / P)",
+  "uses": [
+   "FPW.oscChord",
+   "FPW.oscChord_lower",
+   "FPW.oscChord_mono",
+   "FPW.oscExp",
+   "FPW.osc_ring_unweighted",
+   "FPW.osc_ring_weighted._proof_1_1",
+   "FPW.osc_weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 510,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "_private.FPW.Oscillation.0.FPW.osc_amplitude_step",
+  "type": "∀ {N : ℝ} {i : ℕ}, 0 < N → 1 ≤ i → ↑i ≤ N / 2 → 1 / √(FPW.oscChord N i) ≤ 6 * (√↑(i + 1) - √↑i)",
+  "uses": [
+   "FPW.oscChord",
+   "FPW.oscChord_lower"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 537,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_ring_near",
+  "type": "∀ {N : ℝ} {n : ℕ} (β : ℝ),\n  0 < N → 1 ≤ n → (∀ i < n, ↑i ≤ N / 2) → ‖∑ i ∈ Finset.Ico 1 n, ↑(1 / √(FPW.oscChord N i)) * FPW.oscExp (FPW.oscChord N i + β * ↑i)‖ ≤ 6 * √↑n",
+  "uses": [
+   "FPW.norm_oscExp",
+   "FPW.oscChord",
+   "FPW.oscExp",
+   "_private.FPW.Oscillation.0.FPW.osc_amplitude_step"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 556,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_ring_half",
+  "type": "∀ {N β : ℝ} {n : ℕ},\n  1 ≤ N →\n    |β| ≤ 2 * Real.pi →\n      (∀ i < n, ↑i ≤ N / 2) →\n        ‖∑ i ∈ Finset.Ico 1 n, ↑(1 / √(FPW.oscChord N i)) * FPW.oscExp (FPW.oscChord N i + β * ↑i)‖ ≤ (12 * Real.pi + 18) * N ^ (1 / 3)",
+  "uses": [
+   "FPW.oscChord",
+   "FPW.oscExp",
+   "FPW.osc_ring_half._proof_1_1",
+   "FPW.osc_ring_near",
+   "FPW.osc_ring_weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 608,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_ring_mode",
+  "type": "∀ {N k n : ℕ},\n  0 < N →\n    k < N →\n      (∀ i < n, 2 * i ≤ N) →\n        ∀ (ε : ℝ),\n          |ε| ≤ 1 →\n            ‖∑ i ∈ Finset.Ico 1 n, ↑(1 / √(FPW.oscChord (↑N) i)) * FPW.oscExp (FPW.oscChord (↑N) i + ε * (2 * Real.pi * ↑k / ↑N) * ↑i)‖ ≤\n              (12 * Real.pi + 18) * ↑N ^ (1 / 3)",
+  "uses": [
+   "FPW.oscChord",
+   "FPW.oscExp",
+   "FPW.osc_ring_half"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord._proof_1",
+  "type": "(4 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord.eq_1",
+  "type": "∀ (N : ℝ) (i : ℕ), FPW.oscChord N i = 2 * (N / 5) * Real.sin (↑i * (Real.pi / N))",
+  "uses": [
+   "FPW.oscChord",
+   "FPW.oscChord._proof_1",
+   "FPW.oscCot._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord_lower._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord_lower._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord_lower._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord_lower._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord_lower._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord_lower._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscChord_lower._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscCot._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscCot.eq_1",
+  "type": "∀ (x : ℝ), FPW.oscCot x = Real.cos (x / 2) / Real.sin (x / 2)",
+  "uses": [
+   "FPW.oscCot",
+   "FPW.oscCot._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscExp.eq_1",
+  "type": "∀ (x : ℝ), FPW.oscExp x = Complex.exp (↑x * Complex.I)",
+  "uses": [
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.oscInv.eq_1",
+  "type": "∀ (x : ℝ), FPW.oscInv x = (-1 - ↑(FPW.oscCot x) * Complex.I) / 2",
+  "uses": [
+   "FPW.oscCot",
+   "FPW.oscCot._proof_1",
+   "FPW.oscInv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_bad_count._proof_1_1",
+  "type": "∀ {m n : ℕ}, m ≤ n → ¬n = m → n = 0 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_bad_count._proof_1_2",
+  "type": "∀ {m : ℕ} (r : ℕ), m ≤ r.succ → ¬r.succ = m → ¬m ≤ r → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_bad_count._proof_1_3",
+  "type": "∀ {m : ℕ} (r : ℕ), m ≤ r → ¬r.succ - m = r - m + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_bad_count._proof_1_4",
+  "type": "∀ {m : ℕ} (r : ℕ), m ≤ r → ¬m < r.succ → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_bad_count._proof_1_5",
+  "type": "∀ {m : ℕ} (r : ℕ), ¬r < r.succ → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_cut._proof_1_1",
+  "type": "∀ {m : ℕ} (i : ℕ), m ≤ i → i < m → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_cut._proof_1_10",
+  "type": "∀ {m : ℕ} (n : ℕ), m ≤ n → ∀ (c : ℕ), c = n → ¬m ≤ n + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_cut._proof_1_11",
+  "type": "∀ {m : ℕ} (n c : ℕ), c = n → ∀ (i : ℕ), n + 1 ≤ i → i < n + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_cut._proof_1_12",
+  "type": "∀ {m : ℕ} (n c : ℕ), c = n → ∀ i < n + 1, ¬i = n → ¬i < c → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_cut._proof_1_2",
+  "type": "∀ {m : ℕ} (n i : ℕ), i + 1 < n → ¬i + 1 < n + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_cut._proof_1_3",
+  "type": "∀ {m : ℕ} (n c : ℕ), c ≤ n → ¬c ≤ n + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_cut._proof_1_4",
+  "type": "∀ {m : ℕ} (n c i : ℕ), i < n + 1 → ¬i = n → ¬i < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_cut._proof_1_5",
+  "type": "∀ {m : ℕ} (n c : ℕ), c ≤ n → ¬c = n → ¬c ≤ n - 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_cut._proof_1_6",
+  "type": "∀ {m : ℕ} (n c : ℕ), c ≤ n → ¬c = n → ¬n - 1 < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_cut._proof_1_7",
+  "type": "∀ {m : ℕ} (n : ℕ), m ≤ n → ∀ (c : ℕ), m ≤ c → c ≤ n → ¬c = n → ¬m ≤ n - 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_cut._proof_1_8",
+  "type": "∀ {m : ℕ} (n c : ℕ), c ≤ n → ¬c = n → ¬n - 1 + 1 < n + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_cut._proof_1_9",
+  "type": "∀ {m : ℕ} (n c : ℕ), c ≤ n → ¬c = n → ¬1 ≤ n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_first_difference_lift._proof_1_1",
+  "type": "∀ {m n : ℕ}, m ≤ n → ¬n = m → n = 0 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_first_difference_lift._proof_1_2",
+  "type": "∀ {m : ℕ} (r : ℕ), m ≤ r.succ → ¬r.succ = m → ¬m ≤ r → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_first_difference_lift._proof_1_3",
+  "type": "∀ {m : ℕ} (r i : ℕ), m ≤ i → ¬m ≤ i + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_first_difference_lift._proof_1_4",
+  "type": "∀ {m : ℕ} (r i : ℕ), i < r → ¬i + 1 < r.succ → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_first_difference_lift._proof_1_5",
+  "type": "∀ {m : ℕ} (r i : ℕ), i < r → ¬i < r.succ → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_first_difference_lift._proof_1_7",
+  "type": "∀ {m : ℕ} (r : ℕ), m ≤ r → ¬m < r.succ → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_first_difference_lift._simp_1_6",
+  "type": "∀ {ι : Type u_1} {R : Type u_4} [inst : NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R) (a : R), ∑ i ∈ s, f i * a = (∑ i ∈ s, f i) * a",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_ring_half._proof_1_1",
+  "type": "∀ {N : ℝ} {n : ℕ} (k : ℕ), ¬1 ≤ k → ¬k ≤ 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_ring_weighted._proof_1_1",
+  "type": "∀ {m : ℕ} {n : ℕ} (i : ℕ), i + 1 < n → ¬i < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_second_difference_lift._proof_1_1",
+  "type": "∀ {m : ℕ} {n : ℕ} (a : ℕ), m ≤ a → ∀ (i : ℕ), a ≤ i → ¬m ≤ i → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_second_difference_lift._proof_1_2",
+  "type": "∀ {m : ℕ} {n : ℕ} (a b : ℕ), a ≤ b → b ≤ n → ∀ i < a, ¬i < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_second_difference_lift._proof_1_3",
+  "type": "∀ {m : ℕ} {n : ℕ} (a b : ℕ), a ≤ b → b ≤ n → ∀ (i : ℕ), i + 1 < a → ¬i + 1 < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_second_difference_lift._proof_1_4",
+  "type": "∀ {m : ℕ} {n : ℕ} (a : ℕ), m ≤ a → ∀ (b i : ℕ), a ≤ i → ¬m ≤ i → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_second_difference_lift._proof_1_5",
+  "type": "∀ {m : ℕ} {n : ℕ} (a b : ℕ), b ≤ n → ∀ (i : ℕ), i + 1 < b → ¬i + 1 < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_second_difference_lift._proof_1_6",
+  "type": "∀ {m : ℕ} {n : ℕ} (a b : ℕ), b ≤ n → ∀ i < b, ¬i < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_second_difference_lift._proof_1_7",
+  "type": "∀ {m : ℕ} {n : ℕ} (a : ℕ), m ≤ a → ∀ (b : ℕ), a ≤ b → ∀ (i : ℕ), b ≤ i → ¬m ≤ i → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_weighted_bound._proof_1_1",
+  "type": "∀ {m n : ℕ}, m ≤ n → ¬n = m → n = 0 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_weighted_bound._proof_1_2",
+  "type": "∀ {m : ℕ} (r : ℕ), m ≤ r.succ → ¬r.succ = m → ¬m ≤ r → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_weighted_bound._proof_1_3",
+  "type": "∀ {m : ℕ} (r i : ℕ), m ≤ i → ¬m ≤ i + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Oscillation",
+  "module": "FPW.Oscillation",
+  "name": "FPW.osc_weighted_bound._proof_1_4",
+  "type": "∀ {m : ℕ} (r i : ℕ), i < r → ¬i + 1 ≤ r.succ → False",
+  "uses": []
+ }
+]

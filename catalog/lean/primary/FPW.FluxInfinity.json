@@ -1,0 +1,181 @@
+[
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "FPW.Flow.far_approx",
+  "type": "∀ {k : ℝ} {u F : FPW.Field},\n  FPW.FarExpansion k u F → ∀ {δ : ℝ}, 0 < δ → ∃ T, 0 < T ∧ ∀ r ≥ T, ∀ (e : ℂ), ‖e‖ = 1 → ‖FPW.farTrace k u r e - F e‖ < δ",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.farTrace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "FPW.Flow.far_uniform",
+  "type": "∀ {k : ℝ} {u F : FPW.Field}, FPW.FarExpansion k u F → TendstoUniformlyOn (FPW.farTrace k u) F Filter.atTop (Metric.sphere 0 1)",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Flow.far_approx",
+   "FPW.farTrace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "FPW.Flow.far_continuous",
+  "type": "∀ {k : ℝ} {u F : FPW.Field}, Continuous u → FPW.FarExpansion k u F → ContinuousOn F (Metric.sphere 0 1)",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Flow.far_uniform",
+   "FPW.farTrace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "FPW.Flow.far_bounded",
+  "type": "∀ {k : ℝ} {u F : FPW.Field}, Continuous u → FPW.FarExpansion k u F → ∃ B, 0 < B ∧ ∀ (e : ℂ), ‖e‖ = 1 → ‖F e‖ ≤ B",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Flow.far_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 50,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "FPW.Flow.norm_farTrace",
+  "type": "∀ (k : ℝ) (u : FPW.Field) (r : ℝ) (e : ℂ), ‖FPW.farTrace k u r e‖ = √r * ‖u (↑r * e)‖",
+  "uses": [
+   "FPW.Field",
+   "FPW.farTrace",
+   "FPW.farTrace.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 56,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "_private.FPW.FluxInfinity.0.FPW.Flow.scalar_flux",
+  "type": "∀ {r : ℝ}, 0 ≤ r → ∀ (k : ℝ) (z w : ℂ), |(star z * r • w).im - k * (√r * ‖z‖) ^ 2| ≤ √r * ‖z‖ * (√r * ‖w - Complex.I * ↑k * z‖)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 72,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "FPW.Flow.outgoing_error",
+  "type": "∀ {r : ℝ},\n  0 ≤ r →\n    ∀ (k : ℝ) (u : FPW.Field) (e : ℂ),\n      |(star (u (↑r * e)) * (fderiv ℝ u (↑r * e)) (↑r * e)).im - k * ‖FPW.farTrace k u r e‖ ^ 2| ≤\n        ‖FPW.farTrace k u r e‖ * (√r * ‖FPW.radiativeDiff k u r e‖)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.norm_farTrace",
+   "FPW.farTrace",
+   "FPW.radiativeDiff",
+   "_private.FPW.FluxInfinity.0.FPW.Flow.scalar_flux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 82,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "_private.FPW.FluxInfinity.0.FPW.Flow.flux_compare",
+  "type": "∀ {k a b j B δ d : ℝ},\n  0 ≤ a → 0 ≤ b → 0 < B → 0 ≤ d → d < δ → b ≤ B → |a - b| < min δ 1 → |j - k * a ^ 2| ≤ a * d → |j - k * b ^ 2| < (B + 1 + |k| * (2 * B + 1)) * δ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 98,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "FPW.Flow.flux_radial",
+  "type": "∀ {k : ℝ} {u F : FPW.Field},\n  Continuous u →\n    FPW.FarExpansion k u F →\n      FPW.Sommerfeld k u →\n        ∀ (ε : ℝ),\n          0 < ε → ∃ T, 0 < T ∧ ∀ r ≥ T, ∀ (e : ℂ), ‖e‖ = 1 → |(star (u (↑r * e)) * (fderiv ℝ u (↑r * e)) (↑r * e)).im - k * ‖F e‖ ^ 2| < ε",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Flow.far_approx",
+   "FPW.Flow.far_bounded",
+   "FPW.Flow.outgoing_error",
+   "FPW.Sommerfeld",
+   "FPW.farTrace",
+   "FPW.radiativeDiff",
+   "_private.FPW.FluxInfinity.0.FPW.Flow.flux_compare"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 120,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "FPW.Flow.flux_exterior",
+  "type": "∀ {k : ℝ} {u F : FPW.Field},\n  Continuous u →\n    FPW.FarExpansion k u F →\n      FPW.Sommerfeld k u →\n        ∀ (ε : ℝ),\n          0 < ε → ∃ T, 0 < T ∧ ∀ R ≥ T, ∀ (x : ℂ), 1 ≤ ‖x‖ → |(star (u (R • x)) * (fderiv ℝ u (R • x)) (R • x)).im - k * ‖F (‖x‖⁻¹ • x)‖ ^ 2| < ε",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Flow.flux_radial",
+   "FPW.Sommerfeld"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 137,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "FPW.Flow.flux_infinity",
+  "type": "∀ {k : ℝ} {u F : FPW.Field},\n  Continuous u →\n    FPW.FarExpansion k u F →\n      FPW.Sommerfeld k u →\n        ∀ (ε : ℝ),\n          0 < ε →\n            ∃ T,\n              0 < T ∧ ∀ R ≥ T, ∀ (x : ℂ), 1 ≤ ‖x‖ → ‖x‖ ≤ 2 → |(star (u (R • x)) * (fderiv ℝ u (R • x)) (R • x)).im - k * ‖F (‖x‖⁻¹ • x)‖ ^ 2| < ε",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Flow.flux_exterior",
+   "FPW.Sommerfeld"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 145,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "FPW.Flow.flux_infinity_eventually",
+  "type": "∀ {k : ℝ} {u F : FPW.Field},\n  Continuous u →\n    FPW.FarExpansion k u F →\n      FPW.Sommerfeld k u →\n        ∀ (ε : ℝ),\n          0 < ε →\n            ∀ᶠ (R : ℝ) in Filter.atTop,\n              ∀ (x : ℂ), 1 ≤ ‖x‖ → ‖x‖ ≤ 2 → |(star (u (R • x)) * (fderiv ℝ u (R • x)) (R • x)).im - k * ‖F (‖x‖⁻¹ • x)‖ ^ 2| ≤ ε",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Flow.flux_exterior",
+   "FPW.Sommerfeld"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "FPW.Flow.far_bounded._simp_1_1",
+  "type": "∀ {α : Type u} [inst : PseudoMetricSpace α] {x y : α} {ε : ℝ}, (y ∈ Metric.sphere x ε) = (dist y x = ε)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxInfinity",
+  "module": "FPW.FluxInfinity",
+  "name": "FPW.Flow.far_uniform._simp_1_1",
+  "type": "∀ {α : Type u} [inst : PseudoMetricSpace α] {x y : α} {ε : ℝ}, (y ∈ Metric.sphere x ε) = (dist y x = ε)",
+  "uses": []
+ }
+]

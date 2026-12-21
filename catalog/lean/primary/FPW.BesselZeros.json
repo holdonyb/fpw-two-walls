@@ -1,0 +1,222 @@
+[
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.besselEnergy",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 24,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.hasDerivAt_besselEnergy",
+  "type": "∀ {x : ℝ}, 0 < x → HasDerivAt FPW.besselEnergy (2 * x * FPW.besselJ0 x ^ 2) x",
+  "uses": [
+   "FPW.besselEnergy",
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.hasDerivAt_besselJ0",
+   "FPW.hasDerivAt_besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.besselEnergy_mono",
+  "type": "∀ {a b : ℝ}, 0 < a → a ≤ b → FPW.besselEnergy a ≤ FPW.besselEnergy b",
+  "uses": [
+   "FPW.besselEnergy",
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.continuous_besselJ0",
+   "FPW.continuous_besselJ1",
+   "FPW.hasDerivAt_besselEnergy"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.besselEnergy_pos",
+  "type": "∀ {x : ℝ}, 0 < x → 0 < FPW.besselEnergy x",
+  "uses": [
+   "FPW.abs_besselJ0_sub_one_le",
+   "FPW.besselEnergy",
+   "FPW.besselEnergy_mono",
+   "FPW.besselJ0",
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.besselJ0_ne_of_besselJ1_zero",
+  "type": "∀ {x : ℝ}, 0 < x → FPW.besselJ1 x = 0 → FPW.besselJ0 x ≠ 0",
+  "uses": [
+   "FPW.besselEnergy",
+   "FPW.besselEnergy_pos",
+   "FPW.besselJ0",
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 63,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.besselJ1_simple",
+  "type": "∀ {x : ℝ}, 0 < x → FPW.besselJ1 x = 0 → deriv FPW.besselJ1 x ≠ 0",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ0_ne_of_besselJ1_zero",
+   "FPW.besselJ1",
+   "FPW.deriv_besselJ1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 68,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "_private.FPW.BesselZeros.0.FPW.besselAngle",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 70,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "_private.FPW.BesselZeros.0.FPW.besselAngle_deriv_le",
+  "type": "∀ {x : ℝ}, 1 ≤ x → FPW.besselJ1 x ≠ 0 → deriv FPW.besselAngle✝ x ≤ -(1 / 2) ∧ DifferentiableAt ℝ FPW.besselAngle✝ x",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.hasDerivAt_besselJ0",
+   "FPW.hasDerivAt_besselJ1",
+   "_private.FPW.BesselZeros.0.FPW.besselAngle"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 93,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.besselJ1_zero_interval",
+  "type": "∀ {a : ℝ}, 1 ≤ a → ∃ x ∈ Set.Icc a (a + 2 * Real.pi), FPW.besselJ1 x = 0",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "_private.FPW.BesselZeros.0.FPW.besselAngle",
+   "_private.FPW.BesselZeros.0.FPW.besselAngle_deriv_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 111,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.exists_besselJ1_zero_gt",
+  "type": "∀ (a : ℝ), ∃ x, a < x ∧ FPW.besselJ1 x = 0",
+  "uses": [
+   "FPW.besselJ1",
+   "FPW.besselJ1_zero_interval"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 116,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.besselJ1Next",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 118,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.besselJ1Next_spec",
+  "type": "∀ {a : ℝ},\n  0 ≤ a →\n    FPW.besselJ1 a = 0 → a < FPW.besselJ1Next a ∧ FPW.besselJ1 (FPW.besselJ1Next a) = 0 ∧ ∀ x ∈ Set.Ioo a (FPW.besselJ1Next a), FPW.besselJ1 x ≠ 0",
+  "uses": [
+   "FPW.besselJ1",
+   "FPW.besselJ1Next",
+   "FPW.besselJ1_simple",
+   "FPW.continuous_besselJ1",
+   "FPW.deriv_besselJ1_zero",
+   "FPW.exists_besselJ1_zero_gt",
+   "FPW.hasDerivAt_besselJ1_integral"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 148,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.besselJ1First",
+  "type": "ℝ",
+  "uses": [
+   "FPW.besselJ1Next"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 149,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.besselJ1Second",
+  "type": "ℝ",
+  "uses": [
+   "FPW.besselJ1First",
+   "FPW.besselJ1Next"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 151,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.besselJ1_first_two",
+  "type": "0 < FPW.besselJ1First ∧\n  FPW.besselJ1First < FPW.besselJ1Second ∧\n    FPW.besselJ1 FPW.besselJ1First = 0 ∧\n      FPW.besselJ1 FPW.besselJ1Second = 0 ∧\n        deriv FPW.besselJ1 FPW.besselJ1First ≠ 0 ∧\n          deriv FPW.besselJ1 FPW.besselJ1Second ≠ 0 ∧\n            (∀ x ∈ Set.Ioo 0 FPW.besselJ1First, FPW.besselJ1 x ≠ 0) ∧ ∀ x ∈ Set.Ioo FPW.besselJ1First FPW.besselJ1Second, FPW.besselJ1 x ≠ 0",
+  "uses": [
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Next",
+   "FPW.besselJ1Next_spec",
+   "FPW.besselJ1Second",
+   "FPW.besselJ1_simple",
+   "FPW.besselJ1_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselZeros",
+  "module": "FPW.BesselZeros",
+  "name": "FPW.besselEnergy.eq_1",
+  "type": "∀ (x : ℝ), FPW.besselEnergy x = x ^ 2 * (FPW.besselJ0 x ^ 2 + FPW.besselJ1 x ^ 2)",
+  "uses": [
+   "FPW.besselEnergy",
+   "FPW.besselJ0",
+   "FPW.besselJ1"
+  ]
+ }
+]

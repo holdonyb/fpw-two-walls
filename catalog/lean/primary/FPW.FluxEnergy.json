@@ -1,0 +1,348 @@
+[
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "_private.FPW.FluxEnergy.0.FPW.Flow.pair_continuous",
+  "type": "∀ {k : ℝ} {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω → Continuous u → FPW.Helmholtz k u Ω → ContDiff ℝ 1 φ → tsupport (fderiv ℝ φ) ⊆ Ω → Continuous (FPW.Flow.pair u φ)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.directional_C1",
+   "FPW.Flow.pair",
+   "FPW.Helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "_private.FPW.FluxEnergy.0.FPW.Flow.pair_compact",
+  "type": "∀ {φ : ℂ → ℝ} (u : FPW.Field), HasCompactSupport φ → HasCompactSupport (FPW.Flow.pair u φ)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "FPW.Flow.pair_integrable",
+  "type": "∀ {k : ℝ} {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      FPW.Helmholtz k u Ω →\n        ContDiff ℝ 1 φ → HasCompactSupport φ → tsupport (fderiv ℝ φ) ⊆ Ω → MeasureTheory.Integrable (FPW.Flow.pair u φ) MeasureTheory.volume",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.pair",
+   "FPW.Helmholtz",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.pair_compact",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.pair_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 48,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "_private.FPW.FluxEnergy.0.FPW.Flow.cut_composed",
+  "type": "∀ {u : FPW.Field}, Continuous u → ∀ (n : ℕ), Continuous fun x => FPW.Flow.cut n (‖u x‖ ^ 2)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.cut_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "FPW.Flow.cut_pair_integrable",
+  "type": "∀ {k : ℝ} {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      FPW.Helmholtz k u Ω →\n        ContDiff ℝ 1 φ →\n          HasCompactSupport φ →\n            tsupport (fderiv ℝ φ) ⊆ Ω →\n              ∀ (n : ℕ), MeasureTheory.Integrable (fun x => ↑(FPW.Flow.cut n (‖u x‖ ^ 2)) * FPW.Flow.pair u φ x) MeasureTheory.volume",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.pair",
+   "FPW.Helmholtz",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.cut_composed",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.pair_compact",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.pair_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 61,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "FPW.Flow.energy_cut_integrable",
+  "type": "∀ {k : ℝ} {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        FPW.Helmholtz k u Ω →\n          ContDiff ℝ 1 φ →\n            HasCompactSupport φ →\n              ∀ (n : ℕ), MeasureTheory.Integrable (fun x => φ x * FPW.Flow.cut n (‖u x‖ ^ 2) * FPW.Flow.cost u x) MeasureTheory.volume",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cut",
+   "FPW.Flow.cut_zero",
+   "FPW.Flow.directional_C1",
+   "FPW.Helmholtz",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.cut_composed"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 82,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "_private.FPW.FluxEnergy.0.FPW.Flow.mass_integrable",
+  "type": "∀ {u : FPW.Field} {φ : ℂ → ℝ} (k : ℝ),\n  Continuous u → ContDiff ℝ 1 φ → HasCompactSupport φ → MeasureTheory.Integrable (fun x => k ^ 2 * φ x * ‖u x‖ ^ 2) MeasureTheory.volume",
+  "uses": [
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 88,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct",
+  "type": "FPW.Field → (ℂ → ℝ) → ℕ → ℂ → ℂ",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.test"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 92,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct_re",
+  "type": "∀ (u : FPW.Field) (φ : ℂ → ℝ) (n : ℕ) (x : ℂ),\n  (FPW.Flow.weakProduct✝ u φ n x).re =\n    φ x * FPW.Flow.cut n (‖u x‖ ^ 2) * FPW.Flow.cost u x + FPW.Flow.cut n (‖u x‖ ^ 2) * (FPW.Flow.pair u φ x).re + (FPW.Flow.extra u φ n x).re",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cut",
+   "FPW.Flow.extra",
+   "FPW.Flow.pair",
+   "FPW.Flow.test",
+   "FPW.Flow.test_dot",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 99,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct_im",
+  "type": "∀ (u : FPW.Field) (φ : ℂ → ℝ) (n : ℕ) (x : ℂ),\n  (FPW.Flow.weakProduct✝ u φ n x).im = FPW.Flow.cut n (‖u x‖ ^ 2) * (FPW.Flow.pair u φ x).im + (FPW.Flow.extra u φ n x).im",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cut",
+   "FPW.Flow.extra",
+   "FPW.Flow.pair",
+   "FPW.Flow.test",
+   "FPW.Flow.test_dot",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 111,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "_private.FPW.FluxEnergy.0.FPW.Flow.product_integrable",
+  "type": "∀ {k : ℝ} {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        FPW.Helmholtz k u Ω →\n          ContDiff ℝ 1 φ → HasCompactSupport φ → ∀ (n : ℕ), MeasureTheory.Integrable (FPW.Flow.weakProduct✝ u φ n) MeasureTheory.volume",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.test",
+   "FPW.Flow.test_C1",
+   "FPW.Flow.test_compact",
+   "FPW.Flow.test_tsupport",
+   "FPW.Flow.weak_lhs_integrable",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 115,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "_private.FPW.FluxEnergy.0.FPW.Flow.product_integral",
+  "type": "∀ {k : ℝ} {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        FPW.Helmholtz k u Ω →\n          ContDiff ℝ 1 φ →\n            HasCompactSupport φ →\n              ∀ (n : ℕ), ∫ (x : ℂ), FPW.Flow.weakProduct✝ u φ n x = ↑(∫ (x : ℂ), k ^ 2 * φ x * ‖u x‖ ^ 2 * FPW.Flow.cut n (‖u x‖ ^ 2))",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.test",
+   "FPW.Flow.test_C1",
+   "FPW.Flow.test_compact",
+   "FPW.Flow.test_tsupport",
+   "FPW.Flow.weak",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 130,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "FPW.Flow.extra_integrable",
+  "type": "∀ {k : ℝ} {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        FPW.Helmholtz k u Ω →\n          ContDiff ℝ 1 φ →\n            HasCompactSupport φ → tsupport (fderiv ℝ φ) ⊆ Ω → ∀ (n : ℕ), MeasureTheory.Integrable (FPW.Flow.extra u φ n) MeasureTheory.volume",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cut",
+   "FPW.Flow.cut_pair_integrable",
+   "FPW.Flow.energy_cut_integrable",
+   "FPW.Flow.extra",
+   "FPW.Flow.extra_integrable._simp_1_1",
+   "FPW.Flow.pair",
+   "FPW.Helmholtz",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.product_integrable",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 140,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "FPW.Flow.flux_imag_identity",
+  "type": "∀ {k : ℝ} {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        FPW.Helmholtz k u Ω →\n          ContDiff ℝ 1 φ →\n            HasCompactSupport φ →\n              ∀ (n : ℕ),\n                MeasureTheory.Integrable (fun x => FPW.Flow.cut n (‖u x‖ ^ 2) * (FPW.Flow.pair u φ x).im + (FPW.Flow.extra u φ n x).im)\n                    MeasureTheory.volume ∧\n                  ∫ (x : ℂ), FPW.Flow.cut n (‖u x‖ ^ 2) * (FPW.Flow.pair u φ x).im + (FPW.Flow.extra u φ n x).im = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.extra",
+   "FPW.Flow.flux_imag_identity._simp_1_1",
+   "FPW.Flow.pair",
+   "FPW.Helmholtz",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.product_integrable",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.product_integral",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 150,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "FPW.Flow.flux_imag_integrable",
+  "type": "∀ {k : ℝ} {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        FPW.Helmholtz k u Ω →\n          ContDiff ℝ 1 φ →\n            HasCompactSupport φ →\n              tsupport (fderiv ℝ φ) ⊆ Ω →\n                (∀ (x : ℂ), 0 ≤ φ x) →\n                  ∀ (n : ℕ),\n                    MeasureTheory.Integrable (fun x => FPW.Flow.cut n (‖u x‖ ^ 2) * (FPW.Flow.pair u φ x).im + (FPW.Flow.extra u φ n x).im)\n                      MeasureTheory.volume",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.extra",
+   "FPW.Flow.flux_imag_identity",
+   "FPW.Flow.pair",
+   "FPW.Helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 155,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "FPW.Flow.flux_imag_cut",
+  "type": "∀ {k : ℝ} {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        FPW.Helmholtz k u Ω →\n          ContDiff ℝ 1 φ →\n            HasCompactSupport φ →\n              tsupport (fderiv ℝ φ) ⊆ Ω →\n                (∀ (x : ℂ), 0 ≤ φ x) →\n                  ∀ (n : ℕ), ∫ (x : ℂ), FPW.Flow.cut n (‖u x‖ ^ 2) * (FPW.Flow.pair u φ x).im + (FPW.Flow.extra u φ n x).im = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.extra",
+   "FPW.Flow.flux_imag_identity",
+   "FPW.Flow.pair",
+   "FPW.Helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 164,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "FPW.Flow.energy_cut_le",
+  "type": "∀ {k : ℝ} {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        FPW.Helmholtz k u Ω →\n          ContDiff ℝ 1 φ →\n            HasCompactSupport φ →\n              tsupport (fderiv ℝ φ) ⊆ Ω →\n                (∀ (x : ℂ), 0 ≤ φ x) →\n                  ∀ (n : ℕ),\n                    ∫ (x : ℂ), φ x * FPW.Flow.cut n (‖u x‖ ^ 2) * FPW.Flow.cost u x ≤\n                      (∫ (x : ℂ), k ^ 2 * φ x * ‖u x‖ ^ 2) + ∫ (x : ℂ), ‖FPW.Flow.pair u φ x‖",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cut",
+   "FPW.Flow.cut_le_one",
+   "FPW.Flow.cut_nonneg",
+   "FPW.Flow.energy_cut_integrable",
+   "FPW.Flow.extra",
+   "FPW.Flow.extra_re_nonneg",
+   "FPW.Flow.pair",
+   "FPW.Flow.pair_integrable",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.cut_composed",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.mass_integrable",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.product_integrable",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.product_integral",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct_re"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 196,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "FPW.Flow.energy_bound",
+  "type": "∀ {k : ℝ} {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        FPW.Helmholtz k u Ω →\n          ContDiff ℝ 1 φ →\n            HasCompactSupport φ →\n              tsupport (fderiv ℝ φ) ⊆ Ω →\n                (∀ (x : ℂ), 0 ≤ φ x) →\n                  ∃ C,\n                    ∀ (n : ℕ),\n                      MeasureTheory.Integrable (fun x => φ x * FPW.Flow.cut n (‖u x‖ ^ 2) * FPW.Flow.cost u x) MeasureTheory.volume ∧\n                        ∫ (x : ℂ), φ x * FPW.Flow.cut n (‖u x‖ ^ 2) * FPW.Flow.cost u x ≤ C",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cut",
+   "FPW.Flow.energy_cut_integrable",
+   "FPW.Flow.energy_cut_le",
+   "FPW.Flow.pair",
+   "FPW.Helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "FPW.Flow.extra_integrable._simp_1_1",
+  "type": "∀ (r s : ℝ), ↑r * ↑s = ↑(r * s)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "FPW.Flow.flux_imag_identity._simp_1_1",
+  "type": "∀ (u : FPW.Field) (φ : ℂ → ℝ) (n : ℕ) (x : ℂ),\n  FPW.Flow.cut n (‖u x‖ ^ 2) * (FPW.Flow.pair u φ x).im + (FPW.Flow.extra u φ n x).im = (FPW.Flow.weakProduct✝ u φ n x).im",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.extra",
+   "FPW.Flow.pair",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct_im"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxEnergy",
+  "module": "FPW.FluxEnergy",
+  "name": "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct.eq_1",
+  "type": "∀ (u : FPW.Field) (φ : ℂ → ℝ) (n : ℕ) (x : ℂ),\n  FPW.Flow.weakProduct✝ u φ n x =\n    (fderiv ℝ (FPW.Flow.test u φ n) x) 1 * (fderiv ℝ u x) 1 + (fderiv ℝ (FPW.Flow.test u φ n) x) Complex.I * (fderiv ℝ u x) Complex.I",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.test",
+   "_private.FPW.FluxEnergy.0.FPW.Flow.weakProduct"
+  ]
+ }
+]

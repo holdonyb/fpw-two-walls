@@ -1,0 +1,998 @@
+[
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.ringPhase",
+  "type": "{N : ℕ} → Fin N → ℝ",
+  "uses": [
+   "FPW.ringAngle",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.ringCenter_re",
+  "type": "∀ {N : ℕ} (j : Fin N), (FPW.ringCenter j).re = FPW.ringPhase j",
+  "uses": [
+   "FPW.ringAngle",
+   "FPW.ringCenter",
+   "FPW.ringCenter.eq_1",
+   "FPW.ringPhase",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 30,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.planeWave_ringCenter",
+  "type": "∀ {N : ℕ} (j : Fin N), FPW.planeWave 1 1 (FPW.ringCenter j) = FPW.oscExp (FPW.ringPhase j)",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.ringCenter",
+   "FPW.ringCenter_re",
+   "FPW.ringPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 35,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusKernel",
+  "type": "{N : ℕ} → Fin N → ℂ → ℂ",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.ringAngle"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 38,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusKernel_eq",
+  "type": "∀ {N : ℕ} (j : Fin N) (X : ℂ), FPW.focusKernel j X = FPW.oscExp (-(Real.cos (FPW.ringAngle j) * X.re + Real.sin (FPW.ringAngle j) * X.im))",
+  "uses": [
+   "FPW.focusKernel",
+   "FPW.focusKernel.eq_1",
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1",
+   "FPW.planeWave",
+   "FPW.planeWave.eq_1",
+   "FPW.ringAngle"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focus_phase_split",
+  "type": "∀ (θ t : ℝ), ↑(2 + Real.cos (θ - t)) * FPW.oscExp t = 2 * FPW.oscExp t + 1 / 2 * FPW.oscExp θ + 1 / 2 * (FPW.oscExp (-θ) * FPW.oscExp (2 * t))",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1",
+   "FPW.oscExp_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 64,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.ringWeight_phase_split",
+  "type": "∀ {N : ℕ} (j : Fin N),\n  ↑(FPW.ringWeight j) * FPW.planeWave 1 1 (FPW.ringCenter j) =\n    2 * FPW.oscExp (FPW.ringPhase j) + 1 / 2 * FPW.oscExp (FPW.ringAngle j) +\n      1 / 2 * (FPW.oscExp (-FPW.ringAngle j) * FPW.oscExp (2 * FPW.ringPhase j))",
+  "uses": [
+   "FPW.focus_phase_split",
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.planeWave_ringCenter",
+   "FPW.ringAngle",
+   "FPW.ringCenter",
+   "FPW.ringPhase",
+   "FPW.ringWeight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 72,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusGamma",
+  "type": "ℂ",
+  "uses": [
+   "FPW.focusGamma._proof_1",
+   "FPW.focusGamma._proof_2",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 74,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusLambda",
+  "type": "ℝ → ℕ → ℂ",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.focusGamma._proof_1",
+   "FPW.oscExp",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 77,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusCoeff",
+  "type": "ℝ → ℕ → ℂ",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.oscExp",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.norm_focusGamma",
+  "type": "‖FPW.focusGamma‖ = √(2 / Real.pi)",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusGamma._proof_2",
+   "FPW.focusGamma.eq_1",
+   "FPW.norm_oscExp",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 83,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.norm_focusLambda",
+  "type": "∀ {M : ℝ}, 0 < M → ∀ (N : ℕ), ‖FPW.focusLambda M N‖ = M * √(2 / Real.pi) / 2",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusLambda",
+   "FPW.focusLambda.eq_1",
+   "FPW.norm_focusGamma",
+   "FPW.norm_oscExp",
+   "FPW.oscExp",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 88,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusLambda_ne_zero",
+  "type": "∀ {M : ℝ}, 0 < M → ∀ (N : ℕ), FPW.focusLambda M N ≠ 0",
+  "uses": [
+   "FPW.focusLambda",
+   "FPW.norm_focusLambda"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 93,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.norm_focusLambda_inv",
+  "type": "∀ {M : ℝ}, 0 < M → ∀ (N : ℕ), ‖(FPW.focusLambda M N)⁻¹‖ = 2 / (M * √(2 / Real.pi))",
+  "uses": [
+   "FPW.focusLambda",
+   "FPW.norm_focusLambda"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 97,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focus_normalizing_phase",
+  "type": "∀ {M : ℝ}, 0 < M → ∀ (N : ℕ), (FPW.focusLambda M N)⁻¹ * FPW.focusCoeff M N = 2 * Complex.I",
+  "uses": [
+   "FPW.focusCoeff",
+   "FPW.focusGamma",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusLambda",
+   "FPW.focusLambda_ne_zero",
+   "FPW.oscExp",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 106,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusMean",
+  "type": "{V : Type u_1} → [inst : NormedAddCommGroup V] → [NormedSpace ℂ V] → {N : ℕ} → (Fin N → ℂ) → (Fin N → V) → V",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 109,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusWeighted",
+  "type": "{V : Type u_1} → [inst : NormedAddCommGroup V] → [NormedSpace ℂ V] → {N : ℕ} → (Fin N → V) → V",
+  "uses": [
+   "FPW.focusMean",
+   "FPW.planeWave",
+   "FPW.ringCenter",
+   "FPW.ringWeight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 112,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusFastOne",
+  "type": "{V : Type u_1} → [inst : NormedAddCommGroup V] → [NormedSpace ℂ V] → {N : ℕ} → (Fin N → V) → V",
+  "uses": [
+   "FPW.focusMean",
+   "FPW.oscExp",
+   "FPW.ringPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 115,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusFastTwo",
+  "type": "{V : Type u_1} → [inst : NormedAddCommGroup V] → [NormedSpace ℂ V] → {N : ℕ} → (Fin N → V) → V",
+  "uses": [
+   "FPW.focusGamma._proof_1",
+   "FPW.focusMean",
+   "FPW.oscExp",
+   "FPW.ringAngle",
+   "FPW.ringPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 118,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusSlow",
+  "type": "{V : Type u_1} → [inst : NormedAddCommGroup V] → [NormedSpace ℂ V] → {N : ℕ} → (Fin N → V) → V",
+  "uses": [
+   "FPW.focusMean",
+   "FPW.oscExp",
+   "FPW.ringAngle"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 121,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusWeighted_split",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {N : ℕ} (E : Fin N → V),\n  FPW.focusWeighted E = 2 • FPW.focusFastOne E + (1 / 2) • FPW.focusSlow E + (1 / 2) • FPW.focusFastTwo E",
+  "uses": [
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusMean",
+   "FPW.focusSlow",
+   "FPW.focusWeighted",
+   "FPW.focusWeighted_split._simp_1_1",
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.ringAngle",
+   "FPW.ringCenter",
+   "FPW.ringPhase",
+   "FPW.ringWeight",
+   "FPW.ringWeight_phase_split"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 130,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusLead",
+  "type": "{V : Type u_1} → [inst : NormedAddCommGroup V] → [NormedSpace ℂ V] → ℝ → {N : ℕ} → (Fin N → V) → V",
+  "uses": [
+   "FPW.focusCoeff",
+   "FPW.focusWeighted"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 134,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusFree",
+  "type": "{V : Type u_1} → [inst : NormedAddCommGroup V] → [NormedSpace ℂ V] → ℝ → ℕ → V → V → V",
+  "uses": [
+   "FPW.focusLambda"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 137,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusLead_demod",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M : ℝ},\n  0 < M →\n    ∀ {N : ℕ} (E : Fin N → V),\n      (FPW.focusLambda M N)⁻¹ • FPW.focusLead M E =\n        (4 * Complex.I) • FPW.focusFastOne E + Complex.I • FPW.focusSlow E + Complex.I • FPW.focusFastTwo E",
+  "uses": [
+   "FPW.focusCoeff",
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusLambda",
+   "FPW.focusLead",
+   "FPW.focusLead.eq_1",
+   "FPW.focusSlow",
+   "FPW.focusWeighted",
+   "FPW.focusWeighted_split",
+   "FPW.focus_normalizing_phase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 146,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focus_demod_sub",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M : ℝ},\n  0 < M →\n    ∀ {N : ℕ} (E : Fin N → V) (k v₀ : V),\n      (FPW.focusLambda M N)⁻¹ • k - v₀ =\n        (FPW.focusLambda M N)⁻¹ • (k - FPW.focusLead M E) + (4 * Complex.I) • FPW.focusFastOne E +\n            Complex.I • (FPW.focusSlow E - -Complex.I • v₀) +\n          Complex.I • FPW.focusFastTwo E",
+  "uses": [
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusLambda",
+   "FPW.focusLead",
+   "FPW.focusLead_demod",
+   "FPW.focusSlow",
+   "FPW.focus_demod_sub._abel_1_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 156,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusFree_sub",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M : ℝ},\n  0 < M →\n    ∀ {N : ℕ} (E : Fin N → V) (p k v₀ : V),\n      FPW.focusFree M N p k - v₀ =\n        (FPW.focusLambda M N)⁻¹ • p +\n          ((FPW.focusLambda M N)⁻¹ • (k - FPW.focusLead M E) + (4 * Complex.I) • FPW.focusFastOne E +\n              Complex.I • (FPW.focusSlow E - -Complex.I • v₀) +\n            Complex.I • FPW.focusFastTwo E)",
+  "uses": [
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusFree",
+   "FPW.focusFree.eq_1",
+   "FPW.focusLambda",
+   "FPW.focusLead",
+   "FPW.focusSlow",
+   "FPW.focus_demod_sub"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 167,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusDefect",
+  "type": "{V : Type u_1} → [inst : NormedAddCommGroup V] → [NormedSpace ℂ V] → ℝ → {N : ℕ} → (Fin N → V) → V → V → ℝ",
+  "uses": [
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusGamma._proof_2",
+   "FPW.focusLead",
+   "FPW.focusSlow"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 171,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusIncidentConstant",
+  "type": "{V : Type u_1} → [NormedAddCommGroup V] → V → ℝ",
+  "uses": [
+   "FPW.focusGamma._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 174,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "_private.FPW.Focus.0.FPW.focus_norm_four_le",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] (a b c d : V), ‖a + b + c + d‖ ≤ ‖a‖ + ‖b‖ + ‖c‖ + ‖d‖",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 178,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focus_demod_dist_le",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M : ℝ},\n  0 < M → ∀ {N : ℕ} (E : Fin N → V) (k v₀ : V), dist ((FPW.focusLambda M N)⁻¹ • k) v₀ ≤ FPW.focusDefect M E k v₀",
+  "uses": [
+   "FPW.focusDefect",
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusGamma._proof_2",
+   "FPW.focusLambda",
+   "FPW.focusLead",
+   "FPW.focusSlow",
+   "FPW.focus_demod_dist_le._simp_1_2",
+   "FPW.focus_demod_sub",
+   "FPW.norm_focusLambda_inv",
+   "_private.FPW.Focus.0.FPW.focus_norm_four_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 185,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusFree_dist_abs_sub_le",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M : ℝ},\n  0 < M → ∀ {N : ℕ} (E : Fin N → V) (p k v₀ : V), |dist (FPW.focusFree M N p k) v₀ - FPW.focusIncidentConstant p / M| ≤ FPW.focusDefect M E k v₀",
+  "uses": [
+   "FPW.focusDefect",
+   "FPW.focusFree",
+   "FPW.focusFree.eq_1",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusIncidentConstant",
+   "FPW.focusIncidentConstant.eq_1",
+   "FPW.focusLambda",
+   "FPW.focus_demod_dist_le",
+   "FPW.norm_focusLambda_inv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 196,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusFree_dist_le",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M : ℝ},\n  0 < M → ∀ {N : ℕ} (E : Fin N → V) (p k v₀ : V), dist (FPW.focusFree M N p k) v₀ ≤ FPW.focusIncidentConstant p / M + FPW.focusDefect M E k v₀",
+  "uses": [
+   "FPW.focusDefect",
+   "FPW.focusFree",
+   "FPW.focusFree_dist_abs_sub_le",
+   "FPW.focusIncidentConstant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 206,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusDefect_tendsto_zero",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {E : (N : ℕ) → Fin N → V} {k : ℕ → V} {v₀ : V} {M : ℝ},\n  Filter.Tendsto (fun N => k N - FPW.focusLead M (E N)) Filter.atTop (nhds 0) →\n    Filter.Tendsto (fun N => FPW.focusFastOne (E N)) Filter.atTop (nhds 0) →\n      Filter.Tendsto (fun N => FPW.focusSlow (E N)) Filter.atTop (nhds (-Complex.I • v₀)) →\n        Filter.Tendsto (fun N => FPW.focusFastTwo (E N)) Filter.atTop (nhds 0) →\n          Filter.Tendsto (fun N => FPW.focusDefect M (E N) (k N) v₀) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.focusDefect",
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusLead",
+   "FPW.focusSlow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 217,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focus_demod_tendsto",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {E : (N : ℕ) → Fin N → V} {k : ℕ → V} {v₀ : V} {M : ℝ},\n  0 < M →\n    Filter.Tendsto (fun N => k N - FPW.focusLead M (E N)) Filter.atTop (nhds 0) →\n      Filter.Tendsto (fun N => FPW.focusFastOne (E N)) Filter.atTop (nhds 0) →\n        Filter.Tendsto (fun N => FPW.focusSlow (E N)) Filter.atTop (nhds (-Complex.I • v₀)) →\n          Filter.Tendsto (fun N => FPW.focusFastTwo (E N)) Filter.atTop (nhds 0) →\n            Filter.Tendsto (fun N => (FPW.focusLambda M N)⁻¹ • k N) Filter.atTop (nhds v₀)",
+  "uses": [
+   "FPW.focusDefect",
+   "FPW.focusDefect_tendsto_zero",
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusLambda",
+   "FPW.focusLead",
+   "FPW.focusSlow",
+   "FPW.focus_demod_dist_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 229,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusFree_dist_tendsto_fixed",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {E : (N : ℕ) → Fin N → V} {k : ℕ → V} {v₀ : V} {M : ℝ},\n  0 < M →\n    ∀ (p : V),\n      Filter.Tendsto (fun N => k N - FPW.focusLead M (E N)) Filter.atTop (nhds 0) →\n        Filter.Tendsto (fun N => FPW.focusFastOne (E N)) Filter.atTop (nhds 0) →\n          Filter.Tendsto (fun N => FPW.focusSlow (E N)) Filter.atTop (nhds (-Complex.I • v₀)) →\n            Filter.Tendsto (fun N => FPW.focusFastTwo (E N)) Filter.atTop (nhds 0) →\n              Filter.Tendsto (fun N => dist (FPW.focusFree M N p (k N)) v₀) Filter.atTop (nhds (FPW.focusIncidentConstant p / M))",
+  "uses": [
+   "FPW.focusDefect",
+   "FPW.focusDefect_tendsto_zero",
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusFree",
+   "FPW.focusFree_dist_abs_sub_le",
+   "FPW.focusIncidentConstant",
+   "FPW.focusLead",
+   "FPW.focusSlow"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 243,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusRate",
+  "type": "ℕ → ℝ",
+  "uses": [
+   "FPW.focusRate._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 245,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusAngularRate",
+  "type": "ℕ → ℝ",
+  "uses": [
+   "FPW.focusGamma._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 247,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusRate_tendsto_zero",
+  "type": "Filter.Tendsto FPW.focusRate Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.focusRate"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 250,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusAngularRate_le",
+  "type": "∀ {N : ℕ}, 0 < N → FPW.focusAngularRate N ≤ FPW.focusRate N",
+  "uses": [
+   "FPW.focusAngularRate",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusRate",
+   "FPW.focusRate._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 256,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.FocusBounds",
+  "type": "{V : Type u_1} → [inst : NormedAddCommGroup V] → [NormedSpace ℂ V] → ℝ → ℝ → ℝ → {N : ℕ} → (Fin N → V) → V → V → Prop",
+  "uses": [
+   "FPW.FocusBounds.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 256,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.FocusBounds.casesOn",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℂ V] →\n      {M A C : ℝ} →\n        {N : ℕ} →\n          {E : Fin N → V} →\n            {k v₀ : V} →\n              {motive : FPW.FocusBounds M A C E k v₀ → Sort u} →\n                (t : FPW.FocusBounds M A C E k v₀) →\n                  ((angular_nonneg : 0 ≤ A) →\n                      (scattering : ‖k - FPW.focusLead M E‖ ≤ C * FPW.focusRate N) →\n                        (fastOne : ‖FPW.focusFastOne E‖ ≤ A * FPW.focusAngularRate N) →\n                          (slow : ‖FPW.focusSlow E - -Complex.I • v₀‖ ≤ A * FPW.focusAngularRate N) →\n                            (fastTwo : ‖FPW.focusFastTwo E‖ ≤ A * FPW.focusAngularRate N) → motive ⋯) →\n                    motive t",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.FocusBounds.mk",
+   "FPW.FocusBounds.rec",
+   "FPW.focusAngularRate",
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusLead",
+   "FPW.focusRate",
+   "FPW.focusSlow"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 256,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.FocusBounds.mk",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M A C : ℝ} {N : ℕ} {E : Fin N → V} {k v₀ : V},\n  0 ≤ A →\n    ‖k - FPW.focusLead M E‖ ≤ C * FPW.focusRate N →\n      ‖FPW.focusFastOne E‖ ≤ A * FPW.focusAngularRate N →\n        ‖FPW.focusSlow E - -Complex.I • v₀‖ ≤ A * FPW.focusAngularRate N →\n          ‖FPW.focusFastTwo E‖ ≤ A * FPW.focusAngularRate N → FPW.FocusBounds M A C E k v₀",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.FocusBounds.mk",
+   "FPW.focusAngularRate",
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusLead",
+   "FPW.focusRate",
+   "FPW.focusSlow"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 256,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.FocusBounds.rec",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℂ V] →\n      {M A C : ℝ} →\n        {N : ℕ} →\n          {E : Fin N → V} →\n            {k v₀ : V} →\n              {motive : FPW.FocusBounds M A C E k v₀ → Sort u} →\n                ((angular_nonneg : 0 ≤ A) →\n                    (scattering : ‖k - FPW.focusLead M E‖ ≤ C * FPW.focusRate N) →\n                      (fastOne : ‖FPW.focusFastOne E‖ ≤ A * FPW.focusAngularRate N) →\n                        (slow : ‖FPW.focusSlow E - -Complex.I • v₀‖ ≤ A * FPW.focusAngularRate N) →\n                          (fastTwo : ‖FPW.focusFastTwo E‖ ≤ A * FPW.focusAngularRate N) → motive ⋯) →\n                  (t : FPW.FocusBounds M A C E k v₀) → motive t",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.FocusBounds.mk",
+   "FPW.focusAngularRate",
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusLead",
+   "FPW.focusRate",
+   "FPW.focusSlow"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 256,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.FocusBounds.recOn",
+  "type": "{V : Type u_1} →\n  [inst : NormedAddCommGroup V] →\n    [inst_1 : NormedSpace ℂ V] →\n      {M A C : ℝ} →\n        {N : ℕ} →\n          {E : Fin N → V} →\n            {k v₀ : V} →\n              {motive : FPW.FocusBounds M A C E k v₀ → Sort u} →\n                (t : FPW.FocusBounds M A C E k v₀) →\n                  ((angular_nonneg : 0 ≤ A) →\n                      (scattering : ‖k - FPW.focusLead M E‖ ≤ C * FPW.focusRate N) →\n                        (fastOne : ‖FPW.focusFastOne E‖ ≤ A * FPW.focusAngularRate N) →\n                          (slow : ‖FPW.focusSlow E - -Complex.I • v₀‖ ≤ A * FPW.focusAngularRate N) →\n                            (fastTwo : ‖FPW.focusFastTwo E‖ ≤ A * FPW.focusAngularRate N) → motive ⋯) →\n                    motive t",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.FocusBounds.mk",
+   "FPW.FocusBounds.rec",
+   "FPW.focusAngularRate",
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusLead",
+   "FPW.focusRate",
+   "FPW.focusSlow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 257,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.FocusBounds.angular_nonneg",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M A C : ℝ} {N : ℕ} {E : Fin N → V} {k v₀ : V},\n  FPW.FocusBounds M A C E k v₀ → 0 ≤ A",
+  "uses": [
+   "FPW.FocusBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 258,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.FocusBounds.scattering",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M A C : ℝ} {N : ℕ} {E : Fin N → V} {k v₀ : V},\n  FPW.FocusBounds M A C E k v₀ → ‖k - FPW.focusLead M E‖ ≤ C * FPW.focusRate N",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.focusLead",
+   "FPW.focusRate"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 259,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.FocusBounds.fastOne",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M A C : ℝ} {N : ℕ} {E : Fin N → V} {k v₀ : V},\n  FPW.FocusBounds M A C E k v₀ → ‖FPW.focusFastOne E‖ ≤ A * FPW.focusAngularRate N",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.focusAngularRate",
+   "FPW.focusFastOne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 260,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.FocusBounds.slow",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M A C : ℝ} {N : ℕ} {E : Fin N → V} {k v₀ : V},\n  FPW.FocusBounds M A C E k v₀ → ‖FPW.focusSlow E - -Complex.I • v₀‖ ≤ A * FPW.focusAngularRate N",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.focusAngularRate",
+   "FPW.focusSlow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 261,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.FocusBounds.fastTwo",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M A C : ℝ} {N : ℕ} {E : Fin N → V} {k v₀ : V},\n  FPW.FocusBounds M A C E k v₀ → ‖FPW.focusFastTwo E‖ ≤ A * FPW.focusAngularRate N",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.focusAngularRate",
+   "FPW.focusFastTwo"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 263,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusTail",
+  "type": "ℝ → ℝ → ℝ → ℕ → ℝ",
+  "uses": [
+   "FPW.focusGamma._proof_1",
+   "FPW.focusRate",
+   "FPW.focusRate._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 266,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusTail_tendsto_zero",
+  "type": "∀ (M A C : ℝ), Filter.Tendsto (FPW.focusTail M A C) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.focusRate",
+   "FPW.focusRate_tendsto_zero",
+   "FPW.focusTail"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 271,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.FocusBounds.defect_le",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M A C : ℝ} {N : ℕ} {E : Fin N → V} {k v₀ : V},\n  FPW.FocusBounds M A C E k v₀ → 0 < M → 0 < N → FPW.focusDefect M E k v₀ ≤ FPW.focusTail M A C N",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.FocusBounds.angular_nonneg",
+   "FPW.FocusBounds.fastOne",
+   "FPW.FocusBounds.fastTwo",
+   "FPW.FocusBounds.scattering",
+   "FPW.FocusBounds.slow",
+   "FPW.focusAngularRate",
+   "FPW.focusAngularRate_le",
+   "FPW.focusDefect",
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusGamma._proof_2",
+   "FPW.focusLead",
+   "FPW.focusRate",
+   "FPW.focusRate._proof_1",
+   "FPW.focusSlow",
+   "FPW.focusTail"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 281,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.FocusBounds.free_dist_le",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M A C : ℝ} {N : ℕ} {E : Fin N → V} {k v₀ : V},\n  FPW.FocusBounds M A C E k v₀ →\n    0 < M → 0 < N → ∀ (p : V), dist (FPW.focusFree M N p k) v₀ ≤ FPW.focusIncidentConstant p / M + FPW.focusTail M A C N",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.FocusBounds.defect_le",
+   "FPW.focusDefect",
+   "FPW.focusFree",
+   "FPW.focusFree_dist_le",
+   "FPW.focusIncidentConstant",
+   "FPW.focusTail"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 288,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.eventually_focusFree_dist_lt",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {E : (N : ℕ) → Fin N → V} {k : ℕ → ℕ → V} {A C : ℕ → ℝ} (p v₀ : V),\n  (∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop, FPW.FocusBounds (↑M) (A M) (C M) (E N) (k M N) v₀) →\n    ∀ {δ : ℝ}, 0 < δ → ∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop, dist (FPW.focusFree (↑M) N p (k M N)) v₀ < δ",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.FocusBounds.free_dist_le",
+   "FPW.focusFree",
+   "FPW.focusIncidentConstant",
+   "FPW.focusTail",
+   "FPW.focusTail_tendsto_zero"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.FocusBounds.mk._flat_ctor",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M A C : ℝ} {N : ℕ} {E : Fin N → V} {k v₀ : V},\n  0 ≤ A →\n    ‖k - FPW.focusLead M E‖ ≤ C * FPW.focusRate N →\n      ‖FPW.focusFastOne E‖ ≤ A * FPW.focusAngularRate N →\n        ‖FPW.focusSlow E - -Complex.I • v₀‖ ≤ A * FPW.focusAngularRate N →\n          ‖FPW.focusFastTwo E‖ ≤ A * FPW.focusAngularRate N → FPW.FocusBounds M A C E k v₀",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.FocusBounds.mk",
+   "FPW.focusAngularRate",
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusLead",
+   "FPW.focusRate",
+   "FPW.focusSlow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusDefect.eq_1",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] (M : ℝ) {N : ℕ} (E : Fin N → V) (k v₀ : V),\n  FPW.focusDefect M E k v₀ =\n    2 / (M * √(2 / Real.pi)) * ‖k - FPW.focusLead M E‖ + 4 * ‖FPW.focusFastOne E‖ + ‖FPW.focusSlow E - -Complex.I • v₀‖ + ‖FPW.focusFastTwo E‖",
+  "uses": [
+   "FPW.focusDefect",
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusGamma._proof_2",
+   "FPW.focusLead",
+   "FPW.focusSlow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusFree.eq_1",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] (M : ℝ) (N : ℕ) (p k : V),\n  FPW.focusFree M N p k = (FPW.focusLambda M N)⁻¹ • (p + k)",
+  "uses": [
+   "FPW.focusFree",
+   "FPW.focusLambda"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusGamma._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusGamma._proof_2",
+  "type": "(3 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusGamma.eq_1",
+  "type": "FPW.focusGamma = ↑√(2 / Real.pi) * FPW.oscExp (-(Real.pi / 4))",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusGamma._proof_2",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusIncidentConstant.eq_1",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] (p : V), FPW.focusIncidentConstant p = 2 * ‖p‖ / √(2 / Real.pi)",
+  "uses": [
+   "FPW.focusGamma._proof_1",
+   "FPW.focusIncidentConstant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusKernel.eq_1",
+  "type": "∀ {N : ℕ} (j : Fin N) (X : ℂ), FPW.focusKernel j X = FPW.planeWave 1 (-FPW.oscExp (FPW.ringAngle j)) X",
+  "uses": [
+   "FPW.focusKernel",
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.ringAngle"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusLambda.eq_1",
+  "type": "∀ (M : ℝ) (N : ℕ), FPW.focusLambda M N = -(↑M * FPW.focusGamma * FPW.oscExp (FPW.ringRadius N)) / 2",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusLambda",
+   "FPW.oscExp",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusLead.eq_1",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] (M : ℝ) {N : ℕ} (E : Fin N → V),\n  FPW.focusLead M E = FPW.focusCoeff M N • FPW.focusWeighted E",
+  "uses": [
+   "FPW.focusCoeff",
+   "FPW.focusLead",
+   "FPW.focusWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusRate._proof_1",
+  "type": "(5 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focusWeighted_split._simp_1_1",
+  "type": "∀ {M : Type u_1} {N : Type u_2} {γ : Type u_3} [inst : AddCommMonoid N] [inst_1 : DistribSMul M N] {r : M} {f : γ → N} {s : Finset γ},\n  ∑ x ∈ s, r • f x = r • ∑ x ∈ s, f x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focus_demod_dist_le._simp_1_2",
+  "type": "∀ {α : Type u_1} [inst : Preorder α] (a : α), (a ≤ a) = True",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.focus_demod_sub._abel_1_1",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {M : ℝ} {N : ℕ} (E : Fin N → V) (k v₀ : V),\n  (FPW.focusLambda M N)⁻¹ • k - v₀ =\n    (FPW.focusLambda M N)⁻¹ • k - ((4 * Complex.I) • FPW.focusFastOne E + Complex.I • FPW.focusSlow E + Complex.I • FPW.focusFastTwo E) +\n          (4 * Complex.I) • FPW.focusFastOne E +\n        (Complex.I • FPW.focusSlow E - v₀) +\n      Complex.I • FPW.focusFastTwo E",
+  "uses": [
+   "FPW.focusFastOne",
+   "FPW.focusFastTwo",
+   "FPW.focusLambda",
+   "FPW.focusSlow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Focus",
+  "module": "FPW.Focus",
+  "name": "FPW.ringPhase.eq_1",
+  "type": "∀ {N : ℕ} (j : Fin N), FPW.ringPhase j = FPW.ringRadius N * Real.cos (FPW.ringAngle j)",
+  "uses": [
+   "FPW.ringAngle",
+   "FPW.ringPhase",
+   "FPW.ringRadius"
+  ]
+ }
+]

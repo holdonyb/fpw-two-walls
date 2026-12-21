@@ -1,0 +1,109 @@
+[
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.FocusBackground",
+  "module": "FPW.FocusBackground",
+  "name": "FPW.focusBackgroundError",
+  "type": "ℝ → ℝ → ℕ → ℝ",
+  "uses": [
+   "FPW.HankelArray.planeErrorBound",
+   "FPW.focusArrayError"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.FocusBackground",
+  "module": "FPW.FocusBackground",
+  "name": "FPW.focusBackgroundError_tendsto",
+  "type": "∀ (M A : ℝ), Filter.Tendsto (FPW.focusBackgroundError M A) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.HankelArray.planeErrorBound",
+   "FPW.focusArrayError_tendsto",
+   "FPW.focusBackgroundError"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.FocusBackground",
+  "module": "FPW.FocusBackground",
+  "name": "FPW.eventually_focusArrayFree_bound",
+  "type": "∀ {M : ℝ} (hM : 0 < M) (A : ℝ),\n  ∀ᶠ (N : ℕ) in Filter.atTop,\n    ∀ (X : ℂ), ‖X‖ ≤ A → ‖FPW.focusArrayFree hM N X - FPW.besselV0 X‖ ≤ 2 / √(2 / Real.pi) / M + FPW.focusBackgroundError M A N",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.HankelArray.Densities",
+   "FPW.HankelArray.Family._proof_1",
+   "FPW.HankelArray.SampleBound.tr",
+   "FPW.HankelArray.Traces",
+   "FPW.HankelArray.eventually_plane_error",
+   "FPW.HankelArray.planeErrorBound",
+   "FPW.HankelArray.planeErrorBound_nonneg",
+   "FPW.HankelArray.planeSampleBound",
+   "FPW.HankelArray.response",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.besselV0",
+   "FPW.eventually_focus_product_uniform",
+   "FPW.focusArrayFree",
+   "FPW.focusBackgroundError",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.FocusBackground",
+  "module": "FPW.FocusBackground",
+  "name": "FPW.eventually_focusArrayFree_lt",
+  "type": "∀ (A : ℝ) {ε : ℝ},\n  0 < ε →\n    ∀ᶠ (M : ℝ) in Filter.atTop, ∀ (hM : 0 < M), ∀ᶠ (N : ℕ) in Filter.atTop, ∀ (X : ℂ), ‖X‖ ≤ A → ‖FPW.focusArrayFree hM N X - FPW.besselV0 X‖ < ε",
+  "uses": [
+   "FPW.besselV0",
+   "FPW.eventually_focusArrayFree_bound",
+   "FPW.focusArrayFree",
+   "FPW.focusBackgroundError",
+   "FPW.focusBackgroundError_tendsto"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.FocusBackground",
+  "module": "FPW.FocusBackground",
+  "name": "FPW.eventually_focusArrayFree_lt_nat",
+  "type": "∀ (A : ℝ) {ε : ℝ},\n  0 < ε →\n    ∀ᶠ (M : ℕ) in Filter.atTop, ∀ (hM : 0 < ↑M), ∀ᶠ (N : ℕ) in Filter.atTop, ∀ (X : ℂ), ‖X‖ ≤ A → ‖FPW.focusArrayFree hM N X - FPW.besselV0 X‖ < ε",
+  "uses": [
+   "FPW.besselV0",
+   "FPW.eventually_focusArrayFree_lt",
+   "FPW.focusArrayFree"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.FocusBackground",
+  "module": "FPW.FocusBackground",
+  "name": "FPW.eventually_focusArrayFree_L2",
+  "type": "∀ {M : ℝ} (hM : 0 < M) (A : ℝ),\n  ∀ᶠ (N : ℕ) in Filter.atTop,\n    MeasureTheory.eLpNorm (fun X => FPW.focusArrayFree hM N X - FPW.besselV0 X) 2 (FPW.focusBallMeasure A) ≤\n      FPW.focusL2Bound A (2 / √(2 / Real.pi) / M + FPW.focusBackgroundError M A N)",
+  "uses": [
+   "FPW.besselV0",
+   "FPW.eventually_focusArrayFree_bound",
+   "FPW.focusArrayFree",
+   "FPW.focusBackgroundError",
+   "FPW.focusBallMeasure",
+   "FPW.focusBall_eLpNorm",
+   "FPW.focusL2Bound"
+  ]
+ }
+]

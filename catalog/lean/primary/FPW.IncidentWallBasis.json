@@ -1,0 +1,1549 @@
+[
+ {
+  "kind": "other",
+  "line": 13,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.B",
+  "type": "Type",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.base",
+  "type": "ℝ → ℝ → FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.base._proof_1",
+   "FPW.IncidentWallBasis.base._proof_2",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.base_apply",
+  "type": "∀ (a x t : ℝ), (FPW.IncidentWallBasis.base a x) t = ↑a * Complex.exp (FPW.WarpCylinder.coord x t)",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.base",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.base_norm",
+  "type": "∀ (a x : ℝ), ‖FPW.IncidentWallBasis.base a x‖ ≤ |a| * Real.exp x",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.base_apply",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_re"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.nonneg_length",
+  "type": "∀ {L x : ℝ}, x ∈ Set.Icc 0 (2 * L) → 0 ≤ L",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 38,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jetConstant",
+  "type": "ℝ",
+  "uses": [
+   "FPW.IncidentWallBasis.jetConstant._proof_1",
+   "FPW.WarpCylinder.decay"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jetConstant_nonneg",
+  "type": "0 ≤ FPW.IncidentWallBasis.jetConstant",
+  "uses": [
+   "FPW.IncidentWallBasis.jetConstant",
+   "FPW.IncidentWallBasis.jetConstant._proof_1",
+   "FPW.WarpCylinder.decay",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.jet_estimate",
+  "type": "∀ {L x : ℝ} {s k : ℕ},\n  x ∈ Set.Icc 0 (2 * L) →\n    4 ≤ s →\n      k ≤ 2 →\n        ∀ (u : FPW.ModeBanach.Space) (t : ℝ),\n          ‖FPW.WarpCylinder.jet (FPW.WarpCylinder.coeff L s u) k (FPW.WarpCylinder.coord x t)‖ ≤ FPW.IncidentWallBasis.jetConstant * ‖u‖",
+  "uses": [
+   "FPW.IncidentWallBasis.jetConstant",
+   "FPW.IncidentWallBasis.jetConstant._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coeff_shapeSize",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.decay",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_bound",
+   "FPW.shapeSize",
+   "FPW.stripBracket",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.nonneg_length"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 52,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet",
+  "type": "{L x : ℝ} → {s k : ℕ} → x ∈ Set.Icc 0 (2 * L) → 4 ≤ s → k ≤ 2 → FPW.ModeBanach.Space → FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.jetConstant",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.jet",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.jet_estimate",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_2"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 62,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jets",
+  "type": "{L x : ℝ} → {s k : ℕ} → x ∈ Set.Icc 0 (2 * L) → 4 ≤ s → k ≤ 2 → FPW.ModeBanach.Space →L[ℝ] FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.jetConstant",
+   "FPW.IncidentWallBasis.jets._proof_1",
+   "FPW.IncidentWallBasis.jets._proof_2",
+   "FPW.IncidentWallBasis.jets._proof_3",
+   "FPW.IncidentWallBasis.jets._proof_4",
+   "FPW.IncidentWallBasis.jets._proof_5",
+   "FPW.IncidentWallBasis.jets._proof_6",
+   "FPW.IncidentWallBasis.jets._proof_7",
+   "FPW.IncidentWallBasis.jets._proof_8",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.mode",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 92,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jets_apply",
+  "type": "∀ {L x : ℝ} {s k : ℕ} (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (hk : k ≤ 2) (u : FPW.ModeBanach.Space) (t : ℝ),\n  ((FPW.IncidentWallBasis.jets hx hs hk) u) t = FPW.WarpCylinder.jet (FPW.WarpCylinder.coeff L s u) k (FPW.WarpCylinder.coord x t)",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.jets",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.jet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 96,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jets_norm",
+  "type": "∀ {L x : ℝ} {s k : ℕ} (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (hk : k ≤ 2) (u : FPW.ModeBanach.Space),\n  ‖(FPW.IncidentWallBasis.jets hx hs hk) u‖ ≤ FPW.IncidentWallBasis.jetConstant * ‖u‖",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.jetConstant",
+   "FPW.IncidentWallBasis.jets",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.jet_estimate"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 100,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jets_ev",
+  "type": "∀ {L x : ℝ} {s : ℕ} (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n  ((FPW.IncidentWallBasis.jets hx hs ⋯) u) t = (FPW.ModeBanach.ev L x s t) u",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.jets",
+   "FPW.IncidentWallBasis.jets_apply",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_im",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.coord_re",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_coeff"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 105,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction",
+  "type": "{L x : ℝ} → {s : ℕ} → ℝ → x ∈ Set.Icc 0 (2 * L) → 4 ≤ s → FPW.ModeBanach.Space →L[ℝ] FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.correction._proof_1",
+   "FPW.IncidentWallBasis.correction._proof_10",
+   "FPW.IncidentWallBasis.correction._proof_11",
+   "FPW.IncidentWallBasis.correction._proof_12",
+   "FPW.IncidentWallBasis.correction._proof_2",
+   "FPW.IncidentWallBasis.correction._proof_3",
+   "FPW.IncidentWallBasis.correction._proof_4",
+   "FPW.IncidentWallBasis.correction._proof_5",
+   "FPW.IncidentWallBasis.jets",
+   "FPW.IncidentWallBasis.jets._proof_4",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 110,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction'",
+  "type": "{L x : ℝ} → {s : ℕ} → ℝ → x ∈ Set.Icc 0 (2 * L) → 4 ≤ s → FPW.ModeBanach.Space →L[ℝ] FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.correction'._proof_1",
+   "FPW.IncidentWallBasis.correction'._proof_2",
+   "FPW.IncidentWallBasis.correction'._proof_3",
+   "FPW.IncidentWallBasis.correction._proof_1",
+   "FPW.IncidentWallBasis.correction._proof_10",
+   "FPW.IncidentWallBasis.correction._proof_11",
+   "FPW.IncidentWallBasis.correction._proof_12",
+   "FPW.IncidentWallBasis.correction._proof_2",
+   "FPW.IncidentWallBasis.correction._proof_3",
+   "FPW.IncidentWallBasis.correction._proof_4",
+   "FPW.IncidentWallBasis.correction._proof_5",
+   "FPW.IncidentWallBasis.jets",
+   "FPW.IncidentWallBasis.jets._proof_2",
+   "FPW.IncidentWallBasis.jets._proof_3",
+   "FPW.IncidentWallBasis.jets._proof_4",
+   "FPW.IncidentWallBasis.jets._proof_5",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 115,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X",
+  "type": "{L x : ℝ} → {s : ℕ} → ℝ → x ∈ Set.Icc 0 (2 * L) → 4 ≤ s → FPW.ModeBanach.Space → FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.correction",
+   "FPW.IncidentWallBasis.jets._proof_2",
+   "FPW.IncidentWallBasis.jets._proof_3",
+   "FPW.IncidentWallBasis.jets._proof_4",
+   "FPW.IncidentWallBasis.jets._proof_5",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 118,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X'",
+  "type": "{L x : ℝ} → {s : ℕ} → ℝ → x ∈ Set.Icc 0 (2 * L) → 4 ≤ s → FPW.ModeBanach.Space → FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.correction'",
+   "FPW.IncidentWallBasis.correction'._proof_1",
+   "FPW.IncidentWallBasis.jets._proof_2",
+   "FPW.IncidentWallBasis.jets._proof_3",
+   "FPW.IncidentWallBasis.jets._proof_4",
+   "FPW.IncidentWallBasis.jets._proof_5",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 121,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X_apply",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n  (FPW.IncidentWallBasis.X a hx hs u) t = FPW.WarpCylinder.P a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord x t)",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.jet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 129,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X'_apply",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n  (FPW.IncidentWallBasis.X' a hx hs u) t = Complex.I * FPW.WarpCylinder.P₁ a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord x t)",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X'",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.base_apply",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.P₁.eq_1",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.jet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 137,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X_hasDerivAt",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n  HasDerivAt (⇑(FPW.IncidentWallBasis.X a hx hs u)) ((FPW.IncidentWallBasis.X' a hx hs u) t) t",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X'",
+   "FPW.IncidentWallBasis.X'_apply",
+   "FPW.IncidentWallBasis.X_apply",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_t",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coord",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.nonneg_length"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 143,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X_C1",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space),\n  ContDiff ℝ 1 ⇑(FPW.IncidentWallBasis.X a hx hs u)",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X'",
+   "FPW.IncidentWallBasis.X_hasDerivAt",
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 150,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correctionPair",
+  "type": "{L x : ℝ} → {s : ℕ} → ℝ → x ∈ Set.Icc 0 (2 * L) → 4 ≤ s → FPW.ModeBanach.Space →L[ℝ] FPW.IncidentWallBasis.B × FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.correction",
+   "FPW.IncidentWallBasis.correction'",
+   "FPW.IncidentWallBasis.jets._proof_2",
+   "FPW.IncidentWallBasis.jets._proof_3",
+   "FPW.IncidentWallBasis.jets._proof_4",
+   "FPW.IncidentWallBasis.jets._proof_5",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 154,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.baseline",
+  "type": "ℝ → ℝ → FPW.IncidentWallBasis.B × FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.correction'._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 156,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.reading",
+  "type": "{L x : ℝ} → {s : ℕ} → ℝ → x ∈ Set.Icc 0 (2 * L) → 4 ≤ s → FPW.ModeBanach.Space → FPW.IncidentWallBasis.B × FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X'",
+   "FPW.ModeBanach.Space",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 159,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.reading_affine",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space),\n  FPW.IncidentWallBasis.reading a hx hs u = FPW.IncidentWallBasis.baseline a x + (FPW.IncidentWallBasis.correctionPair a hx hs) u",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.baseline",
+   "FPW.IncidentWallBasis.correctionPair",
+   "FPW.IncidentWallBasis.reading",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 163,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.reading_zero",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s),\n  FPW.IncidentWallBasis.reading a hx hs 0 = FPW.IncidentWallBasis.baseline a x",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.baseline",
+   "FPW.IncidentWallBasis.correctionPair",
+   "FPW.IncidentWallBasis.reading",
+   "FPW.IncidentWallBasis.reading_affine",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 166,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X_analyticAt",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space), AnalyticAt ℝ (FPW.IncidentWallBasis.X a hx hs) u",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.correction",
+   "FPW.IncidentWallBasis.jets._proof_2",
+   "FPW.IncidentWallBasis.jets._proof_3",
+   "FPW.IncidentWallBasis.jets._proof_4",
+   "FPW.IncidentWallBasis.jets._proof_5",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 170,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X'_analyticAt",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space),\n  AnalyticAt ℝ (FPW.IncidentWallBasis.X' a hx hs) u",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X'",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.correction'",
+   "FPW.IncidentWallBasis.jets._proof_2",
+   "FPW.IncidentWallBasis.jets._proof_3",
+   "FPW.IncidentWallBasis.jets._proof_4",
+   "FPW.IncidentWallBasis.jets._proof_5",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 174,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.reading_analyticAt",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space),\n  AnalyticAt ℝ (FPW.IncidentWallBasis.reading a hx hs) u",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.baseline",
+   "FPW.IncidentWallBasis.correctionPair",
+   "FPW.IncidentWallBasis.reading",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 178,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.reading_hasFDerivAt",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space),\n  HasFDerivAt (FPW.IncidentWallBasis.reading a hx hs) (FPW.IncidentWallBasis.correctionPair a hx hs) u",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.baseline",
+   "FPW.IncidentWallBasis.correctionPair",
+   "FPW.IncidentWallBasis.reading",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 184,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.C",
+  "type": "ℝ → ℝ → ℝ",
+  "uses": [
+   "FPW.IncidentWallBasis.jetConstant",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 186,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.base_norm_all",
+  "type": "∀ {L x : ℝ} (a : ℝ), x ∈ Set.Icc 0 (2 * L) → ‖FPW.IncidentWallBasis.base a x‖ ≤ |a| * Real.exp (2 * L)",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.base_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 190,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction_norm",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space),\n  ‖(FPW.IncidentWallBasis.correction a hx hs) u‖ ≤ FPW.IncidentWallBasis.C a L * ‖u‖",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.C",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.correction",
+   "FPW.IncidentWallBasis.jetConstant",
+   "FPW.IncidentWallBasis.jetConstant_nonneg",
+   "FPW.IncidentWallBasis.jets",
+   "FPW.IncidentWallBasis.jets_norm",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.base_norm_all",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 201,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction'_norm",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space),\n  ‖(FPW.IncidentWallBasis.correction' a hx hs) u‖ ≤ FPW.IncidentWallBasis.C a L * ‖u‖",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.C",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.correction'",
+   "FPW.IncidentWallBasis.jetConstant",
+   "FPW.IncidentWallBasis.jets",
+   "FPW.IncidentWallBasis.jets_norm",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.base_norm_all",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 213,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.reading_bound",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space),\n  ‖FPW.IncidentWallBasis.reading a hx hs u - FPW.IncidentWallBasis.baseline a x‖ ≤ FPW.IncidentWallBasis.C a L * ‖u‖",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.C",
+   "FPW.IncidentWallBasis.baseline",
+   "FPW.IncidentWallBasis.correction'_norm",
+   "FPW.IncidentWallBasis.correctionPair",
+   "FPW.IncidentWallBasis.correction_norm",
+   "FPW.IncidentWallBasis.reading",
+   "FPW.IncidentWallBasis.reading_affine",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 219,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.eventually_reading_small",
+  "type": "∀ {s : ℕ} (a L : ℝ) (hs : 4 ≤ s) {ε : ℝ},\n  0 < ε →\n    ∀ᶠ (u : FPW.ModeBanach.Space) in nhds 0,\n      ∀ (x : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)), ‖FPW.IncidentWallBasis.reading a hx hs u - FPW.IncidentWallBasis.baseline a x‖ < ε",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.C",
+   "FPW.IncidentWallBasis.baseline",
+   "FPW.IncidentWallBasis.reading",
+   "FPW.IncidentWallBasis.reading_bound",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 229,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X_recoveredWall",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n  (FPW.IncidentWallBasis.X a hx hs u) t = FPW.recoveredWall (a * Real.exp x) (FPW.ModeBanach.ev L x s) u t",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_apply",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_slice",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.recoveredWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 234,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X'_ne_zero",
+  "type": "∀ {L x : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) {u : FPW.ModeBanach.Space},\n      FPW.WarpCylinder.Small (2 * L) s (FPW.WarpCylinder.coeff L s u) → ∀ (t : ℝ), (FPW.IncidentWallBasis.X' a hx hs u) t ≠ 0",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X'",
+   "FPW.IncidentWallBasis.X'_apply",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.P₁_ne_zero",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.nonneg_length"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 244,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.outward_vector",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n  -Complex.I * (FPW.IncidentWallBasis.X' a hx hs u) t = FPW.WarpCylinder.P₁ a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord x t)",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X'",
+   "FPW.IncidentWallBasis.X'_apply",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 249,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.inner_mem",
+  "type": "∀ {L : ℝ}, 0 ≤ L → 0 ∈ Set.Icc 0 (2 * L)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 251,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.end_mem",
+  "type": "∀ {L : ℝ}, 0 ≤ L → 2 * L ∈ Set.Icc 0 (2 * L)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 253,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X_inner",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n  (FPW.IncidentWallBasis.X a ⋯ hs u) t = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u t",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_apply",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_inner",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.recoveredWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 258,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X_end",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n  (FPW.IncidentWallBasis.X a ⋯ hs u) t = FPW.recoveredWall (a * Real.exp (2 * L)) (FPW.ModeBanach.ev L (2 * L) s) u t",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_recoveredWall",
+   "FPW.IncidentWallBasis.end_mem",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.recoveredWall"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 267,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.defect",
+  "type": "ℝ → ℕ → FPW.ModeBanach.Space → ℝ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.coeff",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 270,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.eventually_defect_lt",
+  "type": "∀ {L : ℝ}, 0 ≤ L → ∀ (s : ℕ) {ε : ℝ}, 0 < ε → ∀ᶠ (u : FPW.ModeBanach.Space) in nhds 0, FPW.IncidentWallBasis.defect L s u < ε",
+  "uses": [
+   "FPW.IncidentWallBasis.defect",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeSize",
+   "FPW.WarpCylinder.decay",
+   "FPW.shapeSize",
+   "FPW.stripBracket",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 283,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X_inner_lower",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t v : ℝ),\n      a * (1 - FPW.IncidentWallBasis.defect L s u) * ‖FPW.wallPhase t - FPW.wallPhase v‖ ≤\n        ‖(FPW.IncidentWallBasis.X a ⋯ hs u) t - (FPW.IncidentWallBasis.X a ⋯ hs u) v‖",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_apply",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_secant_lower",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.wallPhase",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 292,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X_inner_upper",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t v : ℝ),\n      ‖(FPW.IncidentWallBasis.X a ⋯ hs u) t - (FPW.IncidentWallBasis.X a ⋯ hs u) v‖ ≤\n        a * (1 + FPW.IncidentWallBasis.defect L s u) * ‖FPW.wallPhase t - FPW.wallPhase v‖",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_apply",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.perturbation_secant",
+   "FPW.wallPhase",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 313,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X_inner_close",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n      ‖(FPW.IncidentWallBasis.X a ⋯ hs u) t - ↑a * FPW.wallPhase t‖ ≤ a * FPW.IncidentWallBasis.defect L s u",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_inner",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.IncidentWallBasis.jets",
+   "FPW.IncidentWallBasis.jets_apply",
+   "FPW.IncidentWallBasis.jets_ev",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.budget_nonneg",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_bound",
+   "FPW.recoveredWall",
+   "FPW.recoveredWall.eq_1",
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 325,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X_inner_norm_lower",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n      a * (1 - FPW.IncidentWallBasis.defect L s u) ≤ ‖(FPW.IncidentWallBasis.X a ⋯ hs u) t‖",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_inner_close",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.ModeBanach.Space",
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 335,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.X_inner_norm_upper",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n      ‖(FPW.IncidentWallBasis.X a ⋯ hs u) t‖ ≤ a * (1 + FPW.IncidentWallBasis.defect L s u)",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_inner_close",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.ModeBanach.Space",
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 346,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.closedBall_half_subset",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    0 ≤ L →\n      4 ≤ s →\n        ∀ {u : FPW.ModeBanach.Space},\n          FPW.IncidentWallBasis.defect L s u < 1 / 2 →\n            ∀ {e : ℂ ≃ₜ ℂ},\n              e 0 = 0 → FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u → Metric.closedBall 0 (a / 2) ⊆ FPW.shapeDomain e a",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_inner",
+   "FPW.IncidentWallBasis.X_inner_norm_lower",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeWall",
+   "FPW.shapeWall_apply",
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 377,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.instFactLtRealOfNatHMulPi_fPW",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 379,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.y",
+  "type": "{L : ℝ} → {s : ℕ} → ℝ → 0 ≤ L → 4 ≤ s → FPW.ModeBanach.Space → FPW.LogTheta → ℂ",
+  "uses": [
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.chart",
+   "FPW.WarpCylinder.coeff",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 382,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.y_continuous",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space), Continuous (FPW.IncidentWallBasis.y a hL hs u)",
+  "uses": [
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.IncidentWallBasis.y",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.chart",
+   "FPW.WarpCylinder.chart_continuous",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 387,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.y_real",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n  FPW.IncidentWallBasis.y a hL hs u ↑t = (FPW.IncidentWallBasis.X a ⋯ hs u) t",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_apply",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.IncidentWallBasis.y",
+   "FPW.IncidentWallBasis.y.eq_1",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.chart",
+   "FPW.WarpCylinder.chart_eq_P",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_im",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.coord_re",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 394,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.y_range",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space),\n  Set.range (FPW.IncidentWallBasis.y a hL hs u) = Set.range ⇑(FPW.IncidentWallBasis.X a ⋯ hs u)",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.IncidentWallBasis.y",
+   "FPW.IncidentWallBasis.y_real",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 404,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.y_frontier",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s) {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n      FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u →\n        Set.range (FPW.IncidentWallBasis.y a hL hs u) = frontier (FPW.shapeDomain e a)",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_inner",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.IncidentWallBasis.y",
+   "FPW.IncidentWallBasis.y_range",
+   "FPW.LogTheta",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeWall",
+   "FPW.shapeWall_range"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 411,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.phase_fourier_one",
+  "type": "∀ (t : ℝ), (fourier 1) ↑t = FPW.wallPhase t",
+  "uses": [
+   "FPW.LogTheta._proof_1",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 416,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.y_lower",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t v : FPW.LogTheta),\n      a * (1 - FPW.IncidentWallBasis.defect L s u) * ‖(fourier 1) t - (fourier 1) v‖ ≤\n        ‖FPW.IncidentWallBasis.y a hL hs u t - FPW.IncidentWallBasis.y a hL hs u v‖",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_inner_lower",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.IncidentWallBasis.phase_fourier_one",
+   "FPW.IncidentWallBasis.y",
+   "FPW.IncidentWallBasis.y_real",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 427,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.exists_y_lower",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s) {u : FPW.ModeBanach.Space},\n      FPW.IncidentWallBasis.defect L s u < 1 →\n        ∃ κ,\n          0 < κ ∧\n            ∀ (t v : FPW.LogTheta),\n              κ * ‖(fourier 1) t - (fourier 1) v‖ ≤ ‖FPW.IncidentWallBasis.y a hL hs u t - FPW.IncidentWallBasis.y a hL hs u v‖",
+  "uses": [
+   "FPW.IncidentWallBasis.defect",
+   "FPW.IncidentWallBasis.y",
+   "FPW.IncidentWallBasis.y_lower",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.base._proof_1",
+  "type": "∀ (a x : ℝ), Continuous ((fun x => ↑a) * fun t => Complex.exp (FPW.WarpCylinder.coord x t))",
+  "uses": [
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_hasDerivAt_t"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.base._proof_2",
+  "type": "∀ (a x t : ℝ), ‖↑a * Complex.exp (FPW.WarpCylinder.coord x t)‖ ≤ |a| * Real.exp x",
+  "uses": [
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_re"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction'._proof_1",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction'._proof_2",
+  "type": "ContinuousAdd FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction'._proof_3",
+  "type": "1 ≤ 2",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction._proof_1",
+  "type": "RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction._proof_10",
+  "type": "IsScalarTower ℝ FPW.IncidentWallBasis.B FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.correction._proof_6",
+   "FPW.IncidentWallBasis.correction._proof_7",
+   "FPW.IncidentWallBasis.correction._proof_8",
+   "FPW.IncidentWallBasis.correction._proof_9"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction._proof_11",
+  "type": "SMulCommClass ℝ FPW.IncidentWallBasis.B FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.correction._proof_6",
+   "FPW.IncidentWallBasis.correction._proof_7",
+   "FPW.IncidentWallBasis.correction._proof_8",
+   "FPW.IncidentWallBasis.correction._proof_9"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction._proof_12",
+  "type": "0 ≤ 2",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction._proof_2",
+  "type": "IsTopologicalAddGroup FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction._proof_3",
+  "type": "ContinuousAdd FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction._proof_4",
+  "type": "SMulCommClass ℝ ℝ FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction._proof_5",
+  "type": "ContinuousConstSMul ℝ FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentWallBasis.B"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction._proof_6",
+  "type": "BoundedMul ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction._proof_7",
+  "type": "ContinuousMul ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction._proof_8",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.correction._proof_9",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.defect.eq_1",
+  "type": "∀ (L : ℝ) (s : ℕ) (u : FPW.ModeBanach.Space),\n  FPW.IncidentWallBasis.defect L s u = (1 + Real.exp (2 * L)) * FPW.WarpCylinder.budget (2 * L) s (FPW.WarpCylinder.coeff L s u)",
+  "uses": [
+   "FPW.IncidentWallBasis.defect",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.coeff",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jetConstant._proof_1",
+  "type": "(2 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jets._proof_1",
+  "type": "∀ {L x : ℝ} {s k : ℕ},\n  x ∈ Set.Icc 0 (2 * L) →\n    4 ≤ s →\n      k ≤ 2 →\n        ∀ (u : FPW.ModeBanach.Space) (t : ℝ),\n          Summable fun n => FPW.WarpCylinder.mode (FPW.WarpCylinder.coeff L s u) k n (FPW.WarpCylinder.coord x t)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.mode",
+   "FPW.WarpCylinder.mode_summable",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.nonneg_length"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jets._proof_2",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jets._proof_3",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jets._proof_4",
+  "type": "∀ (i : ℕ), IsBoundedSMul ℝ (ℂ × ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jets._proof_5",
+  "type": "IsBoundedSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jets._proof_6",
+  "type": "∀ {L x : ℝ} {s k : ℕ} (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (hk : k ≤ 2),\n  (∀ (u : FPW.ModeBanach.Space) (t : ℝ),\n      Summable fun n => FPW.WarpCylinder.mode (FPW.WarpCylinder.coeff L s u) k n (FPW.WarpCylinder.coord x t)) →\n    ∀ (u v : FPW.ModeBanach.Space),\n      FPW.IncidentWallBasis.readJet✝ hx hs hk (u + v) = FPW.IncidentWallBasis.readJet✝ hx hs hk u + FPW.IncidentWallBasis.readJet✝ hx hs hk v",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.jets._proof_2",
+   "FPW.IncidentWallBasis.jets._proof_3",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_add",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.mode",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jets._proof_7",
+  "type": "∀ {L x : ℝ} {s k : ℕ} (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (hk : k ≤ 2),\n  (∀ (u : FPW.ModeBanach.Space) (t : ℝ),\n      Summable fun n => FPW.WarpCylinder.mode (FPW.WarpCylinder.coeff L s u) k n (FPW.WarpCylinder.coord x t)) →\n    ∀ (r : ℝ) (u : FPW.ModeBanach.Space),\n      FPW.IncidentWallBasis.readJet✝ hx hs hk (r • u) = (RingHom.id ℝ) r • FPW.IncidentWallBasis.readJet✝ hx hs hk u",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.jets._proof_2",
+   "FPW.IncidentWallBasis.jets._proof_3",
+   "FPW.IncidentWallBasis.jets._proof_4",
+   "FPW.IncidentWallBasis.jets._proof_5",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_smul",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.mode",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.jets._proof_8",
+  "type": "∀ {L x : ℝ} {s k : ℕ} (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (hk : k ≤ 2)\n  (hsum :\n    ∀ (u : FPW.ModeBanach.Space) (t : ℝ), Summable fun n => FPW.WarpCylinder.mode (FPW.WarpCylinder.coeff L s u) k n (FPW.WarpCylinder.coord x t))\n  (u : FPW.ModeBanach.Space),\n  ‖{ toFun := FPW.IncidentWallBasis.readJet✝ hx hs hk, map_add' := ⋯, map_smul' := ⋯ } u‖ ≤ FPW.IncidentWallBasis.jetConstant * ‖u‖",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.jetConstant",
+   "FPW.IncidentWallBasis.jets._proof_2",
+   "FPW.IncidentWallBasis.jets._proof_3",
+   "FPW.IncidentWallBasis.jets._proof_4",
+   "FPW.IncidentWallBasis.jets._proof_5",
+   "FPW.IncidentWallBasis.jets._proof_6",
+   "FPW.IncidentWallBasis.jets._proof_7",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.mode",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.jet_estimate",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "FPW.IncidentWallBasis.y.eq_1",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (_hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (v : FPW.LogTheta),\n  FPW.IncidentWallBasis.y a hL _hs u v = FPW.WarpCylinder.chart a (FPW.WarpCylinder.coeff L s u) (⟨0, ⋯⟩, AddCircle.toCircle v)",
+  "uses": [
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.IncidentWallBasis.y",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.chart",
+   "FPW.WarpCylinder.coeff",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentWallBasis",
+  "module": "FPW.IncidentWallBasis",
+  "name": "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_2",
+  "type": "∀ {L x : ℝ} {s k : ℕ},\n  x ∈ Set.Icc 0 (2 * L) →\n    4 ≤ s → k ≤ 2 → ∀ (u : FPW.ModeBanach.Space), Continuous (FPW.WarpCylinder.jet (FPW.WarpCylinder.coeff L s u) k ∘ FPW.WarpCylinder.coord x)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_hasDerivAt_t",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_continuousOn",
+   "FPW.WarpCylinder.strip",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.nonneg_length",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ }
+]

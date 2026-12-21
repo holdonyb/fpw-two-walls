@@ -1,0 +1,1478 @@
+[
+ {
+  "module": "FPW.ArrayCoupling",
+  "source": "lean/FPW/ArrayCoupling.lean",
+  "lines": 109,
+  "declarations": 36,
+  "theorems": 24,
+  "withRange": 21,
+  "sha256": "d1dd51acea1655c7979f1d4a10f5f6378470006ff11a90611107325ffa0a0302"
+ },
+ {
+  "module": "FPW.ArrayInput",
+  "source": "lean/FPW/ArrayInput.lean",
+  "lines": 146,
+  "declarations": 66,
+  "theorems": 50,
+  "withRange": 31,
+  "sha256": "81a5523df7f58c40d3678a2d28dc84877db9bcf026e632c020733fa6e32ae716"
+ },
+ {
+  "module": "FPW.BesselAsymptotic",
+  "source": "lean/FPW/BesselAsymptotic.lean",
+  "lines": 151,
+  "declarations": 23,
+  "theorems": 23,
+  "withRange": 16,
+  "sha256": "ae911df9debc3274ad34680fddeda4e47528b55c4cfa4922852b4ef86dd46ccb"
+ },
+ {
+  "module": "FPW.BesselFirst",
+  "source": "lean/FPW/BesselFirst.lean",
+  "lines": 76,
+  "declarations": 6,
+  "theorems": 6,
+  "withRange": 6,
+  "sha256": "02d3a25610d55528c8780725cd6c31a2960865de2f576b2ce37c09dae73f3777"
+ },
+ {
+  "module": "FPW.BesselJ",
+  "source": "lean/FPW/BesselJ.lean",
+  "lines": 201,
+  "declarations": 24,
+  "theorems": 22,
+  "withRange": 20,
+  "sha256": "dcc77c6e63aa5c1062117b33c04fea1017b9fbc2a2a16507aa93e426c9a802fe"
+ },
+ {
+  "module": "FPW.BesselJacobi",
+  "source": "lean/FPW/BesselJacobi.lean",
+  "lines": 251,
+  "declarations": 27,
+  "theorems": 23,
+  "withRange": 21,
+  "sha256": "3876b23461a3462092426a58a3d8c45eb03c49600f7f652add91b75ce0f0d52b"
+ },
+ {
+  "module": "FPW.BesselOrders",
+  "source": "lean/FPW/BesselOrders.lean",
+  "lines": 211,
+  "declarations": 45,
+  "theorems": 40,
+  "withRange": 24,
+  "sha256": "db92ffdafa0fa7ad644fb2f01c6b034a259b1675ca4319f7cf78caed0b2f125f"
+ },
+ {
+  "module": "FPW.BesselRegular",
+  "source": "lean/FPW/BesselRegular.lean",
+  "lines": 148,
+  "declarations": 22,
+  "theorems": 20,
+  "withRange": 16,
+  "sha256": "456c57739162b9a5bb397aea2d12bc0f353d7dbf787bad0644975bb516f11f0c"
+ },
+ {
+  "module": "FPW.BesselWave",
+  "source": "lean/FPW/BesselWave.lean",
+  "lines": 164,
+  "declarations": 18,
+  "theorems": 15,
+  "withRange": 15,
+  "sha256": "52684f73b6294dc5856645e002a87aed22bbae500ed3a20bcc992240f8dc4382"
+ },
+ {
+  "module": "FPW.BesselZeros",
+  "source": "lean/FPW/BesselZeros.lean",
+  "lines": 161,
+  "declarations": 16,
+  "theorems": 11,
+  "withRange": 15,
+  "sha256": "b95b277df744aa6f821fe08a2ebfb05d8143742922f78b7570be04928fcf1d24"
+ },
+ {
+  "module": "FPW.BoundarySampling",
+  "source": "lean/FPW/BoundarySampling.lean",
+  "lines": 258,
+  "declarations": 58,
+  "theorems": 45,
+  "withRange": 43,
+  "sha256": "06bd68a18b860d709b23fd1fec8b037a12e75ab2a74495fab2fc6274d458049e"
+ },
+ {
+  "module": "FPW.CenterArray",
+  "source": "lean/FPW/CenterArray.lean",
+  "lines": 115,
+  "declarations": 8,
+  "theorems": 8,
+  "withRange": 7,
+  "sha256": "332d576666072b3d1ddc936200d5448ee32234f21432bf61f7584c76c0d68685"
+ },
+ {
+  "module": "FPW.CenterCoupling",
+  "source": "lean/FPW/CenterCoupling.lean",
+  "lines": 105,
+  "declarations": 13,
+  "theorems": 11,
+  "withRange": 7,
+  "sha256": "a2531638b7f24577af7c9692a3993d9322ef1ba28ca99101c290babc9e11da06"
+ },
+ {
+  "module": "FPW.CenterCovariance",
+  "source": "lean/FPW/CenterCovariance.lean",
+  "lines": 213,
+  "declarations": 31,
+  "theorems": 24,
+  "withRange": 22,
+  "sha256": "251fa83b2eda0d21f40ad832462d56c710bec21305b158e7e8095cb68dff2e6f"
+ },
+ {
+  "module": "FPW.CenterEndpoint",
+  "source": "lean/FPW/CenterEndpoint.lean",
+  "lines": 199,
+  "declarations": 25,
+  "theorems": 22,
+  "withRange": 16,
+  "sha256": "2fd658d1e11b6469c2a01629f3c2d54d1b32564095e300fed9150b4441d6d519"
+ },
+ {
+  "module": "FPW.CenterParameters",
+  "source": "lean/FPW/CenterParameters.lean",
+  "lines": 256,
+  "declarations": 100,
+  "theorems": 71,
+  "withRange": 90,
+  "sha256": "05854ba00942755fd3c8f3eeee8c0a48229a141815cf3eca709004f9250a1976"
+ },
+ {
+  "module": "FPW.CenterReturn",
+  "source": "lean/FPW/CenterReturn.lean",
+  "lines": 291,
+  "declarations": 69,
+  "theorems": 58,
+  "withRange": 39,
+  "sha256": "0e1d585e1e20f59abe131a693c942c057fbe7f57200975038f1d821769c4f4e4"
+ },
+ {
+  "module": "FPW.CenterRotation",
+  "source": "lean/FPW/CenterRotation.lean",
+  "lines": 248,
+  "declarations": 45,
+  "theorems": 41,
+  "withRange": 30,
+  "sha256": "ada60f34f3b16592d4ce43413e5b7890d3fd804e994077a48251bc8f64fc586f"
+ },
+ {
+  "module": "FPW.CenterSampling",
+  "source": "lean/FPW/CenterSampling.lean",
+  "lines": 485,
+  "declarations": 95,
+  "theorems": 75,
+  "withRange": 61,
+  "sha256": "89ac6f1815a30d2d66decf3e589aeb66bed215cf2fb6b086c1987799bbdbc82e"
+ },
+ {
+  "module": "FPW.CenterSolveRotation",
+  "source": "lean/FPW/CenterSolveRotation.lean",
+  "lines": 164,
+  "declarations": 22,
+  "theorems": 21,
+  "withRange": 17,
+  "sha256": "22780adf5b3d89bcec4764ccf12d63a7fb27170d384bf4282d3cafd17e710fb3"
+ },
+ {
+  "module": "FPW.CircleSelf",
+  "source": "lean/FPW/CircleSelf.lean",
+  "lines": 772,
+  "declarations": 192,
+  "theorems": 150,
+  "withRange": 108,
+  "sha256": "449d17a62ba73ca2ec3add75fc170912f059bff196b683ecacfe8a81c2b5d5f8"
+ },
+ {
+  "module": "FPW.Circulant",
+  "source": "lean/FPW/Circulant.lean",
+  "lines": 258,
+  "declarations": 55,
+  "theorems": 46,
+  "withRange": 29,
+  "sha256": "51a43a514e2a6d25fbb60862a8ea76d5db02002157b304752ff2957a5a541f9d"
+ },
+ {
+  "module": "FPW.Contract",
+  "source": "lean/FPW/Contract.lean",
+  "lines": 94,
+  "declarations": 26,
+  "theorems": 12,
+  "withRange": 25,
+  "sha256": "d701181011eb3ae0bb597ad2dc21d450bbdd1afb8f357017e5f3eca7abfa90e3"
+ },
+ {
+  "module": "FPW.Coordinates",
+  "source": "lean/FPW/Coordinates.lean",
+  "lines": 97,
+  "declarations": 10,
+  "theorems": 8,
+  "withRange": 9,
+  "sha256": "324802caac5a4504d007cf07a68e8f74766cb0fd8ded2c4313126f4e24c67d30"
+ },
+ {
+  "module": "FPW.Counterexample",
+  "source": "lean/FPW/Counterexample.lean",
+  "lines": 49,
+  "declarations": 4,
+  "theorems": 4,
+  "withRange": 4,
+  "sha256": "9cc7a0f289cfa7ae39a0b88997bb4f9bc5eaf317f281e7fa88fad3c7d351094a"
+ },
+ {
+  "module": "FPW.CoupledSelection",
+  "source": "lean/FPW/CoupledSelection.lean",
+  "lines": 65,
+  "declarations": 1,
+  "theorems": 1,
+  "withRange": 1,
+  "sha256": "424b8ba6bb08315aae27479ea8af5b6392e5a49941009be3bfd9d4d476adedc5"
+ },
+ {
+  "module": "FPW.CrossDisk",
+  "source": "lean/FPW/CrossDisk.lean",
+  "lines": 486,
+  "declarations": 95,
+  "theorems": 78,
+  "withRange": 62,
+  "sha256": "22d8b08e904a3820336ccb82846dd6da275491a1b7f6c7f0117723ac5f3bb9f8"
+ },
+ {
+  "module": "FPW.DeformedRadiator",
+  "source": "lean/FPW/DeformedRadiator.lean",
+  "lines": 355,
+  "declarations": 24,
+  "theorems": 23,
+  "withRange": 22,
+  "sha256": "e31e87ee173bcb42d013e96cd71587a17eddedb337c7c01ee6e6df2df5428e70"
+ },
+ {
+  "module": "FPW.Difference",
+  "source": "lean/FPW/Difference.lean",
+  "lines": 118,
+  "declarations": 13,
+  "theorems": 12,
+  "withRange": 10,
+  "sha256": "6a7da60a11d44b50c7a2e3148ce57e1133d187ec4b59089b6c678d1b68a7c7a8"
+ },
+ {
+  "module": "FPW.Expanded",
+  "source": "lean/FPW/Expanded.lean",
+  "lines": 61,
+  "declarations": 1,
+  "theorems": 1,
+  "withRange": 1,
+  "sha256": "0bc5e06bf922ad38fe88908c8714e81d4855ce2b4fda2097ef35f1ef7efa204e"
+ },
+ {
+  "module": "FPW.ExteriorConnected",
+  "source": "lean/FPW/ExteriorConnected.lean",
+  "lines": 207,
+  "declarations": 18,
+  "theorems": 18,
+  "withRange": 13,
+  "sha256": "8fef8ba1e810d36465248ad6635ac6e5313a2063c6c66c95cc125dce75a895e2"
+ },
+ {
+  "module": "FPW.FarField",
+  "source": "lean/FPW/FarField.lean",
+  "lines": 48,
+  "declarations": 6,
+  "theorems": 1,
+  "withRange": 6,
+  "sha256": "761c640b26cef1b1d0542c65f7b742a8cfa102400500b3bd3d34f6140709a55b"
+ },
+ {
+  "module": "FPW.Feedback",
+  "source": "lean/FPW/Feedback.lean",
+  "lines": 172,
+  "declarations": 8,
+  "theorems": 8,
+  "withRange": 8,
+  "sha256": "f436bfefea627df23d9a44bd402054070d888edf584d8b23ae6d050e0aef6a31"
+ },
+ {
+  "module": "FPW.FeedbackAssembly",
+  "source": "lean/FPW/FeedbackAssembly.lean",
+  "lines": 105,
+  "declarations": 6,
+  "theorems": 5,
+  "withRange": 5,
+  "sha256": "a7c2de05e04d97972cada72c060a13e602dab6dbe6dfe3cc3b5a4e6ab45fe530"
+ },
+ {
+  "module": "FPW.FluxCut",
+  "source": "lean/FPW/FluxCut.lean",
+  "lines": 263,
+  "declarations": 58,
+  "theorems": 53,
+  "withRange": 51,
+  "sha256": "3d71737d18fdd2b2d8de909e425e77404b96dda6b175777036d1a672c9c3592a"
+ },
+ {
+  "module": "FPW.FluxEnergy",
+  "source": "lean/FPW/FluxEnergy.lean",
+  "lines": 203,
+  "declarations": 21,
+  "theorems": 20,
+  "withRange": 18,
+  "sha256": "70ca5ded556c14cec1c1ee0454fef380ddc01a5cb9690379961a8ab7e2c0722b"
+ },
+ {
+  "module": "FPW.FluxGlobal",
+  "source": "lean/FPW/FluxGlobal.lean",
+  "lines": 246,
+  "declarations": 14,
+  "theorems": 14,
+  "withRange": 13,
+  "sha256": "1efbfbbb478afbca35f30c240a59df737ef6dcd7a4f5ff0d8d67c060f29636a9"
+ },
+ {
+  "module": "FPW.FluxInfinity",
+  "source": "lean/FPW/FluxInfinity.lean",
+  "lines": 155,
+  "declarations": 14,
+  "theorems": 14,
+  "withRange": 12,
+  "sha256": "0572ae5846663eb6f6a948fc063211e9b4840ec968a7555334aa4cd2a0fcbd27"
+ },
+ {
+  "module": "FPW.FluxLimit",
+  "source": "lean/FPW/FluxLimit.lean",
+  "lines": 176,
+  "declarations": 16,
+  "theorems": 15,
+  "withRange": 16,
+  "sha256": "d9836ee74d928eb50cddfba65cf764b09a8569ebf69d1db7fd3e67aab47d4b3a"
+ },
+ {
+  "module": "FPW.FluxRadial",
+  "source": "lean/FPW/FluxRadial.lean",
+  "lines": 248,
+  "declarations": 49,
+  "theorems": 47,
+  "withRange": 38,
+  "sha256": "1833d05caec9b85d4f3aaef9ff8f82e8cd4b8d35785d9c0771169240d1de4cd9"
+ },
+ {
+  "module": "FPW.FluxTest",
+  "source": "lean/FPW/FluxTest.lean",
+  "lines": 172,
+  "declarations": 28,
+  "theorems": 23,
+  "withRange": 19,
+  "sha256": "e923b6fefa2c0fe8307aa965e3aad136f2eee77eaee1428c4ad3365ff586ef10"
+ },
+ {
+  "module": "FPW.FluxWeak",
+  "source": "lean/FPW/FluxWeak.lean",
+  "lines": 108,
+  "declarations": 12,
+  "theorems": 12,
+  "withRange": 12,
+  "sha256": "084ce0aaa160fbd1afe0e456f7e8c074353a5a6756763e3dbe1858e3ad86bf24"
+ },
+ {
+  "module": "FPW.Focus",
+  "source": "lean/FPW/Focus.lean",
+  "lines": 304,
+  "declarations": 69,
+  "theorems": 46,
+  "withRange": 54,
+  "sha256": "fb0edfab0c19e8647e9701d2e1fe91bf9958d223f98e849a9d21b2d2f7ca05f6"
+ },
+ {
+  "module": "FPW.FocusArray",
+  "source": "lean/FPW/FocusArray.lean",
+  "lines": 115,
+  "declarations": 23,
+  "theorems": 18,
+  "withRange": 18,
+  "sha256": "9439eda60f989f849a9ebf3cad7f534e8081ee00b2f414f4ae837a7a5d332b59"
+ },
+ {
+  "module": "FPW.FocusBackground",
+  "source": "lean/FPW/FocusBackground.lean",
+  "lines": 59,
+  "declarations": 6,
+  "theorems": 5,
+  "withRange": 6,
+  "sha256": "0871bf80a63c0b09edfaf93bc59c743545866246ace0804f5f199ced983e89f3"
+ },
+ {
+  "module": "FPW.FocusRadiator",
+  "source": "lean/FPW/FocusRadiator.lean",
+  "lines": 97,
+  "declarations": 17,
+  "theorems": 15,
+  "withRange": 10,
+  "sha256": "aef57e271b0f484d082f63147ba519eb971418cd46507ce46edbdf570346847c"
+ },
+ {
+  "module": "FPW.FocusResponse",
+  "source": "lean/FPW/FocusResponse.lean",
+  "lines": 242,
+  "declarations": 43,
+  "theorems": 37,
+  "withRange": 23,
+  "sha256": "1d9fdb563fd485a9fe0adde7b0e6f1bccb7b5e6752d165079f462712fb3276be"
+ },
+ {
+  "module": "FPW.FocusScattering",
+  "source": "lean/FPW/FocusScattering.lean",
+  "lines": 495,
+  "declarations": 92,
+  "theorems": 72,
+  "withRange": 49,
+  "sha256": "58f341d4bcb9196fb3b1404f0dd511f06d2f82931a1f857d848cbffbb47dc4ff"
+ },
+ {
+  "module": "FPW.FocusSums",
+  "source": "lean/FPW/FocusSums.lean",
+  "lines": 598,
+  "declarations": 69,
+  "theorems": 65,
+  "withRange": 37,
+  "sha256": "830070dd332937abdb898c9695dd93ff7782261050005df1feae8599a7c8465b"
+ },
+ {
+  "module": "FPW.FocusWall",
+  "source": "lean/FPW/FocusWall.lean",
+  "lines": 118,
+  "declarations": 17,
+  "theorems": 16,
+  "withRange": 11,
+  "sha256": "2eb56c0d9454d4937dc9759b5f80ef2398f3480dbcf7d59dcca419aefe11b118"
+ },
+ {
+  "module": "FPW.ForwardMap",
+  "source": "lean/FPW/ForwardMap.lean",
+  "lines": 90,
+  "declarations": 10,
+  "theorems": 7,
+  "withRange": 8,
+  "sha256": "75ab405b43d8e0ee71071e27130da77741ba4b7b982e661bdf9e0d2fc88a99a6"
+ },
+ {
+  "module": "FPW.Geometry",
+  "source": "lean/FPW/Geometry.lean",
+  "lines": 147,
+  "declarations": 9,
+  "theorems": 8,
+  "withRange": 8,
+  "sha256": "0dff8da5865c695f3f6fbe8f24b53099c252f16025425976cfccc37802acce42"
+ },
+ {
+  "module": "FPW.GrafCircle",
+  "source": "lean/FPW/GrafCircle.lean",
+  "lines": 417,
+  "declarations": 68,
+  "theorems": 63,
+  "withRange": 31,
+  "sha256": "94305532581d9533db7da6f4b6541a5288d45c96989ad3e672a16f799d7f2375"
+ },
+ {
+  "module": "FPW.Hankel",
+  "source": "lean/FPW/Hankel.lean",
+  "lines": 146,
+  "declarations": 30,
+  "theorems": 24,
+  "withRange": 25,
+  "sha256": "ea0abd7f74102bb500cd14fd3b0c11bd66e3a878b89c9827fde3d003fc88c397"
+ },
+ {
+  "module": "FPW.HankelArrayBasic",
+  "source": "lean/FPW/HankelArrayBasic.lean",
+  "lines": 164,
+  "declarations": 37,
+  "theorems": 26,
+  "withRange": 27,
+  "sha256": "d2343c8494d6e979bbd20abf17177f010da4016ff2ad33a457ba98c4f517ceb0"
+ },
+ {
+  "module": "FPW.HankelArrayInverse",
+  "source": "lean/FPW/HankelArrayInverse.lean",
+  "lines": 225,
+  "declarations": 57,
+  "theorems": 42,
+  "withRange": 40,
+  "sha256": "7d01929932e05214e37f2ab46abb11a4642c7dea91e8e4fdaa40d1928fbb6f98"
+ },
+ {
+  "module": "FPW.HankelArrayPlane",
+  "source": "lean/FPW/HankelArrayPlane.lean",
+  "lines": 180,
+  "declarations": 15,
+  "theorems": 12,
+  "withRange": 13,
+  "sha256": "fb0d7a5ce038c47d869c28b4bafcab7354d8cf9b99f2fb32dcc300c44b53d660"
+ },
+ {
+  "module": "FPW.HankelArrayRing",
+  "source": "lean/FPW/HankelArrayRing.lean",
+  "lines": 145,
+  "declarations": 41,
+  "theorems": 35,
+  "withRange": 20,
+  "sha256": "cdc2c5c8c43ae03ae6b9cc20797daf01547a0a2a138bc362c11c6aa185fcc0ad"
+ },
+ {
+  "module": "FPW.HankelArrayTrace",
+  "source": "lean/FPW/HankelArrayTrace.lean",
+  "lines": 104,
+  "declarations": 18,
+  "theorems": 16,
+  "withRange": 9,
+  "sha256": "59af01b689452c56010cbc2ca44bf1dec4ebf5af4a35a747853461e11a4f97d2"
+ },
+ {
+  "module": "FPW.HankelBeta",
+  "source": "lean/FPW/HankelBeta.lean",
+  "lines": 155,
+  "declarations": 14,
+  "theorems": 12,
+  "withRange": 11,
+  "sha256": "f2dddd5ec8e2b9a48f6c3dfaa529800cc022228bbee3007c652af70503db01a5"
+ },
+ {
+  "module": "FPW.HankelFlux",
+  "source": "lean/FPW/HankelFlux.lean",
+  "lines": 66,
+  "declarations": 5,
+  "theorems": 5,
+  "withRange": 5,
+  "sha256": "47bd283cdb3326de04f39146d838898060beed4c7df0038f71a0415fcfdff979"
+ },
+ {
+  "module": "FPW.HankelKernel",
+  "source": "lean/FPW/HankelKernel.lean",
+  "lines": 142,
+  "declarations": 32,
+  "theorems": 27,
+  "withRange": 21,
+  "sha256": "f71cda3b7f789bdcea5f5dc600609668a7435e8d88219bdcb82ebdff31a1a650"
+ },
+ {
+  "module": "FPW.HankelLog",
+  "source": "lean/FPW/HankelLog.lean",
+  "lines": 164,
+  "declarations": 33,
+  "theorems": 29,
+  "withRange": 16,
+  "sha256": "2524131bdf38fcd3e40f6f4e8496690e701b32b504bd80c4152bb7d37df2f2da"
+ },
+ {
+  "module": "FPW.HankelMoments",
+  "source": "lean/FPW/HankelMoments.lean",
+  "lines": 128,
+  "declarations": 15,
+  "theorems": 13,
+  "withRange": 12,
+  "sha256": "174319905660821b105a5706d20ada15f03f5a37c17a55c81e2b89f71da7932a"
+ },
+ {
+  "module": "FPW.HankelODE",
+  "source": "lean/FPW/HankelODE.lean",
+  "lines": 78,
+  "declarations": 15,
+  "theorems": 11,
+  "withRange": 13,
+  "sha256": "8fefdb23a9cea1601ef15a9c8ed2ef97a2ef2f788c57a08454c71b4c67172309"
+ },
+ {
+  "module": "FPW.HankelOrders",
+  "source": "lean/FPW/HankelOrders.lean",
+  "lines": 713,
+  "declarations": 125,
+  "theorems": 109,
+  "withRange": 68,
+  "sha256": "f8fb8cf77ea9eb768471f7b7aa145227ecffdab5a9af5885864993264ad27cf7"
+ },
+ {
+  "module": "FPW.HankelPhysical",
+  "source": "lean/FPW/HankelPhysical.lean",
+  "lines": 116,
+  "declarations": 29,
+  "theorems": 25,
+  "withRange": 19,
+  "sha256": "5391e66f9c25a8f0b04d7bc31336f4005b13bc4caa6f387c7eb5cb7320bb293b"
+ },
+ {
+  "module": "FPW.HankelRadiator",
+  "source": "lean/FPW/HankelRadiator.lean",
+  "lines": 622,
+  "declarations": 54,
+  "theorems": 51,
+  "withRange": 50,
+  "sha256": "cc45a06dc806bce2b125e7d56db81e2ae82877d8a06a05bfd3be34d6c2b4eb9e"
+ },
+ {
+  "module": "FPW.HankelWronskian",
+  "source": "lean/FPW/HankelWronskian.lean",
+  "lines": 115,
+  "declarations": 15,
+  "theorems": 11,
+  "withRange": 12,
+  "sha256": "b36420fa3c61e52c4961d3c1c21c6bfaceb2df89ab843dd732e2bf4de5fb8223"
+ },
+ {
+  "module": "FPW.ImplicitWall",
+  "source": "lean/FPW/ImplicitWall.lean",
+  "lines": 161,
+  "declarations": 24,
+  "theorems": 17,
+  "withRange": 17,
+  "sha256": "4774010ada3485bbb18aec9b41b4bf280953483d93297bb8323931f22ca549d8"
+ },
+ {
+  "module": "FPW.IncidentAngular",
+  "source": "lean/FPW/IncidentAngular.lean",
+  "lines": 89,
+  "declarations": 19,
+  "theorems": 16,
+  "withRange": 11,
+  "sha256": "5d2d217f356a8acf62ba1b791dcb5daf65cd901955f5301b7dbd4dde7dfe9590"
+ },
+ {
+  "module": "FPW.IncidentAngularRegular",
+  "source": "lean/FPW/IncidentAngularRegular.lean",
+  "lines": 71,
+  "declarations": 7,
+  "theorems": 7,
+  "withRange": 6,
+  "sha256": "a3883522178b0a4f40d9b82166aa922cd74825c361afc109279c825bb706cdf3"
+ },
+ {
+  "module": "FPW.IncidentCurve",
+  "source": "lean/FPW/IncidentCurve.lean",
+  "lines": 72,
+  "declarations": 20,
+  "theorems": 17,
+  "withRange": 9,
+  "sha256": "049e53d6220f95729a305d613ba0f232296db958679931f6423aba576c2f53ed"
+ },
+ {
+  "module": "FPW.IncidentEndpoint",
+  "source": "lean/FPW/IncidentEndpoint.lean",
+  "lines": 64,
+  "declarations": 9,
+  "theorems": 7,
+  "withRange": 8,
+  "sha256": "a23e59a5100232ec6ac7ac10869af821ec45bf3d185ab125dfd41917fafe0b2f"
+ },
+ {
+  "module": "FPW.IncidentEndpointDecay",
+  "source": "lean/FPW/IncidentEndpointDecay.lean",
+  "lines": 65,
+  "declarations": 12,
+  "theorems": 10,
+  "withRange": 9,
+  "sha256": "85c9df044e7dac3647ad17131bc39c56afe681940a3063c75420d1cbdf7e4a12"
+ },
+ {
+  "module": "FPW.IncidentMiddle",
+  "source": "lean/FPW/IncidentMiddle.lean",
+  "lines": 105,
+  "declarations": 27,
+  "theorems": 23,
+  "withRange": 14,
+  "sha256": "c0e28536c0077a718fbd277d1b997b9c041267da6c72158883aa36e691cfe947"
+ },
+ {
+  "module": "FPW.IncidentPower",
+  "source": "lean/FPW/IncidentPower.lean",
+  "lines": 88,
+  "declarations": 5,
+  "theorems": 5,
+  "withRange": 5,
+  "sha256": "8145d272e830c3e80eaea74f5a8090c3dc4db52c75380ebf8200339f4ccfde53"
+ },
+ {
+  "module": "FPW.IncidentRead",
+  "source": "lean/FPW/IncidentRead.lean",
+  "lines": 110,
+  "declarations": 13,
+  "theorems": 12,
+  "withRange": 8,
+  "sha256": "98c81f752f75c7699aac4207f5d3306fdc287c4f2f5ce41d777515d1f5431456"
+ },
+ {
+  "module": "FPW.IncidentSlope",
+  "source": "lean/FPW/IncidentSlope.lean",
+  "lines": 50,
+  "declarations": 11,
+  "theorems": 10,
+  "withRange": 4,
+  "sha256": "b936d93cb1bc748b0916771464eed40414c143d6c315a3240b3bfa535d13d4c8"
+ },
+ {
+  "module": "FPW.IncidentWallBasis",
+  "source": "lean/FPW/IncidentWallBasis.lean",
+  "lines": 435,
+  "declarations": 90,
+  "theorems": 75,
+  "withRange": 60,
+  "sha256": "0ec4b86e7e59d849d24bbd938aab7128b7dde5814abf14b0824a52c3f444ebce"
+ },
+ {
+  "module": "FPW.IncomingTrace",
+  "source": "lean/FPW/IncomingTrace.lean",
+  "lines": 99,
+  "declarations": 52,
+  "theorems": 48,
+  "withRange": 12,
+  "sha256": "2b98af1fd86067b9de7a4250dbb3c78322f3c2e0eda85aaa1f3c618e5f736e38"
+ },
+ {
+  "module": "FPW.JordanCircle",
+  "source": "lean/FPW/JordanCircle.lean",
+  "lines": 32,
+  "declarations": 3,
+  "theorems": 2,
+  "withRange": 2,
+  "sha256": "feccef560b9c101ae2c40922a70450f7baaf450f08560e26d48797a411598ef3"
+ },
+ {
+  "module": "FPW.LayerInverse",
+  "source": "lean/FPW/LayerInverse.lean",
+  "lines": 254,
+  "declarations": 33,
+  "theorems": 20,
+  "withRange": 30,
+  "sha256": "3e7d40e4f4c75b90f6bf59cd3337189434bf1e3611654624b6ea1de5f8c8242c"
+ },
+ {
+  "module": "FPW.LayerRadiation",
+  "source": "lean/FPW/LayerRadiation.lean",
+  "lines": 652,
+  "declarations": 90,
+  "theorems": 65,
+  "withRange": 85,
+  "sha256": "ac5f75d91a08a5a7c92bd0b1b72fe137d9dfadacda7631477eebe99b627a4a19"
+ },
+ {
+  "module": "FPW.LogCircle",
+  "source": "lean/FPW/LogCircle.lean",
+  "lines": 517,
+  "declarations": 147,
+  "theorems": 127,
+  "withRange": 66,
+  "sha256": "b5e445acf0760f4dc2c3418d72c7e22003de45d24058cb2fcd3611393a401246"
+ },
+ {
+  "module": "FPW.LogCircleAux",
+  "source": "lean/FPW/LogCircleAux.lean",
+  "lines": 273,
+  "declarations": 50,
+  "theorems": 42,
+  "withRange": 29,
+  "sha256": "19edb2edf1694551ddff135f1bb5c4ea51df9d5e30f7ac45b25ce56e0643070e"
+ },
+ {
+  "module": "FPW.ModeBanach",
+  "source": "lean/FPW/ModeBanach.lean",
+  "lines": 665,
+  "declarations": 131,
+  "theorems": 100,
+  "withRange": 83,
+  "sha256": "507e708aafd8b9eb43b202003400c4a28c8d8f58cf5ec1c2926da8fb85bfd214"
+ },
+ {
+  "module": "FPW.ModeBlock",
+  "source": "lean/FPW/ModeBlock.lean",
+  "lines": 662,
+  "declarations": 142,
+  "theorems": 112,
+  "withRange": 73,
+  "sha256": "224d064972f745bffe4e5e4dc6017460bdd33e84c021ac7518d5f0d6588736c1"
+ },
+ {
+  "module": "FPW.Nicholson",
+  "source": "lean/FPW/Nicholson.lean",
+  "lines": 563,
+  "declarations": 58,
+  "theorems": 48,
+  "withRange": 52,
+  "sha256": "0b19056bc1da19e2b5a2729f08c1a18dd97c00698969c45d0253b13cec541a0b"
+ },
+ {
+  "module": "FPW.NicholsonBoundary",
+  "source": "lean/FPW/NicholsonBoundary.lean",
+  "lines": 121,
+  "declarations": 23,
+  "theorems": 22,
+  "withRange": 8,
+  "sha256": "287f5093d4893906afb8dd5a61ac31d30eff64adb715067d632266cc22b9236b"
+ },
+ {
+  "module": "FPW.NicholsonDtN",
+  "source": "lean/FPW/NicholsonDtN.lean",
+  "lines": 217,
+  "declarations": 22,
+  "theorems": 21,
+  "withRange": 13,
+  "sha256": "0f8992e731bc1eb5e1f2c012bd0cd546065bfbfa2affbbe15d1b71db200129ea"
+ },
+ {
+  "module": "FPW.NicholsonHankel",
+  "source": "lean/FPW/NicholsonHankel.lean",
+  "lines": 145,
+  "declarations": 29,
+  "theorems": 20,
+  "withRange": 22,
+  "sha256": "43b6ff580030f68666f3e93dbfe96c2834b7cccbee347717689523b0f80ecc0d"
+ },
+ {
+  "module": "FPW.NicholsonIdentity",
+  "source": "lean/FPW/NicholsonIdentity.lean",
+  "lines": 121,
+  "declarations": 17,
+  "theorems": 14,
+  "withRange": 15,
+  "sha256": "ebec5e3ef9325ca809997bbd741ba53f2848e4af220047aaa3e24309b2e9a18f"
+ },
+ {
+  "module": "FPW.NicholsonMass",
+  "source": "lean/FPW/NicholsonMass.lean",
+  "lines": 165,
+  "declarations": 25,
+  "theorems": 22,
+  "withRange": 20,
+  "sha256": "42b54667d61337bb3739e578cea3372b13c03c6d77373caf681c0b32ff926277"
+ },
+ {
+  "module": "FPW.NicholsonMean",
+  "source": "lean/FPW/NicholsonMean.lean",
+  "lines": 131,
+  "declarations": 15,
+  "theorems": 14,
+  "withRange": 7,
+  "sha256": "17801865d141e013637f569f6cc90d0fda8817ca8d64abdf62e514f1b3a0b808"
+ },
+ {
+  "module": "FPW.NicholsonMoment",
+  "source": "lean/FPW/NicholsonMoment.lean",
+  "lines": 107,
+  "declarations": 26,
+  "theorems": 16,
+  "withRange": 23,
+  "sha256": "1fc0bcd5ba7ae09ce067f0d8cd5f5493d7f0ca74dac8b44bbbca41932ba01590"
+ },
+ {
+  "module": "FPW.NicholsonTransport",
+  "source": "lean/FPW/NicholsonTransport.lean",
+  "lines": 93,
+  "declarations": 20,
+  "theorems": 13,
+  "withRange": 17,
+  "sha256": "8ff74b46371c8bef86cca11bc482be3690b401d5228bc1560c77760dce9f491e"
+ },
+ {
+  "module": "FPW.NicholsonWeight",
+  "source": "lean/FPW/NicholsonWeight.lean",
+  "lines": 213,
+  "declarations": 56,
+  "theorems": 49,
+  "withRange": 34,
+  "sha256": "eaf38feffb952d8e5b6f4744a15b202b5f180bc43b349a44ad10df776706845e"
+ },
+ {
+  "module": "FPW.Oscillation",
+  "source": "lean/FPW/Oscillation.lean",
+  "lines": 625,
+  "declarations": 86,
+  "theorems": 82,
+  "withRange": 36,
+  "sha256": "2104bc7687a9beaf84bb147d15b833a30e8a8863c9a45f076d8adfd23af5338e"
+ },
+ {
+  "module": "FPW.PhysicalAssembly",
+  "source": "lean/FPW/PhysicalAssembly.lean",
+  "lines": 80,
+  "declarations": 3,
+  "theorems": 3,
+  "withRange": 3,
+  "sha256": "eb8d9b0e1f7e32ab53995583d8a56c1e1161a8f80713da651dff588b8aef09b1"
+ },
+ {
+  "module": "FPW.PhysicalReduction",
+  "source": "lean/FPW/PhysicalReduction.lean",
+  "lines": 59,
+  "declarations": 1,
+  "theorems": 1,
+  "withRange": 1,
+  "sha256": "09053cedd2bb1afaaee4624981096af1bc3f134ced4e3eee0fc6590a3cca59e7"
+ },
+ {
+  "module": "FPW.PlaneWave",
+  "source": "lean/FPW/PlaneWave.lean",
+  "lines": 185,
+  "declarations": 34,
+  "theorems": 30,
+  "withRange": 26,
+  "sha256": "078f3375045aaa99544cb58e658caa5e183468bc5e05872c7701925588746e4a"
+ },
+ {
+  "module": "FPW.Prelude",
+  "source": "lean/FPW/Prelude.lean",
+  "lines": 10,
+  "declarations": 0,
+  "theorems": 0,
+  "withRange": 0,
+  "sha256": "49bc29971fdd4c1f616d8953d125ab821c2dc597339cfac1512649b39b1b675d"
+ },
+ {
+  "module": "FPW.Radiation",
+  "source": "lean/FPW/Radiation.lean",
+  "lines": 111,
+  "declarations": 21,
+  "theorems": 14,
+  "withRange": 19,
+  "sha256": "c8ade772acfcfd34c733c19fe74c88d3ef7e4c91f3788176f315da24d9e524c4"
+ },
+ {
+  "module": "FPW.Realization",
+  "source": "lean/FPW/Realization.lean",
+  "lines": 164,
+  "declarations": 80,
+  "theorems": 32,
+  "withRange": 63,
+  "sha256": "c9ea4e01e409ca29d9fc815d582ea766f103d3d02831e8fcde1247c2c05e39ea"
+ },
+ {
+  "module": "FPW.RealPlane",
+  "source": "lean/FPW/RealPlane.lean",
+  "lines": 95,
+  "declarations": 2,
+  "theorems": 2,
+  "withRange": 2,
+  "sha256": "482ed0cd3d78756dfded2bec1964379ffa0ebef45a844e9b127ca319706f5f91"
+ },
+ {
+  "module": "FPW.RegularDecay",
+  "source": "lean/FPW/RegularDecay.lean",
+  "lines": 119,
+  "declarations": 20,
+  "theorems": 19,
+  "withRange": 12,
+  "sha256": "67aeb1818ad2d7d0b3cb682fc65d2cb7130eff2d8b0509fd75f7df9832d4088f"
+ },
+ {
+  "module": "FPW.RegularEncoding",
+  "source": "lean/FPW/RegularEncoding.lean",
+  "lines": 120,
+  "declarations": 32,
+  "theorems": 30,
+  "withRange": 14,
+  "sha256": "c45e2eb0d713a028fb9758e255c499094a1728472136d276b6fc1bbde8cb9d25"
+ },
+ {
+  "module": "FPW.RegularEvaluation",
+  "source": "lean/FPW/RegularEvaluation.lean",
+  "lines": 98,
+  "declarations": 25,
+  "theorems": 22,
+  "withRange": 11,
+  "sha256": "4ae70982efbb44c0c779e488af5201dedea519cf0e30b954f6f2232d526b8ef1"
+ },
+ {
+  "module": "FPW.RegularFourier",
+  "source": "lean/FPW/RegularFourier.lean",
+  "lines": 196,
+  "declarations": 25,
+  "theorems": 20,
+  "withRange": 21,
+  "sha256": "4a777ca99a54cc9f3c137e0530ab9a3c626ac541dc8bf8f6eae421616b735dc7"
+ },
+ {
+  "module": "FPW.RegularHelmholtz",
+  "source": "lean/FPW/RegularHelmholtz.lean",
+  "lines": 58,
+  "declarations": 8,
+  "theorems": 7,
+  "withRange": 6,
+  "sha256": "11449d1797cae937b21c6b530299da278829389dc1db1a3bdfa2bb8535a0c198"
+ },
+ {
+  "module": "FPW.RegularInput",
+  "source": "lean/FPW/RegularInput.lean",
+  "lines": 138,
+  "declarations": 29,
+  "theorems": 23,
+  "withRange": 15,
+  "sha256": "dcf35ca769eb716e6486c643b71bb16fe9a340e22bf6c597c2c91f1b166edb92"
+ },
+ {
+  "module": "FPW.RegularLift",
+  "source": "lean/FPW/RegularLift.lean",
+  "lines": 345,
+  "declarations": 97,
+  "theorems": 79,
+  "withRange": 44,
+  "sha256": "8ecceae92dc3f3522585d2e22662a4109082fc8a9bfaad9e389d3c7898cb1c30"
+ },
+ {
+  "module": "FPW.RegularPolar",
+  "source": "lean/FPW/RegularPolar.lean",
+  "lines": 163,
+  "declarations": 22,
+  "theorems": 19,
+  "withRange": 20,
+  "sha256": "40ee815c8819f6963e5f5188cc626f4afd3663bffb408eb5c8d68f6830b242d7"
+ },
+ {
+  "module": "FPW.RegularRadial",
+  "source": "lean/FPW/RegularRadial.lean",
+  "lines": 166,
+  "declarations": 36,
+  "theorems": 27,
+  "withRange": 29,
+  "sha256": "4c2a1a9bcb381a9594223593ad171e79e7b74f51db567634a32bb1d1fc58e4cb"
+ },
+ {
+  "module": "FPW.RegularSeries",
+  "source": "lean/FPW/RegularSeries.lean",
+  "lines": 102,
+  "declarations": 23,
+  "theorems": 22,
+  "withRange": 11,
+  "sha256": "683f22f45fb78ca9f67f21ff4f8a6d6c607fb2748ad63da9fd12f94a5dbca876"
+ },
+ {
+  "module": "FPW.RegularSeriesShape",
+  "source": "lean/FPW/RegularSeriesShape.lean",
+  "lines": 147,
+  "declarations": 22,
+  "theorems": 19,
+  "withRange": 16,
+  "sha256": "c6bfe1e783e2e90c81da3c07a4e543c07eaff828873cbd43aedc5e11b858f4f1"
+ },
+ {
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "source": "lean/FPW/RegularSeriesShapeAnalytic.lean",
+  "lines": 104,
+  "declarations": 16,
+  "theorems": 14,
+  "withRange": 14,
+  "sha256": "7d1d1c3bff0097080670491837a33056db078428607f6b7033268b3ae8b24c44"
+ },
+ {
+  "module": "FPW.RegularShift",
+  "source": "lean/FPW/RegularShift.lean",
+  "lines": 86,
+  "declarations": 19,
+  "theorems": 18,
+  "withRange": 7,
+  "sha256": "6b036c7b68f6678e60666deeb96c67b21636e320a64ddae3e916be1f7b0254fe"
+ },
+ {
+  "module": "FPW.RegularWave",
+  "source": "lean/FPW/RegularWave.lean",
+  "lines": 146,
+  "declarations": 21,
+  "theorems": 19,
+  "withRange": 18,
+  "sha256": "5a84aea775f04bbdeac7b5db2c335a4a784b509da9407770fc5a7c68e77a71d1"
+ },
+ {
+  "module": "FPW.RegularWaveLadder",
+  "source": "lean/FPW/RegularWaveLadder.lean",
+  "lines": 93,
+  "declarations": 12,
+  "theorems": 10,
+  "withRange": 9,
+  "sha256": "815ef060484388675ea3e372dffdfd3bef87ab0e29f90d3c1e8b0579f0084ea3"
+ },
+ {
+  "module": "FPW.RegularWaveSeries",
+  "source": "lean/FPW/RegularWaveSeries.lean",
+  "lines": 131,
+  "declarations": 17,
+  "theorems": 14,
+  "withRange": 13,
+  "sha256": "b04c79be55d33f1cc4d3971a8678b6c8943727c32fda83fb6e161dc38a814308"
+ },
+ {
+  "module": "FPW.RemoteLayer",
+  "source": "lean/FPW/RemoteLayer.lean",
+  "lines": 491,
+  "declarations": 114,
+  "theorems": 78,
+  "withRange": 66,
+  "sha256": "da9aa015b1d9616b80d4360fc908bf46aa895934e847ab8906c953a81d3fb916"
+ },
+ {
+  "module": "FPW.RemoteSlope",
+  "source": "lean/FPW/RemoteSlope.lean",
+  "lines": 121,
+  "declarations": 12,
+  "theorems": 11,
+  "withRange": 7,
+  "sha256": "9d84b89abc19f8c582b5b366324e11d66c6e60e5819f1dc483a1bb2f979172cf"
+ },
+ {
+  "module": "FPW.RemoteVelocity",
+  "source": "lean/FPW/RemoteVelocity.lean",
+  "lines": 121,
+  "declarations": 24,
+  "theorems": 20,
+  "withRange": 14,
+  "sha256": "264fdfd0d48c314e60f03cda43d55f888e6786148c2ee712fcb0ee311c788870"
+ },
+ {
+  "module": "FPW.RemoteWall",
+  "source": "lean/FPW/RemoteWall.lean",
+  "lines": 273,
+  "declarations": 65,
+  "theorems": 50,
+  "withRange": 40,
+  "sha256": "3233436de69d20f76ea471bddc8b79222fc1552b4929d1fb2ad142430f5f908c"
+ },
+ {
+  "module": "FPW.RingEstimate",
+  "source": "lean/FPW/RingEstimate.lean",
+  "lines": 308,
+  "declarations": 30,
+  "theorems": 29,
+  "withRange": 17,
+  "sha256": "cf6be8b9bbc5a428255d7b423369e80c05a6030f9235eb2298918879869dbcba"
+ },
+ {
+  "module": "FPW.RingGeometry",
+  "source": "lean/FPW/RingGeometry.lean",
+  "lines": 245,
+  "declarations": 47,
+  "theorems": 34,
+  "withRange": 41,
+  "sha256": "30b30bffcab7ed912d8bd43f2d5da1b81b8f176b881f464c90173c3cf44fac47"
+ },
+ {
+  "module": "FPW.RingPhysical",
+  "source": "lean/FPW/RingPhysical.lean",
+  "lines": 65,
+  "declarations": 12,
+  "theorems": 11,
+  "withRange": 7,
+  "sha256": "22a8e2acb2aa457d31a2cd179a2a139a1bf793f29a9884604c32ce604808c2a4"
+ },
+ {
+  "module": "FPW.Scaling",
+  "source": "lean/FPW/Scaling.lean",
+  "lines": 187,
+  "declarations": 33,
+  "theorems": 30,
+  "withRange": 17,
+  "sha256": "27d4adc6ce171d11a58d984d241484420051acd19967197c554e08d0727f50e0"
+ },
+ {
+  "module": "FPW.ShapeGeometry",
+  "source": "lean/FPW/ShapeGeometry.lean",
+  "lines": 465,
+  "declarations": 65,
+  "theorems": 50,
+  "withRange": 55,
+  "sha256": "68e2d7b9806027f3da2b94cb2af07d507fd12b140883c4d630f69b67d534451e"
+ },
+ {
+  "module": "FPW.StripAlgebra",
+  "source": "lean/FPW/StripAlgebra.lean",
+  "lines": 735,
+  "declarations": 176,
+  "theorems": 138,
+  "withRange": 99,
+  "sha256": "5c1c2fc74eff39036637292bd8626b722dc59617bceee4ae0cf544d593f474ed"
+ },
+ {
+  "module": "FPW.StripCauchy",
+  "source": "lean/FPW/StripCauchy.lean",
+  "lines": 423,
+  "declarations": 78,
+  "theorems": 64,
+  "withRange": 41,
+  "sha256": "e7f3b33b6f96e81b4aacf20aa7a59000a4ca4824bb779c7f4a58bbbab4e494fd"
+ },
+ {
+  "module": "FPW.StripInverse",
+  "source": "lean/FPW/StripInverse.lean",
+  "lines": 924,
+  "declarations": 172,
+  "theorems": 146,
+  "withRange": 82,
+  "sha256": "05a69b6e1bdf276a7ae68ea938b06af4e69595607c347e9b9269578d15e062d0"
+ },
+ {
+  "module": "FPW.StripKernel",
+  "source": "lean/FPW/StripKernel.lean",
+  "lines": 1640,
+  "declarations": 167,
+  "theorems": 137,
+  "withRange": 142,
+  "sha256": "1609f63763b9b2d9587fe90056254d10c17c21edd4eb76a79f15f31795e68f58"
+ },
+ {
+  "module": "FPW.StripTerminal",
+  "source": "lean/FPW/StripTerminal.lean",
+  "lines": 67,
+  "declarations": 9,
+  "theorems": 8,
+  "withRange": 6,
+  "sha256": "44fdaeba29f3695706801de6b147a9ceeaccb318f83ef4cf85664ffac0d0ffbf"
+ },
+ {
+  "module": "FPW.StripVolterra",
+  "source": "lean/FPW/StripVolterra.lean",
+  "lines": 535,
+  "declarations": 97,
+  "theorems": 82,
+  "withRange": 48,
+  "sha256": "9d3cf5aa808cbba7ec188107cc9adb668c286db94f140c1ca0d258413bc99e11"
+ },
+ {
+  "module": "FPW.WallCauchy",
+  "source": "lean/FPW/WallCauchy.lean",
+  "lines": 123,
+  "declarations": 39,
+  "theorems": 18,
+  "withRange": 26,
+  "sha256": "69976a26aa5f841201aed5a155ed2cb10bae94610c153ff7206e364d3e004dcf"
+ },
+ {
+  "module": "FPW.WallDiagonal",
+  "source": "lean/FPW/WallDiagonal.lean",
+  "lines": 457,
+  "declarations": 116,
+  "theorems": 100,
+  "withRange": 53,
+  "sha256": "ffafcea7a3e3759ecf7be49f8645e8fd2243c8b2baae705c10a1272a714c0c9a"
+ },
+ {
+  "module": "FPW.WallDirections",
+  "source": "lean/FPW/WallDirections.lean",
+  "lines": 116,
+  "declarations": 19,
+  "theorems": 18,
+  "withRange": 14,
+  "sha256": "b9139906030effa7f7f9a84f1bd5d14bd2f8581ba483d0fc8578424a24900807"
+ },
+ {
+  "module": "FPW.WallDivide",
+  "source": "lean/FPW/WallDivide.lean",
+  "lines": 462,
+  "declarations": 105,
+  "theorems": 87,
+  "withRange": 60,
+  "sha256": "35e35738b8e293f063a9c746f7c7aa3a5b28721573e9cd69afce20c3957af4af"
+ },
+ {
+  "module": "FPW.WallEndpoint",
+  "source": "lean/FPW/WallEndpoint.lean",
+  "lines": 570,
+  "declarations": 179,
+  "theorems": 145,
+  "withRange": 100,
+  "sha256": "8014ac2992f68d62667648df2064930c799b920d12e175fe2d3bb7c1c815a0f5"
+ },
+ {
+  "module": "FPW.WallEndpointMerge",
+  "source": "lean/FPW/WallEndpointMerge.lean",
+  "lines": 134,
+  "declarations": 16,
+  "theorems": 13,
+  "withRange": 9,
+  "sha256": "b4e6b15375c4426e6ce5b5dad1fde2d7a2419ee5ee7dc8ceb135339351e11714"
+ },
+ {
+  "module": "FPW.WallEndpointShape",
+  "source": "lean/FPW/WallEndpointShape.lean",
+  "lines": 235,
+  "declarations": 49,
+  "theorems": 43,
+  "withRange": 31,
+  "sha256": "ae81387bbf33409d0765e8bfd193d8a528d1e5e6b0e06684a5d824f45a812e77"
+ },
+ {
+  "module": "FPW.WallEndpointTrace",
+  "source": "lean/FPW/WallEndpointTrace.lean",
+  "lines": 91,
+  "declarations": 15,
+  "theorems": 14,
+  "withRange": 11,
+  "sha256": "0d21913d44e9dc5cb19ae52f4856ef2e7a0b16ff3cf91367f731c5a09363f5f5"
+ },
+ {
+  "module": "FPW.WallFlux",
+  "source": "lean/FPW/WallFlux.lean",
+  "lines": 234,
+  "declarations": 13,
+  "theorems": 13,
+  "withRange": 11,
+  "sha256": "7c089c5c01a312a219a52284a8a49bd9d767559a1f6c8b00fce06d6671d61451"
+ },
+ {
+  "module": "FPW.WallJet",
+  "source": "lean/FPW/WallJet.lean",
+  "lines": 159,
+  "declarations": 56,
+  "theorems": 45,
+  "withRange": 23,
+  "sha256": "ecc7df3630c0d056e77e06e0903b9ebdf0a3b560cb50a537bc4d1a02da088ef6"
+ },
+ {
+  "module": "FPW.WallLayerKernel",
+  "source": "lean/FPW/WallLayerKernel.lean",
+  "lines": 423,
+  "declarations": 87,
+  "theorems": 74,
+  "withRange": 62,
+  "sha256": "c92d6365ac98b3744af23dc4d629c68f191d3417fbb5adc65869b15960211019"
+ },
+ {
+  "module": "FPW.WallLayerShape",
+  "source": "lean/FPW/WallLayerShape.lean",
+  "lines": 486,
+  "declarations": 178,
+  "theorems": 134,
+  "withRange": 79,
+  "sha256": "3f14be0de482140f22e474576e847728dea5cd6ffef77fcafe42c98ddc5cefab"
+ },
+ {
+  "module": "FPW.WallModes",
+  "source": "lean/FPW/WallModes.lean",
+  "lines": 41,
+  "declarations": 21,
+  "theorems": 11,
+  "withRange": 20,
+  "sha256": "c009749645dca2e1a2108a6ff4aeba70c17cbb3af1e84082aa698672b2485efe"
+ },
+ {
+  "module": "FPW.WallModesODE",
+  "source": "lean/FPW/WallModesODE.lean",
+  "lines": 269,
+  "declarations": 25,
+  "theorems": 24,
+  "withRange": 21,
+  "sha256": "78fa4c48f8695ff741511a8567b0e30a1d196a11c5c5246cec78e28ead55e6d5"
+ },
+ {
+  "module": "FPW.WallObservation",
+  "source": "lean/FPW/WallObservation.lean",
+  "lines": 513,
+  "declarations": 103,
+  "theorems": 81,
+  "withRange": 65,
+  "sha256": "33baf73ec21f8fb56b8437ed0fe36fa1aca127b8a5558c22d2781a6a239b2b27"
+ },
+ {
+  "module": "FPW.WallOrbit",
+  "source": "lean/FPW/WallOrbit.lean",
+  "lines": 108,
+  "declarations": 8,
+  "theorems": 6,
+  "withRange": 7,
+  "sha256": "efae620bb884c2cecfa71b101f9313f9448bb3f0978db5bb0bb35420bf8bb505"
+ },
+ {
+  "module": "FPW.WallProblemBase",
+  "source": "lean/FPW/WallProblemBase.lean",
+  "lines": 165,
+  "declarations": 13,
+  "theorems": 10,
+  "withRange": 12,
+  "sha256": "b799a94f043a13dd9f257ecfe69b88cbb2a9bbe8662d743bc1fe59234b25e8d8"
+ },
+ {
+  "module": "FPW.WallProblemCenter",
+  "source": "lean/FPW/WallProblemCenter.lean",
+  "lines": 169,
+  "declarations": 29,
+  "theorems": 23,
+  "withRange": 13,
+  "sha256": "5f5de81eecf0c7272afec2262a7caf54b8f201cdae19f2c5cfc6867f95a86e9d"
+ },
+ {
+  "module": "FPW.WallProblemPhi",
+  "source": "lean/FPW/WallProblemPhi.lean",
+  "lines": 239,
+  "declarations": 63,
+  "theorems": 36,
+  "withRange": 52,
+  "sha256": "9f2776fe66c046b4f54f8c0e9b56caa7da6cc1d911734a5d3cfb03b0265b779d"
+ },
+ {
+  "module": "FPW.WallProjection",
+  "source": "lean/FPW/WallProjection.lean",
+  "lines": 434,
+  "declarations": 95,
+  "theorems": 76,
+  "withRange": 51,
+  "sha256": "915937ebb70362a7faa639781f921100725168c52cd4305e39c60b9681e095d7"
+ },
+ {
+  "module": "FPW.WallRecovery",
+  "source": "lean/FPW/WallRecovery.lean",
+  "lines": 185,
+  "declarations": 14,
+  "theorems": 12,
+  "withRange": 14,
+  "sha256": "6f353c808499118fe2cdf0d76801d2919c2adee4226a12b3bf8baeb1ab84435b"
+ },
+ {
+  "module": "FPW.WallSolution",
+  "source": "lean/FPW/WallSolution.lean",
+  "lines": 527,
+  "declarations": 110,
+  "theorems": 72,
+  "withRange": 76,
+  "sha256": "91bc29a8ffa5f9289bd0c830cf7f57adc22e8417161b7b81d80cf4e1c7061003"
+ },
+ {
+  "module": "FPW.WallSolve",
+  "source": "lean/FPW/WallSolve.lean",
+  "lines": 834,
+  "declarations": 211,
+  "theorems": 174,
+  "withRange": 96,
+  "sha256": "3dc504516b4f32a2b00972d596fe32555ff4adeea18c8599162212fda140e422"
+ },
+ {
+  "module": "FPW.WallVariation",
+  "source": "lean/FPW/WallVariation.lean",
+  "lines": 644,
+  "declarations": 138,
+  "theorems": 111,
+  "withRange": 77,
+  "sha256": "79f3062ba51873ccbce80481a161a4accd06dc240d08e9147276c8f196c52cc2"
+ },
+ {
+  "module": "FPW.WarpCylinder",
+  "source": "lean/FPW/WarpCylinder.lean",
+  "lines": 989,
+  "declarations": 135,
+  "theorems": 116,
+  "withRange": 112,
+  "sha256": "03a81c7b36b378352f8008a30e94e3b47aef5eec3163cff61fc8d5e7f1b28c16"
+ },
+ {
+  "module": "FPW.WarpPullback",
+  "source": "lean/FPW/WarpPullback.lean",
+  "lines": 423,
+  "declarations": 51,
+  "theorems": 42,
+  "withRange": 44,
+  "sha256": "13bf81903a82220293fe47125a405c9e13276a811a77c1819d69313f20e59c70"
+ },
+ {
+  "module": "FPW",
+  "source": "lean/FPW.lean",
+  "lines": 17,
+  "declarations": 0,
+  "theorems": 0,
+  "withRange": 0,
+  "sha256": "0bde2f9aadcd45694427267057ebc9ef70011104d94807a5bda77e22e9fe6657"
+ }
+]

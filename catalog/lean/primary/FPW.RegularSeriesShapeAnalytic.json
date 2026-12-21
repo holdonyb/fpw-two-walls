@@ -1,0 +1,230 @@
+[
+ {
+  "kind": "other",
+  "line": 17,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.coeff",
+  "type": "ℕ → ℕ → ℂ",
+  "uses": [
+   "FPW.RegularSeriesShape.d"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.coeff_majorized",
+  "type": "∀ (n : ℕ), FPW.WallLayerKernel.Majorized (FPW.RegularSeriesShape.coeff n)",
+  "uses": [
+   "FPW.RegularSeriesShape.coeff",
+   "FPW.RegularSeriesShape.coeff.eq_1",
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.norm_d_le",
+   "FPW.WallLayerKernel.Majorized"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.coeff_shift",
+  "type": "∀ (n m : ℕ), FPW.WallLayerKernel.dCoeff (FPW.RegularSeriesShape.coeff n) m = -(4 * (↑n + 1))⁻¹ * FPW.RegularSeriesShape.coeff (n + 1) m",
+  "uses": [
+   "FPW.RegularSeriesShape.coeff",
+   "FPW.RegularSeriesShape.coeff.eq_1",
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.d_step",
+   "FPW.WallLayerKernel.dCoeff",
+   "FPW.WallLayerKernel.dCoeff.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.coeff_shift₂",
+  "type": "∀ (n m : ℕ),\n  FPW.WallLayerKernel.dCoeff (FPW.WallLayerKernel.dCoeff (FPW.RegularSeriesShape.coeff n)) m =\n    (4 * (↑n + 1))⁻¹ * (4 * (↑(n + 1) + 1))⁻¹ * FPW.RegularSeriesShape.coeff (n + 2) m",
+  "uses": [
+   "FPW.RegularSeriesShape.coeff",
+   "FPW.RegularSeriesShape.coeff_shift",
+   "FPW.WallLayerKernel.dCoeff",
+   "FPW.WallLayerKernel.dCoeff.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.quadratic_norm_d_le",
+  "type": "∀ (n m : ℕ), (↑m + 1) ^ 2 * ‖FPW.RegularSeriesShape.d n m‖ ≤ 1 / ↑m.factorial",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.d._proof_1",
+   "FPW.RegularSeriesShape.d.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.quadratic_summable",
+  "type": "∀ (n : ℕ) (r : ℝ), Summable fun m => (↑m + 1) ^ 2 * ‖FPW.RegularSeriesShape.d n m‖ * |r| ^ m",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.quadratic_norm_d_le"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 62,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.lift",
+  "type": "{A : Type u_1} → [inst : NormedRing A] → [NormedAlgebra ℂ A] → ℕ → A → A",
+  "uses": [
+   "FPW.RegularSeriesShape.coeff",
+   "FPW.RegularSeriesShape.lift._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 64,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.lift_analytic",
+  "type": "∀ {A : Type u_1} [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [NormOneClass A] [CompleteSpace A] (n : ℕ) (z : A),\n  AnalyticAt ℂ (FPW.RegularSeriesShape.lift n) z",
+  "uses": [
+   "FPW.RegularSeriesShape.coeff",
+   "FPW.RegularSeriesShape.coeff_majorized",
+   "FPW.RegularSeriesShape.lift",
+   "FPW.WallLayerKernel.Majorized.analytic"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 67,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.lift_hasSum",
+  "type": "∀ {A : Type u_1} [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [NormOneClass A] [CompleteSpace A] (n : ℕ) (z : A),\n  HasSum (fun m => ↑(FPW.RegularSeriesShape.d n m) • z ^ m) (FPW.RegularSeriesShape.lift n z)",
+  "uses": [
+   "FPW.RegularSeriesShape.coeff",
+   "FPW.RegularSeriesShape.coeff_majorized",
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.lift",
+   "FPW.WallLayerKernel.Majorized.hasSum"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 73,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.lift_sq",
+  "type": "∀ (n : ℕ) (r : ℝ), FPW.RegularSeriesShape.lift n (↑r ^ 2) = ↑(FPW.besselShape n r)",
+  "uses": [
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.hasSum_besselShape",
+   "FPW.RegularSeriesShape.lift",
+   "FPW.RegularSeriesShape.lift_hasSum",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 79,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.hasSum_deriv",
+  "type": "∀ (n : ℕ) (z : ℂ), HasSum (fun m => (↑m + 1) * ↑(FPW.RegularSeriesShape.d n (m + 1)) * z ^ m) (deriv (FPW.RegularSeriesShape.lift n) z)",
+  "uses": [
+   "FPW.RegularSeriesShape.coeff",
+   "FPW.RegularSeriesShape.coeff_majorized",
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.lift",
+   "FPW.WallLayerKernel.Majorized.series",
+   "FPW.WallLayerKernel.dCoeff",
+   "FPW.WallLayerKernel.scalar_sum",
+   "FPW.WallLayerKernel.series_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 84,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.hasSum_deriv₂",
+  "type": "∀ (n : ℕ) (z : ℂ),\n  HasSum (fun m => (↑m + 1) * ((↑(m + 1) + 1) * ↑(FPW.RegularSeriesShape.d n (m + 2))) * z ^ m) (deriv (deriv (FPW.RegularSeriesShape.lift n)) z)",
+  "uses": [
+   "FPW.RegularSeriesShape.coeff",
+   "FPW.RegularSeriesShape.coeff_majorized",
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.lift",
+   "FPW.WallLayerKernel.Majorized.series",
+   "FPW.WallLayerKernel.dCoeff",
+   "FPW.WallLayerKernel.scalar_sum",
+   "FPW.WallLayerKernel.series_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 89,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.deriv_lift",
+  "type": "∀ (n : ℕ) (z : ℂ), deriv (FPW.RegularSeriesShape.lift n) z = -(4 * (↑n + 1))⁻¹ * FPW.RegularSeriesShape.lift (n + 1) z",
+  "uses": [
+   "FPW.RegularSeriesShape.coeff",
+   "FPW.RegularSeriesShape.coeff_shift",
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.hasSum_deriv",
+   "FPW.RegularSeriesShape.lift",
+   "FPW.RegularSeriesShape.lift_hasSum",
+   "FPW.WallLayerKernel.dCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 96,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.deriv₂_lift",
+  "type": "∀ (n : ℕ) (z : ℂ),\n  deriv (deriv (FPW.RegularSeriesShape.lift n)) z = (4 * (↑n + 1))⁻¹ * (4 * (↑(n + 1) + 1))⁻¹ * FPW.RegularSeriesShape.lift (n + 2) z",
+  "uses": [
+   "FPW.RegularSeriesShape.coeff",
+   "FPW.RegularSeriesShape.coeff_shift₂",
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.hasSum_deriv₂",
+   "FPW.RegularSeriesShape.lift",
+   "FPW.RegularSeriesShape.lift_hasSum",
+   "FPW.WallLayerKernel.dCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.coeff.eq_1",
+  "type": "∀ (n m : ℕ), FPW.RegularSeriesShape.coeff n m = ↑(FPW.RegularSeriesShape.d n m)",
+  "uses": [
+   "FPW.RegularSeriesShape.coeff",
+   "FPW.RegularSeriesShape.d"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeriesShapeAnalytic",
+  "module": "FPW.RegularSeriesShapeAnalytic",
+  "name": "FPW.RegularSeriesShape.lift._proof_1",
+  "type": "∀ {A : Type u_1} [inst : NormedRing A], IsTopologicalRing A",
+  "uses": []
+ }
+]

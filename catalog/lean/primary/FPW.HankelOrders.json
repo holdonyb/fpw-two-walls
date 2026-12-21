@@ -1,0 +1,1638 @@
+[
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.prefactor",
+  "type": "ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.prefactor_ne",
+  "type": "FPW.Hankel.prefactor ≠ 0",
+  "uses": [
+   "FPW.Hankel.prefactor"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 28,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order",
+  "type": "ℕ → ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.order._f"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 33,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_zero",
+  "type": "∀ (r : ℝ), FPW.Hankel.order 0 r = FPW.Hankel.prefactor * FPW.Hankel.raw r",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.raw"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_one",
+  "type": "∀ (r : ℝ), FPW.Hankel.order 1 r = -(FPW.Hankel.prefactor * FPW.Hankel.rawD r)",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.rawD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_recurrence",
+  "type": "∀ (n : ℕ) (r : ℝ), FPW.Hankel.order (n + 2) r = 2 * ↑(n + 1) / ↑r * FPW.Hankel.order (n + 1) r - FPW.Hankel.order n r",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.order._proof_1",
+   "FPW.Hankel.order.eq_3"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 40,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.orderD",
+  "type": "ℕ → ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.order"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.orderD_succ",
+  "type": "∀ (n : ℕ) (r : ℝ), FPW.Hankel.orderD (n + 1) r = FPW.Hankel.order n r - ↑(n + 1) / ↑r * FPW.Hankel.order (n + 1) r",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD",
+   "FPW.Hankel.orderD.eq_1",
+   "FPW.Hankel.order_recurrence"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.coeff_deriv",
+  "type": "∀ (c : ℂ) {r : ℝ}, 0 < r → HasDerivAt (fun t => c / ↑t) (-c / ↑r ^ 2) r",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 56,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_ladder",
+  "type": "∀ (n : ℕ) {r : ℝ},\n  0 < r →\n    HasDerivAt (FPW.Hankel.order n) (FPW.Hankel.orderD n r) r ∧\n      HasDerivAt (FPW.Hankel.order (n + 1)) (FPW.Hankel.order n r - ↑(n + 1) / ↑r * FPW.Hankel.order (n + 1) r) r",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD",
+   "FPW.Hankel.orderD.eq_1",
+   "FPW.Hankel.orderD_succ",
+   "FPW.Hankel.order_one",
+   "FPW.Hankel.order_recurrence",
+   "FPW.Hankel.order_zero",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.rawDD",
+   "FPW.Hankel.rawD_hasDerivAt",
+   "FPW.Hankel.raw_hasDerivAt",
+   "FPW.Hankel.raw_ode",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.coeff_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 90,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_hasDerivAt",
+  "type": "∀ (n : ℕ) {r : ℝ}, 0 < r → HasDerivAt (FPW.Hankel.order n) (FPW.Hankel.orderD n r) r",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD",
+   "FPW.Hankel.order_ladder"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 93,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.orderD_hasDerivAt",
+  "type": "∀ (n : ℕ) {r : ℝ}, 0 < r → HasDerivAt (FPW.Hankel.orderD n) ((-1 / r) • FPW.Hankel.orderD n r - (1 - ↑n ^ 2 / r ^ 2) • FPW.Hankel.order n r) r",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD",
+   "FPW.Hankel.order_ladder",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.coeff_deriv"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 106,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.demod",
+  "type": "(ℝ → ℂ) → ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 109,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.demod_norm",
+  "type": "∀ (f : ℝ → ℂ) (r : ℝ), ‖FPW.Hankel.demod f r‖ = √r * ‖f r‖",
+  "uses": [
+   "FPW.Hankel.demod",
+   "FPW.Hankel.demod.eq_1",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 114,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.wave_unit",
+  "type": "∀ (r : ℝ), (starRingEnd ℂ) (FPW.Hankel.wave r) * FPW.Hankel.wave r = 1",
+  "uses": [
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 117,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.raw_limit",
+  "type": "Filter.Tendsto (FPW.Hankel.demod FPW.Hankel.raw) Filter.atTop (nhds ↑√Real.pi)",
+  "uses": [
+   "FPW.Hankel.demod",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw_far",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_norm",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.wave_unit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 139,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.rawD_limit",
+  "type": "Filter.Tendsto (FPW.Hankel.demod FPW.Hankel.rawD) Filter.atTop (nhds (Complex.I * ↑√Real.pi))",
+  "uses": [
+   "FPW.Hankel.demod",
+   "FPW.Hankel.demod.eq_1",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.raw_radiation",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_norm",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.raw_limit"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 155,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.farCoeff",
+  "type": "ℕ → ℂ",
+  "uses": [
+   "FPW.Hankel.prefactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 157,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.farCoeff_step",
+  "type": "∀ (n : ℕ), FPW.Hankel.farCoeff (n + 2) = -FPW.Hankel.farCoeff n",
+  "uses": [
+   "FPW.Hankel.farCoeff",
+   "FPW.Hankel.prefactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 163,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.farCoeff_norm",
+  "type": "∀ (n : ℕ), ‖FPW.Hankel.farCoeff n‖ = √(2 / Real.pi)",
+  "uses": [
+   "FPW.Hankel.farCoeff",
+   "FPW.Hankel.farCoeff.eq_1",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.prefactor.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 174,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.tendsto_ratio",
+  "type": "∀ (x : ℝ), Filter.Tendsto (fun r => ↑x / ↑r) Filter.atTop (nhds 0)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 179,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_far",
+  "type": "∀ (n : ℕ), Filter.Tendsto (FPW.Hankel.demod (FPW.Hankel.order n)) Filter.atTop (nhds (FPW.Hankel.farCoeff n))",
+  "uses": [
+   "FPW.Hankel.demod",
+   "FPW.Hankel.farCoeff",
+   "FPW.Hankel.farCoeff.eq_1",
+   "FPW.Hankel.order",
+   "FPW.Hankel.order_one",
+   "FPW.Hankel.order_recurrence",
+   "FPW.Hankel.order_zero",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.wave",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.farCoeff_step",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.rawD_limit",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.raw_limit",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.tendsto_ratio"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 205,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.orderD_far",
+  "type": "∀ (n : ℕ), Filter.Tendsto (FPW.Hankel.demod (FPW.Hankel.orderD n)) Filter.atTop (nhds (Complex.I * FPW.Hankel.farCoeff n))",
+  "uses": [
+   "FPW.Hankel.demod",
+   "FPW.Hankel.farCoeff",
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD",
+   "FPW.Hankel.order_far",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.wave",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.tendsto_ratio"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 215,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.outgoingBessel",
+  "type": "∀ (n : ℕ), FPW.Nicholson.OutgoingBessel n (FPW.Hankel.order n) (FPW.Hankel.orderD n)",
+  "uses": [
+   "FPW.Hankel.demod",
+   "FPW.Hankel.demod_norm",
+   "FPW.Hankel.farCoeff",
+   "FPW.Hankel.farCoeff_norm",
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD",
+   "FPW.Hankel.orderD_far",
+   "FPW.Hankel.orderD_hasDerivAt",
+   "FPW.Hankel.order_far",
+   "FPW.Hankel.order_hasDerivAt",
+   "FPW.Hankel.wave",
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 231,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.wr_constant_ne",
+  "type": "FPW.Hankel.prefactor * FPW.Hankel.beta ≠ 0",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.prefactor_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 235,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.adjacent_wr",
+  "type": "∀ {J : ℕ → ℝ → ℝ},\n  J 0 = FPW.besselJ0 →\n    J 1 = FPW.besselJ1 →\n      (∀ (n : ℕ) {r : ℝ}, r ≠ 0 → J (n + 2) r = 2 * (↑n + 1) / r * J (n + 1) r - J n r) →\n        ∀ (n : ℕ) {r : ℝ},\n          0 < r → ↑r * (↑(J (n + 1) r) * FPW.Hankel.order n r - ↑(J n r) * FPW.Hankel.order (n + 1) r) = FPW.Hankel.prefactor * FPW.Hankel.beta",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.flux",
+   "FPW.Hankel.order",
+   "FPW.Hankel.order_one",
+   "FPW.Hankel.order_recurrence",
+   "FPW.Hankel.order_zero",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.regularWr",
+   "FPW.Hankel.regularWr_eq",
+   "FPW.besselJ0",
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 252,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_first_at_zero",
+  "type": "∀ {r : ℝ}, 0 < r → FPW.besselJ1 r = 0 → ↑r * ↑(deriv FPW.besselJ1 r) * FPW.Hankel.order 1 r = -(FPW.Hankel.prefactor * FPW.Hankel.beta)",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.flux",
+   "FPW.Hankel.order",
+   "FPW.Hankel.order_one",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.regularWr",
+   "FPW.Hankel.regularWr_eq",
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.deriv_besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 260,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_first_ratio",
+  "type": "∀ {a b : ℝ},\n  0 < a →\n    0 < b →\n      FPW.besselJ1 a = 0 →\n        FPW.besselJ1 b = 0 → FPW.Hankel.order 1 b / FPW.Hankel.order 1 a = ↑(a * deriv FPW.besselJ1 a / deriv FPW.besselJ1 b / b)",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.order",
+   "FPW.Hankel.order_first_at_zero",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.wr_constant_ne",
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 272,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.nicholsonFormula",
+  "type": "FPW.NicholsonFormula (FPW.macdonaldMoment 0) FPW.Hankel.order",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD",
+   "FPW.Hankel.outgoingBessel",
+   "FPW.Nicholson.formula_of_outgoing",
+   "FPW.NicholsonFormula",
+   "FPW.macdonaldMoment"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 284,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.affine_limit",
+  "type": "∀ {u p q : ℕ → ℂ} {z : ℂ},\n  Filter.Tendsto p Filter.atTop (nhds 0) →\n    Filter.Tendsto q Filter.atTop (nhds z) → (∀ᶠ (n : ℕ) in Filter.atTop, u (n + 1) = p n * u n + q n) → Filter.Tendsto u Filter.atTop (nhds z)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 317,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_limit",
+  "type": "∀ {u j a : ℕ → ℂ} {c : ℂ},\n  Filter.Tendsto j Filter.atTop (nhds 1) →\n    Filter.Tendsto a Filter.atTop (nhds 0) →\n      (∀ (n : ℕ), j (n + 1) * u (n + 1) = j (n + 2) * a n * u n - c) → Filter.Tendsto u Filter.atTop (nhds (-c))",
+  "uses": [
+   "_private.FPW.HankelOrders.0.FPW.Hankel.affine_limit"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 334,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.seriesScale",
+  "type": "ℝ → ℕ → ℝ",
+  "uses": [
+   "FPW.Hankel.order._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 336,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.scaledOrder",
+  "type": "ℝ → ℕ → ℂ",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.seriesScale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 339,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.ratio",
+  "type": "ℝ → ℕ → ℝ",
+  "uses": [
+   "FPW.Hankel.order._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 341,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.seriesScale_pos",
+  "type": "∀ {r : ℝ}, 0 < r → ∀ (n : ℕ), 0 < FPW.Hankel.seriesScale r n",
+  "uses": [
+   "FPW.Hankel.order._proof_1",
+   "FPW.Hankel.seriesScale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 346,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.seriesScale_succ",
+  "type": "∀ (r : ℝ) (n : ℕ), FPW.Hankel.seriesScale r (n + 1) = FPW.Hankel.ratio✝ r n * FPW.Hankel.seriesScale r n",
+  "uses": [
+   "FPW.Hankel.order._proof_1",
+   "FPW.Hankel.seriesScale",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.ratio"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 351,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.ratio_limit",
+  "type": "∀ (r : ℝ), Filter.Tendsto (FPW.Hankel.ratio✝ r) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.Hankel.order._proof_1",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.ratio"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 354,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.scaledOrder_limit",
+  "type": "∀ {r : ℝ},\n  0 < r →\n    ∀ {J : ℕ → ℝ → ℝ},\n      J 0 = FPW.besselJ0 →\n        J 1 = FPW.besselJ1 →\n          (∀ (n : ℕ) {x : ℝ}, x ≠ 0 → J (n + 2) x = 2 * (↑n + 1) / x * J (n + 1) x - J n x) →\n            Filter.Tendsto (fun n => J n r / FPW.Hankel.seriesScale r n) Filter.atTop (nhds 1) →\n              Filter.Tendsto (FPW.Hankel.scaledOrder r) Filter.atTop (nhds (-(FPW.Hankel.prefactor * FPW.Hankel.beta)))",
+  "uses": [
+   "FPW.Hankel.adjacent_wr",
+   "FPW.Hankel.beta",
+   "FPW.Hankel.order",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.scaledOrder",
+   "FPW.Hankel.seriesScale",
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.ratio",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.ratio_limit",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_limit",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.seriesScale_pos",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.seriesScale_succ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 388,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.regular_wr",
+  "type": "∀ (n : ℕ) {r : ℝ},\n  0 < r →\n    ↑r * (↑(FPW.besselJ (n + 1) r) * FPW.Hankel.order n r - ↑(FPW.besselJ n r) * FPW.Hankel.order (n + 1) r) =\n      FPW.Hankel.prefactor * FPW.Hankel.beta",
+  "uses": [
+   "FPW.Hankel.adjacent_wr",
+   "FPW.Hankel.beta",
+   "FPW.Hankel.order",
+   "FPW.Hankel.prefactor",
+   "FPW.besselJ",
+   "FPW.besselJ_one_eq",
+   "FPW.besselJ_rec",
+   "FPW.besselJ_zero_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 393,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.radial_wr",
+  "type": "∀ (n : ℕ) {r : ℝ},\n  0 < r →\n    ↑r * (↑(FPW.besselJ n r) * FPW.Hankel.orderD n r - ↑(deriv (FPW.besselJ n) r) * FPW.Hankel.order n r) = FPW.Hankel.prefactor * FPW.Hankel.beta",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD",
+   "FPW.Hankel.orderD.eq_1",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.regular_wr",
+   "FPW.besselJ",
+   "FPW.deriv_besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 400,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.large_order",
+  "type": "∀ {r : ℝ}, 0 < r → Filter.Tendsto (FPW.Hankel.scaledOrder r) Filter.atTop (nhds (-(FPW.Hankel.prefactor * FPW.Hankel.beta)))",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.scaledOrder",
+   "FPW.Hankel.scaledOrder_limit",
+   "FPW.besselJ",
+   "FPW.besselJ_one_eq",
+   "FPW.besselJ_ratio_tendsto",
+   "FPW.besselJ_rec",
+   "FPW.besselJ_zero_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 404,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.scale_relation",
+  "type": "∀ {a b : ℝ},\n  0 < a → 0 < b → ∀ (n : ℕ), b * FPW.Hankel.seriesScale b n = FPW.ModeBlock.scale (Real.log (b / a)) (n + 1) * (a * FPW.Hankel.seriesScale a n)",
+  "uses": [
+   "FPW.Hankel.order._proof_1",
+   "FPW.Hankel.seriesScale",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 411,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.large_order_ratio",
+  "type": "∀ {a b : ℝ},\n  0 < a →\n    0 < b →\n      Filter.Tendsto (fun n => ↑(FPW.ModeBlock.scale (Real.log (b / a)) n) * (FPW.Hankel.order n b / FPW.Hankel.order n a)) Filter.atTop (nhds 1)",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.large_order",
+   "FPW.Hankel.order",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.scaledOrder",
+   "FPW.Hankel.seriesScale",
+   "FPW.Hankel.wr_constant_ne",
+   "FPW.ModeBlock.scale",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.scale_relation",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.seriesScale_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 425,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.scaledLimit",
+  "type": "∀ {a b : ℝ}, 0 < a → 0 < b → FPW.ModeBlock.ScaledLimit (Real.log (b / a)) fun n => FPW.Hankel.order n b / FPW.Hankel.order n a",
+  "uses": [
+   "FPW.Hankel.large_order_ratio",
+   "FPW.Hankel.order",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.scaledLimit_of_complex"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 431,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.first_two_transfer",
+  "type": "FPW.ModeBanach.Transfer (Real.log (FPW.besselJ1Second / FPW.besselJ1First)) FPW.besselJ1Second\n  (FPW.besselJ1First * deriv FPW.besselJ1 FPW.besselJ1First / deriv FPW.besselJ1 FPW.besselJ1Second) fun n =>\n  FPW.Hankel.order n FPW.besselJ1Second / FPW.Hankel.order n FPW.besselJ1First",
+  "uses": [
+   "FPW.Hankel.nicholsonFormula",
+   "FPW.Hankel.order",
+   "FPW.Hankel.order_first_ratio",
+   "FPW.Hankel.scaledLimit",
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.ofNicholson",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Second",
+   "FPW.besselJ1_first_two"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 439,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.firstTwoShape",
+  "type": "FPW.ModeBanach.Space ≃L[ℝ] FPW.ModeBanach.Space",
+  "uses": [
+   "FPW.Hankel.first_two_transfer",
+   "FPW.Hankel.order",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.shape",
+   "FPW.ModeBlock.Pair",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 445,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_zero_kernel",
+  "type": "∀ (r : ℝ), FPW.Hankel.order 0 r = FPW.Hankel.prefactor * FPW.Hankel.beta * FPW.hankel0 r",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.Hankel.order",
+   "FPW.Hankel.order_zero",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.raw",
+   "FPW.hankel0",
+   "FPW.hankel0.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 448,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_one_kernel",
+  "type": "∀ (r : ℝ), FPW.Hankel.order 1 r = -(FPW.Hankel.prefactor * FPW.Hankel.beta * FPW.hankel0D r)",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.Hankel.order",
+   "FPW.Hankel.order_one",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.rawD",
+   "FPW.hankel0D",
+   "FPW.hankel0D.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 451,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.farCoeff_eq",
+  "type": "∀ (n : ℕ), FPW.Hankel.farCoeff n = (-Complex.I) ^ n * ((1 - Complex.I) / ↑√Real.pi)",
+  "uses": [
+   "FPW.Hankel.farCoeff",
+   "FPW.Hankel.farCoeff_eq._simp_1_5",
+   "FPW.Hankel.prefactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 464,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.adjacent_scaled",
+  "type": "∀ {r : ℝ},\n  0 < r →\n    ∀ (n : ℕ),\n      FPW.Hankel.order (n + 1) r / FPW.Hankel.order (n + 2) r =\n        ↑(FPW.Hankel.ratio✝ r n) * (FPW.Hankel.scaledOrder r n / FPW.Hankel.scaledOrder r (n + 1))",
+  "uses": [
+   "FPW.Hankel.nicholsonFormula",
+   "FPW.Hankel.order",
+   "FPW.Hankel.order._proof_1",
+   "FPW.Hankel.scaledOrder",
+   "FPW.Hankel.seriesScale",
+   "FPW.NicholsonFormula.ne_zero",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.ratio",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.seriesScale_pos",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.seriesScale_succ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 476,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_adjacent_limit",
+  "type": "∀ {r : ℝ}, 0 < r → Filter.Tendsto (fun n => FPW.Hankel.scaledOrder r n / FPW.Hankel.scaledOrder r (n + 1)) Filter.atTop (nhds 1)",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.large_order",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.scaledOrder",
+   "FPW.Hankel.wr_constant_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 484,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.adjacent_limit",
+  "type": "∀ {r : ℝ}, 0 < r → Filter.Tendsto (fun n => FPW.Hankel.order n r / FPW.Hankel.order (n + 1) r) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.scaledOrder",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.adjacent_scaled",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.ratio",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.ratio_limit",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_adjacent_limit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 491,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.adjacent_leading",
+  "type": "∀ {r : ℝ}, 0 < r → Filter.Tendsto (fun n => ↑n * (FPW.Hankel.order n r / FPW.Hankel.order (n + 1) r)) Filter.atTop (nhds (↑r / 2))",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.order._proof_1",
+   "FPW.Hankel.scaledOrder",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.adjacent_scaled",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.ratio",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_adjacent_limit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 505,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.dtn_remainder",
+  "type": "∀ {r : ℝ}, 0 < r → Filter.Tendsto (fun n => FPW.Hankel.orderD n r / FPW.Hankel.order n r + ↑n / ↑r) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.Hankel.adjacent_limit",
+   "FPW.Hankel.nicholsonFormula",
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD",
+   "FPW.Hankel.orderD_succ",
+   "FPW.NicholsonFormula.ne_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 515,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.dtn_leading",
+  "type": "∀ {r : ℝ}, 0 < r → Filter.Tendsto (fun n => (↑n - 1) * (FPW.Hankel.orderD n r / FPW.Hankel.order n r + ↑n / ↑r)) Filter.atTop (nhds (↑r / 2))",
+  "uses": [
+   "FPW.Hankel.adjacent_leading",
+   "FPW.Hankel.nicholsonFormula",
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD",
+   "FPW.Hankel.orderD_succ",
+   "FPW.NicholsonFormula.ne_zero"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 528,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.gain",
+  "type": "ℝ → ℕ → ℝ",
+  "uses": [
+   "_private.FPW.HankelOrders.0.FPW.Hankel.gain._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 531,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative",
+  "type": "ℝ → ℕ → ℝ",
+  "uses": [
+   "_private.FPW.HankelOrders.0.FPW.Hankel.gain._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 534,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative_step",
+  "type": "∀ (r : ℝ) (n : ℕ), FPW.Hankel.cumulative✝ r (n + 1) = FPW.Hankel.cumulative✝ r n + FPW.Hankel.gain✝ r n",
+  "uses": [
+   "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.gain",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.gain._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 541,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_recurrence",
+  "type": "∀ {r : ℝ},\n  0 < r → ∀ (n : ℕ), FPW.Hankel.scaledOrder r (n + 2) = FPW.Hankel.scaledOrder r (n + 1) - ↑(FPW.Hankel.gain✝ r n) * FPW.Hankel.scaledOrder r n",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.order._proof_1",
+   "FPW.Hankel.order_recurrence",
+   "FPW.Hankel.scaledOrder",
+   "FPW.Hankel.seriesScale",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.gain",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.gain._proof_1",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.ratio",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.seriesScale_succ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 554,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_norm_antitone",
+  "type": "∀ (n : ℕ) {a r : ℝ}, 0 < a → a ≤ r → ‖FPW.Hankel.order n r‖ ≤ ‖FPW.Hankel.order n a‖",
+  "uses": [
+   "FPW.Hankel.nicholsonFormula",
+   "FPW.Hankel.order",
+   "FPW.NicholsonFormula.ne_zero",
+   "FPW.NicholsonFormula.norm_ratio_lt_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 564,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.scaledOrder_bound",
+  "type": "∀ {a b : ℝ}, 0 < a → a ≤ b → ∃ M, 0 < M ∧ ∀ r ∈ Set.Icc a b, ∀ (n : ℕ), ‖FPW.Hankel.scaledOrder r n‖ ≤ M",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.order._proof_1",
+   "FPW.Hankel.order_norm_antitone",
+   "FPW.Hankel.scaledOrder",
+   "FPW.Hankel.seriesScale",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative_step",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.gain",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.gain._proof_1",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_recurrence"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 607,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.scaledOrder_lower",
+  "type": "∀ {a : ℝ}, 0 < a → ∃ δ, 0 < δ ∧ ∀ (n : ℕ), δ ≤ ‖FPW.Hankel.scaledOrder a n‖",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.large_order",
+   "FPW.Hankel.nicholsonFormula",
+   "FPW.Hankel.order",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.scaledOrder",
+   "FPW.Hankel.seriesScale",
+   "FPW.Hankel.wr_constant_ne",
+   "FPW.ModeBlock.uniform_lower",
+   "FPW.NicholsonFormula.ne_zero",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.seriesScale_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 617,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_uniform",
+  "type": "∀ {a b : ℝ}, 0 < a → a ≤ b → ∃ C, 0 < C ∧ ∀ r ∈ Set.Icc a b, ∀ (n : ℕ), ‖FPW.Hankel.order n r / FPW.Hankel.order n a‖ ≤ C * (a / r) ^ n",
+  "uses": [
+   "FPW.Hankel.nicholsonFormula",
+   "FPW.Hankel.order",
+   "FPW.Hankel.order_norm_antitone",
+   "FPW.Hankel.scaledOrder",
+   "FPW.Hankel.scaledOrder.eq_1",
+   "FPW.Hankel.scaledOrder_bound",
+   "FPW.Hankel.scaledOrder_lower",
+   "FPW.Hankel.seriesScale",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale.eq_1",
+   "FPW.ModeBlock.scale_pos",
+   "FPW.NicholsonFormula.ne_zero",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.scale_relation",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.seriesScale_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 644,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.orderD_uniform",
+  "type": "∀ {a b : ℝ},\n  0 < a → a ≤ b → ∃ C, 0 < C ∧ ∀ r ∈ Set.Icc a b, ∀ (n : ℕ), ‖FPW.Hankel.orderD n r / FPW.Hankel.order n a‖ ≤ C * (1 + ↑n) * (a / r) ^ n",
+  "uses": [
+   "FPW.Hankel.adjacent_limit",
+   "FPW.Hankel.nicholsonFormula",
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD",
+   "FPW.Hankel.orderD_succ",
+   "FPW.Hankel.order_norm_antitone",
+   "FPW.Hankel.order_uniform",
+   "FPW.ModeBlock.uniform_upper",
+   "FPW.NicholsonFormula.ne_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 699,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.wr_constant_eq",
+  "type": "FPW.Hankel.prefactor * FPW.Hankel.beta = FPW.hankelLogFactor",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.prefactor.eq_1",
+   "FPW.hankelLogFactor",
+   "FPW.physicalScale_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 702,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_zero_physical",
+  "type": "FPW.Hankel.order 0 = FPW.physicalH0",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.order",
+   "FPW.Hankel.order_zero_kernel",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.wr_constant_eq",
+   "FPW.hankel0",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0",
+   "FPW.physicalH0.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 706,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order_one_physical",
+  "type": "∀ (r : ℝ), FPW.Hankel.order 1 r = -FPW.physicalH0D r",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.order",
+   "FPW.Hankel.order_one_kernel",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.wr_constant_eq",
+   "FPW.hankel0D",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0D",
+   "FPW.physicalH0D.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 709,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.farCoeff_physical",
+  "type": "∀ (n : ℕ), FPW.Hankel.farCoeff n = (-Complex.I) ^ n * FPW.physicalGamma",
+  "uses": [
+   "FPW.Hankel.farCoeff",
+   "FPW.Hankel.farCoeff_eq",
+   "FPW.physicalGamma",
+   "FPW.physicalGamma_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.demod.eq_1",
+  "type": "∀ (f : ℝ → ℂ) (r : ℝ), FPW.Hankel.demod f r = ↑√r * (starRingEnd ℂ) (FPW.Hankel.wave r) * f r",
+  "uses": [
+   "FPW.Hankel.demod",
+   "FPW.Hankel.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.farCoeff.eq_1",
+  "type": "∀ (n : ℕ), FPW.Hankel.farCoeff n = (-Complex.I) ^ n * FPW.Hankel.prefactor * ↑√Real.pi",
+  "uses": [
+   "FPW.Hankel.farCoeff",
+   "FPW.Hankel.prefactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.farCoeff_eq._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.farCoeff_eq._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.farCoeff_eq._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.farCoeff_eq._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.farCoeff_eq._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.farCoeff_eq._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.farCoeff_eq._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order._f",
+  "type": "(x : ℕ) → Nat.below (motive := fun x => ℝ → ℂ) x → ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.order.match_1",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order._sunfold",
+  "type": "ℕ → ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.order._proof_1",
+   "FPW.Hankel.order.match_1",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order._unsafe_rec",
+  "type": "ℕ → ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.order._unsafe_rec",
+   "FPW.Hankel.order.match_1",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order.eq_1",
+  "type": "FPW.Hankel.order 0 = fun r => FPW.Hankel.prefactor * FPW.Hankel.raw r",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.raw"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order.eq_2",
+  "type": "FPW.Hankel.order 1 = fun r => -(FPW.Hankel.prefactor * FPW.Hankel.rawD r)",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.rawD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order.eq_3",
+  "type": "∀ (n : ℕ), FPW.Hankel.order n.succ.succ = fun r => 2 * ↑(n + 1) / ↑r * FPW.Hankel.order (n + 1) r - FPW.Hankel.order n r",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.order._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order.eq_def",
+  "type": "∀ (x : ℕ),\n  FPW.Hankel.order x =\n    match (motive := ℕ → ℝ → ℂ) x with\n    | 0 => fun r => FPW.Hankel.prefactor * FPW.Hankel.raw r\n    | 1 => fun r => -(FPW.Hankel.prefactor * FPW.Hankel.rawD r)\n    | n.succ.succ => fun r => 2 * ↑(n + 1) / ↑r * FPW.Hankel.order (n + 1) r - FPW.Hankel.order n r",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.order._f",
+   "FPW.Hankel.order._proof_1",
+   "FPW.Hankel.order.match_1",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.order.match_1.splitter"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.order.match_1",
+  "type": "(motive : ℕ → Sort u_1) → (x : ℕ) → (Unit → motive 0) → (Unit → motive 1) → ((n : ℕ) → motive n.succ.succ) → motive x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.orderD.eq_1",
+  "type": "∀ (n : ℕ) (r : ℝ), FPW.Hankel.orderD n r = ↑n / ↑r * FPW.Hankel.order n r - FPW.Hankel.order (n + 1) r",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.orderD_hasDerivAt._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.orderD_hasDerivAt._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.orderD_hasDerivAt._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.orderD_hasDerivAt._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.orderD_hasDerivAt._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.orderD_hasDerivAt._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.orderD_hasDerivAt._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.prefactor.eq_1",
+  "type": "FPW.Hankel.prefactor = (1 - Complex.I) / ↑Real.pi",
+  "uses": [
+   "FPW.Hankel.prefactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.scaledOrder.eq_1",
+  "type": "∀ (r : ℝ) (n : ℕ), FPW.Hankel.scaledOrder r n = ↑r * ↑(FPW.Hankel.seriesScale r n) * FPW.Hankel.order (n + 1) r",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.scaledOrder",
+   "FPW.Hankel.seriesScale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.Hankel.seriesScale.eq_1",
+  "type": "∀ (r : ℝ) (n : ℕ), FPW.Hankel.seriesScale r n = (r / 2) ^ n / ↑n.factorial",
+  "uses": [
+   "FPW.Hankel.order._proof_1",
+   "FPW.Hankel.seriesScale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.HankelOrders",
+  "name": "FPW.ModeBlock.scale.eq_1",
+  "type": "∀ (L : ℝ) (j : ℕ), FPW.ModeBlock.scale L j = Real.exp (↑j * L)",
+  "uses": [
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.adjacent_scaled._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.adjacent_scaled._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.adjacent_scaled._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.adjacent_scaled._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.adjacent_scaled._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.adjacent_scaled._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.adjacent_scaled._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative.eq_1",
+  "type": "∀ (r : ℝ) (n : ℕ), FPW.Hankel.cumulative✝ r n = r ^ 2 / 4 * (1 - 1 / ↑(n + 1))",
+  "uses": [
+   "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative",
+   "_private.FPW.HankelOrders.0.FPW.Hankel.gain._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative_step._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative_step._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative_step._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative_step._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative_step._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative_step._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.cumulative_step._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.gain._proof_1",
+  "type": "(3 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.order.match_1.eq_1",
+  "type": "∀ (motive : ℕ → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : (n : ℕ) → motive n.succ.succ),\n  (match 0 with\n    | 0 => h_1 ()\n    | 1 => h_2 ()\n    | n.succ.succ => h_3 n) =\n    h_1 ()",
+  "uses": [
+   "FPW.Hankel.order.match_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.order.match_1.eq_2",
+  "type": "∀ (motive : ℕ → Sort u_1) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : (n : ℕ) → motive n.succ.succ),\n  (match 1 with\n    | 0 => h_1 ()\n    | 1 => h_2 ()\n    | n.succ.succ => h_3 n) =\n    h_2 ()",
+  "uses": [
+   "FPW.Hankel.order.match_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.order.match_1.eq_3",
+  "type": "∀ (motive : ℕ → Sort u_1) (n : ℕ) (h_1 : Unit → motive 0) (h_2 : Unit → motive 1) (h_3 : (n : ℕ) → motive n.succ.succ),\n  (match n.succ.succ with\n    | 0 => h_1 ()\n    | 1 => h_2 ()\n    | n.succ.succ => h_3 n) =\n    h_3 n",
+  "uses": [
+   "FPW.Hankel.order.match_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.order.match_1.splitter",
+  "type": "(motive : ℕ → Sort u_1) → (x : ℕ) → (Unit → motive 0) → (Unit → motive 1) → ((n : ℕ) → motive n.succ.succ) → motive x",
+  "uses": [
+   "FPW.Hankel.order.match_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_recurrence._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_recurrence._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_recurrence._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_recurrence._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_recurrence._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_recurrence._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelOrders",
+  "module": "FPW.HankelOrders",
+  "name": "_private.FPW.HankelOrders.0.FPW.Hankel.scaled_recurrence._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

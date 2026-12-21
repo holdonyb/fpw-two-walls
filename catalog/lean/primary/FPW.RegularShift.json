@@ -1,0 +1,201 @@
+[
+ {
+  "kind": "theorem",
+  "line": 17,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.leading_mono",
+  "type": "∀ (m : ℕ) {r b : ℝ}, 0 ≤ r → r ≤ b → FPW.besselLeading m r ≤ FPW.besselLeading m b",
+  "uses": [
+   "FPW.besselLeading",
+   "FPW.besselMoment._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "_private.FPW.RegularShift.0.FPW.RegularInput.linear_geometric_bound",
+  "type": "∀ {t : ℝ}, 0 ≤ t → t < 1 → ∃ B, 0 ≤ B ∧ ∀ (m : ℕ), (↑m + 1) * t ^ m ≤ B",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 33,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.leading_shift_bound",
+  "type": "∀ {b c : ℝ}, 0 < b → b < c → ∃ C, 0 ≤ C ∧ ∀ (i j : ℕ), i ≤ j + 1 → j ≤ i + 1 → FPW.besselLeading i b ≤ C * FPW.besselLeading j c",
+  "uses": [
+   "FPW.RegularFourier.leading_nonneg",
+   "FPW.RegularFourier.leading_scale",
+   "FPW.RegularInput.leading_mono",
+   "FPW.RegularInput.leading_shift_bound._proof_1_1",
+   "FPW.besselLeading",
+   "FPW.besselLeading_succ",
+   "_private.FPW.RegularShift.0.FPW.RegularInput.linear_geometric_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 65,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.Converges",
+  "type": "ℝ → (ℤ → ℂ) → ℤ → Prop",
+  "uses": [
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 68,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.Converges.shift",
+  "type": "∀ {R : ℝ} {u : ℤ → ℂ} {k l : ℤ}, FPW.RegularInput.Converges R u k → k - 1 ≤ l → l ≤ k + 1 → FPW.RegularInput.Converges R u l",
+  "uses": [
+   "FPW.RegularFourier.leading_nonneg",
+   "FPW.RegularInput.Converges",
+   "FPW.RegularInput.Converges.shift._proof_1_1",
+   "FPW.RegularInput.Converges.shift._proof_1_2",
+   "FPW.RegularInput.leading_shift_bound",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.Converges.prev",
+  "type": "∀ {R : ℝ} {u : ℤ → ℂ} {k : ℤ}, FPW.RegularInput.Converges R u k → FPW.RegularInput.Converges R u (k - 1)",
+  "uses": [
+   "FPW.RegularInput.Converges",
+   "FPW.RegularInput.Converges.prev._proof_1_1",
+   "FPW.RegularInput.Converges.shift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 83,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.Converges.next",
+  "type": "∀ {R : ℝ} {u : ℤ → ℂ} {k : ℤ}, FPW.RegularInput.Converges R u k → FPW.RegularInput.Converges R u (k + 1)",
+  "uses": [
+   "FPW.RegularInput.Converges",
+   "FPW.RegularInput.Converges.next._proof_1_1",
+   "FPW.RegularInput.Converges.shift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.Converges.next._proof_1_1",
+  "type": "∀ {k : ℤ}, ¬k - 1 ≤ k + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.Converges.prev._proof_1_1",
+  "type": "∀ {k : ℤ}, ¬k - 1 ≤ k + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.Converges.shift._proof_1_1",
+  "type": "∀ {k l : ℤ}, k - 1 ≤ l → l ≤ k + 1 → ∀ (n : ℤ), ¬(n + l).natAbs ≤ (n + k).natAbs + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.Converges.shift._proof_1_2",
+  "type": "∀ {k l : ℤ}, k - 1 ≤ l → l ≤ k + 1 → ∀ (n : ℤ), ¬(n + k).natAbs ≤ (n + l).natAbs + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.leading_shift_bound._proof_1_1",
+  "type": "∀ (i j : ℕ), i ≤ j + 1 → j ≤ i + 1 → ¬(i = j ∨ i = j + 1 ∨ j = i + 1) → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.leading_shift_bound._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.leading_shift_bound._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.leading_shift_bound._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.leading_shift_bound._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.leading_shift_bound._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.leading_shift_bound._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularShift",
+  "module": "FPW.RegularShift",
+  "name": "FPW.RegularInput.leading_shift_bound._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

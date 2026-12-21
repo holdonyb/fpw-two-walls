@@ -1,0 +1,1133 @@
+[
+ {
+  "kind": "other",
+  "line": 24,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.harmonic",
+  "type": "ℕ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.harmonic_zero",
+  "type": "FPW.WallLayerKernel.harmonic 0 = 0",
+  "uses": [
+   "FPW.WallLayerKernel.harmonic"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.harmonic_succ",
+  "type": "∀ (n : ℕ), FPW.WallLayerKernel.harmonic (n + 1) = FPW.WallLayerKernel.harmonic n + (↑n + 1)⁻¹",
+  "uses": [
+   "FPW.WallLayerKernel.harmonic"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.harmonic_bound",
+  "type": "∀ (n : ℕ), ‖FPW.WallLayerKernel.harmonic n‖ ≤ ↑n",
+  "uses": [
+   "FPW.WallLayerKernel.harmonic",
+   "FPW.WallLayerKernel.harmonic_succ",
+   "FPW.WallLayerKernel.harmonic_zero"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 41,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff",
+  "type": "ℕ → ℂ",
+  "uses": [
+   "FPW.WallLayerKernel.jCoeff._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 43,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.eCoeff",
+  "type": "ℕ → ℂ",
+  "uses": [
+   "FPW.WallLayerKernel.harmonic",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.hankelConstant"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 45,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.tailCoeff",
+  "type": "ℕ → ℂ",
+  "uses": [
+   "FPW.WallLayerKernel.jCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff_zero",
+  "type": "FPW.WallLayerKernel.jCoeff 0 = 1",
+  "uses": [
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.eCoeff_zero",
+  "type": "FPW.WallLayerKernel.eCoeff 0 = FPW.hankelConstant",
+  "uses": [
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.harmonic",
+   "FPW.WallLayerKernel.harmonic_zero",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff_zero",
+   "FPW.hankelConstant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 51,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff_rec",
+  "type": "∀ (n : ℕ), (↑n + 1) ^ 2 * FPW.WallLayerKernel.jCoeff (n + 1) = -FPW.WallLayerKernel.jCoeff n / 4",
+  "uses": [
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff._proof_1",
+   "FPW.WallLayerKernel.jCoeff.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 59,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.eCoeff_rec",
+  "type": "∀ (n : ℕ), (↑n + 1) ^ 2 * FPW.WallLayerKernel.eCoeff (n + 1) = -FPW.WallLayerKernel.eCoeff n / 4 - (↑n + 1) * FPW.WallLayerKernel.jCoeff (n + 1)",
+  "uses": [
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.eCoeff.eq_1",
+   "FPW.WallLayerKernel.harmonic",
+   "FPW.WallLayerKernel.harmonic_succ",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff_rec",
+   "FPW.hankelConstant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 68,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff_norm",
+  "type": "∀ (n : ℕ), ‖FPW.WallLayerKernel.jCoeff n‖ ≤ 1 / ↑n.factorial ^ 2",
+  "uses": [
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff._proof_1",
+   "FPW.WallLayerKernel.jCoeff.eq_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 75,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.Majorized",
+  "type": "(ℕ → ℂ) → Prop",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 77,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.fact_one",
+  "type": "∀ (n : ℕ), 1 ≤ ↑n.factorial",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff_majorized",
+  "type": "FPW.WallLayerKernel.Majorized FPW.WallLayerKernel.jCoeff",
+  "uses": [
+   "FPW.WallLayerKernel.Majorized",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff_norm",
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.fact_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 84,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.eCoeff_majorized",
+  "type": "FPW.WallLayerKernel.Majorized FPW.WallLayerKernel.eCoeff",
+  "uses": [
+   "FPW.WallLayerKernel.Majorized",
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.eCoeff.eq_1",
+   "FPW.WallLayerKernel.harmonic",
+   "FPW.WallLayerKernel.harmonic_bound",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff_norm",
+   "FPW.hankelConstant",
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.fact_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 95,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.tailCoeff_majorized",
+  "type": "FPW.WallLayerKernel.Majorized FPW.WallLayerKernel.tailCoeff",
+  "uses": [
+   "FPW.WallLayerKernel.Majorized",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff_norm",
+   "FPW.WallLayerKernel.tailCoeff",
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.fact_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 106,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.Majorized.radius",
+  "type": "∀ {c : ℕ → ℂ},\n  FPW.WallLayerKernel.Majorized c →\n    ∀ (A : Type u_2) [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [NormOneClass A], (FormalMultilinearSeries.ofScalars A c).radius = ⊤",
+  "uses": [
+   "FPW.WallLayerKernel.Majorized"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 116,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.Majorized.series",
+  "type": "∀ {A : Type u_1} [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [NormOneClass A] [CompleteSpace A] {c : ℕ → ℂ},\n  FPW.WallLayerKernel.Majorized c → HasFPowerSeriesOnBall (FormalMultilinearSeries.ofScalarsSum c) (FormalMultilinearSeries.ofScalars A c) 0 ⊤",
+  "uses": [
+   "FPW.WallLayerKernel.Majorized",
+   "FPW.WallLayerKernel.Majorized.radius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 121,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.Majorized.analytic",
+  "type": "∀ {A : Type u_1} [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [NormOneClass A] [CompleteSpace A] {c : ℕ → ℂ},\n  FPW.WallLayerKernel.Majorized c → ∀ (x : A), AnalyticAt ℂ (FormalMultilinearSeries.ofScalarsSum c) x",
+  "uses": [
+   "FPW.WallLayerKernel.Majorized",
+   "FPW.WallLayerKernel.Majorized.series"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 125,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.Majorized.hasSum",
+  "type": "∀ {A : Type u_1} [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [NormOneClass A] [CompleteSpace A] {c : ℕ → ℂ},\n  FPW.WallLayerKernel.Majorized c → ∀ (x : A), HasSum (fun n => c n • x ^ n) (FormalMultilinearSeries.ofScalarsSum c x)",
+  "uses": [
+   "FPW.WallLayerKernel.Majorized",
+   "FPW.WallLayerKernel.Majorized.series"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 132,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.dCoeff",
+  "type": "(ℕ → ℂ) → ℕ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 134,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.series_deriv",
+  "type": "∀ {f : ℂ → ℂ} {c : ℕ → ℂ},\n  HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℂ c) 0 ⊤ →\n    HasFPowerSeriesOnBall (deriv f) (FormalMultilinearSeries.ofScalars ℂ (FPW.WallLayerKernel.dCoeff c)) 0 ⊤",
+  "uses": [
+   "FPW.WallLayerKernel.dCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 141,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.scalar_sum",
+  "type": "∀ {f : ℂ → ℂ} {c : ℕ → ℂ}, HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℂ c) 0 ⊤ → ∀ (z : ℂ), HasSum (fun n => c n * z ^ n) (f z)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 146,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.radial_sum",
+  "type": "∀ {f : ℂ → ℂ} {c : ℕ → ℂ},\n  HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℂ c) 0 ⊤ →\n    ∀ (z : ℂ), HasSum (fun n => (↑n + 1) ^ 2 * c (n + 1) * z ^ n) (z * deriv (deriv f) z + deriv f z)",
+  "uses": [
+   "FPW.WallLayerKernel.dCoeff",
+   "FPW.WallLayerKernel.scalar_sum",
+   "FPW.WallLayerKernel.series_deriv"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 163,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.J",
+  "type": "ℂ → ℂ",
+  "uses": [
+   "FPW.WallLayerKernel.J._proof_1",
+   "FPW.WallLayerKernel.jCoeff"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 164,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.E",
+  "type": "ℂ → ℂ",
+  "uses": [
+   "FPW.WallLayerKernel.J._proof_1",
+   "FPW.WallLayerKernel.eCoeff"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 165,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.Jtail",
+  "type": "ℂ → ℂ",
+  "uses": [
+   "FPW.WallLayerKernel.J._proof_1",
+   "FPW.WallLayerKernel.tailCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 167,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.J_series",
+  "type": "HasFPowerSeriesOnBall FPW.WallLayerKernel.J (FormalMultilinearSeries.ofScalars ℂ FPW.WallLayerKernel.jCoeff) 0 ⊤",
+  "uses": [
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.Majorized.series",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff_majorized"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 168,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.E_series",
+  "type": "HasFPowerSeriesOnBall FPW.WallLayerKernel.E (FormalMultilinearSeries.ofScalars ℂ FPW.WallLayerKernel.eCoeff) 0 ⊤",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.Majorized.series",
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.eCoeff_majorized"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 170,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.J_analytic",
+  "type": "∀ (z : ℂ), AnalyticAt ℂ FPW.WallLayerKernel.J z",
+  "uses": [
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.Majorized.analytic",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff_majorized"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 171,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.E_analytic",
+  "type": "∀ (z : ℂ), AnalyticAt ℂ FPW.WallLayerKernel.E z",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.Majorized.analytic",
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.eCoeff_majorized"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 172,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.Jtail_analytic",
+  "type": "∀ (z : ℂ), AnalyticAt ℂ FPW.WallLayerKernel.Jtail z",
+  "uses": [
+   "FPW.WallLayerKernel.Jtail",
+   "FPW.WallLayerKernel.Majorized.analytic",
+   "FPW.WallLayerKernel.tailCoeff",
+   "FPW.WallLayerKernel.tailCoeff_majorized"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 174,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.J_zero",
+  "type": "FPW.WallLayerKernel.J 0 = 1",
+  "uses": [
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.J_series",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 178,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.E_zero",
+  "type": "FPW.WallLayerKernel.E 0 = FPW.hankelConstant",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.E_series",
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.eCoeff_zero",
+   "FPW.hankelConstant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 182,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.J_eq",
+  "type": "∀ (z : ℂ), FPW.WallLayerKernel.J z = 1 + z * FPW.WallLayerKernel.Jtail z",
+  "uses": [
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.J_series",
+   "FPW.WallLayerKernel.Jtail",
+   "FPW.WallLayerKernel.Majorized.series",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff_zero",
+   "FPW.WallLayerKernel.scalar_sum",
+   "FPW.WallLayerKernel.tailCoeff",
+   "FPW.WallLayerKernel.tailCoeff.eq_1",
+   "FPW.WallLayerKernel.tailCoeff_majorized"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 192,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.J_ode",
+  "type": "∀ (z : ℂ), z * deriv (deriv FPW.WallLayerKernel.J) z + deriv FPW.WallLayerKernel.J z = -FPW.WallLayerKernel.J z / 4",
+  "uses": [
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.J_series",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff_rec",
+   "FPW.WallLayerKernel.radial_sum",
+   "FPW.WallLayerKernel.scalar_sum"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 199,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.E_ode",
+  "type": "∀ (z : ℂ),\n  z * deriv (deriv FPW.WallLayerKernel.E) z + deriv FPW.WallLayerKernel.E z = -FPW.WallLayerKernel.E z / 4 - deriv FPW.WallLayerKernel.J z",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.E_series",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.J_series",
+   "FPW.WallLayerKernel.dCoeff",
+   "FPW.WallLayerKernel.dCoeff.eq_1",
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.eCoeff_rec",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.radial_sum",
+   "FPW.WallLayerKernel.scalar_sum",
+   "FPW.WallLayerKernel.series_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 211,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.radial_unique",
+  "type": "∀ {u v : ℝ → ℂ},\n  (∀ (r : ℝ), 0 < r → HasDerivAt u (v r) r) →\n    (∀ (r : ℝ), 0 < r → HasDerivAt v (-u r - v r / ↑r) r) →\n      Filter.Tendsto u (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) → Filter.Tendsto v (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) → ∀ {r : ℝ}, 0 < r → u r = 0",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 241,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.value",
+  "type": "(ℂ → ℂ) → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 242,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.slope",
+  "type": "(ℂ → ℂ) → ℝ → ℂ",
+  "uses": [
+   "FPW.WallLayerKernel.slope._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 244,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.real_deriv",
+  "type": "∀ (r : ℝ), HasDerivAt (fun s => ↑s) 1 r",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 247,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.value_deriv",
+  "type": "∀ {f : ℂ → ℂ}, (∀ (z : ℂ), AnalyticAt ℂ f z) → ∀ (r : ℝ), HasDerivAt (FPW.WallLayerKernel.value f) (FPW.WallLayerKernel.slope f r) r",
+  "uses": [
+   "FPW.WallLayerKernel.slope",
+   "FPW.WallLayerKernel.slope._proof_1",
+   "FPW.WallLayerKernel.value",
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.real_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 255,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.slope_deriv",
+  "type": "∀ {f : ℂ → ℂ},\n  (∀ (z : ℂ), AnalyticAt ℂ f z) →\n    ∀ {r : ℝ},\n      0 < r →\n        HasDerivAt (FPW.WallLayerKernel.slope f) (4 * (↑r ^ 2 * deriv (deriv f) (↑r ^ 2) + deriv f (↑r ^ 2)) - FPW.WallLayerKernel.slope f r / ↑r)\n          r",
+  "uses": [
+   "FPW.WallLayerKernel.slope",
+   "FPW.WallLayerKernel.slope._proof_1",
+   "FPW.WallLayerKernel.value",
+   "FPW.WallLayerKernel.value_deriv",
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.real_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 267,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.slope_J_deriv",
+  "type": "∀ {r : ℝ},\n  0 < r →\n    HasDerivAt (FPW.WallLayerKernel.slope FPW.WallLayerKernel.J)\n      (-FPW.WallLayerKernel.value FPW.WallLayerKernel.J r - FPW.WallLayerKernel.slope FPW.WallLayerKernel.J r / ↑r) r",
+  "uses": [
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.J_analytic",
+   "FPW.WallLayerKernel.J_ode",
+   "FPW.WallLayerKernel.slope",
+   "FPW.WallLayerKernel.slope_deriv",
+   "FPW.WallLayerKernel.value"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 273,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.slope_E_deriv",
+  "type": "∀ {r : ℝ},\n  0 < r →\n    HasDerivAt (FPW.WallLayerKernel.slope FPW.WallLayerKernel.E)\n      (-FPW.WallLayerKernel.value FPW.WallLayerKernel.E r - 4 * deriv FPW.WallLayerKernel.J (↑r ^ 2) -\n        FPW.WallLayerKernel.slope FPW.WallLayerKernel.E r / ↑r)\n      r",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.E_analytic",
+   "FPW.WallLayerKernel.E_ode",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.slope",
+   "FPW.WallLayerKernel.slope_deriv",
+   "FPW.WallLayerKernel.value"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 282,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.value_limit",
+  "type": "∀ {f : ℂ → ℂ}, AnalyticAt ℂ f 0 → Filter.Tendsto (FPW.WallLayerKernel.value f) (nhdsWithin 0 (Set.Ioi 0)) (nhds (f 0))",
+  "uses": [
+   "FPW.WallLayerKernel.value",
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.real_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 289,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.slope_limit",
+  "type": "∀ {f : ℂ → ℂ}, AnalyticAt ℂ f 0 → Filter.Tendsto (FPW.WallLayerKernel.slope f) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+  "uses": [
+   "FPW.WallLayerKernel.slope",
+   "FPW.WallLayerKernel.value",
+   "FPW.WallLayerKernel.value_limit",
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.real_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 298,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.J_bessel",
+  "type": "∀ {r : ℝ}, 0 < r → FPW.WallLayerKernel.J (↑r ^ 2) = ↑(FPW.besselJ0 r)",
+  "uses": [
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.J_analytic",
+   "FPW.WallLayerKernel.J_zero",
+   "FPW.WallLayerKernel.radial_unique",
+   "FPW.WallLayerKernel.slope",
+   "FPW.WallLayerKernel.slope_J_deriv",
+   "FPW.WallLayerKernel.slope_limit",
+   "FPW.WallLayerKernel.value",
+   "FPW.WallLayerKernel.value_deriv",
+   "FPW.WallLayerKernel.value_limit",
+   "FPW.besselJ0",
+   "FPW.besselJ0_zero",
+   "FPW.besselJ1",
+   "FPW.besselJ1_zero",
+   "FPW.hasDerivAt_besselJ0",
+   "FPW.hasDerivAt_besselJ1",
+   "FPW.hasDerivAt_besselJ1_integral"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 320,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.model",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.value"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 322,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.modelD",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.slope",
+   "FPW.WallLayerKernel.value"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 325,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.model_deriv",
+  "type": "∀ {r : ℝ}, 0 < r → HasDerivAt FPW.WallLayerKernel.model (FPW.WallLayerKernel.modelD r) r",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.E_analytic",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.J_analytic",
+   "FPW.WallLayerKernel.model",
+   "FPW.WallLayerKernel.modelD",
+   "FPW.WallLayerKernel.modelD.eq_1",
+   "FPW.WallLayerKernel.slope",
+   "FPW.WallLayerKernel.value",
+   "FPW.WallLayerKernel.value_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 330,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.modelD_deriv",
+  "type": "∀ {r : ℝ}, 0 < r → HasDerivAt FPW.WallLayerKernel.modelD (-FPW.WallLayerKernel.model r - FPW.WallLayerKernel.modelD r / ↑r) r",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.J_analytic",
+   "FPW.WallLayerKernel.model",
+   "FPW.WallLayerKernel.model.eq_1",
+   "FPW.WallLayerKernel.modelD",
+   "FPW.WallLayerKernel.modelD.eq_1",
+   "FPW.WallLayerKernel.slope",
+   "FPW.WallLayerKernel.slope._proof_1",
+   "FPW.WallLayerKernel.slope.eq_1",
+   "FPW.WallLayerKernel.slope_E_deriv",
+   "FPW.WallLayerKernel.slope_J_deriv",
+   "FPW.WallLayerKernel.value",
+   "FPW.WallLayerKernel.value_deriv",
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.real_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 340,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.r_limit",
+  "type": "Filter.Tendsto (fun r => ↑r) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+  "uses": [
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.real_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 343,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.log_limit",
+  "type": "Filter.Tendsto (fun r => Real.log r * r) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 346,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.clog_limit",
+  "type": "Filter.Tendsto (fun r => ↑(Real.log r) * ↑r) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+  "uses": [
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.log_limit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 351,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.model_log_limit",
+  "type": "Filter.Tendsto (fun r => FPW.WallLayerKernel.model r - ↑(Real.log r)) (nhdsWithin 0 (Set.Ioi 0)) (nhds FPW.hankelConstant)",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.E_analytic",
+   "FPW.WallLayerKernel.E_zero",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.J_eq",
+   "FPW.WallLayerKernel.Jtail",
+   "FPW.WallLayerKernel.Jtail_analytic",
+   "FPW.WallLayerKernel.model",
+   "FPW.WallLayerKernel.value",
+   "FPW.WallLayerKernel.value_limit",
+   "FPW.hankelConstant",
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.clog_limit",
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.r_limit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 361,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.modelD_limit",
+  "type": "Filter.Tendsto (fun r => FPW.WallLayerKernel.modelD r - 1 / ↑r) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.E_analytic",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.J_analytic",
+   "FPW.WallLayerKernel.J_eq",
+   "FPW.WallLayerKernel.Jtail",
+   "FPW.WallLayerKernel.Jtail_analytic",
+   "FPW.WallLayerKernel.modelD",
+   "FPW.WallLayerKernel.slope",
+   "FPW.WallLayerKernel.slope._proof_1",
+   "FPW.WallLayerKernel.slope_limit",
+   "FPW.WallLayerKernel.value",
+   "FPW.WallLayerKernel.value_limit",
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.clog_limit",
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.r_limit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 374,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.hankelD_limit",
+  "type": "Filter.Tendsto (fun r => FPW.hankel0D r - 1 / ↑r) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+  "uses": [
+   "FPW.hankel0D",
+   "FPW.hankel0D_near",
+   "FPW.hankelLogBound",
+   "_private.FPW.WallLayerKernel.0.FPW.WallLayerKernel.log_limit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 388,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.hankel_model",
+  "type": "∀ {r : ℝ}, 0 < r → FPW.hankel0 r = FPW.WallLayerKernel.model r",
+  "uses": [
+   "FPW.WallLayerKernel.hankelD_limit",
+   "FPW.WallLayerKernel.model",
+   "FPW.WallLayerKernel.modelD",
+   "FPW.WallLayerKernel.modelD_deriv",
+   "FPW.WallLayerKernel.modelD_limit",
+   "FPW.WallLayerKernel.model_deriv",
+   "FPW.WallLayerKernel.model_log_limit",
+   "FPW.WallLayerKernel.radial_unique",
+   "FPW.hankel0",
+   "FPW.hankel0D",
+   "FPW.hankel0DD",
+   "FPW.hankel0_log_limit",
+   "FPW.hankel0_ode",
+   "FPW.hankelConstant",
+   "FPW.hasDerivAt_hankel0",
+   "FPW.hasDerivAt_hankel0D"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 408,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.physical_split",
+  "type": "∀ {r : ℝ}, 0 < r → FPW.physicalH0 r = FPW.hankelLogFactor * (FPW.WallLayerKernel.J (↑r ^ 2) * ↑(Real.log r) + FPW.WallLayerKernel.E (↑r ^ 2))",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.hankel_model",
+   "FPW.WallLayerKernel.model",
+   "FPW.hankel0",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0",
+   "FPW.physicalH0.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 414,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.physical_sqrt",
+  "type": "∀ {r : ℝ},\n  0 < r → FPW.physicalH0 √r = Complex.I / ↑Real.pi * ↑(Real.log r) * FPW.WallLayerKernel.J ↑r + FPW.hankelLogFactor * FPW.WallLayerKernel.E ↑r",
+  "uses": [
+   "FPW.LogTheta._proof_1",
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.physical_split",
+   "FPW.hankelLogFactor",
+   "FPW.hankelLogFactor.eq_1",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.J._proof_1",
+  "type": "IsTopologicalRing ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.dCoeff.eq_1",
+  "type": "∀ (c : ℕ → ℂ) (n : ℕ), FPW.WallLayerKernel.dCoeff c n = (↑n + 1) * c (n + 1)",
+  "uses": [
+   "FPW.WallLayerKernel.dCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.eCoeff.eq_1",
+  "type": "∀ (n : ℕ), FPW.WallLayerKernel.eCoeff n = (FPW.hankelConstant - FPW.WallLayerKernel.harmonic n) * FPW.WallLayerKernel.jCoeff n",
+  "uses": [
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.harmonic",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.hankelConstant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.eCoeff_rec._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.eCoeff_rec._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.eCoeff_rec._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.eCoeff_rec._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.eCoeff_rec._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.eCoeff_rec._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.eCoeff_rec._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.harmonic.eq_1",
+  "type": "∀ (n : ℕ), FPW.WallLayerKernel.harmonic n = ∑ i ∈ Finset.range n, (↑i + 1)⁻¹",
+  "uses": [
+   "FPW.WallLayerKernel.harmonic"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff._proof_1",
+  "type": "(3 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff.eq_1",
+  "type": "∀ (n : ℕ), FPW.WallLayerKernel.jCoeff n = (-1 / 4) ^ n / ↑n.factorial ^ 2",
+  "uses": [
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff_rec._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff_rec._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff_rec._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff_rec._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff_rec._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff_rec._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.jCoeff_rec._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.model.eq_1",
+  "type": "∀ (r : ℝ),\n  FPW.WallLayerKernel.model r =\n    FPW.WallLayerKernel.value FPW.WallLayerKernel.J r * ↑(Real.log r) + FPW.WallLayerKernel.value FPW.WallLayerKernel.E r",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.model",
+   "FPW.WallLayerKernel.value"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.modelD.eq_1",
+  "type": "∀ (r : ℝ),\n  FPW.WallLayerKernel.modelD r =\n    FPW.WallLayerKernel.slope FPW.WallLayerKernel.J r * ↑(Real.log r) + FPW.WallLayerKernel.value FPW.WallLayerKernel.J r / ↑r +\n      FPW.WallLayerKernel.slope FPW.WallLayerKernel.E r",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.modelD",
+   "FPW.WallLayerKernel.slope",
+   "FPW.WallLayerKernel.value"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.slope._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.slope.eq_1",
+  "type": "∀ (f : ℂ → ℂ) (r : ℝ), FPW.WallLayerKernel.slope f r = 2 * ↑r * deriv f (↑r ^ 2)",
+  "uses": [
+   "FPW.WallLayerKernel.slope",
+   "FPW.WallLayerKernel.slope._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerKernel",
+  "module": "FPW.WallLayerKernel",
+  "name": "FPW.WallLayerKernel.tailCoeff.eq_1",
+  "type": "∀ (n : ℕ), FPW.WallLayerKernel.tailCoeff n = FPW.WallLayerKernel.jCoeff (n + 1)",
+  "uses": [
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.tailCoeff"
+  ]
+ }
+]

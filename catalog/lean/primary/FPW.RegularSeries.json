@@ -1,0 +1,289 @@
+[
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.instFactLtRealOfNatHMulPi_fPW",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.fourier_osc",
+  "type": "∀ (n : ℤ) (t : ℝ), (fourier n) ↑t = FPW.oscExp (↑n * t)",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 31,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.circleTrace",
+  "type": "(ℂ → ℂ) → ℝ → AddCircle (2 * Real.pi) → ℂ",
+  "uses": [
+   "FPW.RegularFourier.circleTrace._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.circleTrace_real",
+  "type": "∀ (v : ℂ → ℂ) (r t : ℝ), FPW.RegularFourier.circleTrace v r ↑t = FPW.RegularFourier.trace v r t",
+  "uses": [
+   "FPW.RegularFourier.circleTrace",
+   "FPW.RegularFourier.circleTrace._proof_1",
+   "FPW.RegularFourier.circleTrace.eq_1",
+   "FPW.RegularFourier.fourier_osc",
+   "FPW.RegularFourier.trace",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 39,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.continuous_circleTrace",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → |r| < R → Continuous (FPW.RegularFourier.circleTrace v r)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.RegularFourier.circleTrace",
+   "FPW.RegularFourier.circleTrace._proof_1",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.coeff_eq_fourierCoeff",
+  "type": "∀ (v : ℂ → ℂ) (n : ℤ) (r : ℝ), FPW.RegularFourier.coeff v n r = fourierCoeff (FPW.RegularFourier.circleTrace v r) n",
+  "uses": [
+   "FPW.RegularFourier.circleTrace",
+   "FPW.RegularFourier.circleTrace_real",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeff.eq_1",
+   "FPW.RegularFourier.fourier_osc",
+   "FPW.RegularFourier.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.mean.eq_1",
+   "FPW.RegularFourier.trace",
+   "FPW.RegularFourier.weight",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 56,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "_private.FPW.RegularSeries.0.FPW.RegularFourier.geometric_int",
+  "type": "∀ {q : ℝ}, 0 ≤ q → q < 1 → Summable fun n => q ^ n.natAbs",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 62,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.coeff_summable_weighted",
+  "type": "∀ {v : ℂ → ℂ} {R r b : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    r ∈ Set.Ico 0 b → b < R → ∀ {δ : ℝ}, r / b * Real.exp δ < 1 → Summable fun n => ‖FPW.RegularFourier.coeff v n r‖ * Real.exp (↑n.natAbs * δ)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeff_decay",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.second",
+   "_private.FPW.RegularSeries.0.FPW.RegularFourier.geometric_int"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 76,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.coeff_summable",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → r ∈ Set.Ico 0 R → Summable fun n => FPW.RegularFourier.coeff v n r",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeff_summable_weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 86,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.hasSum_coeff",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    r ∈ Set.Ico 0 R → ∀ (t : ℝ), HasSum (fun n => FPW.RegularFourier.coeff v n r * FPW.oscExp (↑n * t)) (FPW.RegularFourier.trace v r t)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.circleTrace",
+   "FPW.RegularFourier.circleTrace_real",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeff_eq_fourierCoeff",
+   "FPW.RegularFourier.coeff_summable",
+   "FPW.RegularFourier.continuous_circleTrace",
+   "FPW.RegularFourier.fourier_osc",
+   "FPW.RegularFourier.hasSum_coeff._simp_1_1",
+   "FPW.RegularFourier.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.RegularFourier.trace",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 97,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.hasSum_besselJ",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    r ∈ Set.Ico 0 R →\n      ∀ (t : ℝ), HasSum (fun n => FPW.RegularFourier.scalar v R n * ↑(FPW.besselJ n.natAbs r) * FPW.oscExp (↑n * t)) (v (↑r * FPW.oscExp t))",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeff_eq_besselJ_nonneg",
+   "FPW.RegularFourier.hasSum_coeff",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularFourier.trace",
+   "FPW.besselJ",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.circleTrace._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.circleTrace.eq_1",
+  "type": "∀ (v : ℂ → ℂ) (r : ℝ) (θ : AddCircle (2 * Real.pi)), FPW.RegularFourier.circleTrace v r θ = v (↑r * (fourier 1) θ)",
+  "uses": [
+   "FPW.RegularFourier.circleTrace",
+   "FPW.RegularFourier.circleTrace._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.coeff.eq_1",
+  "type": "∀ (v : ℂ → ℂ) (n : ℤ) (r : ℝ), FPW.RegularFourier.coeff v n r = FPW.RegularFourier.mean n (FPW.RegularFourier.trace v r)",
+  "uses": [
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.trace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.fourier_osc._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.fourier_osc._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.fourier_osc._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.fourier_osc._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.fourier_osc._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.fourier_osc._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.fourier_osc._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularSeries",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.hasSum_coeff._simp_1_1",
+  "type": "∀ (v : ℂ → ℂ) (n : ℤ) (r : ℝ), fourierCoeff (FPW.RegularFourier.circleTrace v r) n = FPW.RegularFourier.coeff v n r",
+  "uses": [
+   "FPW.RegularFourier.circleTrace",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeff_eq_fourierCoeff",
+   "FPW.RegularFourier.instFactLtRealOfNatHMulPi_fPW"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.RegularSeries",
+  "name": "FPW.RegularFourier.trace.eq_1",
+  "type": "∀ (v : ℂ → ℂ) (r t : ℝ), FPW.RegularFourier.trace v r t = v (FPW.RegularFourier.point r t)",
+  "uses": [
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.trace"
+  ]
+ }
+]

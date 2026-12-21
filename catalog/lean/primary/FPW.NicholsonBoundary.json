@@ -1,0 +1,287 @@
+[
+ {
+  "kind": "other",
+  "line": 11,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive",
+  "type": "ℕ → ℝ → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernelD",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₂"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 14,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_deriv",
+  "type": "∀ (n : ℕ) {r z : ℝ}, 0 < r → 0 < z → HasDerivAt (FPW.Nicholson.primitive n r) (FPW.Nicholson.kernel z * FPW.Nicholson.combination n r (z / r)) z",
+  "uses": [
+   "FPW.Nicholson.combination",
+   "FPW.Nicholson.combination_eq",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernelD",
+   "FPW.Nicholson.kernelD_deriv",
+   "FPW.Nicholson.kernel_deriv",
+   "FPW.Nicholson.primitive",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₁_deriv",
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₂_deriv",
+   "FPW.Nicholson.w₃"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "_private.FPW.NicholsonBoundary.0.FPW.Nicholson.half_shifted",
+  "type": "∀ (n : ℕ) {r : ℝ},\n  0 < r → MeasureTheory.IntegrableOn (fun z => FPW.Nicholson.kernel (z / 2) * FPW.Nicholson.w₁ n (z / r)) (Set.Ioi 0) MeasureTheory.volume",
+  "uses": [
+   "FPW.Nicholson.avg_integrable",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₁_cont",
+   "FPW.Nicholson.w₁_slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_integrable",
+  "type": "∀ (n : ℕ) {r : ℝ}, 0 < r → MeasureTheory.IntegrableOn (FPW.Nicholson.primitive n r) (Set.Ioi 0) MeasureTheory.volume",
+  "uses": [
+   "FPW.Nicholson.Slow.linear",
+   "FPW.Nicholson.Slow.mul",
+   "FPW.Nicholson.avg_integrable",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernelD",
+   "FPW.Nicholson.kernelD_bound",
+   "FPW.Nicholson.kernelD_deriv",
+   "FPW.Nicholson.kernel_pos",
+   "FPW.Nicholson.primitive",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₁_cont",
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₂_cont",
+   "FPW.Nicholson.w₂_slow",
+   "_private.FPW.NicholsonBoundary.0.FPW.Nicholson.half_shifted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 60,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "_private.FPW.NicholsonBoundary.0.FPW.Nicholson.tendsto_div_pos",
+  "type": "∀ {r : ℝ}, 0 < r → Filter.Tendsto (fun z => z / r) (nhdsWithin 0 (Set.Ioi 0)) (nhdsWithin 0 (Set.Ioi 0))",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 69,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "_private.FPW.NicholsonBoundary.0.FPW.Nicholson.w₁_quot_limit",
+  "type": "∀ (n : ℕ) {r : ℝ}, 0 < r → Filter.Tendsto (fun z => FPW.Nicholson.w₁ n (z / r) / (z / r)) (nhdsWithin 0 (Set.Ioi 0)) (nhds (FPW.Nicholson.w₂ n 0))",
+  "uses": [
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₁_deriv",
+   "FPW.Nicholson.w₁_zero",
+   "FPW.Nicholson.w₂",
+   "_private.FPW.NicholsonBoundary.0.FPW.Nicholson.tendsto_div_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 79,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_limit_zero",
+  "type": "∀ (n : ℕ) {r : ℝ}, 0 < r → Filter.Tendsto (FPW.Nicholson.primitive n r) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+  "uses": [
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernelD",
+   "FPW.Nicholson.kernelD_bound",
+   "FPW.Nicholson.kernel_vanish_zero",
+   "FPW.Nicholson.primitive",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₂_cont",
+   "_private.FPW.NicholsonBoundary.0.FPW.Nicholson.tendsto_div_pos",
+   "_private.FPW.NicholsonBoundary.0.FPW.Nicholson.w₁_quot_limit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 103,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.avg_recurrence",
+  "type": "∀ (n : ℕ) {r : ℝ},\n  0 < r →\n    4 * FPW.Nicholson.potential n * FPW.Nicholson.avg (FPW.Nicholson.w n) r +\n            (6 + 4 * FPW.Nicholson.potential n + 4 * r ^ 2) * FPW.Nicholson.avg (FPW.Nicholson.v₁ n) r +\n          6 * FPW.Nicholson.avg (FPW.Nicholson.v₂ n) r +\n        FPW.Nicholson.avg (FPW.Nicholson.v₃ n) r =\n      0",
+  "uses": [
+   "FPW.Nicholson.Test.cont",
+   "FPW.Nicholson.Test.growth",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_combination",
+   "FPW.Nicholson.avg_integrable",
+   "FPW.Nicholson.combination",
+   "FPW.Nicholson.combination_test",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.primitive",
+   "FPW.Nicholson.primitive_deriv",
+   "FPW.Nicholson.primitive_integrable",
+   "FPW.Nicholson.primitive_limit_zero",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.v₂",
+   "FPW.Nicholson.v₃",
+   "FPW.Nicholson.w"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.avg.eq_1",
+  "type": "∀ (f : ℝ → ℝ) (r : ℝ), FPW.Nicholson.avg f r = ∫ (z : ℝ) in Set.Ioi 0, FPW.Nicholson.kernel z * f (z / r)",
+  "uses": [
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.kernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_integrable._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_integrable._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_integrable._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_integrable._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_integrable._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_integrable._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_integrable._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_limit_zero._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_limit_zero._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_limit_zero._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_limit_zero._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_limit_zero._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_limit_zero._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonBoundary",
+  "module": "FPW.NicholsonBoundary",
+  "name": "FPW.Nicholson.primitive_limit_zero._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

@@ -1,0 +1,299 @@
+FPW.real_plane_counterexamples (k : ℝ) (hk : 0 < k) (d : ℝ × ℝ) (hd : d.1 ^ 2 + d.2 ^ 2 = 1) :
+  ∃ D E s F u,
+    D.Nonempty ∧
+      E.Nonempty ∧
+        D ⊂ E ∧
+          closure D ⊂ closure E ∧
+            (∀ (x : ℝ × ℝ), u x = Complex.exp (Complex.I * ↑(k * (d.1 * x.1 + d.2 * x.2))) + s x) ∧
+              (∀ (H : Set (ℝ × ℝ)),
+                  H = D ∨ H = E →
+                    IsConnected (closure H)ᶜ ∧
+                      (∃ n U,
+                          H = ⋃ i, U i ∧
+                            (∀ (i : Fin n),
+                                IsOpen (U i) ∧
+                                  IsConnected (U i) ∧
+                                    Bornology.IsBounded (U i) ∧
+                                      ∃ c,
+                                        Set.range c = frontier (U i) ∧
+                                          (∀ (t : ℝ), AnalyticAt ℝ c t ∧ deriv c t ≠ 0) ∧
+                                            ∀ (t r : ℝ), c t = c r ↔ ∃ m, t - r = ↑m * (2 * Real.pi)) ∧
+                              ∀ (i j : Fin n), i ≠ j → Disjoint (closure (U i)) (closure (U j))) ∧
+                        ContDiffOn ℝ 2 u (closure H)ᶜ ∧
+                          (∀ x ∈ (closure H)ᶜ,
+                              (fderiv ℝ (fun y => (fderiv ℝ u y) (1, 0)) x) (1, 0) +
+                                    (fderiv ℝ (fun y => (fderiv ℝ u y) (0, 1)) x) (0, 1) +
+                                  ↑k ^ 2 * u x =
+                                0) ∧
+                            ContinuousOn u Hᶜ ∧ ∀ x ∈ frontier H, u x = 0) ∧
+                (∀ (ε : ℝ),
+                    0 < ε →
+                      ∃ R,
+                        0 < R ∧
+                          ∀ r ≥ R,
+                            ∀ (e : ℝ × ℝ),
+                              e.1 ^ 2 + e.2 ^ 2 = 1 →
+                                √r * ‖deriv (fun t => s (t • e)) r - Complex.I * ↑k * s (r • e)‖ < ε) ∧
+                  ∃ C R,
+                    0 < C ∧
+                      0 < R ∧
+                        ∀ r ≥ R,
+                          ∀ (e : ℝ × ℝ),
+                            e.1 ^ 2 + e.2 ^ 2 = 1 → ‖↑√r * Complex.exp (-Complex.I * ↑k * ↑r) * s (r • e) - F e‖ ≤ C / r
+'FPW.real_plane_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+FPW.explicit_counterexamples (k : ℝ) (hk : 0 < k) (d : ℂ) (hd : ‖d‖ = 1) :
+  ∃ D E s F u v,
+    D.Nonempty ∧
+      E.Nonempty ∧
+        D ⊂ E ∧
+          closure D ⊂ closure E ∧
+            (∀ (H : Set ℂ),
+                H = D ∨ H = E →
+                  IsConnected (closure H)ᶜ ∧
+                    ∃ n U,
+                      H = ⋃ i, U i ∧
+                        (∀ (i : Fin n),
+                            IsOpen (U i) ∧
+                              IsConnected (U i) ∧
+                                Bornology.IsBounded (U i) ∧
+                                  ∃ c,
+                                    Set.range c = frontier (U i) ∧
+                                      (∀ (t : ℝ), AnalyticAt ℝ c t ∧ deriv c t ≠ 0) ∧
+                                        ∀ (t r : ℝ), c t = c r ↔ ∃ m, t - r = ↑m * (2 * Real.pi)) ∧
+                          ∀ (i j : Fin n), i ≠ j → Disjoint (closure (U i)) (closure (U j))) ∧
+              (∀ (x : ℂ), u x = Complex.exp (Complex.I * ↑(k * (star d * x).re)) + s x) ∧
+                (∀ (x : ℂ), v x = Complex.exp (Complex.I * ↑(k * (star d * x).re)) + s x) ∧
+                  (ContDiffOn ℝ 2 u (closure D)ᶜ ∧
+                      (∀ x ∈ (closure D)ᶜ,
+                          (fderiv ℝ (fun y => (fderiv ℝ u y) 1) x) 1 +
+                                (fderiv ℝ (fun y => (fderiv ℝ u y) Complex.I) x) Complex.I +
+                              ↑k ^ 2 * u x =
+                            0) ∧
+                        ContinuousOn u Dᶜ ∧ ∀ x ∈ frontier D, u x = 0) ∧
+                    (ContDiffOn ℝ 2 v (closure E)ᶜ ∧
+                        (∀ x ∈ (closure E)ᶜ,
+                            (fderiv ℝ (fun y => (fderiv ℝ v y) 1) x) 1 +
+                                  (fderiv ℝ (fun y => (fderiv ℝ v y) Complex.I) x) Complex.I +
+                                ↑k ^ 2 * v x =
+                              0) ∧
+                          ContinuousOn v Eᶜ ∧ ∀ x ∈ frontier E, v x = 0) ∧
+                      (∀ (ε : ℝ),
+                          0 < ε →
+                            ∃ R,
+                              0 < R ∧
+                                ∀ r ≥ R,
+                                  ∀ (e : ℂ),
+                                    ‖e‖ = 1 → √r * ‖(fderiv ℝ s (↑r * e)) e - Complex.I * ↑k * s (↑r * e)‖ < ε) ∧
+                        ∃ C R,
+                          0 < C ∧
+                            0 < R ∧
+                              ∀ r ≥ R,
+                                ∀ (e : ℂ),
+                                  ‖e‖ = 1 → ‖↑√r * Complex.exp (-Complex.I * ↑k * ↑r) * s (↑r * e) - F e‖ ≤ C / r
+FPW.physical_counterexamples (k : ℝ) (hk : 0 < k) (d : ℂ) (hd : ‖d‖ = 1) :
+  ∃ D E s F,
+    FPW.Admissible D ∧
+      FPW.Admissible E ∧
+        D.Nonempty ∧
+          E.Nonempty ∧
+            D ⊂ E ∧
+              closure D ⊂ closure E ∧
+                FPW.SharedGeometry D E ∧ FPW.Solution k d D s F ∧ FPW.Solution k d E s F ∧ FPW.SameData F F
+FPW.nonunique_at {k : ℝ} (hk : 0 < k) {d : ℂ} (hd : ‖d‖ = 1) : ¬FPW.UniqueAt k d
+FPW.refutation : ¬FPW.TS_FPW2D_v1
+'FPW.explicit_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPW.physical_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPW.counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPW.nonunique_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPW.refutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+FPW.Solution.sameData {k : ℝ} {d : ℂ} {D : Set ℂ} {s t F G : FPW.Field} (hk : 0 < k) (hD : FPW.Admissible D)
+  (hs : FPW.Solution k d D s F) (ht : FPW.Solution k d D t G) : FPW.SameData F G
+FPW.robust_counterexamples (k : ℝ) (hk : 0 < k) (d : ℂ) (hd : ‖d‖ = 1) :
+  ∃ D E s F,
+    FPW.Admissible D ∧
+      FPW.Admissible E ∧
+        D.Nonempty ∧
+          E.Nonempty ∧
+            D ⊂ E ∧
+              closure D ⊂ closure E ∧
+                FPW.SharedGeometry D E ∧
+                  FPW.Solution k d D s F ∧
+                    FPW.Solution k d E s F ∧
+                      ∀ (u v A B : FPW.Field), FPW.Solution k d D u A → FPW.Solution k d E v B → FPW.SameData A B
+FPW.farFieldMap_not_injective {k : ℝ} (hk : 0 < k) {d : ℂ} (hd : ‖d‖ = 1) : ¬Function.Injective (FPW.farFieldMap k d)
+'FPW.Solution.sameData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPW.robust_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPW.farFieldMap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FPW.farFieldMap_not_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+FPW.no_injective_solver {k : ℝ} (hk : 0 < k) {d : ℂ} (hd : ‖d‖ = 1) (predict : Set ℂ → FPW.Observation → ℂ)
+  (agrees :
+    ∀ (D : Set ℂ) (s F : FPW.Field),
+      FPW.Admissible D → FPW.Solution k d D s F → ∀ (e : FPW.Observation), predict D e = F ↑e) :
+  ∃ D E,
+    FPW.Admissible D ∧ FPW.Admissible E ∧ FPW.SharedGeometry D E ∧ D ⊂ E ∧ closure D ⊂ closure E ∧ predict D = predict E
+'FPW.no_injective_solver' depends on axioms: [propext, Classical.choice, Quot.sound]
+FPW_MODULE FPW.Prelude
+FPW_MODULE FPW.HankelKernel
+FPW_MODULE FPW.HankelMoments
+FPW_MODULE FPW.HankelODE
+FPW_MODULE FPW.BesselJ
+FPW_MODULE FPW.HankelWronskian
+FPW_MODULE FPW.HankelLog
+FPW_MODULE FPW.Hankel
+FPW_MODULE FPW.HankelFlux
+FPW_MODULE FPW.HankelBeta
+FPW_MODULE FPW.LogCircleAux
+FPW_MODULE FPW.LogCircle
+FPW_MODULE FPW.HankelPhysical
+FPW_MODULE FPW.PlaneWave
+FPW_MODULE FPW.FarField
+FPW_MODULE FPW.JordanCircle
+FPW_MODULE FPW.Contract
+FPW_MODULE FPW.Radiation
+FPW_MODULE FPW.LayerRadiation
+FPW_MODULE FPW.HankelRadiator
+FPW_MODULE FPW.LayerInverse
+FPW_MODULE FPW.RingGeometry
+FPW_MODULE FPW.CircleSelf
+FPW_MODULE FPW.HankelArrayBasic
+FPW_MODULE FPW.CrossDisk
+FPW_MODULE FPW.BoundarySampling
+FPW_MODULE FPW.CenterSampling
+FPW_MODULE FPW.Feedback
+FPW_MODULE FPW.FeedbackAssembly
+FPW_MODULE FPW.ExteriorConnected
+FPW_MODULE FPW.Scaling
+FPW_MODULE FPW.Geometry
+FPW_MODULE FPW.CenterReturn
+FPW_MODULE FPW.WallRecovery
+FPW_MODULE FPW.ModeBlock
+FPW_MODULE FPW.ImplicitWall
+FPW_MODULE FPW.Nicholson
+FPW_MODULE FPW.BesselZeros
+FPW_MODULE FPW.ModeBanach
+FPW_MODULE FPW.ShapeGeometry
+FPW_MODULE FPW.StripKernel
+FPW_MODULE FPW.StripAlgebra
+FPW_MODULE FPW.WarpCylinder
+FPW_MODULE FPW.IncidentWallBasis
+FPW_MODULE FPW.DeformedRadiator
+FPW_MODULE FPW.NicholsonWeight
+FPW_MODULE FPW.NicholsonMass
+FPW_MODULE FPW.NicholsonMean
+FPW_MODULE FPW.NicholsonMoment
+FPW_MODULE FPW.NicholsonBoundary
+FPW_MODULE FPW.NicholsonTransport
+FPW_MODULE FPW.NicholsonHankel
+FPW_MODULE FPW.NicholsonIdentity
+FPW_MODULE FPW.NicholsonDtN
+FPW_MODULE FPW.BesselOrders
+FPW_MODULE FPW.BesselAsymptotic
+FPW_MODULE FPW.HankelOrders
+FPW_MODULE FPW.Oscillation
+FPW_MODULE FPW.BesselWave
+FPW_MODULE FPW.BesselRegular
+FPW_MODULE FPW.BesselJacobi
+FPW_MODULE FPW.RegularRadial
+FPW_MODULE FPW.RegularPolar
+FPW_MODULE FPW.GrafCircle
+FPW_MODULE FPW.BesselFirst
+FPW_MODULE FPW.WallDiagonal
+FPW_MODULE FPW.PhysicalAssembly
+FPW_MODULE FPW.CoupledSelection
+FPW_MODULE FPW.Realization
+FPW_MODULE FPW.PhysicalReduction
+FPW_MODULE FPW.RegularInput
+FPW_MODULE FPW.RegularEvaluation
+FPW_MODULE FPW.RegularFourier
+FPW_MODULE FPW.RegularDecay
+FPW_MODULE FPW.RegularWave
+FPW_MODULE FPW.CenterRotation
+FPW_MODULE FPW.RegularSeries
+FPW_MODULE FPW.RegularEncoding
+FPW_MODULE FPW.Focus
+FPW_MODULE FPW.FocusSums
+FPW_MODULE FPW.Circulant
+FPW_MODULE FPW.RingEstimate
+FPW_MODULE FPW.RingPhysical
+FPW_MODULE FPW.FocusScattering
+FPW_MODULE FPW.FocusResponse
+FPW_MODULE FPW.FocusRadiator
+FPW_MODULE FPW.HankelArrayRing
+FPW_MODULE FPW.HankelArrayInverse
+FPW_MODULE FPW.FocusArray
+FPW_MODULE FPW.HankelArrayPlane
+FPW_MODULE FPW.FocusBackground
+FPW_MODULE FPW.HankelArrayTrace
+FPW_MODULE FPW.FocusWall
+FPW_MODULE FPW.ArrayInput
+FPW_MODULE FPW.ArrayCoupling
+FPW_MODULE FPW.StripInverse
+FPW_MODULE FPW.WallProjection
+FPW_MODULE FPW.WallFlux
+FPW_MODULE FPW.WallSolution
+FPW_MODULE FPW.WallOrbit
+FPW_MODULE FPW.WallModes
+FPW_MODULE FPW.StripVolterra
+FPW_MODULE FPW.StripCauchy
+FPW_MODULE FPW.StripTerminal
+FPW_MODULE FPW.WallCauchy
+FPW_MODULE FPW.WallModesODE
+FPW_MODULE FPW.WarpPullback
+FPW_MODULE FPW.WallProblemPhi
+FPW_MODULE FPW.CenterCovariance
+FPW_MODULE FPW.WallJet
+FPW_MODULE FPW.CenterArray
+FPW_MODULE FPW.WallLayerKernel
+FPW_MODULE FPW.WallDivide
+FPW_MODULE FPW.WallLayerShape
+FPW_MODULE FPW.WallSolve
+FPW_MODULE FPW.RegularSeriesShape
+FPW_MODULE FPW.RegularLift
+FPW_MODULE FPW.IncidentRead
+FPW_MODULE FPW.RegularShift
+FPW_MODULE FPW.RegularWaveLadder
+FPW_MODULE FPW.RegularWaveSeries
+FPW_MODULE FPW.RegularHelmholtz
+FPW_MODULE FPW.IncidentCurve
+FPW_MODULE FPW.IncomingTrace
+FPW_MODULE FPW.CenterSolveRotation
+FPW_MODULE FPW.WallProblemBase
+FPW_MODULE FPW.CenterParameters
+FPW_MODULE FPW.CenterCoupling
+FPW_MODULE FPW.WallEndpoint
+FPW_MODULE FPW.WallEndpointShape
+FPW_MODULE FPW.WallVariation
+FPW_MODULE FPW.WallEndpointTrace
+FPW_MODULE FPW.IncidentAngular
+FPW_MODULE FPW.IncidentAngularRegular
+FPW_MODULE FPW.IncidentPower
+FPW_MODULE FPW.IncidentEndpointDecay
+FPW_MODULE FPW.WallEndpointMerge
+FPW_MODULE FPW.IncidentEndpoint
+FPW_MODULE FPW.RemoteVelocity
+FPW_MODULE FPW.RemoteLayer
+FPW_MODULE FPW.RemoteSlope
+FPW_MODULE FPW.WallObservation
+FPW_MODULE FPW.RemoteWall
+FPW_MODULE FPW.IncidentSlope
+FPW_MODULE FPW.CenterEndpoint
+FPW_MODULE FPW.WallProblemCenter
+FPW_MODULE FPW.WallDirections
+FPW_MODULE FPW.Counterexample
+FPW_MODULE FPW.Expanded
+FPW_MODULE FPW.Difference
+FPW_MODULE FPW.FluxCut
+FPW_MODULE FPW.FluxTest
+FPW_MODULE FPW.FluxWeak
+FPW_MODULE FPW.FluxEnergy
+FPW_MODULE FPW.FluxLimit
+FPW_MODULE FPW.FluxInfinity
+FPW_MODULE FPW.FluxRadial
+FPW_MODULE FPW.FluxGlobal
+FPW_MODULE FPW.ForwardMap
+FPW_MODULE FPW.Coordinates
+FPW_MODULE FPW.RealPlane
+FPW_MODULE FPW.IncidentMiddle
+FPW_MODULE FPW.RegularSeriesShapeAnalytic
+FPW_MODULE FPW
+FPW_AXIOM_CHECK_PASS modules=164 declarations=7194 theorems=5841

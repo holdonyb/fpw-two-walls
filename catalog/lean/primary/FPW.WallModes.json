@@ -1,0 +1,302 @@
+[
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Function2",
+  "type": "Type",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.region",
+  "type": "ℝ → Set (ℝ × ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 21,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.closedRegion",
+  "type": "ℝ → Set (ℝ × ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder",
+  "type": "ℝ →\n  ℝ →\n    ℕ →\n      FPW.ModeBanach.Space →\n        FPW.WallModes.Function2 → FPW.WallModes.Function2 → FPW.WallModes.Function2 → FPW.WallModes.Function2 → FPW.WallModes.Function2 → Prop",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder.mk",
+   "FPW.WallModes.Function2"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.casesOn",
+  "type": "{L a : ℝ} →\n  {q : ℕ} →\n    {g : FPW.ModeBanach.Space} →\n      {U Ux Uxx Ut Utt : FPW.WallModes.Function2} →\n        {motive : FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt → Sort u} →\n          (t : FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt) →\n            ((cont : ContinuousOn (Function.uncurry U) (FPW.WallModes.closedRegion (2 * L))) →\n                (cont_x : ContinuousOn (Function.uncurry Ux) (FPW.WallModes.region (2 * L))) →\n                  (cont_xx : ContinuousOn (Function.uncurry Uxx) (FPW.WallModes.region (2 * L))) →\n                    (cont_t : ContinuousOn (Function.uncurry Ut) (FPW.WallModes.region (2 * L))) →\n                      (cont_tt : ContinuousOn (Function.uncurry Utt) (FPW.WallModes.region (2 * L))) →\n                        (deriv_x : ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (fun y => U y t) (Ux x t) x) →\n                          (deriv_xx : ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (fun y => Ux y t) (Uxx x t) x) →\n                            (deriv_t : ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (U x) (Ut x t) t) →\n                              (deriv_tt : ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (Ut x) (Utt x t) t) →\n                                (period : ∀ x ∈ Set.Icc 0 (2 * L), Function.Periodic (U x) (2 * Real.pi)) →\n                                  (equation :\n                                      ∀ x ∈ Set.Ioo 0 (2 * L),\n                                        ∀ (t : ℝ),\n                                          Uxx x t + Utt x t +\n                                              ‖FPW.WarpCylinder.P₁ a (FPW.WarpCylinder.coeff L q g) (FPW.WarpCylinder.coord x t)‖ ^ 2 • U x t =\n                                            0) →\n                                    motive ⋯) →\n              motive t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Cylinder.mk",
+   "FPW.WallModes.Cylinder.rec",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.closedRegion",
+   "FPW.WallModes.region",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.mk",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {U Ux Uxx Ut Utt : FPW.WallModes.Function2},\n  ContinuousOn (Function.uncurry U) (FPW.WallModes.closedRegion (2 * L)) →\n    ContinuousOn (Function.uncurry Ux) (FPW.WallModes.region (2 * L)) →\n      ContinuousOn (Function.uncurry Uxx) (FPW.WallModes.region (2 * L)) →\n        ContinuousOn (Function.uncurry Ut) (FPW.WallModes.region (2 * L)) →\n          ContinuousOn (Function.uncurry Utt) (FPW.WallModes.region (2 * L)) →\n            (∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (fun y => U y t) (Ux x t) x) →\n              (∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (fun y => Ux y t) (Uxx x t) x) →\n                (∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (U x) (Ut x t) t) →\n                  (∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (Ut x) (Utt x t) t) →\n                    (∀ x ∈ Set.Icc 0 (2 * L), Function.Periodic (U x) (2 * Real.pi)) →\n                      (∀ x ∈ Set.Ioo 0 (2 * L),\n                          ∀ (t : ℝ),\n                            Uxx x t + Utt x t + ‖FPW.WarpCylinder.P₁ a (FPW.WarpCylinder.coeff L q g) (FPW.WarpCylinder.coord x t)‖ ^ 2 • U x t =\n                              0) →\n                        FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Cylinder.mk",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.closedRegion",
+   "FPW.WallModes.region",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.rec",
+  "type": "{L a : ℝ} →\n  {q : ℕ} →\n    {g : FPW.ModeBanach.Space} →\n      {U Ux Uxx Ut Utt : FPW.WallModes.Function2} →\n        {motive : FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt → Sort u} →\n          ((cont : ContinuousOn (Function.uncurry U) (FPW.WallModes.closedRegion (2 * L))) →\n              (cont_x : ContinuousOn (Function.uncurry Ux) (FPW.WallModes.region (2 * L))) →\n                (cont_xx : ContinuousOn (Function.uncurry Uxx) (FPW.WallModes.region (2 * L))) →\n                  (cont_t : ContinuousOn (Function.uncurry Ut) (FPW.WallModes.region (2 * L))) →\n                    (cont_tt : ContinuousOn (Function.uncurry Utt) (FPW.WallModes.region (2 * L))) →\n                      (deriv_x : ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (fun y => U y t) (Ux x t) x) →\n                        (deriv_xx : ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (fun y => Ux y t) (Uxx x t) x) →\n                          (deriv_t : ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (U x) (Ut x t) t) →\n                            (deriv_tt : ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (Ut x) (Utt x t) t) →\n                              (period : ∀ x ∈ Set.Icc 0 (2 * L), Function.Periodic (U x) (2 * Real.pi)) →\n                                (equation :\n                                    ∀ x ∈ Set.Ioo 0 (2 * L),\n                                      ∀ (t : ℝ),\n                                        Uxx x t + Utt x t +\n                                            ‖FPW.WarpCylinder.P₁ a (FPW.WarpCylinder.coeff L q g) (FPW.WarpCylinder.coord x t)‖ ^ 2 • U x t =\n                                          0) →\n                                  motive ⋯) →\n            (t : FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt) → motive t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Cylinder.mk",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.closedRegion",
+   "FPW.WallModes.region",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.recOn",
+  "type": "{L a : ℝ} →\n  {q : ℕ} →\n    {g : FPW.ModeBanach.Space} →\n      {U Ux Uxx Ut Utt : FPW.WallModes.Function2} →\n        {motive : FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt → Sort u} →\n          (t : FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt) →\n            ((cont : ContinuousOn (Function.uncurry U) (FPW.WallModes.closedRegion (2 * L))) →\n                (cont_x : ContinuousOn (Function.uncurry Ux) (FPW.WallModes.region (2 * L))) →\n                  (cont_xx : ContinuousOn (Function.uncurry Uxx) (FPW.WallModes.region (2 * L))) →\n                    (cont_t : ContinuousOn (Function.uncurry Ut) (FPW.WallModes.region (2 * L))) →\n                      (cont_tt : ContinuousOn (Function.uncurry Utt) (FPW.WallModes.region (2 * L))) →\n                        (deriv_x : ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (fun y => U y t) (Ux x t) x) →\n                          (deriv_xx : ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (fun y => Ux y t) (Uxx x t) x) →\n                            (deriv_t : ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (U x) (Ut x t) t) →\n                              (deriv_tt : ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (Ut x) (Utt x t) t) →\n                                (period : ∀ x ∈ Set.Icc 0 (2 * L), Function.Periodic (U x) (2 * Real.pi)) →\n                                  (equation :\n                                      ∀ x ∈ Set.Ioo 0 (2 * L),\n                                        ∀ (t : ℝ),\n                                          Uxx x t + Utt x t +\n                                              ‖FPW.WarpCylinder.P₁ a (FPW.WarpCylinder.coeff L q g) (FPW.WarpCylinder.coord x t)‖ ^ 2 • U x t =\n                                            0) →\n                                    motive ⋯) →\n              motive t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Cylinder.mk",
+   "FPW.WallModes.Cylinder.rec",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.closedRegion",
+   "FPW.WallModes.region",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.cont",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {U Ux Uxx Ut Utt : FPW.WallModes.Function2},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt → ContinuousOn (Function.uncurry U) (FPW.WallModes.closedRegion (2 * L))",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.closedRegion"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.cont_x",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {U Ux Uxx Ut Utt : FPW.WallModes.Function2},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt → ContinuousOn (Function.uncurry Ux) (FPW.WallModes.region (2 * L))",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.region"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 27,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.cont_xx",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {U Ux Uxx Ut Utt : FPW.WallModes.Function2},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt → ContinuousOn (Function.uncurry Uxx) (FPW.WallModes.region (2 * L))",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.region"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.cont_t",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {U Ux Uxx Ut Utt : FPW.WallModes.Function2},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt → ContinuousOn (Function.uncurry Ut) (FPW.WallModes.region (2 * L))",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.region"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.cont_tt",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {U Ux Uxx Ut Utt : FPW.WallModes.Function2},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt → ContinuousOn (Function.uncurry Utt) (FPW.WallModes.region (2 * L))",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.region"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 30,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.deriv_x",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {U Ux Uxx Ut Utt : FPW.WallModes.Function2},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt → ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (fun y => U y t) (Ux x t) x",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Function2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.deriv_xx",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {U Ux Uxx Ut Utt : FPW.WallModes.Function2},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt → ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (fun y => Ux y t) (Uxx x t) x",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Function2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.deriv_t",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {U Ux Uxx Ut Utt : FPW.WallModes.Function2},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt → ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (U x) (Ut x t) t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Function2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 33,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.deriv_tt",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {U Ux Uxx Ut Utt : FPW.WallModes.Function2},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt → ∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (Ut x) (Utt x t) t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Function2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.period",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {U Ux Uxx Ut Utt : FPW.WallModes.Function2},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt → ∀ x ∈ Set.Icc 0 (2 * L), Function.Periodic (U x) (2 * Real.pi)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Function2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.equation",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {U Ux Uxx Ut Utt : FPW.WallModes.Function2},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt →\n    ∀ x ∈ Set.Ioo 0 (2 * L),\n      ∀ (t : ℝ), Uxx x t + Utt x t + ‖FPW.WarpCylinder.P₁ a (FPW.WarpCylinder.coeff L q g) (FPW.WarpCylinder.coord x t)‖ ^ 2 • U x t = 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Function2",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 39,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.mode",
+  "type": "FPW.WallModes.Function2 → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.RegularFourier.mean",
+   "FPW.WallModes.Function2"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallModes",
+  "module": "FPW.WallModes",
+  "name": "FPW.WallModes.Cylinder.mk._flat_ctor",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {U Ux Uxx Ut Utt : FPW.WallModes.Function2},\n  ContinuousOn (Function.uncurry U) (FPW.WallModes.closedRegion (2 * L)) →\n    ContinuousOn (Function.uncurry Ux) (FPW.WallModes.region (2 * L)) →\n      ContinuousOn (Function.uncurry Uxx) (FPW.WallModes.region (2 * L)) →\n        ContinuousOn (Function.uncurry Ut) (FPW.WallModes.region (2 * L)) →\n          ContinuousOn (Function.uncurry Utt) (FPW.WallModes.region (2 * L)) →\n            (∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (fun y => U y t) (Ux x t) x) →\n              (∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (fun y => Ux y t) (Uxx x t) x) →\n                (∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (U x) (Ut x t) t) →\n                  (∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), HasDerivAt (Ut x) (Utt x t) t) →\n                    (∀ x ∈ Set.Icc 0 (2 * L), Function.Periodic (U x) (2 * Real.pi)) →\n                      (∀ x ∈ Set.Ioo 0 (2 * L),\n                          ∀ (t : ℝ),\n                            Uxx x t + Utt x t + ‖FPW.WarpCylinder.P₁ a (FPW.WarpCylinder.coeff L q g) (FPW.WarpCylinder.coord x t)‖ ^ 2 • U x t =\n                              0) →\n                        FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Cylinder.mk",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.closedRegion",
+   "FPW.WallModes.region",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ }
+]

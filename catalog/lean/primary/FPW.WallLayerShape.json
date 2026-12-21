@@ -1,0 +1,2976 @@
+[
+ {
+  "kind": "theorem",
+  "line": 27,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.lift_radius",
+  "type": "∀ (c : ℕ → ℂ), (FormalMultilinearSeries.ofScalars ℂ c).radius ≤ (FormalMultilinearSeries.ofScalars FPW.WallDivide.B c).radius",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 30,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.lift_analytic",
+  "type": "∀ {c : ℕ → ℂ} {f : ℂ → ℂ} {R : ENNReal} {a : ℂ},\n  HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℂ c) a R →\n    ∀ {w : FPW.WallDivide.B}, w ∈ Metric.eball 0 R → AnalyticAt ℂ (FormalMultilinearSeries.ofScalarsSum c) w",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.lift_radius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.lift_apply",
+  "type": "∀ {c : ℕ → ℂ} {f : ℂ → ℂ} {R : ENNReal} {a : ℂ},\n  HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℂ c) a R →\n    ∀ {w : FPW.WallDivide.B}, w ∈ Metric.eball 0 R → ∀ (x : FPW.WallDivide.XY), (FormalMultilinearSeries.ofScalarsSum c w) x = f (a + w x)",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.lift_radius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 50,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.taylorCoeff",
+  "type": "(ℂ → ℂ) → ℂ → ℕ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 52,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.liftLocal",
+  "type": "(ℂ → ℂ) → ℂ → FPW.WallDivide.B → FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.liftLocal._proof_1",
+   "FPW.WallLayerShape.liftLocal._proof_2",
+   "FPW.WallLayerShape.liftLocal._proof_3",
+   "FPW.WallLayerShape.taylorCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 55,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.liftLocal_analytic",
+  "type": "∀ {f : ℂ → ℂ} {a : ℂ}, AnalyticAt ℂ f a → AnalyticAt ℂ (FPW.WallLayerShape.liftLocal f a) (BoundedContinuousFunction.const FPW.WallDivide.XY a)",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.liftLocal",
+   "FPW.WallLayerShape.lift_analytic",
+   "FPW.WallLayerShape.taylorCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 65,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.liftLocal_eventually",
+  "type": "∀ {f : ℂ → ℂ} {a : ℂ},\n  AnalyticAt ℂ f a →\n    ∀ᶠ (w : FPW.WallDivide.B) in nhds (BoundedContinuousFunction.const FPW.WallDivide.XY a),\n      ∀ (x : FPW.WallDivide.XY), (FPW.WallLayerShape.liftLocal f a w) x = f (w x)",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.liftLocal",
+   "FPW.WallLayerShape.liftLocal._proof_1",
+   "FPW.WallLayerShape.liftLocal._proof_2",
+   "FPW.WallLayerShape.liftLocal._proof_3",
+   "FPW.WallLayerShape.lift_apply",
+   "FPW.WallLayerShape.taylorCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 78,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.entire_analytic",
+  "type": "∀ {c : ℕ → ℂ} {f : ℂ → ℂ},\n  HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℂ c) 0 ⊤ →\n    ∀ (w : FPW.WallDivide.B), AnalyticAt ℂ (FormalMultilinearSeries.ofScalarsSum c) w",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.lift_analytic"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 81,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.entire_apply",
+  "type": "∀ {c : ℕ → ℂ} {f : ℂ → ℂ},\n  HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℂ c) 0 ⊤ →\n    ∀ (w : FPW.WallDivide.B) (x : FPW.WallDivide.XY), (FormalMultilinearSeries.ofScalarsSum c w) x = f (w x)",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.lift_apply"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 87,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weight",
+  "type": "ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 88,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weightD",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 90,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weight_continuous",
+  "type": "Continuous FPW.WallLayerShape.weight",
+  "uses": [
+   "FPW.WallLayerShape.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 92,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weightD_continuous",
+  "type": "Continuous FPW.WallLayerShape.weightD",
+  "uses": [
+   "FPW.WallLayerShape.weightD",
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 95,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weight_deriv",
+  "type": "∀ (x : ℝ), HasDerivAt FPW.WallLayerShape.weight (FPW.WallLayerShape.weightD x) x",
+  "uses": [
+   "FPW.WallLayerShape.weight",
+   "FPW.WallLayerShape.weightD",
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 113,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.signedChord",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 114,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.signedD",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 116,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.signedChord_deriv",
+  "type": "∀ (t : ℝ), HasDerivAt FPW.WallLayerShape.signedChord (FPW.WallLayerShape.signedD t) t",
+  "uses": [
+   "FPW.WallLayerShape.signedChord",
+   "FPW.WallLayerShape.signedD",
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 121,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chord_norm",
+  "type": "∀ (t v : ℝ), ‖FPW.wallPhase t - FPW.wallPhase v‖ = |FPW.WallLayerShape.signedChord (t - v)|",
+  "uses": [
+   "FPW.WallLayerShape.signedChord",
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 132,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.trigPair",
+  "type": "FPW.WallDivide.XY → ℝ × ℝ",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.signedChord",
+   "FPW.WallLayerShape.signedD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 134,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "_private.FPW.WallLayerShape.0.FPW.WallLayerShape.trigPair_mem",
+  "type": "∀ (x : FPW.WallDivide.XY), FPW.WallLayerShape.trigPair x ∈ Metric.closedBall 0 2",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.signedChord",
+   "FPW.WallLayerShape.signedD",
+   "FPW.WallLayerShape.trigPair",
+   "FPW.WallLayerShape.trigPair.eq_1",
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 140,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.trigLift",
+  "type": "(f : ℝ × ℝ → ℝ) → Continuous f → FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.trigLift._proof_1",
+   "FPW.WallLayerShape.trigLift._proof_2",
+   "FPW.WallLayerShape.trigLift._proof_3",
+   "FPW.WallLayerShape.trigPair",
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 154,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordSq",
+  "type": "FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallLayerShape.chordSq._proof_1",
+   "FPW.WallLayerShape.trigLift"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 155,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordSqD",
+  "type": "FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallLayerShape.chordSqD._proof_1",
+   "FPW.WallLayerShape.trigLift",
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 156,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordLog",
+  "type": "FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallLayerShape.chordLog._proof_1",
+   "FPW.WallLayerShape.trigLift",
+   "FPW.WallLayerShape.weight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 157,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordLogD",
+  "type": "FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallLayerShape.chordLogD._proof_1",
+   "FPW.WallLayerShape.trigLift",
+   "FPW.WallLayerShape.weightD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 160,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordSq_apply",
+  "type": "∀ (t v : ℝ), FPW.WallLayerShape.chordSq (t, v) = ↑‖FPW.wallPhase t - FPW.wallPhase v‖ ^ 2",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.chordSq",
+   "FPW.WallLayerShape.chord_norm",
+   "FPW.WallLayerShape.signedChord",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 165,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordLog_apply",
+  "type": "∀ (t v : ℝ), FPW.WallLayerShape.chordLog (t, v) = FPW.WallLayerShape.chordSq (t, v) * ↑(Real.log ‖FPW.wallPhase t - FPW.wallPhase v‖)",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.chordLog",
+   "FPW.WallLayerShape.chordSq",
+   "FPW.WallLayerShape.chordSq_apply",
+   "FPW.WallLayerShape.chord_norm",
+   "FPW.WallLayerShape.signedChord",
+   "FPW.WallLayerShape.weight",
+   "FPW.WallLayerShape.weight.eq_1",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 172,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordSq_fst",
+  "type": "∀ (t v : ℝ), HasDerivAt (fun y => FPW.WallLayerShape.chordSq (y, v)) (FPW.WallLayerShape.chordSqD (t, v)) t",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.chordSq",
+   "FPW.WallLayerShape.chordSqD",
+   "FPW.WallLayerShape.signedChord",
+   "FPW.WallLayerShape.signedChord_deriv",
+   "FPW.WallLayerShape.signedD",
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 179,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordSq_snd",
+  "type": "∀ (t v : ℝ), HasDerivAt (fun y => FPW.WallLayerShape.chordSq (t, y)) (-FPW.WallLayerShape.chordSqD (t, v)) v",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.chordSq",
+   "FPW.WallLayerShape.chordSqD",
+   "FPW.WallLayerShape.signedChord",
+   "FPW.WallLayerShape.signedChord_deriv",
+   "FPW.WallLayerShape.signedD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 186,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordLog_fst",
+  "type": "∀ (t v : ℝ), HasDerivAt (fun y => FPW.WallLayerShape.chordLog (y, v)) (FPW.WallLayerShape.chordLogD (t, v)) t",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.chordLog",
+   "FPW.WallLayerShape.chordLogD",
+   "FPW.WallLayerShape.signedChord",
+   "FPW.WallLayerShape.signedChord_deriv",
+   "FPW.WallLayerShape.signedD",
+   "FPW.WallLayerShape.weight",
+   "FPW.WallLayerShape.weightD",
+   "FPW.WallLayerShape.weight_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 193,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordLog_snd",
+  "type": "∀ (t v : ℝ), HasDerivAt (fun y => FPW.WallLayerShape.chordLog (t, y)) (-FPW.WallLayerShape.chordLogD (t, v)) v",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.chordLog",
+   "FPW.WallLayerShape.chordLogD",
+   "FPW.WallLayerShape.signedChord",
+   "FPW.WallLayerShape.signedChord_deriv",
+   "FPW.WallLayerShape.signedD",
+   "FPW.WallLayerShape.weight",
+   "FPW.WallLayerShape.weightD",
+   "FPW.WallLayerShape.weight_deriv"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 202,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Shape",
+  "type": "Type",
+  "uses": [
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 204,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet",
+  "type": "Type",
+  "uses": [
+   "FPW.WallLayerShape.Jet.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 204,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.casesOn",
+  "type": "{motive : FPW.WallLayerShape.Jet → Sort u} →\n  (t : FPW.WallLayerShape.Jet) →\n    ((val fst snd : FPW.WallLayerShape.Shape → FPW.WallDivide.B) →\n        (analytic : AnalyticAt ℝ val 0) →\n          (analytic₁ : AnalyticAt ℝ fst 0) →\n            (analytic₂ : AnalyticAt ℝ snd 0) →\n              (deriv₁ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (y, v)) ((fst u) (t, v)) t) →\n                (deriv₂ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (t, y)) ((snd u) (t, v)) v) →\n                  motive\n                    { val := val, fst := fst, snd := snd, analytic := analytic, analytic₁ := analytic₁, analytic₂ := analytic₂, deriv₁ := deriv₁,\n                      deriv₂ := deriv₂ }) →\n      motive t",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Jet.rec",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 204,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.mk",
+  "type": "(val fst snd : FPW.WallLayerShape.Shape → FPW.WallDivide.B) →\n  AnalyticAt ℝ val 0 →\n    AnalyticAt ℝ fst 0 →\n      AnalyticAt ℝ snd 0 →\n        (∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (y, v)) ((fst u) (t, v)) t) →\n          (∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (t, y)) ((snd u) (t, v)) v) →\n            FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 204,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.mk.noConfusion",
+  "type": "{P : Sort u} →\n  {val fst snd : FPW.WallLayerShape.Shape → FPW.WallDivide.B} →\n    {analytic : AnalyticAt ℝ val 0} →\n      {analytic₁ : AnalyticAt ℝ fst 0} →\n        {analytic₂ : AnalyticAt ℝ snd 0} →\n          {deriv₁ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (y, v)) ((fst u) (t, v)) t} →\n            {deriv₂ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (t, y)) ((snd u) (t, v)) v} →\n              {val' fst' snd' : FPW.WallLayerShape.Shape → FPW.WallDivide.B} →\n                {analytic' : AnalyticAt ℝ val' 0} →\n                  {analytic₁' : AnalyticAt ℝ fst' 0} →\n                    {analytic₂' : AnalyticAt ℝ snd' 0} →\n                      {deriv₁' :\n                          ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val' u) (y, v)) ((fst' u) (t, v)) t} →\n                        {deriv₂' :\n                            ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val' u) (t, y)) ((snd' u) (t, v)) v} →\n                          { val := val, fst := fst, snd := snd, analytic := analytic, analytic₁ := analytic₁, analytic₂ := analytic₂,\n                                deriv₁ := deriv₁, deriv₂ := deriv₂ } =\n                              { val := val', fst := fst', snd := snd', analytic := analytic', analytic₁ := analytic₁', analytic₂ := analytic₂',\n                                deriv₁ := deriv₁', deriv₂ := deriv₂' } →\n                            (val = val' → fst = fst' → snd = snd' → P) → P",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Jet.noConfusion",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 204,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.noConfusion",
+  "type": "{P : Sort u} → {t t' : FPW.WallLayerShape.Jet} → t = t' → FPW.WallLayerShape.Jet.noConfusionType P t t'",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.casesOn",
+   "FPW.WallLayerShape.Jet.noConfusionType",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 204,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.rec",
+  "type": "{motive : FPW.WallLayerShape.Jet → Sort u} →\n  ((val fst snd : FPW.WallLayerShape.Shape → FPW.WallDivide.B) →\n      (analytic : AnalyticAt ℝ val 0) →\n        (analytic₁ : AnalyticAt ℝ fst 0) →\n          (analytic₂ : AnalyticAt ℝ snd 0) →\n            (deriv₁ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (y, v)) ((fst u) (t, v)) t) →\n              (deriv₂ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (t, y)) ((snd u) (t, v)) v) →\n                motive\n                  { val := val, fst := fst, snd := snd, analytic := analytic, analytic₁ := analytic₁, analytic₂ := analytic₂, deriv₁ := deriv₁,\n                    deriv₂ := deriv₂ }) →\n    (t : FPW.WallLayerShape.Jet) → motive t",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 204,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.recOn",
+  "type": "{motive : FPW.WallLayerShape.Jet → Sort u} →\n  (t : FPW.WallLayerShape.Jet) →\n    ((val fst snd : FPW.WallLayerShape.Shape → FPW.WallDivide.B) →\n        (analytic : AnalyticAt ℝ val 0) →\n          (analytic₁ : AnalyticAt ℝ fst 0) →\n            (analytic₂ : AnalyticAt ℝ snd 0) →\n              (deriv₁ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (y, v)) ((fst u) (t, v)) t) →\n                (deriv₂ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (t, y)) ((snd u) (t, v)) v) →\n                  motive\n                    { val := val, fst := fst, snd := snd, analytic := analytic, analytic₁ := analytic₁, analytic₂ := analytic₂, deriv₁ := deriv₁,\n                      deriv₂ := deriv₂ }) →\n      motive t",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Jet.rec",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 205,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.val",
+  "type": "FPW.WallLayerShape.Jet → FPW.WallLayerShape.Shape → FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 206,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.fst",
+  "type": "FPW.WallLayerShape.Jet → FPW.WallLayerShape.Shape → FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 207,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.snd",
+  "type": "FPW.WallLayerShape.Jet → FPW.WallLayerShape.Shape → FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 208,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.analytic",
+  "type": "∀ (self : FPW.WallLayerShape.Jet), AnalyticAt ℝ self.val 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 209,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.analytic₁",
+  "type": "∀ (self : FPW.WallLayerShape.Jet), AnalyticAt ℝ self.fst 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 210,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.analytic₂",
+  "type": "∀ (self : FPW.WallLayerShape.Jet), AnalyticAt ℝ self.snd 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 211,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.deriv₁",
+  "type": "∀ (self : FPW.WallLayerShape.Jet),\n  ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (self.val u) (y, v)) ((self.fst u) (t, v)) t",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 213,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.deriv₂",
+  "type": "∀ (self : FPW.WallLayerShape.Jet),\n  ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (self.val u) (t, y)) ((self.snd u) (t, v)) v",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 218,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.fixed",
+  "type": "ℂ → FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.fixed._proof_1",
+   "FPW.WallLayerShape.Jet.fixed._proof_2",
+   "FPW.WallLayerShape.Jet.fixed._proof_4",
+   "FPW.WallLayerShape.Jet.fixed._proof_5",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 228,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.plus",
+  "type": "FPW.WallLayerShape.Jet → FPW.WallLayerShape.Jet → FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Jet.plus._proof_1",
+   "FPW.WallLayerShape.Jet.plus._proof_2",
+   "FPW.WallLayerShape.Jet.plus._proof_3",
+   "FPW.WallLayerShape.Jet.plus._proof_4",
+   "FPW.WallLayerShape.Jet.plus._proof_5",
+   "FPW.WallLayerShape.Jet.plus._proof_6",
+   "FPW.WallLayerShape.Jet.plus._proof_7",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 242,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.times",
+  "type": "FPW.WallLayerShape.Jet → FPW.WallLayerShape.Jet → FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Jet.plus._proof_1",
+   "FPW.WallLayerShape.Jet.plus._proof_2",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Jet.times._proof_1",
+   "FPW.WallLayerShape.Jet.times._proof_2",
+   "FPW.WallLayerShape.Jet.times._proof_3",
+   "FPW.WallLayerShape.Jet.times._proof_4",
+   "FPW.WallLayerShape.Jet.times._proof_5",
+   "FPW.WallLayerShape.Jet.times._proof_6",
+   "FPW.WallLayerShape.Jet.times._proof_7",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 256,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.reflect",
+  "type": "FPW.WallLayerShape.Jet → FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Jet.reflect._proof_1",
+   "FPW.WallLayerShape.Jet.reflect._proof_10",
+   "FPW.WallLayerShape.Jet.reflect._proof_11",
+   "FPW.WallLayerShape.Jet.reflect._proof_12",
+   "FPW.WallLayerShape.Jet.reflect._proof_2",
+   "FPW.WallLayerShape.Jet.reflect._proof_3",
+   "FPW.WallLayerShape.Jet.reflect._proof_8",
+   "FPW.WallLayerShape.Jet.reflect._proof_9",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 270,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.compose",
+  "type": "(p : FPW.WallLayerShape.Jet) →\n  (F F' : FPW.WallDivide.B → FPW.WallDivide.B) →\n    (g : ℂ → ℂ) →\n      AnalyticAt ℂ F (p.val 0) →\n        AnalyticAt ℂ F' (p.val 0) →\n          (∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0,\n              ∀ (x : FPW.WallDivide.XY), (F (p.val u)) x = g ((p.val u) x) ∧ HasDerivAt g ((F' (p.val u)) x) ((p.val u) x)) →\n            FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.compose._proof_1",
+   "FPW.WallLayerShape.Jet.compose._proof_2",
+   "FPW.WallLayerShape.Jet.compose._proof_3",
+   "FPW.WallLayerShape.Jet.compose._proof_4",
+   "FPW.WallLayerShape.Jet.compose._proof_5",
+   "FPW.WallLayerShape.Jet.compose._proof_6",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Jet.times._proof_1",
+   "FPW.WallLayerShape.Jet.times._proof_2",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 289,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.entire",
+  "type": "{c : ℕ → ℂ} → {f : ℂ → ℂ} → FPW.WallLayerShape.Jet → HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℂ c) 0 ⊤ → FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerKernel.dCoeff",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.compose",
+   "FPW.WallLayerShape.Jet.entire._proof_1",
+   "FPW.WallLayerShape.Jet.entire._proof_2",
+   "FPW.WallLayerShape.Jet.entire._proof_3",
+   "FPW.WallLayerShape.Jet.entire._proof_4",
+   "FPW.WallLayerShape.liftLocal._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 296,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.entire_eval",
+  "type": "∀ {c : ℕ → ℂ} {f : ℂ → ℂ} (p : FPW.WallLayerShape.Jet) (hf : HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℂ c) 0 ⊤)\n  (u : FPW.WallLayerShape.Shape) (x : FPW.WallDivide.XY), ((p.entire hf).val u) x = f ((p.val u) x)",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.entire",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.entire_apply"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 304,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.qJet",
+  "type": "FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordSq",
+   "FPW.WallLayerShape.chordSqD",
+   "FPW.WallLayerShape.qJet._proof_1",
+   "FPW.WallLayerShape.qJet._proof_2",
+   "FPW.WallLayerShape.qJet._proof_3",
+   "FPW.WallLayerShape.qJet._proof_4",
+   "FPW.WallLayerShape.qJet._proof_5"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 314,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kJet",
+  "type": "FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordLog",
+   "FPW.WallLayerShape.chordLogD",
+   "FPW.WallLayerShape.kJet._proof_1",
+   "FPW.WallLayerShape.kJet._proof_2",
+   "FPW.WallLayerShape.kJet._proof_3",
+   "FPW.WallLayerShape.kJet._proof_4",
+   "FPW.WallLayerShape.kJet._proof_5"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 326,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.dJet",
+  "type": "{L : ℝ} → {s : ℕ} → ℝ → 0 ≤ L → 4 ≤ s → FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction₁",
+   "FPW.WallDivide.correction₂",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Jet.plus._proof_2",
+   "FPW.WallLayerShape.dJet._proof_1",
+   "FPW.WallLayerShape.dJet._proof_2",
+   "FPW.WallLayerShape.dJet._proof_3",
+   "FPW.WallLayerShape.dJet._proof_4",
+   "FPW.WallLayerShape.dJet._proof_5",
+   "FPW.WallLayerShape.dJet._proof_6",
+   "FPW.WallLayerShape.dJet._proof_7",
+   "FPW.WallLayerShape.dJet._proof_8"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 336,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.sJet",
+  "type": "{L : ℝ} → {s : ℕ} → ℝ → 0 ≤ L → 4 ≤ s → FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.reflect",
+   "FPW.WallLayerShape.Jet.times",
+   "FPW.WallLayerShape.dJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 339,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.sJet_apply",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.WallLayerShape.Shape) (x : FPW.WallDivide.XY),\n  ((FPW.WallLayerShape.sJet a hL hs).val u) x = ↑(‖(FPW.WallDivide.D a hL hs u) x‖ ^ 2)",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.sJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 344,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.sJet_zero",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s),\n  (FPW.WallLayerShape.sJet a hL hs).val 0 = BoundedContinuousFunction.const FPW.WallDivide.XY ↑(a ^ 2)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_apply",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.sJet",
+   "FPW.WallLayerShape.sJet_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 350,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.sJet_slit",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s),\n      ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (x : FPW.WallDivide.XY), ((FPW.WallLayerShape.sJet a hL hs).val u) x ∈ Complex.slitPlane",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_ne_zero",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.sJet",
+   "FPW.WallLayerShape.sJet_apply",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.eventually_small"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 356,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.logJet",
+  "type": "{L : ℝ} → {s : ℕ} → {a : ℝ} → 0 < a → 0 ≤ L → 4 ≤ s → FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.compose",
+   "FPW.WallLayerShape.liftLocal",
+   "FPW.WallLayerShape.logJet._proof_1",
+   "FPW.WallLayerShape.logJet._proof_2",
+   "FPW.WallLayerShape.logJet._proof_3",
+   "FPW.WallLayerShape.logJet._proof_4",
+   "FPW.WallLayerShape.sJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 373,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.logJet_eventually",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ} (ha : 0 < a) (hL : 0 ≤ L) (hs : 4 ≤ s),\n  ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0,\n    ∀ (x : FPW.WallDivide.XY), ((FPW.WallLayerShape.logJet ha hL hs).val u) x = 2 * ↑(Real.log ‖(FPW.WallDivide.D a hL hs u) x‖)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.analytic",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.liftLocal",
+   "FPW.WallLayerShape.liftLocal_eventually",
+   "FPW.WallLayerShape.logJet",
+   "FPW.WallLayerShape.sJet",
+   "FPW.WallLayerShape.sJet_apply",
+   "FPW.WallLayerShape.sJet_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 388,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jtail_series",
+  "type": "HasFPowerSeriesOnBall FPW.WallLayerKernel.Jtail (FormalMultilinearSeries.ofScalars ℂ FPW.WallLayerKernel.tailCoeff) 0 ⊤",
+  "uses": [
+   "FPW.WallLayerKernel.Jtail",
+   "FPW.WallLayerKernel.Majorized.series",
+   "FPW.WallLayerKernel.tailCoeff",
+   "FPW.WallLayerKernel.tailCoeff_majorized"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 393,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.wallJetPos",
+  "type": "{L : ℝ} → {s : ℕ} → {a : ℝ} → 0 < a → 0 ≤ L → 4 ≤ s → FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.E_series",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.J_series",
+   "FPW.WallLayerKernel.Jtail",
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.tailCoeff",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.entire",
+   "FPW.WallLayerShape.Jet.fixed",
+   "FPW.WallLayerShape.Jet.plus",
+   "FPW.WallLayerShape.Jet.times",
+   "FPW.WallLayerShape.Jtail_series",
+   "FPW.WallLayerShape.kJet",
+   "FPW.WallLayerShape.logJet",
+   "FPW.WallLayerShape.qJet",
+   "FPW.WallLayerShape.sJet",
+   "FPW.WallLayerShape.weightD._proof_1",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 402,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.wallJet",
+  "type": "{L : ℝ} → {s : ℕ} → ℝ → 0 ≤ L → 4 ≤ s → FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.fixed",
+   "FPW.WallLayerShape.wallJetPos"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 405,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kernel",
+  "type": "{L : ℝ} → {s : ℕ} → ℝ → 0 ≤ L → 4 ≤ s → FPW.WallLayerShape.Shape → FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.wallJet"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 406,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kernel₁",
+  "type": "{L : ℝ} → {s : ℕ} → ℝ → 0 ≤ L → 4 ≤ s → FPW.WallLayerShape.Shape → FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.wallJet"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 407,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kernel₂",
+  "type": "{L : ℝ} → {s : ℕ} → ℝ → 0 ≤ L → 4 ≤ s → FPW.WallLayerShape.Shape → FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.wallJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 409,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kernel_analytic",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ}, 0 < a → ∀ (hL : 0 ≤ L) (hs : 4 ≤ s), AnalyticAt ℝ (FPW.WallLayerShape.kernel a hL hs) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.analytic",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.kernel",
+   "FPW.WallLayerShape.wallJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 412,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kernel₁_analytic",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ}, 0 < a → ∀ (hL : 0 ≤ L) (hs : 4 ≤ s), AnalyticAt ℝ (FPW.WallLayerShape.kernel₁ a hL hs) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.analytic₁",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.kernel₁",
+   "FPW.WallLayerShape.wallJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 415,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kernel₂_analytic",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ}, 0 < a → ∀ (hL : 0 ≤ L) (hs : 4 ≤ s), AnalyticAt ℝ (FPW.WallLayerShape.kernel₂ a hL hs) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.analytic₂",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.kernel₂",
+   "FPW.WallLayerShape.wallJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 418,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kernel_hasDerivAt_fst",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s),\n      ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0,\n        ∀ (t v : ℝ), HasDerivAt (fun y => (FPW.WallLayerShape.kernel a hL hs u) (y, v)) ((FPW.WallLayerShape.kernel₁ a hL hs u) (t, v)) t",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.deriv₁",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.kernel",
+   "FPW.WallLayerShape.kernel₁",
+   "FPW.WallLayerShape.wallJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 423,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kernel_hasDerivAt_snd",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s),\n      ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0,\n        ∀ (t v : ℝ), HasDerivAt (fun y => (FPW.WallLayerShape.kernel a hL hs u) (t, y)) ((FPW.WallLayerShape.kernel₂ a hL hs u) (t, v)) v",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.deriv₂",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.kernel",
+   "FPW.WallLayerShape.kernel₂",
+   "FPW.WallLayerShape.wallJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 428,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.jet_value",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ} (ha : 0 < a) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.WallLayerShape.Shape) (x : FPW.WallDivide.XY),\n  (FPW.WallLayerShape.kernel a hL hs u) x =\n    have S := ((FPW.WallLayerShape.sJet a hL hs).val u) x;\n    have R := S * FPW.WallLayerShape.chordSq x;\n    FPW.hankelLogFactor *\n      (FPW.WallLayerKernel.E R + FPW.WallLayerKernel.J R * (1 / 2 * ((FPW.WallLayerShape.logJet ha hL hs).val u) x) +\n        FPW.WallLayerKernel.Jtail R * (S * FPW.WallLayerShape.chordLog x))",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.E_series",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.J_series",
+   "FPW.WallLayerKernel.Jtail",
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.tailCoeff",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.entire",
+   "FPW.WallLayerShape.Jet.entire_eval",
+   "FPW.WallLayerShape.Jet.fixed",
+   "FPW.WallLayerShape.Jet.times",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Jtail_series",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordLog",
+   "FPW.WallLayerShape.chordSq",
+   "FPW.WallLayerShape.kernel",
+   "FPW.WallLayerShape.kernel.eq_1",
+   "FPW.WallLayerShape.logJet",
+   "FPW.WallLayerShape.qJet",
+   "FPW.WallLayerShape.sJet",
+   "FPW.WallLayerShape.wallJet",
+   "FPW.WallLayerShape.wallJet.eq_1",
+   "FPW.WallLayerShape.wallJetPos",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 446,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kernel_eq",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s),\n      ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0,\n        ∀ (t v : ℝ),\n          FPW.wallPhase t ≠ FPW.wallPhase v →\n            (FPW.WallLayerShape.kernel a hL hs u) (t, v) =\n              FPW.physicalH0 ‖FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u t - FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u v‖ -\n                FPW.hankelLogFactor * ↑(Real.log ‖FPW.wallPhase t - FPW.wallPhase v‖)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_ne_zero",
+   "FPW.WallDivide.D_wall_mul_sub",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.J_eq",
+   "FPW.WallLayerKernel.Jtail",
+   "FPW.WallLayerKernel.physical_split",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordLog",
+   "FPW.WallLayerShape.chordLog_apply",
+   "FPW.WallLayerShape.chordSq",
+   "FPW.WallLayerShape.chordSq_apply",
+   "FPW.WallLayerShape.jet_value",
+   "FPW.WallLayerShape.kernel",
+   "FPW.WallLayerShape.logJet",
+   "FPW.WallLayerShape.logJet_eventually",
+   "FPW.WallLayerShape.sJet",
+   "FPW.WallLayerShape.sJet_apply",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.eventually_small",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0",
+   "FPW.recoveredWall",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 462,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kernel_eq_of_phase",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s),\n      ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0,\n        ∀ (t v t' v' : ℝ),\n          FPW.wallPhase t = FPW.wallPhase t' →\n            FPW.wallPhase v = FPW.wallPhase v' → (FPW.WallLayerShape.kernel a hL hs u) (t, v) = (FPW.WallLayerShape.kernel a hL hs u) (t', v')",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_eq_of_phase",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.Jtail",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordLog",
+   "FPW.WallLayerShape.chordLog_apply",
+   "FPW.WallLayerShape.chordSq",
+   "FPW.WallLayerShape.chordSq_apply",
+   "FPW.WallLayerShape.jet_value",
+   "FPW.WallLayerShape.kernel",
+   "FPW.WallLayerShape.logJet",
+   "FPW.WallLayerShape.logJet_eventually",
+   "FPW.WallLayerShape.sJet",
+   "FPW.WallLayerShape.sJet_apply",
+   "FPW.hankelLogFactor",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 471,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kernel_periodic_fst",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s),\n      ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0,\n        ∀ (v : ℝ), Function.Periodic (fun t => (FPW.WallLayerShape.kernel a hL hs u) (t, v)) (2 * Real.pi)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.kernel",
+   "FPW.WallLayerShape.kernel_eq_of_phase",
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 478,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kernel_periodic_snd",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s),\n      ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0,\n        ∀ (t : ℝ), Function.Periodic (fun v => (FPW.WallLayerShape.kernel a hL hs u) (t, v)) (2 * Real.pi)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.kernel",
+   "FPW.WallLayerShape.kernel_eq_of_phase",
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallDivide.D.congr_simp",
+  "type": "∀ {L L_1 : ℝ} (e_L : L = L_1) {s s_1 : ℕ} (e_s : s = s_1) (a a_1 : ℝ),\n  a = a_1 → ∀ (hL : 0 ≤ L) (hs : 4 ≤ s) (u u_1 : FPW.ModeBanach.Space), u = u_1 → FPW.WallDivide.D a hL hs u = FPW.WallDivide.D a_1 ⋯ ⋯ u_1",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet._sizeOf_1",
+  "type": "FPW.WallLayerShape.Jet → ℕ",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.rec",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet._sizeOf_inst",
+  "type": "SizeOf FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet._sizeOf_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.compose._proof_1",
+  "type": "ContinuousSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.compose._proof_2",
+  "type": "∀ (p : FPW.WallLayerShape.Jet) (F : FPW.WallDivide.B → FPW.WallDivide.B), AnalyticAt ℂ F (p.val 0) → AnalyticAt ℝ (F ∘ p.val) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.analytic",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.compose._proof_3",
+  "type": "∀ (p : FPW.WallLayerShape.Jet) (F' : FPW.WallDivide.B → FPW.WallDivide.B), AnalyticAt ℂ F' (p.val 0) → AnalyticAt ℝ (F' ∘ p.val * p.fst) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.analytic",
+   "FPW.WallLayerShape.Jet.analytic₁",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.compose._proof_4",
+  "type": "∀ (p : FPW.WallLayerShape.Jet) (F' : FPW.WallDivide.B → FPW.WallDivide.B), AnalyticAt ℂ F' (p.val 0) → AnalyticAt ℝ (F' ∘ p.val * p.snd) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.analytic",
+   "FPW.WallLayerShape.Jet.analytic₂",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.compose._proof_5",
+  "type": "∀ (p : FPW.WallLayerShape.Jet) (F F' : FPW.WallDivide.B → FPW.WallDivide.B) (g : ℂ → ℂ),\n  (∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0,\n      ∀ (x : FPW.WallDivide.XY), (F (p.val u)) x = g ((p.val u) x) ∧ HasDerivAt g ((F' (p.val u)) x) ((p.val u) x)) →\n    {x | ∀ (t v : ℝ), HasDerivAt (fun y => (F (p.val x)) (y, v)) ((F' (p.val x) * p.fst x) (t, v)) t} ∈ nhds 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.compose._proof_1",
+   "FPW.WallLayerShape.Jet.deriv₁",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Jet.times._proof_1",
+   "FPW.WallLayerShape.Jet.times._proof_2",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.compose._proof_6",
+  "type": "∀ (p : FPW.WallLayerShape.Jet) (F F' : FPW.WallDivide.B → FPW.WallDivide.B) (g : ℂ → ℂ),\n  (∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0,\n      ∀ (x : FPW.WallDivide.XY), (F (p.val u)) x = g ((p.val u) x) ∧ HasDerivAt g ((F' (p.val u)) x) ((p.val u) x)) →\n    {x | ∀ (t v : ℝ), HasDerivAt (fun y => (F (p.val x)) (t, y)) ((F' (p.val x) * p.snd x) (t, v)) v} ∈ nhds 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.compose._proof_1",
+   "FPW.WallLayerShape.Jet.deriv₂",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Jet.times._proof_1",
+   "FPW.WallLayerShape.Jet.times._proof_2",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.ctorIdx",
+  "type": "FPW.WallLayerShape.Jet → ℕ",
+  "uses": [
+   "FPW.WallLayerShape.Jet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.entire._proof_1",
+  "type": "IsTopologicalRing ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.entire._proof_2",
+  "type": "∀ {c : ℕ → ℂ} {f : ℂ → ℂ} (p : FPW.WallLayerShape.Jet),\n  HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℂ c) 0 ⊤ → AnalyticAt ℂ (FormalMultilinearSeries.ofScalarsSum c) (p.val 0)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.entire._proof_1",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.entire_analytic",
+   "FPW.WallLayerShape.liftLocal._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.entire._proof_3",
+  "type": "∀ {c : ℕ → ℂ} {f : ℂ → ℂ} (p : FPW.WallLayerShape.Jet),\n  HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℂ c) 0 ⊤ →\n    AnalyticAt ℂ (FormalMultilinearSeries.ofScalarsSum (FPW.WallLayerKernel.dCoeff c)) (p.val 0)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerKernel.dCoeff",
+   "FPW.WallLayerKernel.series_deriv",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.entire._proof_1",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.entire_analytic",
+   "FPW.WallLayerShape.liftLocal._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.entire._proof_4",
+  "type": "∀ {c : ℕ → ℂ} {f : ℂ → ℂ} (p : FPW.WallLayerShape.Jet),\n  HasFPowerSeriesOnBall f (FormalMultilinearSeries.ofScalars ℂ c) 0 ⊤ →\n    ∀ᶠ (x : FPW.WallLayerShape.Shape) in nhds 0,\n      ∀ (x_1 : FPW.WallDivide.XY),\n        (FormalMultilinearSeries.ofScalarsSum c (p.val x)) x_1 = f ((p.val x) x_1) ∧\n          HasDerivAt f ((FormalMultilinearSeries.ofScalarsSum (FPW.WallLayerKernel.dCoeff c) (p.val x)) x_1) ((p.val x) x_1)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerKernel.dCoeff",
+   "FPW.WallLayerKernel.series_deriv",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.compose._proof_1",
+   "FPW.WallLayerShape.Jet.entire._proof_1",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.entire_apply",
+   "FPW.WallLayerShape.liftLocal._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.fixed._proof_1",
+  "type": "∀ (z : ℂ), AnalyticAt ℝ (fun x => BoundedContinuousFunction.const FPW.WallDivide.XY z) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.fixed._proof_2",
+  "type": "AnalyticAt ℝ (fun x => 0) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.fixed._proof_3",
+  "type": "ContinuousSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.fixed._proof_4",
+  "type": "∀ (z : ℂ),\n  ∀ᶠ (x : FPW.WallLayerShape.Shape) in nhds 0,\n    ∀ (t v : ℝ), HasDerivAt (fun y => (BoundedContinuousFunction.const FPW.WallDivide.XY z) (y, v)) (0 (t, v)) t",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.fixed._proof_5",
+  "type": "∀ (z : ℂ),\n  ∀ᶠ (x : FPW.WallLayerShape.Shape) in nhds 0,\n    ∀ (t v : ℝ), HasDerivAt (fun y => (BoundedContinuousFunction.const FPW.WallDivide.XY z) (t, y)) (0 (t, v)) v",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.mk._flat_ctor",
+  "type": "(val fst snd : FPW.WallLayerShape.Shape → FPW.WallDivide.B) →\n  AnalyticAt ℝ val 0 →\n    AnalyticAt ℝ fst 0 →\n      AnalyticAt ℝ snd 0 →\n        (∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (y, v)) ((fst u) (t, v)) t) →\n          (∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (t, y)) ((snd u) (t, v)) v) →\n            FPW.WallLayerShape.Jet",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.mk.inj",
+  "type": "∀ {val fst snd : FPW.WallLayerShape.Shape → FPW.WallDivide.B} {analytic : AnalyticAt ℝ val 0} {analytic₁ : AnalyticAt ℝ fst 0}\n  {analytic₂ : AnalyticAt ℝ snd 0}\n  {deriv₁ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (y, v)) ((fst u) (t, v)) t}\n  {deriv₂ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (t, y)) ((snd u) (t, v)) v}\n  {val_1 fst_1 snd_1 : FPW.WallLayerShape.Shape → FPW.WallDivide.B} {analytic_1 : AnalyticAt ℝ val_1 0} {analytic₁_1 : AnalyticAt ℝ fst_1 0}\n  {analytic₂_1 : AnalyticAt ℝ snd_1 0}\n  {deriv₁_1 : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val_1 u) (y, v)) ((fst_1 u) (t, v)) t}\n  {deriv₂_1 : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val_1 u) (t, y)) ((snd_1 u) (t, v)) v},\n  { val := val, fst := fst, snd := snd, analytic := analytic, analytic₁ := analytic₁, analytic₂ := analytic₂, deriv₁ := deriv₁,\n        deriv₂ := deriv₂ } =\n      { val := val_1, fst := fst_1, snd := snd_1, analytic := analytic_1, analytic₁ := analytic₁_1, analytic₂ := analytic₂_1, deriv₁ := deriv₁_1,\n        deriv₂ := deriv₂_1 } →\n    val = val_1 ∧ fst = fst_1 ∧ snd = snd_1",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Jet.mk.noConfusion",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.mk.injEq",
+  "type": "∀ (val fst snd : FPW.WallLayerShape.Shape → FPW.WallDivide.B) (analytic : AnalyticAt ℝ val 0) (analytic₁ : AnalyticAt ℝ fst 0)\n  (analytic₂ : AnalyticAt ℝ snd 0)\n  (deriv₁ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (y, v)) ((fst u) (t, v)) t)\n  (deriv₂ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (t, y)) ((snd u) (t, v)) v)\n  (val_1 fst_1 snd_1 : FPW.WallLayerShape.Shape → FPW.WallDivide.B) (analytic_1 : AnalyticAt ℝ val_1 0) (analytic₁_1 : AnalyticAt ℝ fst_1 0)\n  (analytic₂_1 : AnalyticAt ℝ snd_1 0)\n  (deriv₁_1 : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val_1 u) (y, v)) ((fst_1 u) (t, v)) t)\n  (deriv₂_1 : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val_1 u) (t, y)) ((snd_1 u) (t, v)) v),\n  ({ val := val, fst := fst, snd := snd, analytic := analytic, analytic₁ := analytic₁, analytic₂ := analytic₂, deriv₁ := deriv₁,\n        deriv₂ := deriv₂ } =\n      { val := val_1, fst := fst_1, snd := snd_1, analytic := analytic_1, analytic₁ := analytic₁_1, analytic₂ := analytic₂_1, deriv₁ := deriv₁_1,\n        deriv₂ := deriv₂_1 }) =\n    (val = val_1 ∧ fst = fst_1 ∧ snd = snd_1)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Jet.mk.inj",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.mk.sizeOf_spec",
+  "type": "∀ (val fst snd : FPW.WallLayerShape.Shape → FPW.WallDivide.B) (analytic : AnalyticAt ℝ val 0) (analytic₁ : AnalyticAt ℝ fst 0)\n  (analytic₂ : AnalyticAt ℝ snd 0)\n  (deriv₁ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (y, v)) ((fst u) (t, v)) t)\n  (deriv₂ : ∀ᶠ (u : FPW.WallLayerShape.Shape) in nhds 0, ∀ (t v : ℝ), HasDerivAt (fun y => (val u) (t, y)) ((snd u) (t, v)) v),\n  sizeOf\n      { val := val, fst := fst, snd := snd, analytic := analytic, analytic₁ := analytic₁, analytic₂ := analytic₂, deriv₁ := deriv₁,\n        deriv₂ := deriv₂ } =\n    1 + sizeOf analytic + sizeOf analytic₁ + sizeOf analytic₂ + sizeOf deriv₁ + sizeOf deriv₂",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet._sizeOf_inst",
+   "FPW.WallLayerShape.Jet.mk",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.noConfusionType",
+  "type": "Sort u → FPW.WallLayerShape.Jet → FPW.WallLayerShape.Jet → Sort u",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.casesOn",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.plus._proof_1",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.plus._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.plus._proof_3",
+  "type": "∀ (p q : FPW.WallLayerShape.Jet), AnalyticAt ℝ (p.val + q.val) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.analytic",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.plus._proof_4",
+  "type": "∀ (p q : FPW.WallLayerShape.Jet), AnalyticAt ℝ (p.fst + q.fst) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.analytic₁",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.plus._proof_5",
+  "type": "∀ (p q : FPW.WallLayerShape.Jet), AnalyticAt ℝ (p.snd + q.snd) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.analytic₂",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.plus._proof_6",
+  "type": "∀ (p q : FPW.WallLayerShape.Jet), {x | ∀ (t v : ℝ), HasDerivAt (fun y => (p.val x + q.val x) (y, v)) ((p.fst x + q.fst x) (t, v)) t} ∈ nhds 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.deriv₁",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Jet.plus._proof_1",
+   "FPW.WallLayerShape.Jet.plus._proof_2",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.plus._proof_7",
+  "type": "∀ (p q : FPW.WallLayerShape.Jet), {x | ∀ (t v : ℝ), HasDerivAt (fun y => (p.val x + q.val x) (t, y)) ((p.snd x + q.snd x) (t, v)) v} ∈ nhds 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.deriv₂",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Jet.plus._proof_1",
+   "FPW.WallLayerShape.Jet.plus._proof_2",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.reflect._proof_1",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.reflect._proof_10",
+  "type": "∀ (p : FPW.WallLayerShape.Jet), AnalyticAt ℝ (⇑↑(starL' ℝ) ∘ p.snd) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.analytic₂",
+   "FPW.WallLayerShape.Jet.plus._proof_1",
+   "FPW.WallLayerShape.Jet.plus._proof_2",
+   "FPW.WallLayerShape.Jet.reflect._proof_3",
+   "FPW.WallLayerShape.Jet.reflect._proof_4",
+   "FPW.WallLayerShape.Jet.reflect._proof_5",
+   "FPW.WallLayerShape.Jet.reflect._proof_6",
+   "FPW.WallLayerShape.Jet.reflect._proof_7",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.reflect._proof_11",
+  "type": "∀ (p : FPW.WallLayerShape.Jet), {x | ∀ (t v : ℝ), HasDerivAt (fun y => (star (p.val x)) (y, v)) ((star (p.fst x)) (t, v)) t} ∈ nhds 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.deriv₁",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Jet.reflect._proof_1",
+   "FPW.WallLayerShape.Jet.reflect._proof_2",
+   "FPW.WallLayerShape.Jet.reflect._proof_3",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.reflect._proof_12",
+  "type": "∀ (p : FPW.WallLayerShape.Jet), {x | ∀ (t v : ℝ), HasDerivAt (fun y => (star (p.val x)) (t, y)) ((star (p.snd x)) (t, v)) v} ∈ nhds 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.deriv₂",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Jet.reflect._proof_1",
+   "FPW.WallLayerShape.Jet.reflect._proof_2",
+   "FPW.WallLayerShape.Jet.reflect._proof_3",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.reflect._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.reflect._proof_3",
+  "type": "NormedStarGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.reflect._proof_4",
+  "type": "RingHomInvPair (RingHom.id ℝ) (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.reflect._proof_5",
+  "type": "IsBoundedSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.reflect._proof_6",
+  "type": "StarModule ℝ (BoundedContinuousFunction FPW.WallDivide.XY ℂ)",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.reflect._proof_1",
+   "FPW.WallLayerShape.Jet.reflect._proof_2",
+   "FPW.WallLayerShape.Jet.reflect._proof_3",
+   "FPW.WallLayerShape.Jet.reflect._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.reflect._proof_7",
+  "type": "ContinuousStar FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.reflect._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.reflect._proof_8",
+  "type": "∀ (p : FPW.WallLayerShape.Jet), AnalyticAt ℝ (⇑↑(starL' ℝ) ∘ p.val) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.analytic",
+   "FPW.WallLayerShape.Jet.plus._proof_1",
+   "FPW.WallLayerShape.Jet.plus._proof_2",
+   "FPW.WallLayerShape.Jet.reflect._proof_3",
+   "FPW.WallLayerShape.Jet.reflect._proof_4",
+   "FPW.WallLayerShape.Jet.reflect._proof_5",
+   "FPW.WallLayerShape.Jet.reflect._proof_6",
+   "FPW.WallLayerShape.Jet.reflect._proof_7",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.reflect._proof_9",
+  "type": "∀ (p : FPW.WallLayerShape.Jet), AnalyticAt ℝ (⇑↑(starL' ℝ) ∘ p.fst) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.analytic₁",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Jet.plus._proof_1",
+   "FPW.WallLayerShape.Jet.plus._proof_2",
+   "FPW.WallLayerShape.Jet.reflect._proof_3",
+   "FPW.WallLayerShape.Jet.reflect._proof_4",
+   "FPW.WallLayerShape.Jet.reflect._proof_5",
+   "FPW.WallLayerShape.Jet.reflect._proof_6",
+   "FPW.WallLayerShape.Jet.reflect._proof_7",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.times._proof_1",
+  "type": "BoundedMul ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.times._proof_2",
+  "type": "ContinuousMul ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.times._proof_3",
+  "type": "∀ (p q : FPW.WallLayerShape.Jet), AnalyticAt ℝ (p.val * q.val) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.analytic",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.times._proof_4",
+  "type": "∀ (p q : FPW.WallLayerShape.Jet), AnalyticAt ℝ (p.fst * q.val + fun u => p.val u * q.fst u) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.analytic",
+   "FPW.WallLayerShape.Jet.analytic₁",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Jet.times._proof_1",
+   "FPW.WallLayerShape.Jet.times._proof_2",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.times._proof_5",
+  "type": "∀ (p q : FPW.WallLayerShape.Jet), AnalyticAt ℝ (p.snd * q.val + fun u => p.val u * q.snd u) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.analytic",
+   "FPW.WallLayerShape.Jet.analytic₂",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Jet.times._proof_1",
+   "FPW.WallLayerShape.Jet.times._proof_2",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.times._proof_6",
+  "type": "∀ (p q : FPW.WallLayerShape.Jet),\n  {x | ∀ (t v : ℝ), HasDerivAt (fun y => (p.val x * q.val x) (y, v)) ((p.fst x * q.val x + p.val x * q.fst x) (t, v)) t} ∈ nhds 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.deriv₁",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Jet.fst",
+   "FPW.WallLayerShape.Jet.plus._proof_1",
+   "FPW.WallLayerShape.Jet.plus._proof_2",
+   "FPW.WallLayerShape.Jet.times._proof_1",
+   "FPW.WallLayerShape.Jet.times._proof_2",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.Jet.times._proof_7",
+  "type": "∀ (p q : FPW.WallLayerShape.Jet),\n  {x | ∀ (t v : ℝ), HasDerivAt (fun y => (p.val x * q.val x) (t, y)) ((p.snd x * q.val x + p.val x * q.snd x) (t, v)) v} ∈ nhds 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.deriv₂",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Jet.plus._proof_1",
+   "FPW.WallLayerShape.Jet.plus._proof_2",
+   "FPW.WallLayerShape.Jet.snd",
+   "FPW.WallLayerShape.Jet.times._proof_1",
+   "FPW.WallLayerShape.Jet.times._proof_2",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordLog._proof_1",
+  "type": "Continuous (FPW.WallLayerShape.weight ∘ Prod.fst)",
+  "uses": [
+   "FPW.WallLayerShape.weight",
+   "FPW.WallLayerShape.weight_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordLogD._proof_1",
+  "type": "Continuous (FPW.WallLayerShape.weightD ∘ Prod.fst * Prod.snd)",
+  "uses": [
+   "FPW.WallLayerShape.weightD",
+   "FPW.WallLayerShape.weightD_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordSq._proof_1",
+  "type": "Continuous fun x => x.1 ^ 2",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.chordSqD._proof_1",
+  "type": "Continuous fun x => (2 * x.1, x.2).1 * (2 * x.1, x.2).2",
+  "uses": [
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.dJet._proof_1",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.dJet._proof_2",
+  "type": "∀ (i : ℕ), IsBoundedSMul ℝ (ℂ × ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.dJet._proof_3",
+  "type": "IsBoundedSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.dJet._proof_4",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s),\n  AnalyticAt ℝ ((fun x => BoundedContinuousFunction.const FPW.WallDivide.XY ↑a) + ⇑(FPW.WallDivide.correction a hL hs)) 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D._proof_1",
+   "FPW.WallDivide.D._proof_2",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction",
+   "FPW.WallLayerShape.Shape",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.dJet._proof_5",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s), AnalyticAt ℝ (⇑(FPW.WallDivide.correction₁ a hL hs)) 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction₁",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.dJet._proof_6",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s), AnalyticAt ℝ (⇑(FPW.WallDivide.correction₂ a hL hs)) 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction₂",
+   "FPW.WallLayerShape.Shape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.dJet._proof_7",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s),\n  ∀ᶠ (x : FPW.WallLayerShape.Shape) in nhds 0,\n    ∀ (t v : ℝ), HasDerivAt (fun y => (FPW.WallDivide.D a hL hs x) (y, v)) (((FPW.WallDivide.correction₁ a hL hs) x) (t, v)) t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_hasDerivAt_fst",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction₁",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Jet.plus._proof_2",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.dJet._proof_1",
+   "FPW.WallLayerShape.dJet._proof_2",
+   "FPW.WallLayerShape.dJet._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.dJet._proof_8",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s),\n  ∀ᶠ (x : FPW.WallLayerShape.Shape) in nhds 0,\n    ∀ (t v : ℝ), HasDerivAt (fun y => (FPW.WallDivide.D a hL hs x) (t, y)) (((FPW.WallDivide.correction₂ a hL hs) x) (t, v)) v",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_hasDerivAt_snd",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction₂",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Jet.plus._proof_2",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.dJet._proof_1",
+   "FPW.WallLayerShape.dJet._proof_2",
+   "FPW.WallLayerShape.dJet._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kJet._proof_1",
+  "type": "AnalyticAt ℝ (fun x => FPW.WallLayerShape.chordLog) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordLog"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kJet._proof_2",
+  "type": "AnalyticAt ℝ (fun x => FPW.WallLayerShape.chordLogD) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordLogD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kJet._proof_3",
+  "type": "AnalyticAt ℝ (fun x => -FPW.WallLayerShape.chordLogD) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordLogD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kJet._proof_4",
+  "type": "∀ᶠ (x : FPW.WallLayerShape.Shape) in nhds 0,\n  ∀ (t v : ℝ), HasDerivAt (fun y => FPW.WallLayerShape.chordLog (y, v)) (FPW.WallLayerShape.chordLogD (t, v)) t",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordLog",
+   "FPW.WallLayerShape.chordLogD",
+   "FPW.WallLayerShape.chordLog_fst"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kJet._proof_5",
+  "type": "∀ᶠ (x : FPW.WallLayerShape.Shape) in nhds 0,\n  ∀ (t v : ℝ), HasDerivAt (fun y => FPW.WallLayerShape.chordLog (t, y)) ((-FPW.WallLayerShape.chordLogD) (t, v)) v",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordLog",
+   "FPW.WallLayerShape.chordLogD",
+   "FPW.WallLayerShape.chordLog_snd"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.kernel.eq_1",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s), FPW.WallLayerShape.kernel a hL hs = (FPW.WallLayerShape.wallJet a hL hs).val",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.kernel",
+   "FPW.WallLayerShape.wallJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.liftLocal._proof_1",
+  "type": "IsTopologicalRing FPW.WallDivide.B",
+  "uses": [
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.liftLocal._proof_2",
+  "type": "BoundedSub ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.liftLocal._proof_3",
+  "type": "ContinuousSub ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.logJet._proof_1",
+  "type": "∀ {a : ℝ}, 0 < a → AnalyticAt ℂ Complex.log ↑(a ^ 2)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.logJet._proof_2",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ} (hL : 0 ≤ L) (hs : 4 ≤ s),\n  AnalyticAt ℂ Complex.log ↑(a ^ 2) → AnalyticAt ℂ (FPW.WallLayerShape.liftLocal Complex.log ↑(a ^ 2)) ((FPW.WallLayerShape.sJet a hL hs).val 0)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.liftLocal",
+   "FPW.WallLayerShape.liftLocal_analytic",
+   "FPW.WallLayerShape.sJet",
+   "FPW.WallLayerShape.sJet_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.logJet._proof_3",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ} (hL : 0 ≤ L) (hs : 4 ≤ s),\n  AnalyticAt ℂ Complex.log ↑(a ^ 2) →\n    AnalyticAt ℂ (FPW.WallLayerShape.liftLocal (deriv Complex.log) ↑(a ^ 2)) ((FPW.WallLayerShape.sJet a hL hs).val 0)",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.liftLocal",
+   "FPW.WallLayerShape.liftLocal_analytic",
+   "FPW.WallLayerShape.sJet",
+   "FPW.WallLayerShape.sJet_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.logJet._proof_4",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s),\n      AnalyticAt ℂ Complex.log ↑(a ^ 2) →\n        {x |\n            ∀ (x_1 : FPW.WallDivide.XY),\n              (FPW.WallLayerShape.liftLocal Complex.log (↑(a ^ 2)) ((FPW.WallLayerShape.sJet a hL hs).val x)) x_1 =\n                  Complex.log (((FPW.WallLayerShape.sJet a hL hs).val x) x_1) ∧\n                HasDerivAt Complex.log\n                  ((FPW.WallLayerShape.liftLocal (deriv Complex.log) (↑(a ^ 2)) ((FPW.WallLayerShape.sJet a hL hs).val x)) x_1)\n                  (((FPW.WallLayerShape.sJet a hL hs).val x) x_1)} ∈\n          nhds 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.analytic",
+   "FPW.WallLayerShape.Jet.compose._proof_1",
+   "FPW.WallLayerShape.Jet.val",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.liftLocal",
+   "FPW.WallLayerShape.liftLocal_eventually",
+   "FPW.WallLayerShape.sJet",
+   "FPW.WallLayerShape.sJet_slit",
+   "FPW.WallLayerShape.sJet_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.logJet.congr_simp",
+  "type": "∀ {L L_1 : ℝ} (e_L : L = L_1) {s s_1 : ℕ} (e_s : s = s_1) {a a_1 : ℝ} (e_a : a = a_1) (ha : 0 < a) (hL : 0 ≤ L) (hs : 4 ≤ s),\n  FPW.WallLayerShape.logJet ha hL hs = FPW.WallLayerShape.logJet ⋯ ⋯ ⋯",
+  "uses": [
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.logJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.qJet._proof_1",
+  "type": "AnalyticAt ℝ (fun x => FPW.WallLayerShape.chordSq) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordSq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.qJet._proof_2",
+  "type": "AnalyticAt ℝ (fun x => FPW.WallLayerShape.chordSqD) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordSqD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.qJet._proof_3",
+  "type": "AnalyticAt ℝ (fun x => -FPW.WallLayerShape.chordSqD) 0",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordSqD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.qJet._proof_4",
+  "type": "∀ᶠ (x : FPW.WallLayerShape.Shape) in nhds 0,\n  ∀ (t v : ℝ), HasDerivAt (fun y => FPW.WallLayerShape.chordSq (y, v)) (FPW.WallLayerShape.chordSqD (t, v)) t",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordSq",
+   "FPW.WallLayerShape.chordSqD",
+   "FPW.WallLayerShape.chordSq_fst"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.qJet._proof_5",
+  "type": "∀ᶠ (x : FPW.WallLayerShape.Shape) in nhds 0,\n  ∀ (t v : ℝ), HasDerivAt (fun y => FPW.WallLayerShape.chordSq (t, y)) ((-FPW.WallLayerShape.chordSqD) (t, v)) v",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.Jet.fixed._proof_3",
+   "FPW.WallLayerShape.Shape",
+   "FPW.WallLayerShape.chordSq",
+   "FPW.WallLayerShape.chordSqD",
+   "FPW.WallLayerShape.chordSq_snd"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.sJet.congr_simp",
+  "type": "∀ {L L_1 : ℝ} (e_L : L = L_1) {s s_1 : ℕ} (e_s : s = s_1) (a a_1 : ℝ),\n  a = a_1 → ∀ (hL : 0 ≤ L) (hs : 4 ≤ s), FPW.WallLayerShape.sJet a hL hs = FPW.WallLayerShape.sJet a_1 ⋯ ⋯",
+  "uses": [
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.sJet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.signedChord.eq_1",
+  "type": "∀ (t : ℝ), FPW.WallLayerShape.signedChord t = 2 * Real.sin (t / 2)",
+  "uses": [
+   "FPW.WallLayerShape.signedChord",
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.signedD.eq_1",
+  "type": "∀ (t : ℝ), FPW.WallLayerShape.signedD t = Real.cos (t / 2)",
+  "uses": [
+   "FPW.WallLayerShape.signedD",
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.trigLift._proof_1",
+  "type": "∀ (f : ℝ × ℝ → ℝ), Continuous f → ∃ C, ∀ x ∈ Metric.closedBall 0 2, ‖f x‖ ≤ C",
+  "uses": [
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.trigLift._proof_2",
+  "type": "∀ (f : ℝ × ℝ → ℝ), Continuous f → Continuous (Complex.ofReal ∘ fun x => f (FPW.WallLayerShape.trigPair x))",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.signedChord",
+   "FPW.WallLayerShape.signedD",
+   "FPW.WallLayerShape.trigPair",
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.trigLift._proof_3",
+  "type": "∀ (f : ℝ × ℝ → ℝ) (hf : Continuous f) (x y : FPW.WallDivide.XY),\n  dist ({ toFun := fun x => ↑(f (FPW.WallLayerShape.trigPair x)), continuous_toFun := ⋯ } x)\n      ({ toFun := fun x => ↑(f (FPW.WallLayerShape.trigPair x)), continuous_toFun := ⋯ } y) ≤\n    ⋯.choose + ⋯.choose",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.trigLift._proof_1",
+   "FPW.WallLayerShape.trigLift._proof_2",
+   "FPW.WallLayerShape.trigPair",
+   "FPW.WallLayerShape.weightD._proof_1",
+   "_private.FPW.WallLayerShape.0.FPW.WallLayerShape.trigPair_mem"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.trigPair.eq_1",
+  "type": "∀ (x : FPW.WallDivide.XY), FPW.WallLayerShape.trigPair x = (FPW.WallLayerShape.signedChord (x.1 - x.2), FPW.WallLayerShape.signedD (x.1 - x.2))",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "FPW.WallLayerShape.signedChord",
+   "FPW.WallLayerShape.signedD",
+   "FPW.WallLayerShape.trigPair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.wallJet.eq_1",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s),\n  FPW.WallLayerShape.wallJet a hL hs = if ha : 0 < a then FPW.WallLayerShape.wallJetPos ha hL hs else FPW.WallLayerShape.Jet.fixed 0",
+  "uses": [
+   "FPW.WallLayerShape.Jet",
+   "FPW.WallLayerShape.Jet.fixed",
+   "FPW.WallLayerShape.wallJet",
+   "FPW.WallLayerShape.wallJetPos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weight.eq_1",
+  "type": "∀ (x : ℝ), FPW.WallLayerShape.weight x = x * (x * Real.log x)",
+  "uses": [
+   "FPW.WallLayerShape.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weightD._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weightD.eq_1",
+  "type": "∀ (x : ℝ), FPW.WallLayerShape.weightD x = 2 * (x * Real.log x) + x",
+  "uses": [
+   "FPW.WallLayerShape.weightD",
+   "FPW.WallLayerShape.weightD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weight_deriv._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weight_deriv._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weight_deriv._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weight_deriv._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weight_deriv._simp_1_7",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weight_deriv._simp_1_8",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallLayerShape",
+  "module": "FPW.WallLayerShape",
+  "name": "FPW.WallLayerShape.weight_deriv._simp_1_9",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

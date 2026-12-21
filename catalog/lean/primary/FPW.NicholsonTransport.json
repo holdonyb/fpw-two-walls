@@ -1,0 +1,250 @@
+[
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport",
+  "type": "ℝ → ℝ → (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → Prop",
+  "uses": [
+   "FPW.Nicholson.Transport.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.casesOn",
+  "type": "{A c : ℝ} →\n  {X Y Z : ℝ → ℝ} →\n    {motive : FPW.Nicholson.Transport A c X Y Z → Sort u} →\n      (t : FPW.Nicholson.Transport A c X Y Z) →\n        ((dx : ∀ r > 0, HasDerivAt X (2 * Y r) r) →\n            (dy : ∀ r > 0, HasDerivAt Y (Z r - (1 + A / r ^ 2) * X r) r) →\n              (dz : ∀ r > 0, HasDerivAt Z (-2 * (1 + A / r ^ 2) * Y r) r) →\n                (xlim : Filter.Tendsto X Filter.atTop (nhds c)) →\n                  (ylim : Filter.Tendsto Y Filter.atTop (nhds 0)) → (zlim : Filter.Tendsto Z Filter.atTop (nhds c)) → motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.Nicholson.Transport",
+   "FPW.Nicholson.Transport.mk",
+   "FPW.Nicholson.Transport.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.mk",
+  "type": "∀ {A c : ℝ} {X Y Z : ℝ → ℝ},\n  (∀ r > 0, HasDerivAt X (2 * Y r) r) →\n    (∀ r > 0, HasDerivAt Y (Z r - (1 + A / r ^ 2) * X r) r) →\n      (∀ r > 0, HasDerivAt Z (-2 * (1 + A / r ^ 2) * Y r) r) →\n        Filter.Tendsto X Filter.atTop (nhds c) →\n          Filter.Tendsto Y Filter.atTop (nhds 0) → Filter.Tendsto Z Filter.atTop (nhds c) → FPW.Nicholson.Transport A c X Y Z",
+  "uses": [
+   "FPW.Nicholson.Transport",
+   "FPW.Nicholson.Transport.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.rec",
+  "type": "{A c : ℝ} →\n  {X Y Z : ℝ → ℝ} →\n    {motive : FPW.Nicholson.Transport A c X Y Z → Sort u} →\n      ((dx : ∀ r > 0, HasDerivAt X (2 * Y r) r) →\n          (dy : ∀ r > 0, HasDerivAt Y (Z r - (1 + A / r ^ 2) * X r) r) →\n            (dz : ∀ r > 0, HasDerivAt Z (-2 * (1 + A / r ^ 2) * Y r) r) →\n              (xlim : Filter.Tendsto X Filter.atTop (nhds c)) →\n                (ylim : Filter.Tendsto Y Filter.atTop (nhds 0)) → (zlim : Filter.Tendsto Z Filter.atTop (nhds c)) → motive ⋯) →\n        (t : FPW.Nicholson.Transport A c X Y Z) → motive t",
+  "uses": [
+   "FPW.Nicholson.Transport",
+   "FPW.Nicholson.Transport.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.recOn",
+  "type": "{A c : ℝ} →\n  {X Y Z : ℝ → ℝ} →\n    {motive : FPW.Nicholson.Transport A c X Y Z → Sort u} →\n      (t : FPW.Nicholson.Transport A c X Y Z) →\n        ((dx : ∀ r > 0, HasDerivAt X (2 * Y r) r) →\n            (dy : ∀ r > 0, HasDerivAt Y (Z r - (1 + A / r ^ 2) * X r) r) →\n              (dz : ∀ r > 0, HasDerivAt Z (-2 * (1 + A / r ^ 2) * Y r) r) →\n                (xlim : Filter.Tendsto X Filter.atTop (nhds c)) →\n                  (ylim : Filter.Tendsto Y Filter.atTop (nhds 0)) → (zlim : Filter.Tendsto Z Filter.atTop (nhds c)) → motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.Nicholson.Transport",
+   "FPW.Nicholson.Transport.mk",
+   "FPW.Nicholson.Transport.rec"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 15,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.dx",
+  "type": "∀ {A c : ℝ} {X Y Z : ℝ → ℝ}, FPW.Nicholson.Transport A c X Y Z → ∀ r > 0, HasDerivAt X (2 * Y r) r",
+  "uses": [
+   "FPW.Nicholson.Transport"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 16,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.dy",
+  "type": "∀ {A c : ℝ} {X Y Z : ℝ → ℝ}, FPW.Nicholson.Transport A c X Y Z → ∀ r > 0, HasDerivAt Y (Z r - (1 + A / r ^ 2) * X r) r",
+  "uses": [
+   "FPW.Nicholson.Transport"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 17,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.dz",
+  "type": "∀ {A c : ℝ} {X Y Z : ℝ → ℝ}, FPW.Nicholson.Transport A c X Y Z → ∀ r > 0, HasDerivAt Z (-2 * (1 + A / r ^ 2) * Y r) r",
+  "uses": [
+   "FPW.Nicholson.Transport"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 18,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.xlim",
+  "type": "∀ {A c : ℝ} {X Y Z : ℝ → ℝ}, FPW.Nicholson.Transport A c X Y Z → Filter.Tendsto X Filter.atTop (nhds c)",
+  "uses": [
+   "FPW.Nicholson.Transport"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.ylim",
+  "type": "∀ {A c : ℝ} {X Y Z : ℝ → ℝ}, FPW.Nicholson.Transport A c X Y Z → Filter.Tendsto Y Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.Nicholson.Transport"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.zlim",
+  "type": "∀ {A c : ℝ} {X Y Z : ℝ → ℝ}, FPW.Nicholson.Transport A c X Y Z → Filter.Tendsto Z Filter.atTop (nhds c)",
+  "uses": [
+   "FPW.Nicholson.Transport"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.sub",
+  "type": "∀ {A c : ℝ} {X Y Z U V W : ℝ → ℝ},\n  FPW.Nicholson.Transport A c X Y Z → FPW.Nicholson.Transport A c U V W → FPW.Nicholson.Transport A 0 (X - U) (Y - V) (Z - W)",
+  "uses": [
+   "FPW.Nicholson.Transport",
+   "FPW.Nicholson.Transport.dx",
+   "FPW.Nicholson.Transport.dy",
+   "FPW.Nicholson.Transport.dz",
+   "FPW.Nicholson.Transport.mk",
+   "FPW.Nicholson.Transport.xlim",
+   "FPW.Nicholson.Transport.ylim",
+   "FPW.Nicholson.Transport.zlim"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 44,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy",
+  "type": "ℝ → (ℝ → ℝ) → (ℝ → ℝ) → (ℝ → ℝ) → ℝ → ℝ",
+  "uses": [
+   "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy_deriv",
+  "type": "∀ {A c : ℝ} {X Y Z : ℝ → ℝ},\n  FPW.Nicholson.Transport A c X Y Z →\n    ∀ (r : ℝ),\n      0 < r →\n        HasDerivAt (FPW.Nicholson.Transport.energy✝ A X Y Z)\n          (Real.exp (-(A ^ 2 + 1) / r) / r ^ 2 * ((A * X r - Y r) ^ 2 + (X r - A * Y r) ^ 2 + (A * Z r - Y r) ^ 2 + (Z r - A * Y r) ^ 2)) r",
+  "uses": [
+   "FPW.Nicholson.Transport",
+   "FPW.Nicholson.Transport.dx",
+   "FPW.Nicholson.Transport.dy",
+   "FPW.Nicholson.Transport.dz",
+   "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy",
+   "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 61,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy_mono",
+  "type": "∀ {A c : ℝ} {X Y Z : ℝ → ℝ}, FPW.Nicholson.Transport A c X Y Z → MonotoneOn (FPW.Nicholson.Transport.energy✝ A X Y Z) (Set.Ioi 0)",
+  "uses": [
+   "FPW.Nicholson.Transport",
+   "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy",
+   "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 71,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.zero",
+  "type": "∀ {A : ℝ} {X Y Z : ℝ → ℝ}, FPW.Nicholson.Transport A 0 X Y Z → ∀ {r : ℝ}, 0 < r → X r = 0",
+  "uses": [
+   "FPW.Nicholson.Transport",
+   "FPW.Nicholson.Transport.xlim",
+   "FPW.Nicholson.Transport.ylim",
+   "FPW.Nicholson.Transport.zlim",
+   "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy",
+   "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy._proof_1",
+   "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy_mono"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 87,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.unique",
+  "type": "∀ {A c : ℝ} {X Y Z U V W : ℝ → ℝ}, FPW.Nicholson.Transport A c X Y Z → FPW.Nicholson.Transport A c U V W → ∀ {r : ℝ}, 0 < r → X r = U r",
+  "uses": [
+   "FPW.Nicholson.Transport",
+   "FPW.Nicholson.Transport.sub",
+   "FPW.Nicholson.Transport.zero"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "FPW.Nicholson.Transport.mk._flat_ctor",
+  "type": "∀ {A c : ℝ} {X Y Z : ℝ → ℝ},\n  (∀ r > 0, HasDerivAt X (2 * Y r) r) →\n    (∀ r > 0, HasDerivAt Y (Z r - (1 + A / r ^ 2) * X r) r) →\n      (∀ r > 0, HasDerivAt Z (-2 * (1 + A / r ^ 2) * Y r) r) →\n        Filter.Tendsto X Filter.atTop (nhds c) →\n          Filter.Tendsto Y Filter.atTop (nhds 0) → Filter.Tendsto Z Filter.atTop (nhds c) → FPW.Nicholson.Transport A c X Y Z",
+  "uses": [
+   "FPW.Nicholson.Transport",
+   "FPW.Nicholson.Transport.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonTransport",
+  "module": "FPW.NicholsonTransport",
+  "name": "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy.eq_1",
+  "type": "∀ (A : ℝ) (X Y Z : ℝ → ℝ) (r : ℝ), FPW.Nicholson.Transport.energy✝ A X Y Z r = Real.exp (-(A ^ 2 + 1) / r) * (X r ^ 2 + 2 * Y r ^ 2 + Z r ^ 2)",
+  "uses": [
+   "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy",
+   "_private.FPW.NicholsonTransport.0.FPW.Nicholson.Transport.energy._proof_1"
+  ]
+ }
+]

@@ -1,0 +1,422 @@
+[
+ {
+  "kind": "other",
+  "line": 9,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.Test",
+  "type": "(ℝ → ℝ) → Prop",
+  "uses": [
+   "FPW.Nicholson.Test.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 9,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.Test.casesOn",
+  "type": "{f : ℝ → ℝ} →\n  {motive : FPW.Nicholson.Test f → Sort u} →\n    (t : FPW.Nicholson.Test f) → ((cont : Continuous f) → (growth : FPW.Nicholson.Slow f) → motive ⋯) → motive t",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Test",
+   "FPW.Nicholson.Test.mk",
+   "FPW.Nicholson.Test.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 9,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.Test.mk",
+  "type": "∀ {f : ℝ → ℝ}, Continuous f → FPW.Nicholson.Slow f → FPW.Nicholson.Test f",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Test",
+   "FPW.Nicholson.Test.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 9,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.Test.rec",
+  "type": "{f : ℝ → ℝ} →\n  {motive : FPW.Nicholson.Test f → Sort u} →\n    ((cont : Continuous f) → (growth : FPW.Nicholson.Slow f) → motive ⋯) → (t : FPW.Nicholson.Test f) → motive t",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Test",
+   "FPW.Nicholson.Test.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 9,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.Test.recOn",
+  "type": "{f : ℝ → ℝ} →\n  {motive : FPW.Nicholson.Test f → Sort u} →\n    (t : FPW.Nicholson.Test f) → ((cont : Continuous f) → (growth : FPW.Nicholson.Slow f) → motive ⋯) → motive t",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Test",
+   "FPW.Nicholson.Test.mk",
+   "FPW.Nicholson.Test.rec"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 10,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.Test.cont",
+  "type": "∀ {f : ℝ → ℝ}, FPW.Nicholson.Test f → Continuous f",
+  "uses": [
+   "FPW.Nicholson.Test"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 11,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.Test.growth",
+  "type": "∀ {f : ℝ → ℝ}, FPW.Nicholson.Test f → FPW.Nicholson.Slow f",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Test"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 17,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.Test.lin",
+  "type": "∀ {f g : ℝ → ℝ}, FPW.Nicholson.Test f → FPW.Nicholson.Test g → ∀ (a b : ℝ), FPW.Nicholson.Test fun x => a * f x + b * g x",
+  "uses": [
+   "FPW.Nicholson.Slow.add",
+   "FPW.Nicholson.Slow.const",
+   "FPW.Nicholson.Slow.mul",
+   "FPW.Nicholson.Test",
+   "FPW.Nicholson.Test.cont",
+   "FPW.Nicholson.Test.growth",
+   "FPW.Nicholson.Test.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.Test.avg_lin",
+  "type": "∀ {f g : ℝ → ℝ},\n  FPW.Nicholson.Test f →\n    FPW.Nicholson.Test g →\n      ∀ (a b : ℝ) {r : ℝ}, 0 < r → FPW.Nicholson.avg (fun x => a * f x + b * g x) r = a * FPW.Nicholson.avg f r + b * FPW.Nicholson.avg g r",
+  "uses": [
+   "FPW.Nicholson.Test",
+   "FPW.Nicholson.Test.cont",
+   "FPW.Nicholson.Test.growth",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_integrable",
+   "FPW.Nicholson.kernel"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 35,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.v₁",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.w₁"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 36,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.v₂",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.w₂"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 37,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.v₃",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.w₃"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 39,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.w_test",
+  "type": "∀ (n : ℕ), FPW.Nicholson.Test (FPW.Nicholson.w n)",
+  "uses": [
+   "FPW.Nicholson.Test",
+   "FPW.Nicholson.Test.mk",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w_cont",
+   "FPW.Nicholson.w_slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.v₁_test",
+  "type": "∀ (n : ℕ), FPW.Nicholson.Test (FPW.Nicholson.v₁ n)",
+  "uses": [
+   "FPW.Nicholson.Slow.linear",
+   "FPW.Nicholson.Slow.mul",
+   "FPW.Nicholson.Test",
+   "FPW.Nicholson.Test.mk",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₁_cont",
+   "FPW.Nicholson.w₁_slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.v₂_test",
+  "type": "∀ (n : ℕ), FPW.Nicholson.Test (FPW.Nicholson.v₂ n)",
+  "uses": [
+   "FPW.Nicholson.Slow.linear",
+   "FPW.Nicholson.Slow.mul",
+   "FPW.Nicholson.Slow.pow",
+   "FPW.Nicholson.Test",
+   "FPW.Nicholson.Test.mk",
+   "FPW.Nicholson.v₂",
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₂_cont",
+   "FPW.Nicholson.w₂_slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.v₃_test",
+  "type": "∀ (n : ℕ), FPW.Nicholson.Test (FPW.Nicholson.v₃ n)",
+  "uses": [
+   "FPW.Nicholson.Slow.linear",
+   "FPW.Nicholson.Slow.mul",
+   "FPW.Nicholson.Slow.pow",
+   "FPW.Nicholson.Test",
+   "FPW.Nicholson.Test.mk",
+   "FPW.Nicholson.v₃",
+   "FPW.Nicholson.w₃",
+   "FPW.Nicholson.w₃_cont",
+   "FPW.Nicholson.w₃_slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.avg_w_deriv",
+  "type": "∀ (n : ℕ) {r : ℝ}, 0 < r → HasDerivAt (FPW.Nicholson.avg (FPW.Nicholson.w n)) (-FPW.Nicholson.avg (FPW.Nicholson.v₁ n) r / r) r",
+  "uses": [
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_deriv",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w_deriv",
+   "FPW.Nicholson.w_slow",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₁_cont",
+   "FPW.Nicholson.w₁_slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 51,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.avg_v₁_deriv",
+  "type": "∀ (n : ℕ) {r : ℝ},\n  0 < r →\n    HasDerivAt (FPW.Nicholson.avg (FPW.Nicholson.v₁ n))\n      (-(FPW.Nicholson.avg (FPW.Nicholson.v₁ n) r + FPW.Nicholson.avg (FPW.Nicholson.v₂ n) r) / r) r",
+  "uses": [
+   "FPW.Nicholson.Slow.add",
+   "FPW.Nicholson.Slow.linear",
+   "FPW.Nicholson.Slow.mul",
+   "FPW.Nicholson.Test.avg_lin",
+   "FPW.Nicholson.Test.growth",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_deriv",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.v₁_test",
+   "FPW.Nicholson.v₂",
+   "FPW.Nicholson.v₂_test",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₁_cont",
+   "FPW.Nicholson.w₁_deriv",
+   "FPW.Nicholson.w₁_slow",
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₂_cont",
+   "FPW.Nicholson.w₂_slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 66,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.avg_v₂_deriv",
+  "type": "∀ (n : ℕ) {r : ℝ},\n  0 < r →\n    HasDerivAt (FPW.Nicholson.avg (FPW.Nicholson.v₂ n))\n      (-(2 * FPW.Nicholson.avg (FPW.Nicholson.v₂ n) r + FPW.Nicholson.avg (FPW.Nicholson.v₃ n) r) / r) r",
+  "uses": [
+   "FPW.Nicholson.Slow.add",
+   "FPW.Nicholson.Slow.const",
+   "FPW.Nicholson.Slow.linear",
+   "FPW.Nicholson.Slow.mul",
+   "FPW.Nicholson.Slow.pow",
+   "FPW.Nicholson.Test.avg_lin",
+   "FPW.Nicholson.Test.growth",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_deriv",
+   "FPW.Nicholson.v₂",
+   "FPW.Nicholson.v₂_test",
+   "FPW.Nicholson.v₃",
+   "FPW.Nicholson.v₃_test",
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₂_cont",
+   "FPW.Nicholson.w₂_deriv",
+   "FPW.Nicholson.w₂_slow",
+   "FPW.Nicholson.w₃",
+   "FPW.Nicholson.w₃_cont",
+   "FPW.Nicholson.w₃_slow"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 83,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.combination",
+  "type": "ℕ → ℝ → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.combination._proof_1",
+   "FPW.Nicholson.combination._proof_2",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.v₂",
+   "FPW.Nicholson.v₃",
+   "FPW.Nicholson.w"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 87,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.combination_test",
+  "type": "∀ (n : ℕ) (r : ℝ), FPW.Nicholson.Test (FPW.Nicholson.combination n r)",
+  "uses": [
+   "FPW.Nicholson.Test",
+   "FPW.Nicholson.Test.lin",
+   "FPW.Nicholson.combination",
+   "FPW.Nicholson.combination._proof_1",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.v₁_test",
+   "FPW.Nicholson.v₂",
+   "FPW.Nicholson.v₂_test",
+   "FPW.Nicholson.v₃",
+   "FPW.Nicholson.v₃_test",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w_test"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 91,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.avg_combination",
+  "type": "∀ (n : ℕ) {r : ℝ},\n  0 < r →\n    FPW.Nicholson.avg (FPW.Nicholson.combination n r) r =\n      4 * FPW.Nicholson.potential n * FPW.Nicholson.avg (FPW.Nicholson.w n) r +\n            (6 + 4 * FPW.Nicholson.potential n + 4 * r ^ 2) * FPW.Nicholson.avg (FPW.Nicholson.v₁ n) r +\n          6 * FPW.Nicholson.avg (FPW.Nicholson.v₂ n) r +\n        FPW.Nicholson.avg (FPW.Nicholson.v₃ n) r",
+  "uses": [
+   "FPW.Nicholson.Test.avg_lin",
+   "FPW.Nicholson.Test.lin",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.combination",
+   "FPW.Nicholson.combination._proof_1",
+   "FPW.Nicholson.combination._proof_2",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.v₁_test",
+   "FPW.Nicholson.v₂",
+   "FPW.Nicholson.v₂_test",
+   "FPW.Nicholson.v₃",
+   "FPW.Nicholson.v₃_test",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w_test"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 102,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.combination_eq",
+  "type": "∀ (n : ℕ) (r x : ℝ), FPW.Nicholson.combination n r x = 4 * r ^ 2 * x * FPW.Nicholson.w₁ n x - (FPW.Nicholson.w₂ n x + x * FPW.Nicholson.w₃ n x)",
+  "uses": [
+   "FPW.Nicholson.combination",
+   "FPW.Nicholson.combination._proof_1",
+   "FPW.Nicholson.combination._proof_2",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.v₂",
+   "FPW.Nicholson.v₃",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.weight_identity",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₃"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.Test.mk._flat_ctor",
+  "type": "∀ {f : ℝ → ℝ}, Continuous f → FPW.Nicholson.Slow f → FPW.Nicholson.Test f",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Test",
+   "FPW.Nicholson.Test.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.combination._proof_1",
+  "type": "(3 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMoment",
+  "module": "FPW.NicholsonMoment",
+  "name": "FPW.Nicholson.combination._proof_2",
+  "type": "(5 + 1).AtLeastTwo",
+  "uses": []
+ }
+]

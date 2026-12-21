@@ -1,0 +1,2701 @@
+[
+ {
+  "kind": "other",
+  "line": 21,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked",
+  "type": "(T : ℝ) → AddSubgroup (PreLp fun x => C(↑(Set.Icc 0 T), ℂ))",
+  "uses": [
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 24,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripPacked_complete",
+  "type": "∀ (T : ℝ), CompleteSpace ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripBracket_pos'",
+  "type": "∀ (n : ℤ), 0 < FPW.stripBracket n",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 34,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.weight",
+  "type": "ℝ → ℕ → ℤ → ℝ → ℝ",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripFreq",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.weight_pos",
+  "type": "∀ (T : ℝ) (s : ℕ) (n : ℤ) (x : ℝ), 0 < FPW.StripPacked.weight T s n x",
+  "uses": [
+   "FPW.StripPacked.weight",
+   "FPW.stripBracket",
+   "FPW.stripBracket_pos'",
+   "FPW.stripFreq",
+   "FPW.stripWeight",
+   "FPW.stripWeight_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.weight_continuous",
+  "type": "∀ (T : ℝ) (s : ℕ) (n : ℤ), Continuous (FPW.StripPacked.weight T s n)",
+  "uses": [
+   "FPW.StripPacked.weight",
+   "FPW.stripBracket",
+   "FPW.stripDepth",
+   "FPW.stripFreq",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 45,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.raw",
+  "type": "{T : ℝ} → ℕ → ↥(FPW.StripPacked T) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 48,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.raw_at",
+  "type": "∀ {T : ℝ} (s : ℕ) (U : ↥(FPW.StripPacked T)) (n : ℤ) {x : ℝ} (hx : x ∈ Set.Icc 0 T),\n  FPW.StripPacked.raw s U n x = (FPW.StripPacked.weight T s n x)⁻¹ • (↑U n) ⟨x, hx⟩",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 51,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.raw_continuous",
+  "type": "∀ {T : ℝ} (s : ℕ) (U : ↥(FPW.StripPacked T)) (n : ℤ), ContinuousOn (FPW.StripPacked.raw s U n) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_at",
+   "FPW.StripPacked.weight",
+   "FPW.StripPacked.weight_continuous",
+   "FPW.StripPacked.weight_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 62,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.raw_add",
+  "type": "∀ {T : ℝ} (s : ℕ) (U V : ↥(FPW.StripPacked T)) (n : ℤ) (x : ℝ),\n  FPW.StripPacked.raw s (U + V) n x = FPW.StripPacked.raw s U n x + FPW.StripPacked.raw s V n x",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_at",
+   "FPW.StripPacked.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 69,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.raw_smul",
+  "type": "∀ {T : ℝ} (s : ℕ) (c : ℂ) (U : ↥(FPW.StripPacked T)) (n : ℤ) (x : ℝ), FPW.StripPacked.raw s (c • U) n x = c * FPW.StripPacked.raw s U n x",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_at",
+   "FPW.StripPacked.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 76,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.raw_ext",
+  "type": "∀ {T : ℝ} (s : ℕ) {U V : ↥(FPW.StripPacked T)}, (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, FPW.StripPacked.raw s U n x = FPW.StripPacked.raw s V n x) → U = V",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_at",
+   "FPW.StripPacked.weight",
+   "FPW.StripPacked.weight_pos"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 85,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripPacked.mode",
+  "type": "{T : ℝ} → {f : ℝ → ℂ} → ContinuousOn f (Set.Icc 0 T) → ℕ → ℤ → C(↑(Set.Icc 0 T), ℂ)",
+  "uses": [
+   "FPW.StripPacked.weight",
+   "_private.FPW.StripAlgebra.0.FPW.StripPacked.mode._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 90,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripPacked.mode_norm",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ {f : ℝ → ℂ} (hf : ContinuousOn f (Set.Icc 0 T)) (s : ℕ) (n : ℤ),\n      ‖FPW.StripPacked.mode✝ hf s n‖ = FPW.stripBracket n ^ s * FPW.stripModeSup T (FPW.stripFreq n) f",
+  "uses": [
+   "FPW.StripPacked.weight",
+   "FPW.StripPacked.weight.eq_1",
+   "FPW.StripPacked.weight_pos",
+   "FPW.le_stripModeSup",
+   "FPW.stripBracket",
+   "FPW.stripBracket_pos'",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_le",
+   "FPW.stripModeSup_nonneg",
+   "FPW.stripWeight",
+   "_private.FPW.StripAlgebra.0.FPW.StripPacked.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 111,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripPacked.m2",
+  "type": "∀ {T : ℝ} {f : ℤ → C(↑(Set.Icc 0 T), ℂ)}, Memℓp f 2 ↔ Summable fun n => ‖f n‖ ^ 2",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 117,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.pack",
+  "type": "{T : ℝ} → {s : ℕ} → 0 < T → {f : ℤ → ℝ → ℂ} → FPW.stripB T s f → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked.pack._proof_1",
+   "FPW.StripPacked.pack._proof_2",
+   "FPW.stripB",
+   "_private.FPW.StripAlgebra.0.FPW.StripPacked.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 122,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.raw_pack",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) {f : ℤ → ℝ → ℂ} (hf : FPW.stripB T s f) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T → FPW.StripPacked.raw s (FPW.StripPacked.pack hT hf) n x = f n x",
+  "uses": [
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_at",
+   "FPW.StripPacked.weight",
+   "FPW.StripPacked.weight_pos",
+   "FPW.stripB"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 128,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.raw_column",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s : ℕ) (U : ↥(FPW.StripPacked T)) (n : ℤ), FPW.stripColumn T s (FPW.StripPacked.raw s U) n = ‖↑U n‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_at",
+   "FPW.StripPacked.raw_continuous",
+   "FPW.StripPacked.weight",
+   "FPW.StripPacked.weight_pos",
+   "FPW.stripBracket",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "_private.FPW.StripAlgebra.0.FPW.StripPacked.mode",
+   "_private.FPW.StripAlgebra.0.FPW.StripPacked.mode_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 138,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.raw_mem",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s : ℕ) (U : ↥(FPW.StripPacked T)), FPW.stripB T s (FPW.StripPacked.raw s U)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_column",
+   "FPW.StripPacked.raw_continuous",
+   "FPW.stripB",
+   "FPW.stripColumn",
+   "_private.FPW.StripAlgebra.0.FPW.StripPacked.m2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 144,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.pack_raw",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (U : ↥(FPW.StripPacked T)), FPW.StripPacked.pack hT ⋯ = U",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_pack"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 148,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.norm_eq",
+  "type": "∀ {T : ℝ} (U : ↥(FPW.StripPacked T)), ‖U‖ = √(∑' (n : ℤ), ‖↑U n‖ ^ 2)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 155,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.raw_norm",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s : ℕ) (U : ↥(FPW.StripPacked T)), FPW.stripBNorm T s (FPW.StripPacked.raw s U) = ‖U‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.norm_eq",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_column",
+   "FPW.stripBNorm",
+   "FPW.stripColumn"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 159,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.pack_norm",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) {f : ℤ → ℝ → ℂ} (hf : FPW.stripB T s f), ‖FPW.StripPacked.pack hT hf‖ = FPW.stripBNorm T s f",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.norm_eq",
+   "FPW.StripPacked.pack",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripColumn",
+   "_private.FPW.StripAlgebra.0.FPW.StripPacked.mode_norm"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 167,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.shapeWeight",
+  "type": "ℝ → ℕ → ℤ → ℝ",
+  "uses": [
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 170,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.shapeSize",
+  "type": "ℝ → ℕ → (ℤ → ℂ) → ℝ",
+  "uses": [
+   "FPW.shapeWeight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 173,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.shapeData",
+  "type": "ℝ → ℕ → (ℤ → ℂ) → Prop",
+  "uses": [
+   "FPW.shapeWeight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 177,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripLaurentD",
+  "type": "ℝ → (ℤ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 181,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripPprime",
+  "type": "ℝ → (ℤ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.stripLaurentD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 184,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.stripBracket_sq'",
+  "type": "∀ (n : ℤ), FPW.stripBracket n ^ 2 = 1 + ↑n ^ 2",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket.eq_1",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 187,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.stripBracket_shift'",
+  "type": "∀ (n : ℤ), FPW.stripBracket n ≤ 2 * FPW.stripBracket (n - 1)",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket_pos'",
+   "_private.FPW.StripAlgebra.0.FPW.stripBracket_sq'"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 195,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.stripFreq_le_bracket'",
+  "type": "∀ (n : ℤ), |↑n| ≤ FPW.stripBracket n",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket_pos'",
+   "_private.FPW.StripAlgebra.0.FPW.stripBracket_sq'"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 199,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.strip_laurent_exponential",
+  "type": "∀ {T x : ℝ},\n  x ∈ Set.Icc 0 T → ∀ (n : ℤ), FPW.stripWeight T (FPW.stripFreq n) x * Real.exp (↑n * x) ≤ Real.exp T * √(1 + Real.exp (↑(n - 1) * T) ^ 2)",
+  "uses": [
+   "FPW.stripDepth",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq",
+   "FPW.stripWeight",
+   "FPW.stripWeight.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 223,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripLaurentD_bound",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ {s : ℕ} (a : ℝ) {u : ℤ → ℂ},\n      FPW.shapeData T (s + 1) u →\n        FPW.stripB T s (FPW.stripLaurentD a u) ∧\n          FPW.stripBNorm T s (FPW.stripLaurentD a u) ≤ |a| * 2 ^ (s + 1) * Real.exp T * FPW.shapeSize T (s + 1) u",
+  "uses": [
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.shapeWeight",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripColumn_nonneg",
+   "FPW.stripFreq",
+   "FPW.stripLaurentD",
+   "FPW.stripLaurentD.eq_1",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_le",
+   "FPW.stripWeight",
+   "FPW.stripWeight_pos",
+   "FPW.strip_l2_bound",
+   "FPW.strip_laurent_exponential",
+   "_private.FPW.StripAlgebra.0.FPW.stripBracket_shift'",
+   "_private.FPW.StripAlgebra.0.FPW.stripFreq_le_bracket'"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 271,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.shapeData_add_unit",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ},\n  FPW.shapeData T s g →\n    (FPW.shapeData T s fun n => (if n = 0 then 1 else 0) + g n) ∧\n      (FPW.shapeSize T s fun n => (if n = 0 then 1 else 0) + g n) ≤ √(4 + 2 * FPW.shapeSize T s g ^ 2)",
+  "uses": [
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.shapeWeight",
+   "FPW.stripBracket",
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 301,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripPprime_bound",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ {s : ℕ} (a : ℝ) {g : ℤ → ℂ},\n      FPW.shapeData T (s + 1) g →\n        FPW.stripB T s (FPW.stripPprime a g) ∧\n          FPW.stripBNorm T s (FPW.stripPprime a g) ≤ |a| * 2 ^ (s + 1) * Real.exp T * √(4 + 2 * FPW.shapeSize T (s + 1) g ^ 2)",
+  "uses": [
+   "FPW.shapeData",
+   "FPW.shapeData_add_unit",
+   "FPW.shapeSize",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripLaurentD",
+   "FPW.stripLaurentD_bound",
+   "FPW.stripPprime"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 311,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripProduct",
+  "type": "(ℤ → ℝ → ℂ) → (ℤ → ℝ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 314,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripWeight_freq_ge_one",
+  "type": "∀ {T x : ℝ}, x ∈ Set.Icc 0 T → ∀ (n : ℤ), 1 ≤ FPW.stripWeight T (FPW.stripFreq n) x",
+  "uses": [
+   "FPW.stripDepth",
+   "FPW.stripDepth_nonneg",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq",
+   "FPW.stripWeight",
+   "FPW.stripWeight.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 319,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripWeight_submultiplicative",
+  "type": "∀ {T x : ℝ},\n  x ∈ Set.Icc 0 T →\n    ∀ (n k : ℤ), FPW.stripWeight T (FPW.stripFreq n) x ≤ FPW.stripWeight T (FPW.stripFreq k) x * FPW.stripWeight T (FPW.stripFreq (n - k)) x",
+  "uses": [
+   "FPW.stripDepth",
+   "FPW.stripDepth_nonneg",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 329,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripAbs",
+  "type": "ℝ → (ℤ → ℝ → ℂ) → ℤ → ℝ",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripModeSup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 332,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripAbs_summable",
+  "type": "∀ {T : ℝ} {s : ℕ}, 0 < T → 1 ≤ s → ∀ {f : ℤ → ℝ → ℂ}, FPW.stripB T s f → Summable (FPW.stripAbs T f)",
+  "uses": [
+   "FPW.stripAbs",
+   "FPW.stripB",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup_nonneg",
+   "FPW.strip_summable_of_weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 336,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripAbs_point",
+  "type": "∀ {T x : ℝ} {s : ℕ} {f : ℤ → ℝ → ℂ}, FPW.stripB T s f → x ∈ Set.Icc 0 T → ∀ (n : ℤ), ‖f n x‖ ≤ FPW.stripAbs T f n",
+  "uses": [
+   "FPW.le_stripModeSup",
+   "FPW.stripAbs",
+   "FPW.stripB",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripWeight",
+   "FPW.stripWeight_freq_ge_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 341,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripProduct_point",
+  "type": "∀ {T x : ℝ} {s : ℕ} {f g : ℤ → ℝ → ℂ},\n  FPW.stripB T s f →\n    FPW.stripB T s g →\n      x ∈ Set.Icc 0 T → ∀ (n k : ℤ), FPW.stripWeight T (FPW.stripFreq n) x * ‖f k x * g (n - k) x‖ ≤ FPW.stripAbs T f k * FPW.stripAbs T g (n - k)",
+  "uses": [
+   "FPW.le_stripModeSup",
+   "FPW.stripAbs",
+   "FPW.stripAbs_point",
+   "FPW.stripB",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripWeight",
+   "FPW.stripWeight_pos",
+   "FPW.stripWeight_submultiplicative"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 353,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripProduct_bound",
+  "type": "∀ (s : ℕ),\n  1 ≤ s →\n    ∃ C,\n      0 < C ∧\n        ∀ {T : ℝ},\n          0 < T →\n            ∀ {f g : ℤ → ℝ → ℂ},\n              FPW.stripB T s f →\n                FPW.stripB T s g →\n                  FPW.stripB T s (FPW.stripProduct f g) ∧\n                    FPW.stripBNorm T s (FPW.stripProduct f g) ≤ C * FPW.stripBNorm T s f * FPW.stripBNorm T s g",
+  "uses": [
+   "FPW.stripAbs",
+   "FPW.stripAbs_summable",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripColumn_nonneg",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_le",
+   "FPW.stripModeSup_nonneg",
+   "FPW.stripProduct",
+   "FPW.stripProduct_point",
+   "FPW.stripWeight",
+   "FPW.stripWeight_freq_ge_one",
+   "FPW.stripWeight_pos",
+   "FPW.strip_l2_bound",
+   "FPW.strip_summable_convolution",
+   "FPW.strip_weighted_young"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 395,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.factor",
+  "type": "(s : ℕ) → 1 ≤ s → ℝ",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripProduct",
+   "FPW.stripProduct_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 397,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.factor_pos",
+  "type": "∀ (s : ℕ) (hs : 1 ≤ s), 0 < FPW.StripPacked.factor s hs",
+  "uses": [
+   "FPW.StripPacked.factor",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripProduct",
+   "FPW.stripProduct_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 400,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.product",
+  "type": "{T : ℝ} → {s : ℕ} → 0 < T → 1 ≤ s → ↥(FPW.StripPacked T) → ↥(FPW.StripPacked T) → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.product._proof_1",
+   "FPW.StripPacked.raw",
+   "FPW.stripProduct"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 404,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.product_norm",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U V : ↥(FPW.StripPacked T)),\n  ‖FPW.StripPacked.product hT hs U V‖ ≤ FPW.StripPacked.factor s hs * ‖U‖ * ‖V‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.factor",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.product._proof_1",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_norm",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripProduct",
+   "FPW.stripProduct_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 411,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.raw_product",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U V : ↥(FPW.StripPacked T)) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T →\n    FPW.StripPacked.raw s (FPW.StripPacked.product hT hs U V) n x = ∑' (k : ℤ), FPW.StripPacked.raw s U k x * FPW.StripPacked.raw s V (n - k) x",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.product._proof_1",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_pack",
+   "FPW.stripProduct"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 416,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.summable_raw",
+  "type": "∀ {T : ℝ} {s : ℕ}, 0 < T → 1 ≤ s → ∀ (U : ↥(FPW.StripPacked T)) {x : ℝ}, x ∈ Set.Icc 0 T → Summable fun n => ‖FPW.StripPacked.raw s U n x‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.stripAbs",
+   "FPW.stripAbs_point",
+   "FPW.stripAbs_summable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 422,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.summable_product",
+  "type": "∀ {T : ℝ} {s : ℕ},\n  0 < T →\n    1 ≤ s →\n      ∀ (U V : ↥(FPW.StripPacked T)) (n : ℤ) {x : ℝ},\n        x ∈ Set.Icc 0 T → Summable fun k => FPW.StripPacked.raw s U k x * FPW.StripPacked.raw s V (n - k) x",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.summable_raw",
+   "FPW.strip_summable_convolution"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 431,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.product_comm",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U V : ↥(FPW.StripPacked T)), FPW.StripPacked.product hT hs U V = FPW.StripPacked.product hT hs V U",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_product"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 442,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.product_add_left",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U V W : ↥(FPW.StripPacked T)),\n  FPW.StripPacked.product hT hs (U + V) W = FPW.StripPacked.product hT hs U W + FPW.StripPacked.product hT hs V W",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_add",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_product",
+   "FPW.StripPacked.summable_product"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 451,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.product_smul_left",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (c : ℂ) (U V : ↥(FPW.StripPacked T)),\n  FPW.StripPacked.product hT hs (c • U) V = c • FPW.StripPacked.product hT hs U V",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_product",
+   "FPW.StripPacked.raw_smul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 458,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.product_add_right",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U V W : ↥(FPW.StripPacked T)),\n  FPW.StripPacked.product hT hs U (V + W) = FPW.StripPacked.product hT hs U V + FPW.StripPacked.product hT hs U W",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.product_add_left",
+   "FPW.StripPacked.product_comm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 462,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.product_smul_right",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (c : ℂ) (U V : ↥(FPW.StripPacked T)),\n  FPW.StripPacked.product hT hs U (c • V) = c • FPW.StripPacked.product hT hs U V",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.product_comm",
+   "FPW.StripPacked.product_smul_left"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 467,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.productCLM",
+  "type": "{T : ℝ} → {s : ℕ} → 0 < T → 1 ≤ s → ↥(FPW.StripPacked T) →L[ℂ] ↥(FPW.StripPacked T) →L[ℂ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.factor",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.productCLM._proof_1",
+   "FPW.StripPacked.productCLM._proof_2",
+   "FPW.StripPacked.productCLM._proof_3",
+   "FPW.StripPacked.productCLM._proof_5",
+   "FPW.StripPacked.product_add_left",
+   "FPW.StripPacked.product_add_right",
+   "FPW.StripPacked.product_norm",
+   "FPW.StripPacked.product_smul_left",
+   "FPW.StripPacked.product_smul_right"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 476,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripPacked.product_assoc_aux",
+  "type": "∀ (u v w : ℤ → ℂ),\n  (Summable fun k => ‖u k‖) →\n    (Summable fun k => ‖v k‖) →\n      (Summable fun k => ‖w k‖) →\n        ∀ (n : ℤ), ∑' (k : ℤ), (∑' (j : ℤ), u j * v (k - j)) * w (n - k) = ∑' (j : ℤ), u j * ∑' (k : ℤ), v k * w (n - j - k)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 513,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.product_assoc",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U V W : ↥(FPW.StripPacked T)),\n  FPW.StripPacked.product hT hs (FPW.StripPacked.product hT hs U V) W = FPW.StripPacked.product hT hs U (FPW.StripPacked.product hT hs V W)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_product",
+   "FPW.StripPacked.summable_raw",
+   "_private.FPW.StripAlgebra.0.FPW.StripPacked.product_assoc_aux"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 522,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.unitMode",
+  "type": "(T : ℝ) → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 525,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.raw_unitMode",
+  "type": "∀ {T : ℝ} (s : ℕ) (n : ℤ) {x : ℝ}, x ∈ Set.Icc 0 T → FPW.StripPacked.raw s (FPW.StripPacked.unitMode T) n x = if n = 0 then 1 else 0",
+  "uses": [
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_at",
+   "FPW.StripPacked.unitMode",
+   "FPW.StripPacked.weight",
+   "FPW.stripBracket",
+   "FPW.stripDepth",
+   "FPW.stripFreq",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 533,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.product_unit",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U : ↥(FPW.StripPacked T)), FPW.StripPacked.product hT hs (FPW.StripPacked.unitMode T) U = U",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_product",
+   "FPW.StripPacked.raw_unitMode",
+   "FPW.StripPacked.unitMode"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 548,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra",
+  "type": "{T : ℝ} → {s : ℕ} → 0 < T → 1 ≤ s → AddSubgroup (PreLp fun x => C(↑(Set.Icc 0 T), ℂ))",
+  "uses": [
+   "FPW.StripPacked"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 556,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → NormedAddCommGroup ↥(FPW.StripAlgebra hT hs)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_1",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_16",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_22",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_3",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_8",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_10",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_13",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_14",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_15",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_18",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_19",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_20",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_21",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_24",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_25",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_26",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_27",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_5",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_6",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_7",
+   "FPW.StripPacked._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 559,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCompleteSpaceSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s}, CompleteSpace ↥(FPW.StripAlgebra hT hs)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instCompleteSpaceSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_1",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 562,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → NormedSpace ℂ ↥(FPW.StripAlgebra hT hs)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._aux_1",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_3",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_4",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_5",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_6",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_7",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_8",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_9",
+   "FPW.StripPacked._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 565,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+  "type": "(s : ℕ) → 1 ≤ s → ℂ",
+  "uses": [
+   "FPW.StripPacked.factor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 567,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale_ne",
+  "type": "∀ (s : ℕ) (hs : 1 ≤ s), FPW.StripAlgebra.scale✝ s hs ≠ 0",
+  "uses": [
+   "FPW.StripPacked.factor",
+   "FPW.StripPacked.factor_pos",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 570,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale_norm",
+  "type": "∀ (s : ℕ) (hs : 1 ≤ s), ‖FPW.StripAlgebra.scale✝ s hs‖ = FPW.StripPacked.factor s hs",
+  "uses": [
+   "FPW.StripPacked.factor",
+   "FPW.StripPacked.factor_pos",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 573,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times",
+  "type": "{T : ℝ} → {s : ℕ} → 0 < T → 1 ≤ s → ↥(FPW.StripPacked T) → ↥(FPW.StripPacked T) → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.productCLM._proof_2",
+   "FPW.StripPacked.productCLM._proof_3",
+   "FPW.StripPacked.productCLM._proof_5",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 576,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.identity",
+  "type": "{s : ℕ} → (T : ℝ) → 1 ≤ s → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.productCLM._proof_2",
+   "FPW.StripPacked.productCLM._proof_3",
+   "FPW.StripPacked.productCLM._proof_5",
+   "FPW.StripPacked.unitMode",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 579,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_comm",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U V : ↥(FPW.StripPacked T)), FPW.StripAlgebra.times✝ hT hs U V = FPW.StripAlgebra.times✝ hT hs V U",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.productCLM._proof_2",
+   "FPW.StripPacked.productCLM._proof_3",
+   "FPW.StripPacked.productCLM._proof_5",
+   "FPW.StripPacked.product_comm",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 584,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_one",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U : ↥(FPW.StripPacked T)), FPW.StripAlgebra.times✝ hT hs (FPW.StripAlgebra.identity✝ T hs) U = U",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.productCLM._proof_2",
+   "FPW.StripPacked.productCLM._proof_3",
+   "FPW.StripPacked.productCLM._proof_5",
+   "FPW.StripPacked.product_smul_left",
+   "FPW.StripPacked.product_unit",
+   "FPW.StripPacked.unitMode",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.identity",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale_ne",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 589,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_zero",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U : ↥(FPW.StripPacked T)), FPW.StripAlgebra.times✝ hT hs 0 U = 0",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.productCLM",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 594,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_assoc",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U V W : ↥(FPW.StripPacked T)),\n  FPW.StripAlgebra.times✝ hT hs (FPW.StripAlgebra.times✝ hT hs U V) W = FPW.StripAlgebra.times✝ hT hs U (FPW.StripAlgebra.times✝ hT hs V W)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.productCLM._proof_2",
+   "FPW.StripPacked.productCLM._proof_3",
+   "FPW.StripPacked.productCLM._proof_5",
+   "FPW.StripPacked.product_assoc",
+   "FPW.StripPacked.product_smul_left",
+   "FPW.StripPacked.product_smul_right",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 599,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_add",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U V W : ↥(FPW.StripPacked T)),\n  FPW.StripAlgebra.times✝ hT hs U (V + W) = FPW.StripAlgebra.times✝ hT hs U V + FPW.StripAlgebra.times✝ hT hs U W",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.productCLM._proof_2",
+   "FPW.StripPacked.productCLM._proof_3",
+   "FPW.StripPacked.productCLM._proof_5",
+   "FPW.StripPacked.product_add_right",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 604,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_add_left",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U V W : ↥(FPW.StripPacked T)),\n  FPW.StripAlgebra.times✝ hT hs (U + V) W = FPW.StripAlgebra.times✝ hT hs U W + FPW.StripAlgebra.times✝ hT hs V W",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.productCLM._proof_2",
+   "FPW.StripPacked.productCLM._proof_3",
+   "FPW.StripPacked.productCLM._proof_5",
+   "FPW.StripPacked.product_add_left",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 609,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_smul_left",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (c : ℂ) (U V : ↥(FPW.StripPacked T)),\n  FPW.StripAlgebra.times✝ hT hs (c • U) V = c • FPW.StripAlgebra.times✝ hT hs U V",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.productCLM._proof_2",
+   "FPW.StripPacked.productCLM._proof_3",
+   "FPW.StripPacked.productCLM._proof_5",
+   "FPW.StripPacked.product_smul_left",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 614,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_smul_right",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (c : ℂ) (U V : ↥(FPW.StripPacked T)),\n  FPW.StripAlgebra.times✝ hT hs U (c • V) = c • FPW.StripAlgebra.times✝ hT hs U V",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.productCLM._proof_2",
+   "FPW.StripPacked.productCLM._proof_3",
+   "FPW.StripPacked.productCLM._proof_5",
+   "FPW.StripPacked.product_smul_right",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 619,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_unpack",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U V : ↥(FPW.StripPacked T)),\n  (FPW.StripAlgebra.scale✝ s hs)⁻¹ • FPW.StripAlgebra.times✝ hT hs U V =\n    FPW.StripPacked.product hT hs ((FPW.StripAlgebra.scale✝ s hs)⁻¹ • U) ((FPW.StripAlgebra.scale✝ s hs)⁻¹ • V)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.productCLM._proof_2",
+   "FPW.StripPacked.productCLM._proof_3",
+   "FPW.StripPacked.productCLM._proof_5",
+   "FPW.StripPacked.product_smul_left",
+   "FPW.StripPacked.product_smul_right",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 625,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → CommRing ↥(FPW.StripAlgebra hT hs)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_1",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_10",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_11",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_12",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_13",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_14",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_2",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_3",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_4",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_5",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_6",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_7",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_8",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_9",
+   "FPW.StripPacked._proof_1",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.identity",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_add",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_add_left",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_assoc",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_comm",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_one",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_zero"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 637,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → NormedCommRing ↥(FPW.StripAlgebra hT hs)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_1",
+   "FPW.StripAlgebra.instNormedCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_2",
+   "FPW.StripAlgebra.instNormedCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_3",
+   "FPW.StripPacked._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 644,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instAlgebraComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → Algebra ℂ ↥(FPW.StripAlgebra hT hs)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup",
+   "FPW.StripPacked._proof_1",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_smul_left",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_smul_right"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 647,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAlgebraComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → NormedAlgebra ℂ ↥(FPW.StripAlgebra hT hs)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instAlgebraComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedAlgebraComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_1",
+   "FPW.StripAlgebra.instNormedCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripPacked._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 651,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.unpack",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → ↥(FPW.StripAlgebra hT hs) → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instAlgebraComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 653,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.embed",
+  "type": "{T : ℝ} → {s : ℕ} → (hT : 0 < T) → (hs : 1 ≤ s) → ↥(FPW.StripPacked T) → ↥(FPW.StripAlgebra hT hs)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.productCLM._proof_2",
+   "FPW.StripPacked.productCLM._proof_3",
+   "FPW.StripPacked.productCLM._proof_5",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 656,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.unpack_embed",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (U : ↥(FPW.StripPacked T)), FPW.StripAlgebra.unpack (FPW.StripAlgebra.embed hT hs U) = U",
+  "uses": [
+   "FPW.StripAlgebra.embed",
+   "FPW.StripAlgebra.unpack",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 659,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.embed_unpack",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (U : ↥(FPW.StripAlgebra hT hs)), FPW.StripAlgebra.embed hT hs (FPW.StripAlgebra.unpack U) = U",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.embed",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup",
+   "FPW.StripAlgebra.unpack",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 662,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.unpack_mul",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (U V : ↥(FPW.StripAlgebra hT hs)),\n  FPW.StripAlgebra.unpack (U * V) = FPW.StripPacked.product hT hs (FPW.StripAlgebra.unpack U) (FPW.StripAlgebra.unpack V)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.unpack",
+   "FPW.StripPacked",
+   "FPW.StripPacked.product",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_unpack"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 666,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.unpack_one",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s}, FPW.StripAlgebra.unpack 1 = FPW.StripPacked.unitMode T",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.unpack",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.unitMode",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale_ne"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 670,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.coeff",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → ↥(FPW.StripAlgebra hT hs) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.unpack",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked.raw"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 672,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.coeff_mem",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (U : ↥(FPW.StripAlgebra hT hs)), FPW.stripB T s (FPW.StripAlgebra.coeff U)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.coeff",
+   "FPW.StripAlgebra.unpack",
+   "FPW.StripPacked.raw_mem",
+   "FPW.stripB"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 675,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.norm_eq",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (U : ↥(FPW.StripAlgebra hT hs)),\n  ‖U‖ = FPW.StripPacked.factor s hs * FPW.stripBNorm T s (FPW.StripAlgebra.coeff U)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.coeff",
+   "FPW.StripAlgebra.coeff.eq_1",
+   "FPW.StripAlgebra.embed",
+   "FPW.StripAlgebra.embed_unpack",
+   "FPW.StripAlgebra.instNormedCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.unpack",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.factor",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_norm",
+   "FPW.stripBNorm",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 682,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.coeff_mul",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (U V : ↥(FPW.StripAlgebra hT hs)) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T → FPW.StripAlgebra.coeff (U * V) n x = ∑' (k : ℤ), FPW.StripAlgebra.coeff U k x * FPW.StripAlgebra.coeff V (n - k) x",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.coeff",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.unpack",
+   "FPW.StripAlgebra.unpack_mul",
+   "FPW.StripPacked",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_product"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 690,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripPprime_sub",
+  "type": "∀ (a : ℝ) (g : ℤ → ℂ), FPW.stripPprime a g - FPW.stripPprime a 0 = FPW.stripLaurentD a g",
+  "uses": [
+   "FPW.stripLaurentD",
+   "FPW.stripPprime"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 696,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripPprime_sub_bound",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ {s : ℕ} (a : ℝ) {g : ℤ → ℂ},\n      FPW.shapeData T (s + 1) g →\n        FPW.stripB T s (FPW.stripPprime a g - FPW.stripPprime a 0) ∧\n          FPW.stripBNorm T s (FPW.stripPprime a g - FPW.stripPprime a 0) ≤ |a| * 2 ^ (s + 1) * Real.exp T * FPW.shapeSize T (s + 1) g",
+  "uses": [
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripLaurentD",
+   "FPW.stripLaurentD_bound",
+   "FPW.stripPprime",
+   "FPW.stripPprime_sub"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 705,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripConjugate",
+  "type": "(ℤ → ℝ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 707,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripConjugate_isometry",
+  "type": "∀ {T : ℝ} {s : ℕ} {f : ℤ → ℝ → ℂ},\n  FPW.stripB T s f → FPW.stripB T s (FPW.stripConjugate f) ∧ FPW.stripBNorm T s (FPW.stripConjugate f) = FPW.stripBNorm T s f",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripColumn",
+   "FPW.stripConjugate",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 721,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripPotential",
+  "type": "ℝ → (ℤ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.stripConjugate",
+   "FPW.stripPprime",
+   "FPW.stripProduct"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 724,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripPotential_bound",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ {s : ℕ} (hs : 1 ≤ s) (a : ℝ) {g : ℤ → ℂ},\n      FPW.shapeData T (s + 1) g →\n        FPW.stripB T s (FPW.stripPotential a g) ∧\n          FPW.stripBNorm T s (FPW.stripPotential a g) ≤ FPW.StripPacked.factor s hs * FPW.stripBNorm T s (FPW.stripPprime a g) ^ 2",
+  "uses": [
+   "FPW.StripPacked.factor",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripConjugate",
+   "FPW.stripConjugate_isometry",
+   "FPW.stripPotential",
+   "FPW.stripPprime",
+   "FPW.stripPprime_bound",
+   "FPW.stripProduct",
+   "FPW.stripProduct_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.coeff.eq_1",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (U : ↥(FPW.StripAlgebra hT hs)),\n  FPW.StripAlgebra.coeff U = FPW.StripPacked.raw s (FPW.StripAlgebra.unpack U)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.coeff",
+   "FPW.StripAlgebra.unpack",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked.raw"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_1",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (a b : ↥(FPW.StripAlgebra hT hs)), a + b = b + a",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_10",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (n : ℕ) (a : ↥(FPW.StripAlgebra hT hs)),\n  SubNegMonoid.zsmul (↑n.succ) a = SubNegMonoid.zsmul (↑n) a + a",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_11",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (n : ℕ) (a : ↥(FPW.StripAlgebra hT hs)),\n  SubNegMonoid.zsmul (Int.negSucc n) a = -SubNegMonoid.zsmul (↑n.succ) a",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_12",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (a : ↥(FPW.StripAlgebra hT hs)), -a + a = 0",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_13",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (n : ℕ), (↑n).castDef = (↑n).castDef",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_1",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.identity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_14",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (n : ℕ), (Int.negSucc n).castDef = (Int.negSucc n).castDef",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_1",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.identity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_2",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (x : ↥(FPW.StripAlgebra hT hs)), FPW.StripAlgebra.times✝ hT hs x 1 = x",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.identity",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_comm",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_3",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (x : ↥(FPW.StripAlgebra hT hs)), npowRecAuto 0 x = npowRecAuto 0 x",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_1",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.identity",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_assoc"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_4",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (n : ℕ) (x : ↥(FPW.StripAlgebra hT hs)), npowRecAuto (n + 1) x = npowRecAuto (n + 1) x",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_1",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.identity",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_assoc"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_5",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (x : ↥(FPW.StripAlgebra hT hs)), FPW.StripAlgebra.times✝ hT hs x 0 = 0",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_comm",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.times_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_6",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s}, Nat.unaryCast 0 = Nat.unaryCast 0",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_1",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.identity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_7",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (n : ℕ), (n + 1).unaryCast = (n + 1).unaryCast",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_1",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.identity"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_8",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (a b : ↥(FPW.StripAlgebra hT hs)), a - b = a + -b",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_9",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (a : ↥(FPW.StripAlgebra hT hs)), SubNegMonoid.zsmul 0 a = 0",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instCompleteSpaceSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_1",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s}, CompleteSpace ↥(FPW.StripAlgebra hT hs)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_1",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → ↥(FPW.StripAlgebra hT hs) → ℝ",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → Set ↥(FPW.StripAlgebra hT hs) → Prop",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_16",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → Filter (↥(FPW.StripAlgebra hT hs) × ↥(FPW.StripAlgebra hT hs))",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_22",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → Filter ↥(FPW.StripAlgebra hT hs)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_3",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → ↥(FPW.StripAlgebra hT hs) → ↥(FPW.StripAlgebra hT hs) → ℝ",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_8",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → ↥(FPW.StripAlgebra hT hs) → ↥(FPW.StripAlgebra hT hs) → ENNReal",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_10",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s},\n  autoParam\n    (∀ (x y : ↥(FPW.StripAlgebra hT hs)),\n      FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_8 x y =\n        ENNReal.ofReal (dist x y))\n    PseudoMetricSpace.edist_dist._autoParam",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_3",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_8",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_13",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s},\n  FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11 Set.univ",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_14",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (s_1 t : Set ↥(FPW.StripAlgebra hT hs)),\n  FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11 s_1 →\n    FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11 t →\n      FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11 (s_1 ∩ t)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_15",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (s_1 : Set (Set ↥(FPW.StripAlgebra hT hs))),\n  (∀ t ∈ s_1, FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11 t) →\n    FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11 (⋃₀ s_1)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_18",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s},\n  Filter.Tendsto Prod.swap FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_16\n    FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_16",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_16",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_19",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s},\n  (FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_16.lift' fun s_1 =>\n      SetRel.comp s_1 s_1) ≤\n    FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_16",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_16",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_20",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (x : ↥(FPW.StripAlgebra hT hs)),\n  nhds x =\n    Filter.comap (Prod.mk x) FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_16",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_16",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_13",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_14",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_15",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_21",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s},\n  autoParam (uniformity ↥(FPW.StripAlgebra hT hs) = ⨅ ε, ⨅ (_ : ε > 0), Filter.principal {p | dist p.1 p.2 < ε})\n    PseudoMetricSpace.uniformity_dist._autoParam",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_16",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_3",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_13",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_14",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_15",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_18",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_19",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_20",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_24",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s},\n  FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_22 ≤ Filter.cofinite",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_22",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_25",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s},\n  autoParam ((Bornology.cobounded ↥(FPW.StripAlgebra hT hs)).sets = {s_1 | ∃ C, ∀ x ∈ s_1ᶜ, ∀ y ∈ s_1ᶜ, dist x y ≤ C})\n    PseudoMetricSpace.cobounded_sets._autoParam",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_22",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_3",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_24",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_26",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} {x y : ↥(FPW.StripAlgebra hT hs)}, dist x y = 0 → x = y",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_16",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_22",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_3",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_8",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_10",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_13",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_14",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_15",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_18",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_19",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_20",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_21",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_24",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_25",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_5",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_6",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_7",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_27",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s},\n  autoParam (∀ (x y : ↥(FPW.StripAlgebra hT hs)), dist x y = ‖-x + y‖) NormedAddCommGroup.dist_eq._autoParam",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_1",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_11",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_16",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_22",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_3",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_8",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_10",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_13",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_14",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_15",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_18",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_19",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_20",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_21",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_24",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_25",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_26",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_5",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_6",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_7",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_5",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (x : ↥(FPW.StripAlgebra hT hs)), dist x x = 0",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_3",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_6",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (x y : ↥(FPW.StripAlgebra hT hs)), dist x y = dist y x",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_3",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_7",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (x y z : ↥(FPW.StripAlgebra hT hs)), dist x z ≤ dist x y + dist y z",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._aux_3",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedAlgebraComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_1",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (r : ℂ) (x : ↥(FPW.StripAlgebra hT hs)), ‖r • x‖ ≤ ‖r‖ * ‖x‖",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup",
+   "FPW.StripPacked._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_1",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (U V : ↥(FPW.StripAlgebra hT hs)), dist U V = ‖-U + V‖",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripPacked._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_2",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (U V : ↥(FPW.StripAlgebra hT hs)), ‖U * V‖ ≤ ‖U‖ * ‖V‖",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.factor",
+   "FPW.StripPacked.factor_pos",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.product_norm",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale",
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup._proof_3",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (a b : ↥(FPW.StripAlgebra hT hs)), a * b = b * a",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instCommRingSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripPacked._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._aux_1",
+  "type": "{T : ℝ} → {s : ℕ} → {hT : 0 < T} → {hs : 1 ≤ s} → ℂ → ↥(FPW.StripAlgebra hT hs) → ↥(FPW.StripAlgebra hT hs)",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_3",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (x y : ℂ) (b : ↥(FPW.StripAlgebra hT hs)), (x * y) • b = x • y • b",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._aux_1",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_4",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (b : ↥(FPW.StripAlgebra hT hs)), 1 • b = b",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._aux_1",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_3",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_5",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (a : ℂ), a • 0 = 0",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._aux_1",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_3",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_4",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_6",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (a : ℂ) (x y : ↥(FPW.StripAlgebra hT hs)), a • (x + y) = a • x + a • y",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._aux_1",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_3",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_4",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_7",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (r s_1 : ℂ) (x : ↥(FPW.StripAlgebra hT hs)), (r + s_1) • x = r • x + s_1 • x",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._aux_1",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_3",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_4",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_5",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_6",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_8",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (x : ↥(FPW.StripAlgebra hT hs)), 0 • x = 0",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._aux_1",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_3",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_4",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_5",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_6",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_9",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} (a : ℂ) (b : ↥(FPW.StripAlgebra hT hs)), ‖a • b‖ ≤ ‖a‖ * ‖b‖",
+  "uses": [
+   "FPW.StripAlgebra",
+   "FPW.StripAlgebra.instNormedAddCommGroupSubtypePreLpIntContinuousMapElemRealIccOfNatComplexMemAddSubgroup",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._aux_1",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_3",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_4",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_5",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_6",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_7",
+   "FPW.StripAlgebra.instNormedSpaceComplexSubtypePreLpIntContinuousMapElemRealIccOfNatMemAddSubgroup._proof_8",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked._proof_1",
+  "type": "∀ (T : ℝ), CompactSpace ↑(Set.Icc 0 T)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked._proof_2",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.factor.eq_1",
+  "type": "∀ (s : ℕ) (hs : 1 ≤ s), FPW.StripPacked.factor s hs = ⋯.choose",
+  "uses": [
+   "FPW.StripPacked.factor",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripProduct",
+   "FPW.stripProduct_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.pack._proof_1",
+  "type": "∀ {T : ℝ} {s : ℕ} {f : ℤ → ℝ → ℂ}, FPW.stripB T s f → ∀ (n : ℤ), ContinuousOn (f n) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripColumn"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.pack._proof_2",
+  "type": "∀ {T : ℝ} {s : ℕ}, 0 < T → ∀ {f : ℤ → ℝ → ℂ} (hf : FPW.stripB T s f), Memℓp (fun n => FPW.StripPacked.mode✝ ⋯ s n) 2",
+  "uses": [
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.pack._proof_1",
+   "FPW.stripB",
+   "FPW.stripBracket",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "_private.FPW.StripAlgebra.0.FPW.StripPacked.m2",
+   "_private.FPW.StripAlgebra.0.FPW.StripPacked.mode",
+   "_private.FPW.StripAlgebra.0.FPW.StripPacked.mode_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.pack.congr_simp",
+  "type": "∀ {T : ℝ} {s s_1 : ℕ} (e_s : s = s_1) (hT : 0 < T) {f f_1 : ℤ → ℝ → ℂ} (e_f : f = f_1) (hf : FPW.stripB T s f),\n  FPW.StripPacked.pack hT hf = FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.pack",
+   "FPW.stripB"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.product._proof_1",
+  "type": "∀ {T : ℝ} {s : ℕ},\n  0 < T → 1 ≤ s → ∀ (U V : ↥(FPW.StripPacked T)), FPW.stripB T s (FPW.stripProduct (FPW.StripPacked.raw s U) (FPW.StripPacked.raw s V))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripProduct",
+   "FPW.stripProduct_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.product.congr_simp",
+  "type": "∀ {T : ℝ} {s s_1 : ℕ} (e_s : s = s_1) (hT : 0 < T) (hs : 1 ≤ s) (U U_1 : ↥(FPW.StripPacked T)),\n  U = U_1 → ∀ (V V_1 : ↥(FPW.StripPacked T)), V = V_1 → FPW.StripPacked.product hT hs U V = FPW.StripPacked.product hT ⋯ U_1 V_1",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.product"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.productCLM._proof_1",
+  "type": "RingHomIsometric (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.productCLM._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.productCLM._proof_3",
+  "type": "ContinuousConstSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.productCLM._proof_4",
+  "type": "ContinuousConstSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.productCLM._proof_5",
+  "type": "∀ {T : ℝ} (i : ℤ), IsBoundedSMul ℂ C(↑(Set.Icc 0 T), ℂ)",
+  "uses": [
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked.productCLM._proof_4"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.productCLM.congr_simp",
+  "type": "∀ {T : ℝ} {s s_1 : ℕ} (e_s : s = s_1) (hT : 0 < T) (hs : 1 ≤ s), FPW.StripPacked.productCLM hT hs = FPW.StripPacked.productCLM hT ⋯",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.productCLM"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.raw.eq_1",
+  "type": "∀ {T : ℝ} (s : ℕ) (U : ↥(FPW.StripPacked T)) (n : ℤ) (x : ℝ),\n  FPW.StripPacked.raw s U n x = if hx : x ∈ Set.Icc 0 T then (FPW.StripPacked.weight T s n x)⁻¹ • (↑U n) ⟨x, hx⟩ else 0",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.unitMode.eq_1",
+  "type": "∀ (T : ℝ), FPW.StripPacked.unitMode T = lp.single 2 0 1",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.unitMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.StripPacked.weight.eq_1",
+  "type": "∀ (T : ℝ) (s : ℕ) (n : ℤ) (x : ℝ), FPW.StripPacked.weight T s n x = FPW.stripBracket n ^ s * FPW.stripWeight T (FPW.stripFreq n) x",
+  "uses": [
+   "FPW.StripPacked.weight",
+   "FPW.stripBracket",
+   "FPW.stripFreq",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.shapeWeight.eq_1",
+  "type": "∀ (T : ℝ) (s : ℕ) (n : ℤ), FPW.shapeWeight T s n = FPW.stripBracket n ^ s * √(1 + Real.exp (↑n * T) ^ 2)",
+  "uses": [
+   "FPW.shapeWeight",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripBNorm.eq_1",
+  "type": "∀ (T : ℝ) (s : ℕ) (f : ℤ → ℝ → ℂ), FPW.stripBNorm T s f = √(∑' (n : ℤ), FPW.stripColumn T s f n ^ 2)",
+  "uses": [
+   "FPW.stripBNorm",
+   "FPW.stripColumn"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripBracket.eq_1",
+  "type": "∀ (n : ℤ), FPW.stripBracket n = √(1 + FPW.stripFreq n ^ 2)",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripConjugate.eq_1",
+  "type": "∀ (f : ℤ → ℝ → ℂ) (n : ℤ) (x : ℝ), FPW.stripConjugate f n x = (starRingEnd ℂ) (f (-n) x)",
+  "uses": [
+   "FPW.stripConjugate"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripFreq.eq_1",
+  "type": "∀ (n : ℤ), FPW.stripFreq n = ↑n.natAbs",
+  "uses": [
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripLaurentD.eq_1",
+  "type": "∀ (a : ℝ) (u : ℤ → ℂ) (n : ℤ) (x : ℝ), FPW.stripLaurentD a u n x = (a * ↑n * Real.exp (↑n * x)) • u (n - 1)",
+  "uses": [
+   "FPW.stripLaurentD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripModeSup.eq_1",
+  "type": "∀ (T m : ℝ) (f : ℝ → ℂ), FPW.stripModeSup T m f = sSup ((fun x => FPW.stripWeight T m x * ‖f x‖) '' Set.Icc 0 T)",
+  "uses": [
+   "FPW.stripModeSup",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "FPW.stripPprime.eq_1",
+  "type": "∀ (a : ℝ) (g : ℤ → ℂ), FPW.stripPprime a g = FPW.stripLaurentD a fun n => (if n = 0 then 1 else 0) + g n",
+  "uses": [
+   "FPW.stripLaurentD",
+   "FPW.stripPprime"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale.congr_simp",
+  "type": "∀ (s s_1 : ℕ) (e_s : s = s_1) (hs : 1 ≤ s), FPW.StripAlgebra.scale✝ s hs = FPW.StripAlgebra.scale✝ s_1 ⋯",
+  "uses": [
+   "_private.FPW.StripAlgebra.0.FPW.StripAlgebra.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripPacked.mode._proof_1",
+  "type": "∀ {T : ℝ} {f : ℝ → ℂ}, ContinuousOn f (Set.Icc 0 T) → ∀ (s : ℕ) (n : ℤ), Continuous fun x => (FPW.StripPacked.weight T s n ∘ Subtype.val) x • f ↑x",
+  "uses": [
+   "FPW.StripPacked.weight",
+   "FPW.StripPacked.weight_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripAlgebra",
+  "module": "FPW.StripAlgebra",
+  "name": "_private.FPW.StripAlgebra.0.FPW.StripPacked.mode.congr_simp",
+  "type": "∀ {T : ℝ} {f f_1 : ℝ → ℂ} (e_f : f = f_1) (hf : ContinuousOn f (Set.Icc 0 T)) (s s_1 : ℕ),\n  s = s_1 → ∀ (n n_1 : ℤ), n = n_1 → FPW.StripPacked.mode✝ hf s n = FPW.StripPacked.mode✝ ⋯ s_1 n_1",
+  "uses": [
+   "_private.FPW.StripAlgebra.0.FPW.StripPacked.mode"
+  ]
+ }
+]

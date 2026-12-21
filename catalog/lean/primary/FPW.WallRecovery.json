@@ -1,0 +1,158 @@
+[
+ {
+  "kind": "other",
+  "line": 21,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.wallPhase",
+  "type": "ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 24,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.wallFlux_pointwise",
+  "type": "∀ (c : ℝ) (p q : ℂ), ((starRingEnd ℂ) (↑c * Complex.I * p) * q).im = -c * ((starRingEnd ℂ) p * q).re",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.wallFlux_real_factor",
+  "type": "∀ (μ : MeasureTheory.Measure ℝ) (u q : ℝ → ℂ) (c : ℝ),\n  (∀ᵐ (θ : ℝ) ∂μ, u θ = ↑c * Complex.I * FPW.wallPhase θ) →\n    ∫ (θ : ℝ), ((starRingEnd ℂ) (u θ) * q θ).im ∂μ = -c * ∫ (θ : ℝ), ((starRingEnd ℂ) (FPW.wallPhase θ) * q θ).re ∂μ",
+  "uses": [
+   "FPW.wallFlux_pointwise",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.wallResidual_real_zero",
+  "type": "∀ (μ : MeasureTheory.Measure ℝ) (u q : ℝ → ℂ) (c : ℝ),\n  (∀ᵐ (θ : ℝ) ∂μ, u θ = ↑c * Complex.I * FPW.wallPhase θ) →\n    ∫ (θ : ℝ), ((starRingEnd ℂ) (FPW.wallPhase θ) * q θ).re ∂μ ≠ 0 → ∫ (θ : ℝ), ((starRingEnd ℂ) (u θ) * q θ).im ∂μ = 0 → c = 0",
+  "uses": [
+   "FPW.wallFlux_real_factor",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.wallFlux_complex_factor",
+  "type": "∀ (μ : MeasureTheory.Measure ℝ) (u q : ℝ → ℂ) (a c : ℝ),\n  (∀ᵐ (θ : ℝ) ∂μ, u θ = ↑a * ↑c * Complex.I * FPW.wallPhase θ) →\n    (∫ (θ : ℝ), (starRingEnd ℂ) (u θ) * q θ ∂μ).im = -(a * c) * (∫ (θ : ℝ), (starRingEnd ℂ) (FPW.wallPhase θ) * q θ ∂μ).re",
+  "uses": [
+   "FPW.wallFlux_pointwise",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 70,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.wallResidual_zero",
+  "type": "∀ (μ : MeasureTheory.Measure ℝ) (u q : ℝ → ℂ) (a c : ℝ),\n  a ≠ 0 →\n    (∀ᵐ (θ : ℝ) ∂μ, u θ = ↑a * ↑c * Complex.I * FPW.wallPhase θ) →\n      (∫ (θ : ℝ), (starRingEnd ℂ) (FPW.wallPhase θ) * q θ ∂μ).re ≠ 0 →\n        (∫ (θ : ℝ), (starRingEnd ℂ) (u θ) * q θ ∂μ).im = 0 → c = 0 ∧ ∀ᵐ (θ : ℝ) ∂μ, u θ = 0",
+  "uses": [
+   "FPW.wallFlux_complex_factor",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 85,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.wallPhase_conj_mul",
+  "type": "∀ (θ : ℝ), (starRingEnd ℂ) (FPW.wallPhase θ) * FPW.wallPhase θ = 1",
+  "uses": [
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 92,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.wallProjection_base",
+  "type": "∀ (μ : MeasureTheory.Measure ℝ) (b : ℝ), (∫ (θ : ℝ), (starRingEnd ℂ) (FPW.wallPhase θ) * (↑b * FPW.wallPhase θ) ∂μ).re = μ.real Set.univ * b",
+  "uses": [
+   "FPW.wallPhase",
+   "FPW.wallPhase_conj_mul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 104,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.wallProjection_near_base",
+  "type": "∀ {A : Type u_1} [inst : TopologicalSpace A] {x₀ : A} (μ : MeasureTheory.Measure ℝ),\n  μ.real Set.univ ≠ 0 →\n    ∀ {b : ℝ},\n      b ≠ 0 →\n        ∀ (q : A → ℝ → ℂ),\n          (∀ (θ : ℝ), q x₀ θ = ↑b * FPW.wallPhase θ) →\n            ContinuousAt (fun x => (∫ (θ : ℝ), (starRingEnd ℂ) (FPW.wallPhase θ) * q x θ ∂μ).re) x₀ →\n              ∀ᶠ (x : A) in nhds x₀, (∫ (θ : ℝ), (starRingEnd ℂ) (FPW.wallPhase θ) * q x θ ∂μ).re ≠ 0",
+  "uses": [
+   "FPW.wallPhase",
+   "FPW.wallProjection_base"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 117,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.wallPhase_analyticAt",
+  "type": "∀ (θ : ℝ), AnalyticAt ℝ FPW.wallPhase θ",
+  "uses": [
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 132,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.wallOrbit_analyticAt",
+  "type": "∀ {V : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : NormedAddCommGroup X]\n  [inst_3 : NormedSpace ℝ X] {v : ℝ → V} {G : V → X} {rot : ℝ → X → X} {solves : V → X → Prop} {r : ℝ},\n  AnalyticAt ℝ v 0 →\n    AnalyticAt ℝ G (v 0) →\n      solves (v 0) (G (v 0)) →\n        ‖G (v 0)‖ < r →\n          (∀ᶠ (w : V) in nhds (v 0), ∀ (x : X), ‖x‖ < r → solves w x → G w = x) →\n            (∀ (α : ℝ) (x : X), ‖rot α x‖ = ‖x‖) →\n              (∀ᶠ (α : ℝ) in nhds 0, ∀ (x : X), solves (v 0) x → solves (v α) (rot α x)) → AnalyticAt ℝ (fun α => rot α (G (v 0))) 0",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 148,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.wallTrace_analyticAt",
+  "type": "∀ {X : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {rot : ℝ → X → X} {g : X} (ev : ℝ → X →L[ℝ] ℂ),\n  (∀ (α θ : ℝ), (ev θ) (rot α g) = (ev (θ - α)) g) → AnalyticAt ℝ (fun α => rot α g) 0 → ∀ (θ : ℝ), AnalyticAt ℝ (fun t => (ev t) g) θ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 162,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.recoveredWall",
+  "type": "{X : Type u_2} → [inst : NormedAddCommGroup X] → [inst_1 : NormedSpace ℝ X] → ℝ → (ℝ → X →L[ℝ] ℂ) → X → ℝ → ℂ",
+  "uses": [
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 167,
+  "lookup": "FPW.WallRecovery",
+  "module": "FPW.WallRecovery",
+  "name": "FPW.recoveredWall_analytic",
+  "type": "∀ {V : Type u_1} {X : Type u_2} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [inst_2 : NormedAddCommGroup X]\n  [inst_3 : NormedSpace ℝ X] {v : ℝ → V} {G : V → X} {rot : ℝ → X → X} {solves : V → X → Prop} {r : ℝ},\n  AnalyticAt ℝ v 0 →\n    AnalyticAt ℝ G (v 0) →\n      solves (v 0) (G (v 0)) →\n        ‖G (v 0)‖ < r →\n          (∀ᶠ (w : V) in nhds (v 0), ∀ (x : X), ‖x‖ < r → solves w x → G w = x) →\n            (∀ (α : ℝ) (x : X), ‖rot α x‖ = ‖x‖) →\n              (∀ᶠ (α : ℝ) in nhds 0, ∀ (x : X), solves (v 0) x → solves (v α) (rot α x)) →\n                ∀ (a : ℝ) (ev : ℝ → X →L[ℝ] ℂ),\n                  (∀ (α θ : ℝ), (ev θ) (rot α (G (v 0))) = (ev (θ - α)) (G (v 0))) → AnalyticOnNhd ℝ (FPW.recoveredWall a ev (G (v 0))) Set.univ",
+  "uses": [
+   "FPW.recoveredWall",
+   "FPW.wallOrbit_analyticAt",
+   "FPW.wallPhase",
+   "FPW.wallPhase_analyticAt",
+   "FPW.wallTrace_analyticAt"
+  ]
+ }
+]

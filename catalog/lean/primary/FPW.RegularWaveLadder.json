@@ -1,0 +1,182 @@
+[
+ {
+  "kind": "other",
+  "line": 19,
+  "lookup": "FPW.RegularWaveLadder",
+  "module": "FPW.RegularWaveLadder",
+  "name": "FPW.RegularInput.lowerFactor",
+  "type": "ℂ → ℂ",
+  "uses": [
+   "FPW.RegularInput.lowerFactor._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.RegularWaveLadder",
+  "module": "FPW.RegularWaveLadder",
+  "name": "FPW.RegularInput.upperFactor",
+  "type": "ℂ → ℂ",
+  "uses": [
+   "FPW.RegularInput.lowerFactor._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.RegularWaveLadder",
+  "module": "FPW.RegularWaveLadder",
+  "name": "_private.FPW.RegularWaveLadder.0.FPW.RegularInput.phase_split",
+  "type": "∀ (t e' : ℂ), (FPW.planePhase 1 (-t)) e' = FPW.RegularInput.lowerFactor e' * star t + FPW.RegularInput.upperFactor e' * t",
+  "uses": [
+   "FPW.RegularInput.lowerFactor",
+   "FPW.RegularInput.lowerFactor._proof_1",
+   "FPW.RegularInput.lowerFactor.eq_1",
+   "FPW.RegularInput.upperFactor",
+   "FPW.RegularInput.upperFactor.eq_1",
+   "FPW.planePhase",
+   "FPW.planePhase_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.RegularWaveLadder",
+  "module": "FPW.RegularWaveLadder",
+  "name": "_private.FPW.RegularWaveLadder.0.FPW.RegularInput.weighted_phase",
+  "type": "∀ (n : ℤ) (t : ℝ) (e : ℂ),\n  FPW.RegularInput.angular n t * (FPW.planePhase 1 (-FPW.oscExp t)) e =\n    FPW.RegularInput.lowerFactor e * FPW.RegularInput.angular (n - 1) t + FPW.RegularInput.upperFactor e * FPW.RegularInput.angular (n + 1) t",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular.eq_1",
+   "FPW.RegularInput.angular_mul",
+   "FPW.RegularInput.lowerFactor",
+   "FPW.RegularInput.osc_star",
+   "FPW.RegularInput.upperFactor",
+   "FPW.oscExp",
+   "FPW.planePhase",
+   "_private.FPW.RegularWaveLadder.0.FPW.RegularInput.phase_split"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 39,
+  "lookup": "FPW.RegularWaveLadder",
+  "module": "FPW.RegularWaveLadder",
+  "name": "FPW.RegularInput.angular_differentiable",
+  "type": "∀ (n : ℤ), Differentiable ℝ (FPW.waveAngularIntegral (FPW.RegularInput.angular n))",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.continuous_angular",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral_contDiff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.RegularWaveLadder",
+  "module": "FPW.RegularWaveLadder",
+  "name": "FPW.RegularInput.wave_differentiable",
+  "type": "∀ (n : ℤ), Differentiable ℝ (FPW.RegularInput.wave n)",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular_differentiable",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.wave._proof_1",
+   "FPW.RegularInput.wave.eq_1",
+   "FPW.waveAngularIntegral"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.RegularWaveLadder",
+  "module": "FPW.RegularWaveLadder",
+  "name": "FPW.RegularInput.wave_fderiv_apply",
+  "type": "∀ (n : ℤ) (x e : ℂ),\n  (fderiv ℝ (FPW.RegularInput.wave n) x) e =\n    FPW.RegularInput.lowerFactor e * FPW.RegularInput.wave (n - 1) x + FPW.RegularInput.upperFactor e * FPW.RegularInput.wave (n + 1) x",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular_differentiable",
+   "FPW.RegularInput.continuous_angular",
+   "FPW.RegularInput.lowerFactor",
+   "FPW.RegularInput.upperFactor",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.wave._proof_1",
+   "FPW.RegularInput.wave.eq_1",
+   "FPW.oscExp",
+   "FPW.planePhase",
+   "FPW.planeWave",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral._proof_1",
+   "FPW.waveAngularIntegral_fderiv_apply",
+   "_private.FPW.RegularWaveLadder.0.FPW.RegularInput.weighted_phase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 71,
+  "lookup": "FPW.RegularWaveLadder",
+  "module": "FPW.RegularWaveLadder",
+  "name": "FPW.RegularInput.wave_norm_bound",
+  "type": "∀ (n : ℤ) {x : ℂ} {b : ℝ}, ‖x‖ ≤ b → ‖FPW.RegularInput.wave n x‖ ≤ FPW.besselLeading n.natAbs b",
+  "uses": [
+   "FPW.RegularInput.leading_mono",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.wave_norm_le",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 75,
+  "lookup": "FPW.RegularWaveLadder",
+  "module": "FPW.RegularWaveLadder",
+  "name": "FPW.RegularInput.wave_fderiv_norm_bound",
+  "type": "∀ (n : ℤ) {x : ℂ} {b : ℝ},\n  ‖x‖ ≤ b → ‖fderiv ℝ (FPW.RegularInput.wave n) x‖ ≤ FPW.besselLeading (n - 1).natAbs b + FPW.besselLeading (n + 1).natAbs b",
+  "uses": [
+   "FPW.RegularFourier.leading_nonneg",
+   "FPW.RegularInput.lowerFactor",
+   "FPW.RegularInput.lowerFactor._proof_1",
+   "FPW.RegularInput.lowerFactor.eq_1",
+   "FPW.RegularInput.upperFactor",
+   "FPW.RegularInput.upperFactor.eq_1",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.wave_fderiv_apply",
+   "FPW.RegularInput.wave_norm_bound",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularWaveLadder",
+  "module": "FPW.RegularWaveLadder",
+  "name": "FPW.RegularInput.lowerFactor._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularWaveLadder",
+  "module": "FPW.RegularWaveLadder",
+  "name": "FPW.RegularInput.lowerFactor.eq_1",
+  "type": "∀ (e : ℂ), FPW.RegularInput.lowerFactor e = -Complex.I / 2 * e",
+  "uses": [
+   "FPW.RegularInput.lowerFactor",
+   "FPW.RegularInput.lowerFactor._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularWaveLadder",
+  "module": "FPW.RegularWaveLadder",
+  "name": "FPW.RegularInput.upperFactor.eq_1",
+  "type": "∀ (e : ℂ), FPW.RegularInput.upperFactor e = -Complex.I / 2 * star e",
+  "uses": [
+   "FPW.RegularInput.lowerFactor._proof_1",
+   "FPW.RegularInput.upperFactor"
+  ]
+ }
+]

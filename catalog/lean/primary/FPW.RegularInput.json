@@ -1,0 +1,367 @@
+[
+ {
+  "kind": "other",
+  "line": 11,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.V",
+  "type": "Type",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 15,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.pack",
+  "type": "(f : ℤ → ℂ) → {C : ℝ} → (∀ (i : ℤ), ‖f i‖ ≤ C) → FPW.RegularInput.V",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.pack._proof_1",
+   "FPW.RegularInput.pack._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.pack_apply",
+  "type": "∀ {f : ℤ → ℂ} {C : ℝ} (h : ∀ (i : ℤ), ‖f i‖ ≤ C) (n : ℤ), (FPW.RegularInput.pack f h) n = f n",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.pack"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.basis",
+  "type": "ℤ → FPW.RegularInput.V",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.basis._proof_1",
+   "FPW.RegularInput.pack"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 27,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.basis_apply",
+  "type": "∀ (n j : ℤ), (FPW.RegularInput.basis n) j = if j = n then 1 else 0",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.basis"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.basis_norm",
+  "type": "∀ (n : ℤ), ‖FPW.RegularInput.basis n‖ ≤ 1",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.basis",
+   "FPW.RegularInput.basis_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.summable_bilateral",
+  "type": "∀ {r : ℝ}, 0 ≤ r → r < 1 → Summable fun n => r ^ n.natAbs",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 41,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.phase",
+  "type": "ℝ → ℤ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.phase_norm",
+  "type": "∀ (α : ℝ) (n : ℤ), ‖FPW.RegularInput.phase α n‖ = 1",
+  "uses": [
+   "FPW.RegularInput.phase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 46,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.rotation",
+  "type": "ℝ → FPW.RegularInput.V →L[ℝ] FPW.RegularInput.V",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.pack",
+   "FPW.RegularInput.phase",
+   "FPW.RegularInput.rotation._proof_1",
+   "FPW.RegularInput.rotation._proof_2",
+   "FPW.RegularInput.rotation._proof_3",
+   "FPW.RegularInput.rotation._proof_4",
+   "FPW.RegularInput.rotation._proof_6",
+   "FPW.RegularInput.rotation._proof_7",
+   "FPW.RegularInput.rotation._proof_8"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 68,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.rotation_apply",
+  "type": "∀ (α : ℝ) (v : FPW.RegularInput.V) (n : ℤ), ((FPW.RegularInput.rotation α) v) n = FPW.RegularInput.phase α n * v n",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.phase",
+   "FPW.RegularInput.rotation"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 71,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.rotation_zero",
+  "type": "∀ (v : FPW.RegularInput.V), (FPW.RegularInput.rotation 0) v = v",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.phase",
+   "FPW.RegularInput.rotation"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 75,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.orbitTerm",
+  "type": "FPW.RegularInput.V → ℤ → ℂ → FPW.RegularInput.V",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.basis",
+   "FPW.RegularInput.orbitTerm._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 78,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.orbitMajorant",
+  "type": "∀ {R C d : ℝ},\n  0 ≤ C →\n    0 ≤ R →\n      ∀ {v : FPW.RegularInput.V},\n        (∀ (n : ℤ), ‖v n‖ ≤ C * R ^ n.natAbs) →\n          ∀ (n : ℤ) {z : ℂ}, ‖z‖ ≤ d → ‖FPW.RegularInput.orbitTerm v n z‖ ≤ Real.exp d * C * (Real.exp d * R) ^ n.natAbs",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.basis",
+   "FPW.RegularInput.basis_norm",
+   "FPW.RegularInput.orbitTerm",
+   "FPW.RegularInput.orbitTerm._proof_1",
+   "FPW.RegularInput.orbitTerm.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 105,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.rotation_analytic",
+  "type": "∀ {R C : ℝ},\n  0 ≤ R →\n    R < 1 → 0 ≤ C → ∀ {v : FPW.RegularInput.V}, (∀ (n : ℤ), ‖v n‖ ≤ C * R ^ n.natAbs) → AnalyticAt ℝ (fun α => (FPW.RegularInput.rotation α) v) 0",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.basis",
+   "FPW.RegularInput.orbitMajorant",
+   "FPW.RegularInput.orbitTerm",
+   "FPW.RegularInput.rotation",
+   "FPW.RegularInput.summable_bilateral"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.basis._proof_1",
+  "type": "∀ (n j : ℤ), ‖if j = n then 1 else 0‖ ≤ 1",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.orbitTerm._proof_1",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.orbitTerm.eq_1",
+  "type": "∀ (v : FPW.RegularInput.V) (n : ℤ) (z : ℂ),\n  FPW.RegularInput.orbitTerm v n z = (Complex.exp (Complex.I * (1 - ↑n) * z) * v n) • FPW.RegularInput.basis n",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.basis",
+   "FPW.RegularInput.orbitTerm",
+   "FPW.RegularInput.orbitTerm._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.pack._proof_1",
+  "type": "∀ (f : ℤ → ℂ), Continuous f",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.pack._proof_2",
+  "type": "∀ (f : ℤ → ℂ) {C : ℝ}, (∀ (i : ℤ), ‖f i‖ ≤ C) → ∀ (i j : ℤ), dist (f i) (f j) ≤ C + C",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.phase.eq_1",
+  "type": "∀ (α : ℝ) (n : ℤ), FPW.RegularInput.phase α n = Complex.exp (Complex.I * (1 - ↑n) * ↑α)",
+  "uses": [
+   "FPW.RegularInput.phase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.rotation._proof_1",
+  "type": "IsBoundedSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.rotation._proof_2",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.rotation._proof_3",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.rotation._proof_4",
+  "type": "∀ (α : ℝ) (v : FPW.RegularInput.V) (n : ℤ), ‖FPW.RegularInput.phase α n * v n‖ ≤ ‖v‖",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.phase",
+   "FPW.RegularInput.phase_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.rotation._proof_5",
+  "type": "∀ (α : ℝ) (f g : FPW.RegularInput.V) (n : ℤ), ‖FPW.RegularInput.phase α n * (f + g) n‖ ≤ ‖f + g‖",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.phase",
+   "FPW.RegularInput.phase_norm",
+   "FPW.RegularInput.rotation._proof_2",
+   "FPW.RegularInput.rotation._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.rotation._proof_6",
+  "type": "∀ (α : ℝ) (f g : FPW.RegularInput.V),\n  FPW.RegularInput.pack (fun n => FPW.RegularInput.phase α n * (f + g) n) ⋯ =\n    FPW.RegularInput.pack (fun n => FPW.RegularInput.phase α n * f n) ⋯ + FPW.RegularInput.pack (fun n => FPW.RegularInput.phase α n * g n) ⋯",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.pack",
+   "FPW.RegularInput.phase",
+   "FPW.RegularInput.phase_norm",
+   "FPW.RegularInput.rotation._proof_2",
+   "FPW.RegularInput.rotation._proof_3",
+   "FPW.RegularInput.rotation._proof_4",
+   "FPW.RegularInput.rotation._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.rotation._proof_7",
+  "type": "∀ (α a : ℝ) (x : FPW.RegularInput.V),\n  { toFun := fun v => FPW.RegularInput.pack (fun n => FPW.RegularInput.phase α n * v n) ⋯, map_add' := ⋯ }.toFun (a • x) =\n    (RingHom.id ℝ) a • { toFun := fun v => FPW.RegularInput.pack (fun n => FPW.RegularInput.phase α n * v n) ⋯, map_add' := ⋯ }.toFun x",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.pack",
+   "FPW.RegularInput.phase",
+   "FPW.RegularInput.phase_norm",
+   "FPW.RegularInput.rotation._proof_1",
+   "FPW.RegularInput.rotation._proof_2",
+   "FPW.RegularInput.rotation._proof_3",
+   "FPW.RegularInput.rotation._proof_4",
+   "FPW.RegularInput.rotation._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularInput",
+  "module": "FPW.RegularInput",
+  "name": "FPW.RegularInput.rotation._proof_8",
+  "type": "∀ (α : ℝ) (v : FPW.RegularInput.V),\n  ‖{ toFun := fun v => FPW.RegularInput.pack (fun n => FPW.RegularInput.phase α n * v n) ⋯, map_add' := ⋯, map_smul' := ⋯ } v‖ ≤ 1 * ‖v‖",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.pack",
+   "FPW.RegularInput.phase",
+   "FPW.RegularInput.phase_norm",
+   "FPW.RegularInput.rotation._proof_1",
+   "FPW.RegularInput.rotation._proof_2",
+   "FPW.RegularInput.rotation._proof_3",
+   "FPW.RegularInput.rotation._proof_4",
+   "FPW.RegularInput.rotation._proof_6",
+   "FPW.RegularInput.rotation._proof_7"
+  ]
+ }
+]

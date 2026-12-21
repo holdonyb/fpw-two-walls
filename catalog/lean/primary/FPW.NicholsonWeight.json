@@ -1,0 +1,693 @@
+[
+ {
+  "kind": "other",
+  "line": 10,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.Slow",
+  "type": "(ℝ → ℝ) → Prop",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 17,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.Slow.const",
+  "type": "∀ (a : ℝ), FPW.Nicholson.Slow fun x => a",
+  "uses": [
+   "FPW.Nicholson.Slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.Slow.linear",
+  "type": "FPW.Nicholson.Slow fun x => x",
+  "uses": [
+   "FPW.Nicholson.Slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.Slow.add",
+  "type": "∀ {f g : ℝ → ℝ}, FPW.Nicholson.Slow f → FPW.Nicholson.Slow g → FPW.Nicholson.Slow fun x => f x + g x",
+  "uses": [
+   "FPW.Nicholson.Slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.Slow.neg",
+  "type": "∀ {f : ℝ → ℝ}, FPW.Nicholson.Slow f → FPW.Nicholson.Slow fun x => -f x",
+  "uses": [
+   "FPW.Nicholson.Slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.Slow.sub",
+  "type": "∀ {f g : ℝ → ℝ}, FPW.Nicholson.Slow f → FPW.Nicholson.Slow g → FPW.Nicholson.Slow fun x => f x - g x",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Slow.add",
+   "FPW.Nicholson.Slow.neg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.Slow.mul",
+  "type": "∀ {f g : ℝ → ℝ}, FPW.Nicholson.Slow f → FPW.Nicholson.Slow g → FPW.Nicholson.Slow fun x => f x * g x",
+  "uses": [
+   "FPW.Nicholson.Slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.Slow.pow",
+  "type": "∀ {f : ℝ → ℝ}, FPW.Nicholson.Slow f → ∀ (n : ℕ), FPW.Nicholson.Slow fun x => f x ^ n",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Slow.const",
+   "FPW.Nicholson.Slow.mul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.Slow.div",
+  "type": "∀ {f g : ℝ → ℝ}, FPW.Nicholson.Slow f → (∀ (x : ℝ), 0 ≤ x → 1 ≤ g x) → FPW.Nicholson.Slow fun x => f x / g x",
+  "uses": [
+   "FPW.Nicholson.Slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 65,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.Slow.of_bound",
+  "type": "∀ {f g : ℝ → ℝ}, FPW.Nicholson.Slow g → (∀ (x : ℝ), 0 ≤ x → |f x| ≤ |g x|) → FPW.Nicholson.Slow f",
+  "uses": [
+   "FPW.Nicholson.Slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 70,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.Slow.scaled_bound",
+  "type": "∀ {f : ℝ → ℝ}, FPW.Nicholson.Slow f → ∀ {a : ℝ}, 0 < a → ∃ C, 0 < C ∧ ∀ (r : ℝ), a ≤ r → ∀ (z : ℝ), 0 ≤ z → |f (z / r)| ≤ C * Real.exp z",
+  "uses": [
+   "FPW.Nicholson.Slow"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 82,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.order",
+  "type": "ℕ → ℝ",
+  "uses": [
+   "FPW.Nicholson.order._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 83,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.potential",
+  "type": "ℕ → ℝ",
+  "uses": [
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.potential._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 84,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.order"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 85,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₁",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.w"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 87,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₂",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.potential._proof_1",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₂._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 89,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₃",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.potential._proof_1",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₂._proof_1",
+   "FPW.Nicholson.w₃._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 92,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w_zero",
+  "type": "∀ (n : ℕ), FPW.Nicholson.w n 0 = 1",
+  "uses": [
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.w"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 93,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₁_zero",
+  "type": "∀ (n : ℕ), FPW.Nicholson.w₁ n 0 = 0",
+  "uses": [
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w_zero",
+   "FPW.Nicholson.w₁"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 95,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "_private.FPW.NicholsonWeight.0.FPW.Nicholson.exp_order_bound",
+  "type": "∀ (n : ℕ) {x : ℝ}, 0 ≤ x → Real.exp (FPW.Nicholson.order n * Real.arsinh x) ≤ (2 * x + 1) ^ (2 * n)",
+  "uses": [
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.order._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 103,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "_private.FPW.NicholsonWeight.0.FPW.Nicholson.slow_aux",
+  "type": "FPW.Nicholson.Slow fun x => 2 * x + 1",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Slow.add",
+   "FPW.Nicholson.Slow.const",
+   "FPW.Nicholson.Slow.linear",
+   "FPW.Nicholson.Slow.mul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 106,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w_slow",
+  "type": "∀ (n : ℕ), FPW.Nicholson.Slow (FPW.Nicholson.w n)",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Slow.div",
+   "FPW.Nicholson.Slow.of_bound",
+   "FPW.Nicholson.Slow.pow",
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.order._proof_1",
+   "FPW.Nicholson.w",
+   "_private.FPW.NicholsonWeight.0.FPW.Nicholson.exp_order_bound",
+   "_private.FPW.NicholsonWeight.0.FPW.Nicholson.slow_aux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 118,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₁_slow",
+  "type": "∀ (n : ℕ), FPW.Nicholson.Slow (FPW.Nicholson.w₁ n)",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Slow.const",
+   "FPW.Nicholson.Slow.div",
+   "FPW.Nicholson.Slow.linear",
+   "FPW.Nicholson.Slow.mul",
+   "FPW.Nicholson.Slow.of_bound",
+   "FPW.Nicholson.Slow.pow",
+   "FPW.Nicholson.Slow.sub",
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.order._proof_1",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w_slow",
+   "FPW.Nicholson.w₁",
+   "_private.FPW.NicholsonWeight.0.FPW.Nicholson.exp_order_bound",
+   "_private.FPW.NicholsonWeight.0.FPW.Nicholson.slow_aux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 131,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₂_slow",
+  "type": "∀ (n : ℕ), FPW.Nicholson.Slow (FPW.Nicholson.w₂ n)",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Slow.add",
+   "FPW.Nicholson.Slow.const",
+   "FPW.Nicholson.Slow.div",
+   "FPW.Nicholson.Slow.linear",
+   "FPW.Nicholson.Slow.mul",
+   "FPW.Nicholson.Slow.neg",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w_slow",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₁_slow",
+   "FPW.Nicholson.w₂"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 136,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₃_slow",
+  "type": "∀ (n : ℕ), FPW.Nicholson.Slow (FPW.Nicholson.w₃ n)",
+  "uses": [
+   "FPW.Nicholson.Slow",
+   "FPW.Nicholson.Slow.add",
+   "FPW.Nicholson.Slow.const",
+   "FPW.Nicholson.Slow.div",
+   "FPW.Nicholson.Slow.linear",
+   "FPW.Nicholson.Slow.mul",
+   "FPW.Nicholson.Slow.neg",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₁_slow",
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₂_slow",
+   "FPW.Nicholson.w₃"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 141,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w_deriv",
+  "type": "∀ (n : ℕ) (x : ℝ), HasDerivAt (FPW.Nicholson.w n) (FPW.Nicholson.w₁ n x) x",
+  "uses": [
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w₁"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 152,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "_private.FPW.NicholsonWeight.0.FPW.Nicholson.deriv_frac",
+  "type": "∀ {f : ℝ → ℝ} {x y : ℝ}, HasDerivAt f y x → HasDerivAt (fun s => f s / (1 + s ^ 2)) ((y - 2 * x * (f x / (1 + x ^ 2))) / (1 + x ^ 2)) x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 161,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₁_deriv",
+  "type": "∀ (n : ℕ) (x : ℝ), HasDerivAt (FPW.Nicholson.w₁ n) (FPW.Nicholson.w₂ n x) x",
+  "uses": [
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.potential._proof_1",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w_deriv",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₂._proof_1",
+   "_private.FPW.NicholsonWeight.0.FPW.Nicholson.deriv_frac"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 175,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₂_deriv",
+  "type": "∀ (n : ℕ) (x : ℝ), HasDerivAt (FPW.Nicholson.w₂ n) (FPW.Nicholson.w₃ n x) x",
+  "uses": [
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.potential._proof_1",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w_deriv",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₁_deriv",
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₂._proof_1",
+   "FPW.Nicholson.w₃",
+   "FPW.Nicholson.w₃._proof_1",
+   "_private.FPW.NicholsonWeight.0.FPW.Nicholson.deriv_frac"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 183,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₃_cont",
+  "type": "∀ (n : ℕ), Continuous (FPW.Nicholson.w₃ n)",
+  "uses": [
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.potential._proof_1",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₁_deriv",
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₂._proof_1",
+   "FPW.Nicholson.w₂_deriv",
+   "FPW.Nicholson.w₃",
+   "FPW.Nicholson.w₃._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 191,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w_cont",
+  "type": "∀ (n : ℕ), Continuous (FPW.Nicholson.w n)",
+  "uses": [
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w_deriv",
+   "FPW.Nicholson.w₁"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 194,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₁_cont",
+  "type": "∀ (n : ℕ), Continuous (FPW.Nicholson.w₁ n)",
+  "uses": [
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₁_deriv",
+   "FPW.Nicholson.w₂"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 197,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₂_cont",
+  "type": "∀ (n : ℕ), Continuous (FPW.Nicholson.w₂ n)",
+  "uses": [
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₂_deriv",
+   "FPW.Nicholson.w₃"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 202,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.weight_identity",
+  "type": "∀ (n : ℕ) (x : ℝ),\n  FPW.Nicholson.w₂ n x + x * FPW.Nicholson.w₃ n x + x ^ 3 * FPW.Nicholson.w₃ n x + 6 * x ^ 2 * FPW.Nicholson.w₂ n x +\n        (6 + 4 * FPW.Nicholson.potential n) * x * FPW.Nicholson.w₁ n x +\n      4 * FPW.Nicholson.potential n * FPW.Nicholson.w n x =\n    0",
+  "uses": [
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.potential._proof_1",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w₁",
+   "FPW.Nicholson.w₂",
+   "FPW.Nicholson.w₂._proof_1",
+   "FPW.Nicholson.w₃",
+   "FPW.Nicholson.w₃._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.Slow.eq_1",
+  "type": "∀ (f : ℝ → ℝ), FPW.Nicholson.Slow f = ∀ (ε : ℝ), 0 < ε → ∃ C, 0 < C ∧ ∀ (x : ℝ), 0 ≤ x → |f x| ≤ C * Real.exp (ε * x)",
+  "uses": [
+   "FPW.Nicholson.Slow"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.order._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.order.eq_1",
+  "type": "∀ (n : ℕ), FPW.Nicholson.order n = 2 * ↑n",
+  "uses": [
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.order._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.potential._proof_1",
+  "type": "(3 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w.eq_1",
+  "type": "∀ (n : ℕ) (x : ℝ), FPW.Nicholson.w n x = Real.cosh (FPW.Nicholson.order n * Real.arsinh x) / Real.cosh (Real.arsinh x)",
+  "uses": [
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.w"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w_deriv._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w_deriv._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w_deriv._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w_deriv._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w_deriv._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w_deriv._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w_deriv._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₁.eq_1",
+  "type": "∀ (n : ℕ) (x : ℝ),\n  FPW.Nicholson.w₁ n x = (FPW.Nicholson.order n * Real.sinh (FPW.Nicholson.order n * Real.arsinh x) - x * FPW.Nicholson.w n x) / (1 + x ^ 2)",
+  "uses": [
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w₁"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₂._proof_1",
+  "type": "(2 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "FPW.Nicholson.w₃._proof_1",
+  "type": "(4 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "_private.FPW.NicholsonWeight.0.FPW.Nicholson.deriv_frac._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "_private.FPW.NicholsonWeight.0.FPW.Nicholson.deriv_frac._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "_private.FPW.NicholsonWeight.0.FPW.Nicholson.deriv_frac._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "_private.FPW.NicholsonWeight.0.FPW.Nicholson.deriv_frac._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "_private.FPW.NicholsonWeight.0.FPW.Nicholson.deriv_frac._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "_private.FPW.NicholsonWeight.0.FPW.Nicholson.deriv_frac._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonWeight",
+  "module": "FPW.NicholsonWeight",
+  "name": "_private.FPW.NicholsonWeight.0.FPW.Nicholson.deriv_frac._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

@@ -1,0 +1,994 @@
+[
+ {
+  "kind": "other",
+  "line": 26,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.kernel",
+  "type": "ℝ → ℝ → FPW.LogTheta → ℂ",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 29,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.potential",
+  "type": "ℝ → ℕ → FPW.Field",
+  "uses": [
+   "FPW.Field",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 32,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.pattern",
+  "type": "ℝ → ℕ → FPW.Field",
+  "uses": [
+   "FPW.Field",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.layerFar",
+   "FPW.logCircleMeasure",
+   "FPW.physicalGamma"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.mode_mem",
+  "type": "∀ (n : ℕ), MeasureTheory.MemLp (⇑(fourier ↑n)) 2 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.gamma_eq",
+  "type": "FPW.physicalGamma = FPW.Hankel.prefactor * ↑√Real.pi",
+  "uses": [
+   "FPW.Hankel.farCoeff",
+   "FPW.Hankel.farCoeff_physical",
+   "FPW.Hankel.prefactor",
+   "FPW.physicalGamma"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.potential_radiator",
+  "type": "∀ {s : ℝ}, 0 < s → ∀ (n : ℕ), FPW.Radiator 1 (Metric.ball 0 s) (FPW.GrafCircle.potential s n) (FPW.GrafCircle.pattern s n)",
+  "uses": [
+   "FPW.Field",
+   "FPW.GrafCircle.pattern",
+   "FPW.GrafCircle.pattern.eq_1",
+   "FPW.GrafCircle.potential",
+   "FPW.GrafCircle.potential.eq_1",
+   "FPW.Hankel.order",
+   "FPW.Hankel.order_zero_physical",
+   "FPW.Hankel.prefactor",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.Radiator",
+   "FPW.const_raw_disk_radiator",
+   "FPW.diskSource",
+   "FPW.layerFar",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.physicalGamma",
+   "FPW.physicalH0",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.gamma_eq",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.mode_mem"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.potential_continuous",
+  "type": "∀ {s : ℝ}, 0 < s → ∀ (n : ℕ), Continuous (FPW.GrafCircle.potential s n)",
+  "uses": [
+   "FPW.Field",
+   "FPW.GrafCircle.potential",
+   "FPW.GrafCircle.potential.eq_1",
+   "FPW.Hankel.order",
+   "FPW.Hankel.order_zero_physical",
+   "FPW.Hankel.prefactor",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.const_raw_disk_continuous",
+   "FPW.diskSource",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.physicalH0",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.mode_mem"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_add",
+  "type": "∀ (m : ℤ) (u t : FPW.LogTheta), (fourier m) (u + t) = (fourier m) u * (fourier m) t",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_neg",
+  "type": "∀ (m : ℤ) (t : FPW.LogTheta), (fourier m) (-t) = (fourier (-m)) t",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 62,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_real",
+  "type": "∀ (m : ℤ) (t : ℝ), (fourier m) ↑t = Complex.exp (↑m * ↑t * Complex.I)",
+  "uses": [
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 70,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.rotate",
+  "type": "∀ (s : ℝ) (n : ℕ) (u : FPW.LogTheta) (z : ℂ), FPW.GrafCircle.potential s n ((fourier 1) u * z) = (fourier ↑n) u * FPW.GrafCircle.potential s n z",
+  "uses": [
+   "FPW.GrafCircle.potential",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.physicalH0",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 79,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.coeff_even",
+  "type": "∀ (r s : ℝ) (n : ℤ), fourierCoeff (FPW.GrafCircle.kernel r s) n = fourierCoeff (FPW.GrafCircle.kernel r s) (-n)",
+  "uses": [
+   "FPW.GrafCircle.kernel",
+   "FPW.GrafCircle.kernel.eq_1",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW_2",
+   "FPW.physicalH0",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_neg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 89,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.coeff_eq",
+  "type": "∀ (r s : ℝ) (n : ℤ), fourierCoeff (FPW.GrafCircle.kernel r s) n = FPW.GrafCircle.potential s n.natAbs ↑r",
+  "uses": [
+   "FPW.GrafCircle.coeff_eq._proof_1_4",
+   "FPW.GrafCircle.coeff_eq._proof_1_5",
+   "FPW.GrafCircle.coeff_even",
+   "FPW.GrafCircle.kernel",
+   "FPW.GrafCircle.potential",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.instFactLtRealOfNatHMulPi_fPW_2",
+   "FPW.logCircleMeasure",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 102,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.jacobi",
+  "type": "∀ (s : ℝ) (n : ℕ),\n  ∫ (t : FPW.LogTheta), (fourier ↑n) t * FPW.layerPhase (-(star 1 * FPW.diskSource 0 s t).re) ∂FPW.logCircleMeasure =\n    FPW.waveAngularIntegral (fun t => FPW.oscExp t ^ n) ↑s / ↑(2 * Real.pi)",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.instFactLtRealOfNatHMulPi_fPW_2",
+   "FPW.layerPhase",
+   "FPW.logCircleMeasure",
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral._proof_1",
+   "FPW.waveAngularIntegral.eq_1",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_real"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 120,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.pattern_one",
+  "type": "∀ {s : ℝ}, 0 < s → ∀ (n : ℕ), FPW.GrafCircle.pattern s n 1 = ↑(FPW.besselJ n s) * FPW.Hankel.farCoeff n",
+  "uses": [
+   "FPW.Field",
+   "FPW.GrafCircle.pattern",
+   "FPW.GrafCircle.pattern.eq_1",
+   "FPW.Hankel.farCoeff",
+   "FPW.Hankel.farCoeff_physical",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.besselJ",
+   "FPW.besselMode",
+   "FPW.besselMode.eq_1",
+   "FPW.besselMode_jacobi",
+   "FPW.diskSource",
+   "FPW.layerFar",
+   "FPW.layerFar.eq_1",
+   "FPW.layerPhase",
+   "FPW.logCircleMeasure",
+   "FPW.oscExp",
+   "FPW.physicalGamma",
+   "FPW.waveAngularIntegral",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.jacobi"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 127,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axis",
+  "type": "FPW.Field → ℝ → ℂ",
+  "uses": [
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 128,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axisD",
+  "type": "FPW.Field → ℝ → ℂ",
+  "uses": [
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 130,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axis_far",
+  "type": "∀ {v F : FPW.Field}, FPW.FarExpansion 1 v F → Filter.Tendsto (FPW.Hankel.demod (FPW.GrafCircle.axis v)) Filter.atTop (nhds (F 1))",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.GrafCircle.axis",
+   "FPW.GrafCircle.axis.eq_1",
+   "FPW.Hankel.demod",
+   "FPW.Hankel.demod.eq_1",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave.eq_1",
+   "FPW.farTrace",
+   "FPW.farTrace.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 144,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axisD_far",
+  "type": "∀ {v F : FPW.Field},\n  FPW.FarExpansion 1 v F → FPW.Sommerfeld 1 v → Filter.Tendsto (FPW.Hankel.demod (FPW.GrafCircle.axisD v)) Filter.atTop (nhds (Complex.I * F 1))",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.GrafCircle.axis",
+   "FPW.GrafCircle.axisD",
+   "FPW.GrafCircle.axis_far",
+   "FPW.Hankel.demod",
+   "FPW.Hankel.demod_norm",
+   "FPW.Hankel.wave",
+   "FPW.Sommerfeld"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 161,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.axis_rotation",
+  "type": "∀ (s r : ℝ) (n : ℕ),\n  FPW.RegularFourier.trace (FPW.GrafCircle.potential s n) r = fun t =>\n    FPW.RegularFourier.weight (-↑n) t * FPW.GrafCircle.axis (FPW.GrafCircle.potential s n) r",
+  "uses": [
+   "FPW.GrafCircle.axis",
+   "FPW.GrafCircle.potential",
+   "FPW.GrafCircle.rotate",
+   "FPW.LogTheta._proof_1",
+   "FPW.RegularFourier.trace",
+   "FPW.RegularFourier.weight",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_real"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 169,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.angular_mode",
+  "type": "∀ {v : FPW.Field} {D : Set ℂ},\n  IsOpen D →\n    FPW.Helmholtz 1 v D →\n      ∀ {r : ℝ},\n        (∀ (t : ℝ), FPW.RegularFourier.point r t ∈ D) →\n          ∀ {n : ℕ},\n            (FPW.RegularFourier.trace v r = fun t => FPW.RegularFourier.weight (-↑n) t * FPW.GrafCircle.axis v r) →\n              ↑r ^ 2 * ((fderiv ℝ (fderiv ℝ v) ↑r) 1) 1 + ↑r * FPW.GrafCircle.axisD v r + (↑r ^ 2 - ↑n ^ 2) * FPW.GrafCircle.axis v r = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.GrafCircle.axis",
+   "FPW.GrafCircle.axisD",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.RegularFourier.angular",
+   "FPW.RegularFourier.angular₂",
+   "FPW.RegularFourier.hessian_trace_rotation",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.point_angular_deriv",
+   "FPW.RegularFourier.radial",
+   "FPW.RegularFourier.radial₂",
+   "FPW.RegularFourier.radial₂._proof_1",
+   "FPW.RegularFourier.radial₂._proof_2",
+   "FPW.RegularFourier.radial₂._proof_3",
+   "FPW.RegularFourier.radial₂._proof_4",
+   "FPW.RegularFourier.tangent",
+   "FPW.RegularFourier.tangent_deriv",
+   "FPW.RegularFourier.trace",
+   "FPW.RegularFourier.weight",
+   "FPW.RegularFourier.weight_deriv",
+   "FPW.oscExp",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 214,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axis_ode",
+  "type": "∀ {s r : ℝ},\n  0 < s →\n    s < r →\n      ∀ (n : ℕ),\n        HasDerivAt (FPW.GrafCircle.axis (FPW.GrafCircle.potential s n)) (FPW.GrafCircle.axisD (FPW.GrafCircle.potential s n) r) r ∧\n          HasDerivAt (FPW.GrafCircle.axisD (FPW.GrafCircle.potential s n))\n            ((-1 / r) • FPW.GrafCircle.axisD (FPW.GrafCircle.potential s n) r -\n              (1 - ↑n ^ 2 / r ^ 2) • FPW.GrafCircle.axis (FPW.GrafCircle.potential s n) r)\n            r",
+  "uses": [
+   "FPW.GrafCircle.axis",
+   "FPW.GrafCircle.axisD",
+   "FPW.GrafCircle.pattern",
+   "FPW.GrafCircle.potential",
+   "FPW.GrafCircle.potential_radiator",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.Radiator.pde",
+   "FPW.RegularFourier.norm_point",
+   "FPW.RegularFourier.point",
+   "FPW.exterior",
+   "FPW.exterior.eq_1",
+   "FPW.exterior_open",
+   "FPW.oscExp",
+   "FPW.second",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.angular_mode",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.axis_rotation"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 245,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.eq_order_of_ode",
+  "type": "∀ {s : ℝ},\n  0 < s →\n    ∀ {n : ℕ} {u p : ℝ → ℂ} {c : ℂ},\n      (∀ (r : ℝ), s < r → HasDerivAt u (p r) r ∧ HasDerivAt p ((-1 / r) • p r - (1 - ↑n ^ 2 / r ^ 2) • u r) r) →\n        Filter.Tendsto (FPW.Hankel.demod u) Filter.atTop (nhds (c * FPW.Hankel.farCoeff n)) →\n          Filter.Tendsto (FPW.Hankel.demod p) Filter.atTop (nhds (Complex.I * (c * FPW.Hankel.farCoeff n))) →\n            ∀ {x : ℝ}, s < x → u x = c * FPW.Hankel.order n x",
+  "uses": [
+   "FPW.Hankel.demod",
+   "FPW.Hankel.farCoeff",
+   "FPW.Hankel.farCoeff_norm",
+   "FPW.Hankel.nicholsonFormula",
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD",
+   "FPW.Hankel.orderD_far",
+   "FPW.Hankel.orderD_hasDerivAt",
+   "FPW.Hankel.order_far",
+   "FPW.Hankel.order_hasDerivAt",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_norm",
+   "FPW.NicholsonFormula.ne_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 309,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.potential_axis_strict",
+  "type": "∀ {s r : ℝ}, 0 < s → s < r → ∀ (n : ℕ), FPW.GrafCircle.potential s n ↑r = ↑(FPW.besselJ n s) * FPW.Hankel.order n r",
+  "uses": [
+   "FPW.GrafCircle.axis",
+   "FPW.GrafCircle.axisD",
+   "FPW.GrafCircle.axisD_far",
+   "FPW.GrafCircle.axis_far",
+   "FPW.GrafCircle.axis_ode",
+   "FPW.GrafCircle.eq_order_of_ode",
+   "FPW.GrafCircle.pattern",
+   "FPW.GrafCircle.pattern_one",
+   "FPW.GrafCircle.potential",
+   "FPW.GrafCircle.potential_radiator",
+   "FPW.Hankel.demod",
+   "FPW.Hankel.farCoeff",
+   "FPW.Hankel.order",
+   "FPW.Radiator",
+   "FPW.Radiator.far",
+   "FPW.Radiator.rad",
+   "FPW.besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 317,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.potential_axis",
+  "type": "∀ {s r : ℝ}, 0 < s → s ≤ r → ∀ (n : ℕ), FPW.GrafCircle.potential s n ↑r = ↑(FPW.besselJ n s) * FPW.Hankel.order n r",
+  "uses": [
+   "FPW.GrafCircle.potential",
+   "FPW.GrafCircle.potential_axis_strict",
+   "FPW.GrafCircle.potential_continuous",
+   "FPW.Hankel.order",
+   "FPW.Hankel.orderD",
+   "FPW.Hankel.order_hasDerivAt",
+   "FPW.besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 335,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.grafCircle",
+  "type": "∀ (n : ℤ) {r s : ℝ},\n  0 < s → s ≤ r → fourierCoeff (fun t => FPW.physicalH0 ‖↑r - ↑s * (fourier 1) t‖) n = ↑(FPW.besselJ n.natAbs s) * FPW.Hankel.order n.natAbs r",
+  "uses": [
+   "FPW.GrafCircle.coeff_eq",
+   "FPW.GrafCircle.kernel",
+   "FPW.GrafCircle.potential",
+   "FPW.GrafCircle.potential_axis",
+   "FPW.Hankel.order",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.besselJ",
+   "FPW.instFactLtRealOfNatHMulPi_fPW_2",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 344,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.grafCircle_integral",
+  "type": "∀ (n : ℤ) {r s : ℝ},\n  0 < s →\n    s ≤ r →\n      ∀ (u : FPW.LogTheta),\n        ∫ (t : FPW.LogTheta), (fourier n) t * FPW.physicalH0 ‖↑r * (fourier 1) u - ↑s * (fourier 1) t‖ ∂FPW.logCircleMeasure =\n          (fourier n) u * (↑(FPW.besselJ n.natAbs s) * FPW.Hankel.order n.natAbs r)",
+  "uses": [
+   "FPW.GrafCircle.coeff_even",
+   "FPW.GrafCircle.kernel",
+   "FPW.Hankel.order",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.besselJ",
+   "FPW.grafCircle",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.instFactLtRealOfNatHMulPi_fPW_2",
+   "FPW.logCircleMeasure",
+   "FPW.physicalH0",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 359,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.kernel_memLp",
+  "type": "∀ (r : ℝ) {s : ℝ}, 0 < s → MeasureTheory.MemLp (FPW.GrafCircle.kernel r s) 2 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.GrafCircle.kernel",
+   "FPW.GrafCircle.kernel_memLp._simp_1_1",
+   "FPW.Hankel.order",
+   "FPW.Hankel.prefactor",
+   "FPW.Hankel.raw",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.logCircleMeasure",
+   "FPW.physicalH0",
+   "FPW.raw_disk_memLp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 366,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.grafCircle_norm",
+  "type": "∀ (r s : ℝ) (u t : FPW.LogTheta), ‖↑r * (fourier 1) u - ↑s * (fourier 1) t‖ = ‖↑r - ↑s * (fourier 1) (u - t)‖",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_add",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_neg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 384,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.grafCircle_layer",
+  "type": "∀ (n : ℤ) {r s : ℝ},\n  0 < s →\n    s ≤ r →\n      ∀ {f : FPW.LogTheta → ℂ},\n        MeasureTheory.Integrable f FPW.logCircleMeasure →\n          fourierCoeff (fun u => ∫ (t : FPW.LogTheta), f t * FPW.physicalH0 ‖↑r * (fourier 1) u - ↑s * (fourier 1) t‖ ∂FPW.logCircleMeasure) n =\n            fourierCoeff f n * (↑(FPW.besselJ n.natAbs s) * FPW.Hankel.order n.natAbs r)",
+  "uses": [
+   "FPW.GrafCircle.kernel",
+   "FPW.GrafCircle.kernel.eq_1",
+   "FPW.GrafCircle.kernel_memLp",
+   "FPW.Hankel.order",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.besselJ",
+   "FPW.grafCircle",
+   "FPW.grafCircle_norm",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.instFactLtRealOfNatHMulPi_fPW_2",
+   "FPW.logCircleMeasure",
+   "FPW.physicalH0",
+   "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 408,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.grafCircle_diskSource",
+  "type": "∀ (n : ℤ) {r s : ℝ},\n  0 < s →\n    s ≤ r →\n      ∀ (c : ℂ) {f : FPW.LogTheta → ℂ},\n        MeasureTheory.Integrable f FPW.logCircleMeasure →\n          fourierCoeff (fun u => FPW.layerField FPW.logCircleMeasure (FPW.diskSource c s) f FPW.physicalH0 (FPW.diskSource c r u)) n =\n            fourierCoeff f n * (↑(FPW.besselJ n.natAbs s) * FPW.Hankel.order n.natAbs r)",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.besselJ",
+   "FPW.diskSource",
+   "FPW.grafCircle_layer",
+   "FPW.instFactLtRealOfNatHMulPi_fPW_2",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axis.eq_1",
+  "type": "∀ (v : FPW.Field) (r : ℝ), FPW.GrafCircle.axis v r = v ↑r",
+  "uses": [
+   "FPW.Field",
+   "FPW.GrafCircle.axis"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axisD.eq_1",
+  "type": "∀ (v : FPW.Field) (r : ℝ), FPW.GrafCircle.axisD v r = (fderiv ℝ v ↑r) 1",
+  "uses": [
+   "FPW.Field",
+   "FPW.GrafCircle.axisD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axis_ode._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axis_ode._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axis_ode._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axis_ode._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axis_ode._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axis_ode._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.axis_ode._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.coeff_eq._proof_1_4",
+  "type": "∀ n ≤ 0, ¬-↑n.natAbs = n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.coeff_eq._proof_1_5",
+  "type": "∀ (n : ℤ), 0 ≤ n → ¬↑n.natAbs = n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.eq_order_of_ode._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.eq_order_of_ode._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.eq_order_of_ode._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.eq_order_of_ode._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.eq_order_of_ode._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.eq_order_of_ode._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.eq_order_of_ode._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.kernel.eq_1",
+  "type": "∀ (r s : ℝ) (t : FPW.LogTheta), FPW.GrafCircle.kernel r s t = FPW.physicalH0 ‖↑r - ↑s * (fourier 1) t‖",
+  "uses": [
+   "FPW.GrafCircle.kernel",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.kernel_memLp._simp_1_1",
+  "type": "FPW.physicalH0 = FPW.Hankel.order 0",
+  "uses": [
+   "FPW.Hankel.order",
+   "FPW.Hankel.order_zero_physical",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.pattern.eq_1",
+  "type": "∀ (s : ℝ) (n : ℕ), FPW.GrafCircle.pattern s n = FPW.layerFar FPW.logCircleMeasure (FPW.diskSource 0 s) (⇑(fourier ↑n)) FPW.physicalGamma",
+  "uses": [
+   "FPW.Field",
+   "FPW.GrafCircle.pattern",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.layerFar",
+   "FPW.logCircleMeasure",
+   "FPW.physicalGamma"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.GrafCircle.potential.eq_1",
+  "type": "∀ (s : ℝ) (n : ℕ), FPW.GrafCircle.potential s n = FPW.layerField FPW.logCircleMeasure (FPW.diskSource 0 s) (⇑(fourier ↑n)) FPW.physicalH0",
+  "uses": [
+   "FPW.Field",
+   "FPW.GrafCircle.potential",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.RegularFourier.angular₂.eq_1",
+  "type": "∀ (v : ℂ → ℂ) (r t : ℝ),\n  FPW.RegularFourier.angular₂ v r t =\n    -↑r ^ 2 * (FPW.RegularFourier.trace v r t + FPW.RegularFourier.radial₂ v r t) + -↑r * FPW.RegularFourier.radial v r t",
+  "uses": [
+   "FPW.RegularFourier.angular₂",
+   "FPW.RegularFourier.radial",
+   "FPW.RegularFourier.radial₂",
+   "FPW.RegularFourier.trace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.RegularFourier.radial.eq_1",
+  "type": "∀ (v : ℂ → ℂ) (r t : ℝ), FPW.RegularFourier.radial v r t = (fderiv ℝ v (FPW.RegularFourier.point r t)) (FPW.oscExp t)",
+  "uses": [
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.radial",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.RegularFourier.radial₂.eq_1",
+  "type": "∀ (v : ℂ → ℂ) (r t : ℝ), FPW.RegularFourier.radial₂ v r t = ((fderiv ℝ (fderiv ℝ v) (FPW.RegularFourier.point r t)) (FPW.oscExp t)) (FPW.oscExp t)",
+  "uses": [
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.radial₂",
+   "FPW.RegularFourier.radial₂._proof_1",
+   "FPW.RegularFourier.radial₂._proof_2",
+   "FPW.RegularFourier.radial₂._proof_3",
+   "FPW.RegularFourier.radial₂._proof_4",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.RegularFourier.trace.eq_1",
+  "type": "∀ (v : ℂ → ℂ) (r t : ℝ), FPW.RegularFourier.trace v r t = v (FPW.RegularFourier.point r t)",
+  "uses": [
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.trace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.exterior.eq_1",
+  "type": "∀ (D : Set ℂ), FPW.exterior D = (closure D)ᶜ",
+  "uses": [
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterReturn",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.instFactLtRealOfNatHMulPi_fPW_2",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.layerFar.eq_1",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] (μ : MeasureTheory.Measure α) (y ρ : α → ℂ) (γ e : ℂ),\n  FPW.layerFar μ y ρ γ e = γ * ∫ (a : α), ρ a * FPW.layerPhase (-(star e * y a).re) ∂μ",
+  "uses": [
+   "FPW.layerFar",
+   "FPW.layerPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterSampling",
+  "module": "FPW.GrafCircle",
+  "name": "FPW.layerField.eq_1",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] (μ : MeasureTheory.Measure α) (y ρ : α → ℂ) (H : ℝ → ℂ) (x : ℂ),\n  FPW.layerField μ y ρ H x = ∫ (a : α), ρ a * H ‖x - y a‖ ∂μ",
+  "uses": [
+   "FPW.layerField"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_real._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_real._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_real._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_real._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_real._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_real._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.GrafCircle",
+  "module": "FPW.GrafCircle",
+  "name": "_private.FPW.GrafCircle.0.FPW.GrafCircle.char_real._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

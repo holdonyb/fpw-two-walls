@@ -1,0 +1,215 @@
+[
+ {
+  "kind": "theorem",
+  "line": 15,
+  "lookup": "FPW.Difference",
+  "module": "FPW.Difference",
+  "name": "FPW.Admissible.bounded",
+  "type": "∀ {D : Set ℂ}, FPW.Admissible D → Bornology.IsBounded D",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Jordan",
+   "FPW.Jordan._proof_1",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.Difference",
+  "module": "FPW.Difference",
+  "name": "FPW.Admissible.protected",
+  "type": "∀ {D : Set ℂ}, FPW.Admissible D → ∃ T, 0 < T ∧ ∀ (x : ℂ), T ≤ ‖x‖ → x ∈ FPW.exterior D",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Admissible.bounded",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 30,
+  "lookup": "FPW.Difference",
+  "module": "FPW.Difference",
+  "name": "FPW.Flow.difference",
+  "type": "Set ℂ → FPW.Field → FPW.Field → FPW.Field",
+  "uses": [
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 33,
+  "lookup": "FPW.Difference",
+  "module": "FPW.Difference",
+  "name": "FPW.Flow.diff_eqOn",
+  "type": "∀ (D : Set ℂ) (s t : FPW.Field), Set.EqOn (FPW.Flow.difference D s t) (s - t) (FPW.exterior D)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.difference",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 39,
+  "lookup": "FPW.Difference",
+  "module": "FPW.Difference",
+  "name": "FPW.Flow.diff_point",
+  "type": "∀ {D : Set ℂ} {k : ℝ} {d : ℂ} {s t F G : FPW.Field}, FPW.Solution k d D s F → FPW.Solution k d D t G → ∀ {x : ℂ}, x ∈ frontier D → (s - t) x = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Solution",
+   "FPW.Solution.wall",
+   "FPW.planeWave",
+   "FPW.total",
+   "FPW.total.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 46,
+  "lookup": "FPW.Difference",
+  "module": "FPW.Difference",
+  "name": "FPW.Flow.diff_zero",
+  "type": "∀ {D : Set ℂ} {k : ℝ} {d : ℂ} {s t F G : FPW.Field},\n  FPW.Admissible D → FPW.Solution k d D s F → FPW.Solution k d D t G → ∀ x ∉ FPW.exterior D, FPW.Flow.difference D s t x = 0",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Admissible.isOpen",
+   "FPW.Field",
+   "FPW.Flow.diff_point",
+   "FPW.Flow.difference",
+   "FPW.Solution",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.Difference",
+  "module": "FPW.Difference",
+  "name": "FPW.Flow.diff_continuous",
+  "type": "∀ {D : Set ℂ} {k : ℝ} {d : ℂ} {s t F G : FPW.Field},\n  FPW.Admissible D → FPW.Solution k d D s F → FPW.Solution k d D t G → Continuous (FPW.Flow.difference D s t)",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Admissible.isOpen",
+   "FPW.Field",
+   "FPW.Flow.diff_continuous._abel_1_2",
+   "FPW.Flow.diff_point",
+   "FPW.Flow.difference",
+   "FPW.Solution",
+   "FPW.Solution.trace",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 71,
+  "lookup": "FPW.Difference",
+  "module": "FPW.Difference",
+  "name": "FPW.Flow.diff_pde",
+  "type": "∀ {D : Set ℂ} {k : ℝ} {d : ℂ} {s t F G : FPW.Field},\n  FPW.Solution k d D s F → FPW.Solution k d D t G → FPW.Helmholtz k (FPW.Flow.difference D s t) (FPW.exterior D)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.diff_eqOn",
+   "FPW.Flow.difference",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz.congr",
+   "FPW.Helmholtz.sub",
+   "FPW.Solution",
+   "FPW.Solution.pde",
+   "FPW.exterior",
+   "FPW.exterior_open",
+   "FPW.planeWave",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 77,
+  "lookup": "FPW.Difference",
+  "module": "FPW.Difference",
+  "name": "FPW.Flow.diff_far",
+  "type": "∀ {D : Set ℂ} {k : ℝ} {d : ℂ} {s t F G : FPW.Field},\n  FPW.Admissible D → FPW.Solution k d D s F → FPW.Solution k d D t G → FPW.FarExpansion k (FPW.Flow.difference D s t) (F - G)",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Admissible.protected",
+   "FPW.FarExpansion",
+   "FPW.FarExpansion.add",
+   "FPW.FarExpansion.smul",
+   "FPW.Field",
+   "FPW.Flow.diff_eqOn",
+   "FPW.Flow.difference",
+   "FPW.Solution",
+   "FPW.Solution.far",
+   "FPW.exterior",
+   "FPW.farTrace",
+   "FPW.farTrace.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 91,
+  "lookup": "FPW.Difference",
+  "module": "FPW.Difference",
+  "name": "FPW.Flow.diff_rad",
+  "type": "∀ {D : Set ℂ} {k : ℝ} {d : ℂ} {s t F G : FPW.Field},\n  FPW.Admissible D → FPW.Solution k d D s F → FPW.Solution k d D t G → FPW.Sommerfeld k (FPW.Flow.difference D s t)",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Admissible.protected",
+   "FPW.Field",
+   "FPW.Flow.diff_eqOn",
+   "FPW.Flow.difference",
+   "FPW.Helmholtz._proof_1",
+   "FPW.Solution",
+   "FPW.Solution.outgoing",
+   "FPW.Solution.pde",
+   "FPW.Sommerfeld",
+   "FPW.Sommerfeld.add",
+   "FPW.Sommerfeld.smul",
+   "FPW.contDiff_planeWave",
+   "FPW.exterior",
+   "FPW.exterior_open",
+   "FPW.planeWave",
+   "FPW.second",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Difference",
+  "module": "FPW.Difference",
+  "name": "FPW.Flow.diff_continuous._abel_1_2",
+  "type": "∀ {k : ℝ} {d : ℂ} {s t : FPW.Field} (x : ℂ), s x - t x = FPW.planeWave k d x + s x - (FPW.planeWave k d x + t x)",
+  "uses": [
+   "FPW.Field",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Difference",
+  "module": "FPW.Difference",
+  "name": "FPW.Flow.difference.eq_1",
+  "type": "∀ (D : Set ℂ) (s t : FPW.Field), FPW.Flow.difference D s t = Dᶜ.piecewise (s - t) 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.difference"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Difference",
+  "name": "FPW.total.eq_1",
+  "type": "∀ (k : ℝ) (d : ℂ) (s : FPW.Field) (x : ℂ), FPW.total k d s x = FPW.planeWave k d x + s x",
+  "uses": [
+   "FPW.Field",
+   "FPW.planeWave",
+   "FPW.total"
+  ]
+ }
+]

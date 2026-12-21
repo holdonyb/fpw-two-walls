@@ -1,0 +1,403 @@
+[
+ {
+  "kind": "other",
+  "line": 8,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.coord",
+  "type": "ℝ → ℂ → ℂ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 13,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.coordCLE",
+  "type": "{k : ℝ} → {d : ℂ} → 0 < k → ‖d‖ = 1 → ℂ ≃L[ℝ] ℂ",
+  "uses": [
+   "FPW.coord",
+   "FPW.coordCLE._proof_1",
+   "FPW.coordCLE._proof_2",
+   "FPW.coordCLE._proof_3",
+   "FPW.coordCLE._proof_4",
+   "FPW.coordCLE._proof_5",
+   "FPW.coordCLE._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.coordCLE_apply",
+  "type": "∀ {k : ℝ} {d : ℂ} (hk : 0 < k) (hd : ‖d‖ = 1) (x : ℂ), (FPW.coordCLE hk hd) x = FPW.coord k d x",
+  "uses": [
+   "FPW.coord",
+   "FPW.coordCLE"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 37,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.coordHomeomorph",
+  "type": "{k : ℝ} → {d : ℂ} → 0 < k → ‖d‖ = 1 → ℂ ≃ₜ ℂ",
+  "uses": [
+   "FPW.coordCLE"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.coordHomeomorph_apply",
+  "type": "∀ {k : ℝ} {d : ℂ} (hk : 0 < k) (hd : ‖d‖ = 1) (x : ℂ), (FPW.coordHomeomorph hk hd) x = FPW.coord k d x",
+  "uses": [
+   "FPW.coord",
+   "FPW.coordHomeomorph"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 45,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.fderiv_comp_coord",
+  "type": "∀ {k : ℝ} {d : ℂ},\n  0 < k → ‖d‖ = 1 → ∀ (u : FPW.Field) (x e : ℂ), (fderiv ℝ (u ∘ FPW.coord k d) x) e = (fderiv ℝ u (FPW.coord k d x)) (FPW.coord k d e)",
+  "uses": [
+   "FPW.Field",
+   "FPW.coord",
+   "FPW.coordCLE"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 51,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.second_comp_coord",
+  "type": "∀ {k : ℝ} {d : ℂ},\n  0 < k → ‖d‖ = 1 → ∀ (u : FPW.Field) (e x : ℂ), FPW.second (u ∘ FPW.coord k d) e x = FPW.second u (FPW.coord k d e) (FPW.coord k d x)",
+  "uses": [
+   "FPW.Field",
+   "FPW.coord",
+   "FPW.fderiv_comp_coord",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "_private.FPW.Scaling.0.FPW.second_as_bilinear",
+  "type": "∀ {u : FPW.Field} {x : ℂ}, DifferentiableAt ℝ (fderiv ℝ u) x → ∀ (e : ℂ), FPW.second u e x = ((fderiv ℝ (fderiv ℝ u) x) e) e",
+  "uses": [
+   "FPW.Field",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 65,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "_private.FPW.Scaling.0.FPW.bilinear_trace",
+  "type": "∀ (B : ℂ →L[ℝ] ℂ →L[ℝ] ℂ) (a : ℂ), (B a) a + (B (a * Complex.I)) (a * Complex.I) = ↑‖a‖ ^ 2 * ((B 1) 1 + (B Complex.I) Complex.I)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 85,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.Helmholtz.scale",
+  "type": "∀ {k : ℝ} {d : ℂ} {u : FPW.Field} {D : Set ℂ},\n  FPW.Helmholtz 1 u D → IsOpen D → 0 < k → ‖d‖ = 1 → FPW.Helmholtz k (u ∘ FPW.coord k d) (FPW.coord k d ⁻¹' D)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.coord",
+   "FPW.coordCLE",
+   "FPW.second",
+   "FPW.second_comp_coord",
+   "_private.FPW.Scaling.0.FPW.bilinear_trace",
+   "_private.FPW.Scaling.0.FPW.second_as_bilinear"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 104,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.coord_radial",
+  "type": "∀ (k r : ℝ) (d e : ℂ), FPW.coord k d (↑r * e) = ↑(k * r) * (star d * e)",
+  "uses": [
+   "FPW.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 110,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.planeWave_coord",
+  "type": "∀ (k : ℝ) (d x : ℂ), FPW.planeWave 1 1 (FPW.coord k d x) = FPW.planeWave k d x",
+  "uses": [
+   "FPW.coord",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 114,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.total_coord",
+  "type": "∀ (k : ℝ) (d : ℂ) (s : FPW.Field), FPW.total k d (s ∘ FPW.coord k d) = FPW.total 1 1 s ∘ FPW.coord k d",
+  "uses": [
+   "FPW.Field",
+   "FPW.coord",
+   "FPW.planeWave",
+   "FPW.planeWave_coord",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 119,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.farTrace_coord",
+  "type": "∀ {k : ℝ}, 0 < k → ∀ (s : FPW.Field) (r : ℝ) (d e : ℂ), FPW.farTrace k (s ∘ FPW.coord k d) r e = FPW.farTrace 1 s (k * r) (star d * e) / ↑√k",
+  "uses": [
+   "FPW.Field",
+   "FPW.coord",
+   "FPW.coord_radial",
+   "FPW.farTrace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 128,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.FarExpansion.scale",
+  "type": "∀ {k : ℝ} {d : ℂ} {s F : FPW.Field},\n  FPW.FarExpansion 1 s F → 0 < k → ‖d‖ = 1 → FPW.FarExpansion k (s ∘ FPW.coord k d) fun e => F (star d * e) / ↑√k",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.coord",
+   "FPW.farTrace",
+   "FPW.farTrace_coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 144,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.Sommerfeld.scale",
+  "type": "∀ {k : ℝ} {d : ℂ} {s : FPW.Field}, FPW.Sommerfeld 1 s → 0 < k → ‖d‖ = 1 → FPW.Sommerfeld k (s ∘ FPW.coord k d)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Sommerfeld",
+   "FPW.coord",
+   "FPW.coord_radial",
+   "FPW.fderiv_comp_coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 168,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.Solution.scale",
+  "type": "∀ {k : ℝ} {d : ℂ} {D : Set ℂ} {s F : FPW.Field},\n  FPW.Solution 1 1 D s F → 0 < k → ‖d‖ = 1 → FPW.Solution k d (FPW.coord k d ⁻¹' D) (s ∘ FPW.coord k d) fun e => F (star d * e) / ↑√k",
+  "uses": [
+   "FPW.FarExpansion.scale",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz.scale",
+   "FPW.Solution",
+   "FPW.Solution.far",
+   "FPW.Solution.mk",
+   "FPW.Solution.outgoing",
+   "FPW.Solution.pde",
+   "FPW.Solution.trace",
+   "FPW.Solution.wall",
+   "FPW.Sommerfeld.scale",
+   "FPW.coord",
+   "FPW.coordHomeomorph",
+   "FPW.exterior",
+   "FPW.exterior.eq_1",
+   "FPW.exterior_open",
+   "FPW.total",
+   "FPW.total_coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.coord.eq_1",
+  "type": "∀ (k : ℝ) (d x : ℂ), FPW.coord k d x = ↑k * (star d * x)",
+  "uses": [
+   "FPW.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.coordCLE._proof_1",
+  "type": "∀ {k : ℝ} {d : ℂ} (x y : ℂ), FPW.coord k d (x + y) = ↑k * ((starRingEnd ℂ) d * x) + ↑k * ((starRingEnd ℂ) d * y)",
+  "uses": [
+   "FPW.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.coordCLE._proof_2",
+  "type": "∀ {k : ℝ} {d : ℂ} (r : ℝ) (x : ℂ), FPW.coord k d (r • x) = (RingHom.id ℝ) r • FPW.coord k d x",
+  "uses": [
+   "FPW.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.coordCLE._proof_3",
+  "type": "∀ {k : ℝ} {d : ℂ}, 0 < k → ‖d‖ = 1 → ∀ (x : ℂ), (star d)⁻¹ * ((↑k)⁻¹ * FPW.coord k d x) = x",
+  "uses": [
+   "FPW.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.coordCLE._proof_4",
+  "type": "∀ {k : ℝ} {d : ℂ}, 0 < k → ‖d‖ = 1 → ∀ (x : ℂ), FPW.coord k d ((star d)⁻¹ * ((↑k)⁻¹ * x)) = x",
+  "uses": [
+   "FPW.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.coordCLE._proof_5",
+  "type": "∀ {k : ℝ} {d : ℂ}, Continuous (FPW.coord k d)",
+  "uses": [
+   "FPW.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.coordCLE._proof_6",
+  "type": "∀ {k : ℝ} {d : ℂ}, Continuous fun x => (star d)⁻¹ * ((↑k)⁻¹ * x)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.Scaling",
+  "name": "FPW.exterior.eq_1",
+  "type": "∀ (D : Set ℂ), FPW.exterior D = (closure D)ᶜ",
+  "uses": [
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.farTrace_coord._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.farTrace_coord._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.farTrace_coord._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.farTrace_coord._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.farTrace_coord._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.farTrace_coord._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.farTrace_coord._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Scaling",
+  "module": "FPW.Scaling",
+  "name": "FPW.total.eq_1",
+  "type": "∀ (k : ℝ) (d : ℂ) (s : FPW.Field) (x : ℂ), FPW.total k d s x = FPW.planeWave k d x + s x",
+  "uses": [
+   "FPW.Field",
+   "FPW.planeWave",
+   "FPW.total"
+  ]
+ }
+]

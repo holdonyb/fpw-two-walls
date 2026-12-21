@@ -1,0 +1,89 @@
+[
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.Feedback",
+  "module": "FPW.Feedback",
+  "name": "FPW.feedback_shape_mem",
+  "type": "∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup V] {G : V → E} {v₀ : V} {r R : ℝ} {K : NNReal},\n  0 < r →\n    LipschitzOnWith K G (Metric.closedBall v₀ r) →\n      dist (G v₀) 0 + ↑K * r ≤ R → ∀ {x : V}, x ∈ Metric.closedBall v₀ r → G x ∈ Metric.closedBall 0 R",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.Feedback",
+  "module": "FPW.Feedback",
+  "name": "_private.FPW.Feedback.0.FPW.feedback_norm_le",
+  "type": "∀ {V : Type u_2} [inst : NormedAddCommGroup V] {v₀ : V} {r : ℝ} {x : V}, x ∈ Metric.closedBall v₀ r → ‖x‖ ≤ ‖v₀‖ + r",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 46,
+  "lookup": "FPW.Feedback",
+  "module": "FPW.Feedback",
+  "name": "FPW.feedback_dist_le",
+  "type": "∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup V] {G : V → E} {v₀ f : V} {r R : ℝ} {K τ : NNReal}\n  [inst_2 : NormedSpace ℝ V] {T : E → V →L[ℝ] V},\n  0 < r →\n    LipschitzOnWith K G (Metric.closedBall v₀ r) →\n      dist (G v₀) 0 + ↑K * r ≤ R →\n        (∀ g ∈ Metric.closedBall 0 R, ‖T g‖ ≤ ↑τ) →\n          ∀ {x : V}, x ∈ Metric.closedBall v₀ r → dist (f + (T (G x)) x) v₀ ≤ dist f v₀ + ↑τ * (‖v₀‖ + r)",
+  "uses": [
+   "FPW.feedback_shape_mem",
+   "_private.FPW.Feedback.0.FPW.feedback_norm_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 63,
+  "lookup": "FPW.Feedback",
+  "module": "FPW.Feedback",
+  "name": "FPW.feedback_mapsTo_ball",
+  "type": "∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup V] {G : V → E} {v₀ f : V} {r R : ℝ} {K τ : NNReal}\n  [inst_2 : NormedSpace ℝ V] {T : E → V →L[ℝ] V},\n  0 < r →\n    LipschitzOnWith K G (Metric.closedBall v₀ r) →\n      dist (G v₀) 0 + ↑K * r ≤ R →\n        (∀ g ∈ Metric.closedBall 0 R, ‖T g‖ ≤ ↑τ) →\n          dist f v₀ + ↑τ * (‖v₀‖ + r) < r → Set.MapsTo (fun x => f + (T (G x)) x) (Metric.closedBall v₀ r) (Metric.ball v₀ r)",
+  "uses": [
+   "FPW.feedback_dist_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 72,
+  "lookup": "FPW.Feedback",
+  "module": "FPW.Feedback",
+  "name": "FPW.feedback_lipschitz_bound",
+  "type": "∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup V] {G : V → E} {v₀ f : V} {r R : ℝ} {K τ : NNReal}\n  [inst_2 : NormedSpace ℝ V] {T : E → V →L[ℝ] V},\n  0 < r →\n    LipschitzOnWith K G (Metric.closedBall v₀ r) →\n      dist (G v₀) 0 + ↑K * r ≤ R →\n        (∀ g ∈ Metric.closedBall 0 R, ‖T g‖ ≤ ↑τ) →\n          LipschitzOnWith τ T (Metric.closedBall 0 R) →\n            ∀ {x y : V},\n              x ∈ Metric.closedBall v₀ r →\n                y ∈ Metric.closedBall v₀ r → dist (f + (T (G x)) x) (f + (T (G y)) y) ≤ (↑τ + ↑τ * ↑K * (‖v₀‖ + r)) * dist x y",
+  "uses": [
+   "FPW.feedback_shape_mem",
+   "_private.FPW.Feedback.0.FPW.feedback_norm_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 107,
+  "lookup": "FPW.Feedback",
+  "module": "FPW.Feedback",
+  "name": "FPW.feedback_existsUnique",
+  "type": "∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup V] {G : V → E} {v₀ f : V} {r R : ℝ} {K τ : NNReal}\n  [inst_2 : NormedSpace ℝ V] {T : E → V →L[ℝ] V} [CompleteSpace V],\n  0 < r →\n    LipschitzOnWith K G (Metric.closedBall v₀ r) →\n      dist (G v₀) 0 + ↑K * r ≤ R →\n        (∀ g ∈ Metric.closedBall 0 R, ‖T g‖ ≤ ↑τ) →\n          LipschitzOnWith τ T (Metric.closedBall 0 R) →\n            dist f v₀ + ↑τ * (‖v₀‖ + r) < r → ↑τ + ↑τ * ↑K * (‖v₀‖ + r) < 1 → ∃! v, v ∈ Metric.closedBall v₀ r ∧ v = f + (T (G v)) v",
+  "uses": [
+   "FPW.feedback_lipschitz_bound",
+   "FPW.feedback_mapsTo_ball"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 140,
+  "lookup": "FPW.Feedback",
+  "module": "FPW.Feedback",
+  "name": "FPW.feedback_eventually_existsUnique_of_error",
+  "type": "∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup V] {G : V → E} {v₀ : V} {r R : ℝ} {K : NNReal}\n  [inst_2 : NormedSpace ℝ V] [CompleteSpace V] {ι : Type u_3} {l : Filter ι} {F : ι → V} {A : ι → E → V →L[ℝ] V} {t : ι → NNReal},\n  0 < r →\n    LipschitzOnWith K G (Metric.closedBall v₀ r) →\n      dist (G v₀) 0 + ↑K * r ≤ R →\n        (∀ᶠ (i : ι) in l, ∀ g ∈ Metric.closedBall 0 R, ‖A i g‖ ≤ ↑(t i)) →\n          (∀ᶠ (i : ι) in l, LipschitzOnWith (t i) (A i) (Metric.closedBall 0 R)) →\n            (∀ᶠ (i : ι) in l, dist (F i) v₀ < r / 2) →\n              Filter.Tendsto (fun i => ↑(t i)) l (nhds 0) → ∀ᶠ (i : ι) in l, ∃! v, v ∈ Metric.closedBall v₀ r ∧ v = F i + (A i (G v)) v",
+  "uses": [
+   "FPW.feedback_existsUnique"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 158,
+  "lookup": "FPW.Feedback",
+  "module": "FPW.Feedback",
+  "name": "FPW.feedback_eventually_existsUnique",
+  "type": "∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup V] {G : V → E} {v₀ : V} {r R : ℝ} {K : NNReal}\n  [inst_2 : NormedSpace ℝ V] [CompleteSpace V] {ι : Type u_3} {l : Filter ι} {F : ι → V} {A : ι → E → V →L[ℝ] V} {t : ι → NNReal},\n  0 < r →\n    LipschitzOnWith K G (Metric.closedBall v₀ r) →\n      dist (G v₀) 0 + ↑K * r ≤ R →\n        (∀ᶠ (i : ι) in l, ∀ g ∈ Metric.closedBall 0 R, ‖A i g‖ ≤ ↑(t i)) →\n          (∀ᶠ (i : ι) in l, LipschitzOnWith (t i) (A i) (Metric.closedBall 0 R)) →\n            Filter.Tendsto F l (nhds v₀) →\n              Filter.Tendsto (fun i => ↑(t i)) l (nhds 0) → ∀ᶠ (i : ι) in l, ∃! v, v ∈ Metric.closedBall v₀ r ∧ v = F i + (A i (G v)) v",
+  "uses": [
+   "FPW.feedback_eventually_existsUnique_of_error"
+  ]
+ }
+]

@@ -1,0 +1,125 @@
+[
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.Coordinates",
+  "module": "FPW.Coordinates",
+  "name": "FPW.Cartesian.xy",
+  "type": "ℂ ≃L[ℝ] ℝ × ℝ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 15,
+  "lookup": "FPW.Coordinates",
+  "module": "FPW.Coordinates",
+  "name": "FPW.Cartesian.z",
+  "type": "(ℝ × ℝ) ≃L[ℝ] ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 17,
+  "lookup": "FPW.Coordinates",
+  "module": "FPW.Coordinates",
+  "name": "FPW.Cartesian.unit",
+  "type": "∀ {e : ℝ × ℝ}, e.1 ^ 2 + e.2 ^ 2 = 1 → ‖FPW.Cartesian.z e‖ = 1",
+  "uses": [
+   "FPW.Cartesian.z"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.Coordinates",
+  "module": "FPW.Coordinates",
+  "name": "FPW.Cartesian.dot",
+  "type": "∀ (d x : ℝ × ℝ), (star (FPW.Cartesian.z d) * FPW.Cartesian.z x).re = d.1 * x.1 + d.2 * x.2",
+  "uses": [
+   "FPW.Cartesian.z"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 24,
+  "lookup": "FPW.Coordinates",
+  "module": "FPW.Coordinates",
+  "name": "FPW.Cartesian.domain",
+  "type": "∀ {D : Set ℂ},\n  FPW.Admissible D →\n    IsConnected (closure (⇑FPW.Cartesian.xy '' D))ᶜ ∧\n      ∃ n U,\n        ⇑FPW.Cartesian.xy '' D = ⋃ i, U i ∧\n          (∀ (i : Fin n),\n              IsOpen (U i) ∧\n                IsConnected (U i) ∧\n                  Bornology.IsBounded (U i) ∧\n                    ∃ c,\n                      Set.range c = frontier (U i) ∧\n                        (∀ (t : ℝ), AnalyticAt ℝ c t ∧ deriv c t ≠ 0) ∧ ∀ (t r : ℝ), c t = c r ↔ ∃ m, t - r = ↑m * (2 * Real.pi)) ∧\n            ∀ (i j : Fin n), i ≠ j → Disjoint (closure (U i)) (closure (U j))",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Cartesian.xy",
+   "FPW.Jordan",
+   "FPW.Jordan._proof_1",
+   "FPW.exterior",
+   "FPW.exterior.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 59,
+  "lookup": "FPW.Coordinates",
+  "module": "FPW.Coordinates",
+  "name": "FPW.Cartesian.ext",
+  "type": "∀ {D : Set ℂ}, Set.MapsTo (⇑FPW.Cartesian.z) (closure (⇑FPW.Cartesian.xy '' D))ᶜ (FPW.exterior D)",
+  "uses": [
+   "FPW.Cartesian.xy",
+   "FPW.Cartesian.z",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 66,
+  "lookup": "FPW.Coordinates",
+  "module": "FPW.Coordinates",
+  "name": "FPW.Cartesian.boundary",
+  "type": "∀ {D : Set ℂ}, Set.MapsTo (⇑FPW.Cartesian.z) (frontier (⇑FPW.Cartesian.xy '' D)) (frontier D)",
+  "uses": [
+   "FPW.Cartesian.xy",
+   "FPW.Cartesian.z"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 73,
+  "lookup": "FPW.Coordinates",
+  "module": "FPW.Coordinates",
+  "name": "FPW.Cartesian.diff2",
+  "type": "∀ {u : FPW.Field} {D : Set ℂ} {k : ℝ},\n  FPW.Helmholtz k u (FPW.exterior D) →\n    ∀ {x : ℝ × ℝ},\n      x ∈ (closure (⇑FPW.Cartesian.xy '' D))ᶜ →\n        ∀ (e : ℝ × ℝ), (fderiv ℝ (fun y => (fderiv ℝ (u ∘ ⇑FPW.Cartesian.z) y) e) x) e = FPW.second u (FPW.Cartesian.z e) (FPW.Cartesian.z x)",
+  "uses": [
+   "FPW.Cartesian.ext",
+   "FPW.Cartesian.xy",
+   "FPW.Cartesian.z",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.exterior",
+   "FPW.exterior_open",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 88,
+  "lookup": "FPW.Coordinates",
+  "module": "FPW.Coordinates",
+  "name": "FPW.Cartesian.radial",
+  "type": "∀ {s : FPW.Field} {r : ℝ} {e : ℝ × ℝ},\n  DifferentiableAt ℝ s (↑r * FPW.Cartesian.z e) →\n    deriv (fun t => (s ∘ ⇑FPW.Cartesian.z) (t • e)) r = (fderiv ℝ s (↑r * FPW.Cartesian.z e)) (FPW.Cartesian.z e)",
+  "uses": [
+   "FPW.Cartesian.z",
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.Coordinates",
+  "name": "FPW.exterior.eq_1",
+  "type": "∀ (D : Set ℂ), FPW.exterior D = (closure D)ᶜ",
+  "uses": [
+   "FPW.exterior"
+  ]
+ }
+]

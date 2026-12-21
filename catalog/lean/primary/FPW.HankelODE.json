@@ -1,0 +1,208 @@
+[
+ {
+  "kind": "other",
+  "line": 16,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.wave",
+  "type": "ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.raw",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.wave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.rawD",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.wave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.rawDD",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.wave_norm",
+  "type": "∀ (r : ℝ), ‖FPW.Hankel.wave r‖ = 1",
+  "uses": [
+   "FPW.Hankel.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.wave_hasDerivAt",
+  "type": "∀ (r : ℝ), HasDerivAt FPW.Hankel.wave (FPW.Hankel.wave r * Complex.I) r",
+  "uses": [
+   "FPW.Hankel.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.raw_hasDerivAt",
+  "type": "∀ {r : ℝ}, 0 < r → HasDerivAt FPW.Hankel.raw (FPW.Hankel.rawD r) r",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment_hasDerivAt",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.rawD_hasDerivAt",
+  "type": "∀ {r : ℝ}, 0 < r → HasDerivAt FPW.Hankel.rawD (FPW.Hankel.rawDD r) r",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment_hasDerivAt",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.rawDD",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.raw_ode",
+  "type": "∀ {r : ℝ}, 0 < r → ↑r * FPW.Hankel.rawDD r + FPW.Hankel.rawD r + ↑r * FPW.Hankel.raw r = 0",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment_identity",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.rawDD",
+   "FPW.Hankel.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.raw_norm",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.Hankel.raw r‖ ≤ √Real.pi / √r",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment_zero_le",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw.eq_1",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 59,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.raw_far",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.Hankel.raw r - FPW.Hankel.wave r * ↑(√Real.pi / √r)‖ ≤ √Real.pi / √r / (8 * r)",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment_zero_error",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw.eq_1",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 65,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.raw_radiation",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.Hankel.rawD r - Complex.I * FPW.Hankel.raw r‖ ≤ √Real.pi / √r / (2 * r)",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment_one_le",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 71,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.rawD_norm",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.Hankel.rawD r‖ ≤ √Real.pi / √r + √Real.pi / √r / (2 * r)",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment_one_le",
+   "FPW.Hankel.moment_zero_le",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.rawD.eq_1",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.raw.eq_1",
+  "type": "∀ (r : ℝ), FPW.Hankel.raw r = FPW.Hankel.wave r * FPW.Hankel.moment 0 r",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelODE",
+  "module": "FPW.HankelODE",
+  "name": "FPW.Hankel.rawD.eq_1",
+  "type": "∀ (r : ℝ), FPW.Hankel.rawD r = FPW.Hankel.wave r * (Complex.I * FPW.Hankel.moment 0 r - FPW.Hankel.moment 1 r)",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.wave"
+  ]
+ }
+]

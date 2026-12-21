@@ -1,0 +1,290 @@
+[
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.besselJ0",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.besselJ0._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 26,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.besselJ1",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.besselJ0._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.besselJ0_zero",
+  "type": "FPW.besselJ0 0 = 1",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ0._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.besselJ1_zero",
+  "type": "FPW.besselJ1 0 = 0",
+  "uses": [
+   "FPW.besselJ0._proof_1",
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "_private.FPW.BesselJ.0.FPW.abs_angular_mean_le",
+  "type": "∀ {f : ℝ → ℝ} {C : ℝ}, (∀ (t : ℝ), |f t| ≤ C) → |(∫ (t : ℝ) in 0..2 * Real.pi, f t) / (2 * Real.pi)| ≤ C",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.abs_besselJ0_le_one",
+  "type": "∀ (x : ℝ), |FPW.besselJ0 x| ≤ 1",
+  "uses": [
+   "FPW.besselJ0",
+   "_private.FPW.BesselJ.0.FPW.abs_angular_mean_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 48,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.abs_besselJ1_le",
+  "type": "∀ (x : ℝ), |FPW.besselJ1 x| ≤ |x|",
+  "uses": [
+   "FPW.besselJ1",
+   "_private.FPW.BesselJ.0.FPW.abs_angular_mean_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 61,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.abs_besselJ0_sub_one_le",
+  "type": "∀ (x : ℝ), |FPW.besselJ0 x - 1| ≤ x ^ 2",
+  "uses": [
+   "FPW.besselJ0",
+   "_private.FPW.BesselJ.0.FPW.abs_angular_mean_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 82,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "_private.FPW.BesselJ.0.FPW.hasDerivAt_angular_integral",
+  "type": "∀ (F G : ℝ → ℝ → ℝ),\n  (∀ (x : ℝ), Continuous (F x)) →\n    (∀ (x : ℝ), Continuous (G x)) →\n      (∀ (x t : ℝ), |G x t| ≤ 1) →\n        (∀ (x t : ℝ), HasDerivAt (fun u => F u t) (G x t) x) →\n          ∀ (x : ℝ), HasDerivAt (fun u => ∫ (t : ℝ) in 0..2 * Real.pi, F u t) (∫ (t : ℝ) in 0..2 * Real.pi, G x t) x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 96,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.hasDerivAt_besselJ0",
+  "type": "∀ (x : ℝ), HasDerivAt FPW.besselJ0 (-FPW.besselJ1 x) x",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ0._proof_1",
+   "FPW.besselJ1",
+   "_private.FPW.BesselJ.0.FPW.hasDerivAt_angular_integral"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 111,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.hasDerivAt_besselJ1_integral",
+  "type": "∀ (x : ℝ), HasDerivAt FPW.besselJ1 ((∫ (t : ℝ) in 0..2 * Real.pi, Real.cos t ^ 2 * Real.cos (x * Real.cos t)) / (2 * Real.pi)) x",
+  "uses": [
+   "FPW.besselJ0._proof_1",
+   "FPW.besselJ1",
+   "_private.FPW.BesselJ.0.FPW.hasDerivAt_angular_integral"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 127,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.continuous_besselJ0",
+  "type": "Continuous FPW.besselJ0",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.hasDerivAt_besselJ0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 130,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.continuous_besselJ1",
+  "type": "Continuous FPW.besselJ1",
+  "uses": [
+   "FPW.besselJ1",
+   "FPW.hasDerivAt_besselJ1_integral"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 133,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.deriv_besselJ0",
+  "type": "∀ (x : ℝ), deriv FPW.besselJ0 x = -FPW.besselJ1 x",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.hasDerivAt_besselJ0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 136,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.deriv_besselJ1_zero",
+  "type": "deriv FPW.besselJ1 0 = 1 / 2",
+  "uses": [
+   "FPW.besselJ1",
+   "FPW.hasDerivAt_besselJ1_integral"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 142,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "_private.FPW.BesselJ.0.FPW.besselJ1_recurrence_raw",
+  "type": "∀ (x : ℝ), FPW.besselJ1 x = x * (FPW.besselJ0 x - deriv FPW.besselJ1 x)",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.hasDerivAt_besselJ1_integral"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 172,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.hasDerivAt_besselJ1",
+  "type": "∀ {x : ℝ}, x ≠ 0 → HasDerivAt FPW.besselJ1 (FPW.besselJ0 x - FPW.besselJ1 x / x) x",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.hasDerivAt_besselJ1_integral",
+   "_private.FPW.BesselJ.0.FPW.besselJ1_recurrence_raw"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 180,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.deriv_besselJ1",
+  "type": "∀ {x : ℝ}, x ≠ 0 → deriv FPW.besselJ1 x = FPW.besselJ0 x - FPW.besselJ1 x / x",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.hasDerivAt_besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 184,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.besselJ0_ode",
+  "type": "∀ {x : ℝ}, x ≠ 0 → deriv (deriv FPW.besselJ0) x + deriv FPW.besselJ0 x / x + FPW.besselJ0 x = 0",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.deriv_besselJ0",
+   "FPW.hasDerivAt_besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 191,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.besselJ1_ode",
+  "type": "∀ {x : ℝ}, x ≠ 0 → deriv (deriv FPW.besselJ1) x + deriv FPW.besselJ1 x / x + (1 - 1 / x ^ 2) * FPW.besselJ1 x = 0",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.deriv_besselJ1",
+   "FPW.hasDerivAt_besselJ0",
+   "FPW.hasDerivAt_besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.besselJ0._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.besselJ0.eq_1",
+  "type": "∀ (x : ℝ), FPW.besselJ0 x = (∫ (t : ℝ) in 0..2 * Real.pi, Real.cos (x * Real.cos t)) / (2 * Real.pi)",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ0._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.besselJ0_zero._simp_1_2",
+  "type": "(Real.pi = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselJ",
+  "module": "FPW.BesselJ",
+  "name": "FPW.besselJ1.eq_1",
+  "type": "∀ (x : ℝ), FPW.besselJ1 x = (∫ (t : ℝ) in 0..2 * Real.pi, Real.cos t * Real.sin (x * Real.cos t)) / (2 * Real.pi)",
+  "uses": [
+   "FPW.besselJ0._proof_1",
+   "FPW.besselJ1"
+  ]
+ }
+]

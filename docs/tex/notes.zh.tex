@@ -1,0 +1,501 @@
+% XeLaTeX. Figures are in ../figures.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont[BoldFont=SimHei]{Microsoft YaHei}}{\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}}
+
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage{geometry}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=25pt}
+\usepackage{xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142E46}
+\definecolor{accent}{HTML}{00685E}
+\definecolor{faint}{HTML}{496176}
+\definecolor{warm}{HTML}{AB4B15}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,pdftitle={固定数据的候选总数与单侧唯一性判据},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}二维声软逆散射}
+\fancyhead[R]{\small\sffamily\color{accent}相关定理}
+\fancyfoot[L]{\footnotesize\sffamily\color{faint}TS-FPW2D-v1\quad / \quad 中文}
+\fancyfoot[R]{\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1.2pt minus 0.5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\baselinestretch}{1.13}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\newsavebox{\expbox}
+\newlength{\availmath}
+\newcommand{\fitformula}[4]{%
+\setlength{\availmath}{\dimexpr\linewidth-#2\relax}%
+\sbox{\expbox}{\(\displaystyle #3\)}%
+\[\ifdim\wd\expbox>\availmath
+\typeout{REDUCE #1 \the\wd\expbox\space to \the\availmath}%
+\resizebox{\availmath}{!}{\usebox{\expbox}}%
+\else\usebox{\expbox}\fi #4\]%
+}
+\begin{document}
+{\sffamily\small\bfseries\color{warm}PI519–524 \quad / \quad 相关定理 \hfill 2026-12-21\par}
+\vspace{2.5pt}
+{\fontsize{20}{26}\selectfont\sffamily\bfseries\color{ink}固定数据的候选总数与单侧唯一性判据\par}
+\vspace{3pt}
+这些独立笔记讨论主文的反面问题。某些数据虽有多个候选，给定一份数据究竟还有多少种可能？参考障碍有哪些条件能排除一切其他候选？各节保留局部编号与符号，提到 PI519 等代号时指本卷同名一节。能流采用 \(J=\operatorname{Im}(\overline U\nabla U)\)。每一条充分条件都应连同其假设阅读。本卷的分析证明和区间计算另列于核心 Lean 证明之外。
+
+\pdfbookmark[1]{PI519 · 固定单波远场的候选总数有限}{b2060}
+\section*{\sffamily\color{accent}PI519 · 固定单波远场的候选总数有限}
+
+保留固定一个 \(k>0,d\in S^1\)，全角复远场相同。每个障碍是有限个闭包两两分离的有界正则实解析 Jordan 域的并，可为空。不同候选之间允许任意相交、相切、包围、共壁。没有预设候选族的组件数上界。只在真实外部及实平面上比较。
+
+\pdfbookmark[2]{1 结论}{b2285}
+\subsection*{\sffamily\color{ink}1\quad 结论}
+
+令 \(\mathcal D\) 是给定可实现数据的全部不同合法开集。取任一非空有限子族 \(T\)，记
+\fitformula{1}{0pt}{K_T=\bigcup_{D\in T}\overline D,\quad
+ G_T=\operatorname{unb.comp.}(\mathbb R^2\setminus K_T),\quad
+ H_T=\mathbb R^2\setminus G_T,}{}
+\(B_T\) 为每一成员都含作完整组件的 Jordan 域之并，只按开集相等认同组件。写
+\fitformula{2}{0pt}{a_T=|H_T|-|B_T|,\qquad A=2\pi j_{0,1}^2/k^2.}{}
+若 \(|T|\ge2\)，则
+\fitformula{3}{3em}{\boxed{\quad A\lceil\log_2|T|\rceil<a_T,\qquad
+ |T|\le 2^{\lceil a_T/A\rceil-1}.\quad}}{\tag{1}}
+单例 \(a_T=0\)。所以总有 \(|T|\le 2^{\lfloor a_T/A\rfloor}\)。特别是在整数阈值处可以保留 (1) 的严格改进。
+
+取一个已实现的 \(S\in\mathcal D\)，选 \(\overline S\subset B_R(0)\) 且 \(|U_S-e^{ikd\cdot x}|<1/2\) 于 \(|x|\ge R\)。每个 \(\overline D\) 都包含在开圆盘 \(B_R(0)\) 内。否则最大径点的开放向外射线属于 \(D,S\) 的共同无界外部，Rellich 与唯一延拓给真实总场相同，取到端点迫 \(U_S=0\)，矛盾。故 \(H_T\subset B_R(0)\)。任一有限子族有同一个上界
+\fitformula{4}{3em}{|\mathcal D|\le 2^{\lceil\pi R^2/A\rceil-1}.}{\tag{2}}
+这里由对所有有限子族的上界推出整族的上界，既无需对无限个障碍同时取领圈，也无需先知整族可数。R 可以依赖参考场。该结论加强 \#70 的组件数受限部分，未使用其零弧枚举。
+
+\pdfbookmark[2]{2 每一个连通缺口都消耗严格面积}{b3309}
+\subsection*{\sffamily\color{ink}2\quad 每一个连通缺口都消耗严格面积}
+
+有限个闭障碍的并集 \(K_T\) 是正则闭集。\(H_T\) 由它和补集中的有界开分量组成，故 \(H_T=\overline{\operatorname{int} H_T}\)，且 \(\partial H_T=\partial G_T\) 落在真壁并上。对空障碍单例这些结论仍成立。若 \(\varnothing\ne T'\subset T\)，则 \(G_T\subset G_{T'}\)，\(H_{T'}\subset H_T\)，\(B_{T'}\supset B_T\)。若包含 \(H_{T'}\subset H_T\) 是严格的，正则闭性保证
+\fitformula{5}{0pt}{W=G_{T'}\cap\operatorname{int}H_T\ne\varnothing .}{}
+
+
+固定 W 的任一连通分量 \(\Omega\)。取 \(D'\in T'\)，以 \(u=U_{D'}\) 表示 \(G_{T'}\) 上的共同总场。每个子族的所有成员在自己的共同无界外部相认。对 \(x\in\partial G_{T'}\)，至少有一个成员的真壁经过 x，故沿 \(G_{T'}\) 逼近时共同场趋零。因 \(\overline{G_{T'}}\subset\overline{E_{D'}}\)，\(U_{D'}\) 具有连续边值。对 \(x\in\partial G_T\) 同理从 \(G_T\) 逼近，得到同一个 \(U_{D'}(x)=0\)。由于 \(\partial\Omega\subset\partial G_{T'}\cup\partial G_T\)，u 在 \(\partial\Omega\) 全部为零。这里没有把 T 中其他场延到 \(\Omega\)。
+
+u 在有界的 \(\overline\Omega\) 上梯度有界，靠壁可用真壁正则性。对内点到最近边界点的线段积分得 \(|u(x)|\le C\operatorname{dist}(x,\partial\Omega)\)。用距离函数在 \(\varepsilon,2\varepsilon\) 间线性截断，误差的梯度在边带有界，边带在开域内的面积趋零。再作内部磨光，实虚部均属 \(H^1_0(\Omega)\)，无需新包壳光滑。两相若实线性相关，从 \(\Omega\) 唯一延拓到 \(E_{D'}\)，沿 d 方向在无穷远取两个相差四分之一周期的点列即矛盾。
+
+故 \(k^2\) 的实重数至少二。取其中正交于连通域正第一模的实非零解 v。它必变号，试验 \(v^+,v^-\) 在各自符号开集的 Rayleigh 商都为 \(k^2\)。正负部可先截去 \(0<|v|\le\varepsilon\) 再取极限，所以各自在相应零边空间。Faber–Krahn 使各集面积至少 \(\pi j_{0,1}^2/k^2\)。若总面积取等号，两个符号集各为一圆盘至多差零测集，两个圆盘内部不交，且其闭并覆盖开集 \(\Omega\)（否则有正面积遗漏）。两闭盘最多外切，闭并的内部等于两开盘的不交并，不能包含同时遇两盘的连通开集。因此
+\fitformula{6}{3em}{|\Omega|>A,\qquad |H_T\setminus H_{T'}|>A.}{\tag{3}}
+后一个不等式单独使用不够，下一步要选取位于指定组件内的那个 \(\Omega\)。
+
+\pdfbookmark[2]{3 每次分裂的两个子族都严格降额}{b4854}
+\subsection*{\sffamily\color{ink}3\quad 每次分裂的两个子族都严格降额}
+
+若 \(|T|>1\)，有一个非共有的完整组件。所有这样的闭组件均避开 \(\overline B_T\)，因为各自在至少一名成员内与共有组件并列。从远处在 \(\mathbb R^2\setminus\overline B_T\) 内走向某一非共有组件内点。该外部连通，且可避开一切不同解析壁的交点，后者是有限集（\#1361）。首次遇 \(K_T\) 的点属于某个非共有组件 O 的边界。该点不可能在别的闭组件的内部，且已避开不同壁交点。小盘中去除相同的重复项后只有 O 一只组件，外半盘在 \(G_T\)。
+
+按是否含 O 作完整组件分成非空 \(T_+,T_-\)。上述小盘避开 \(K_{T_-}\) 又遇 \(G_T\)，故全盘属于 \(G_{T_-}\)，并且含有 O 的内点。于是 \(H_{T_-}\subsetneq H_T\)，由 (3) 得 \(a_{T_-}<a_T-A\)。同样，若 \(H_{T_+}\subsetneq H_T\)，也有 \(a_{T_+}<a_T-A\)。
+
+余下设 \(H_{T_+}=H_T\)。有限族 \(T_+\) 中所有其他闭组件都与 \(\overline O\) 正距。取一条贴 O 全圈的连通外领，避开 \(K_{T_+}\)，在暴露点遇 \(G_T\)，于是整个外领在 \(G_{T_+}=G_T\)。\(\overline O\) 在 \(H_T\) 中孤立。取刚才小盘内 O 的内点，令 \(\Omega\) 是其所在的 \(G_{T_-}\cap\operatorname{int}H_T\) 分量。它只可能在 O 内。由 (3)，\(|O|\ge|\Omega|>A\)。同时 \(B_{T_+}\) 比 \(B_T\) 至少新增 O，仍得 \(a_{T_+}<a_T-A\)。这一步也允许 \(T_-\) 留有其他障碍在 O 内。
+
+不断二分到单例。树高 h 至少为 \(\lceil\log_2|T|\rceil\)，沿最长枝逐次严格扣除 A，叶余量为零。得 (1)。
+
+\pdfbookmark[2]{4 反检和边界}{b5828}
+\subsection*{\sffamily\color{ink}4\quad 反检和边界}
+
+先行脚本 {\small\ttfamily check\_\allowbreak{}pi519\_\allowbreak{}g4\_\allowbreak{}count.\allowbreak{}py} 在整点矩形、环围隐藏共有分量、角点接触、嵌套以及随机分离族上做精确连通检验，4492 个子族，109113 个差集分量，保留侧包壳不变 1986 次，其中 62 次删除侧在 O 内仍有遗留。用全差集的最小面积代替逐连通分量的最小面积，有 23 次不能推出 O 足够大。该误推已排除。矩形只反检几何逻辑，没有把它们当作合同散射碰撞。
+
+\pdfbookmark[2]{5 补记 给定第一份数据后，再测一个复数}{b6177}
+\subsection*{\sffamily\color{ink}5\quad 补记\quad 给定第一份数据后，再测一个复数}
+
+以下两个推论由本节的论证引出，未收入主反例的 Lean 检验。设 \(T=\mathcal D\) 是第一份数据对应的有限候选族，\(|T|\ge2\)，入射方向为 \(d\)。取第 1 小节的圆 \(B_R\)，令 \(N_R\) 为该圆内按重数计的、不大于 \(k^2\) 的 Dirichlet 本征值个数。
+
+\textbf{结论。} 除去原方向 \(d\) 和至多
+\fitformula{7}{0pt}{\binom{|T|}{2}(N_R-2)}{}
+个其他入射方向后，任选一个剩余方向 \(d'\)。再去掉有限个观测方向，剩余每个 \(\omega'\) 对应的一个复数 \(F_D(\omega';d',k)\) 都能区分 \(T\) 的所有成员。
+
+\textbf{证明。} 固定两个不同成员。至少一个单例的填充集严格小于二元族的填充集，否则两障碍的闭包相同，取内部便相同。按第 2 小节为这一侧选定一个连通开集 \(\Omega\)。它只依赖两障碍的几何。凡是使这两成员全角远场相同的入射方向，在选定侧产生的总场都限制为 \(\Omega\) 上的零迹本征函数。
+
+不同方向给出复线性无关的限制。若有限线性组合为零，唯一延拓使其在选定侧的整个外部为零。在远区，相应的平面波之和是 \(O(|x|^{-1/2})\)。但对两两不同的 \(d_j\)，
+\fitformula{8}{0pt}{\lim_{T_0\to\infty}\frac1{4T_0^2}
+ \int_{[-T_0,T_0]^2}\left|\sum_j c_j e^{ikd_j\cdot x}\right|^2dx
+ =\sum_j |c_j|^2 .}{}
+每个交叉项至少有一个非零频率，故其平均值趋零。衰减又使左边为零，所有系数只能为零。
+
+该本征空间之外还有一个严格更低的第一模，因为原方向的两个实相位已经独立，连通域的第一模单重。零延拓到 \(B_R\) 并用极小极大原理，每一对至多有 \(N_R-1\) 个碰撞方向，其中包含 \(d\)。取有限并得到所给上界。对余下的 \(d'\)，每一对的远场差随观测角实解析且不恒零。解析性可从紧边界上的远场积分直接读出。每对只有有限个零点，再取有限并即得结论。
+
+例外集可依赖第一份数据。这里不主张预设两束入射对整个障碍类都有效，也不假定能从第一份数据高效枚举候选。这项补测没有参与原反例。
+
+\pdfbookmark[2]{6 补记 只检查一个参考障碍时的充要条件}{b7308}
+\subsection*{\sffamily\color{ink}6\quad 补记\quad 只检查一个参考障碍时的充要条件}
+
+设已知障碍 \(S\) 的总场为 \(U_S\)，每个真壁点的法导数非零。再假设每个连通分量 \(O\) 的第三个 Dirichlet 本征值满足 \(\lambda_3(O)>k^2\)，重数计入排序。则在未对对手另设限制的原类中，
+\fitformula{9}{0pt}{S\text{ 唯一}
+ \quad\Longleftrightarrow\quad
+ E_S\cap\{U_S=0\}\text{ 不含正则实解析 Jordan 曲线。}}{}
+
+
+若有这样的曲线，填入其内部并去掉被它包住的 \(S\) 分量，保留其他分量。曲线与 \(\overline S\) 有正距。限制原场得到不同障碍的解，远场相同。
+
+反之，设 \(D\) 是另一个候选。若 \(D\) 伸出 \(S\)，它在 \(E_S\) 有内点。从远处在连通的 \(E_S\) 中走向该点，第一次接触 \(\overline D\) 时可见一段 \(D\) 的边界开弧。这里用到真壁的局部外半邻域连通。由两场在共同无界外部相同，\(U_S\) 在弧上为零。沿该解析 Jordan 壁在 \(E_S\) 中延拓此等式。若走到 \(\partial S\)，在接触点取法导数非零的一个实相位。声软场在解析真壁处有局部解析延拓，隐函数定理使这个实相位的零集在该点附近只有真壁本身。这与零弧从外部到达矛盾。因此整圈都留在 \(E_S\) 且为零圈。
+
+若没有外部零圈，则 \(D\subset S\)。真包含时，由正则开性，在某分量 \(O\) 内有非空的 \(O\setminus\overline D\)。取其任一连通分量。第 2 小节的截断和两相独立性给出三维能量商不超过 \(k^2\) 的试验空间，包含首模和 \(k^2\) 的两个模。零延拓到 \(O\) 即与假设矛盾。这里的两个附加条件只用于这个参考侧判据。
+
+
+\clearpage
+\pdfbookmark[1]{PI520 · 单侧能流、完整截面和谱排除}{b8229}
+\section*{\sffamily\color{accent}PI520 · 单侧能流、完整截面和谱排除}
+
+只用固定入射 \(e^{ikd\cdot x}\)、真实物理片、解析真壁和外域出射条件。允许任意多组件。§§1–4 是对每个参考障碍都成立的蕴含式，§5 的两只单位盘只用于验证这些蕴含式确实允许回流。
+
+\pdfbookmark[2]{1 整截面的通量为零}{b8434}
+\subsection*{\sffamily\color{ink}1\quad 整截面的通量为零}
+
+固定 S，令 \(E=\mathbb R^2\setminus\overline S,\ U=U_S,\ J=\operatorname{Im}(\bar U\nabla U)\)。若同列 D 不含于 S，则 \(D\setminus\overline S\) 非空，因为 S 正则开。令 G 为共同无界外部。取 \(E\setminus\overline G\) 的任一非空连通分量 \(\Omega\)，即一个完整口袋。按 PI519 §2 对 \(T=\{S,D\},T'=\{S\}\)，其上 U 零边，实虚部在 \(H^1_0(\Omega)\) 中独立，且
+\fitformula{10}{0pt}{|\Omega|>A=2\pi j_{0,1}^2/k^2 .}{}
+这里保留所有孔，不能任意削去一个子室。
+
+取单位向量 n，\(n\cdot d>0,\ b=k n\cdot d,\ t=x\cdot n,\ s=x\cdot n^\perp,\ j=n\cdot J\)。截面下标 t 表示整条直线与集合的交，测度为 \(ds\)。把 \(\mathbf 1_\Omega J\) 零延拓。它连续紧支且分布无散。事实上将两个实解的弱方程分别以另一解乘测试函数检验再相减，即得无散。用只依赖 t 的测试函数并在支集之外截断，
+\fitformula{11}{3em}{\int_{\Omega_t} j(t,s)\,ds=0.}{\tag{1}}
+分布导数为零给几乎处处常数，紧支给零，延拓后连续给每个 t 的等式。孔两侧各段未必各自给零。脚本用圆环无散场检验左右段通量为 \(\pm 9/2\)。
+
+\pdfbookmark[2]{2 单侧上界}{b9229}
+\subsection*{\sffamily\color{ink}2\quad 单侧上界}
+
+取任意 \(\lambda>1/b\)，设
+\fitformula{12}{3em}{L_n(t)=\inf_{\lambda>1/b}\int_{E_t}(1-\lambda j)_+\,ds.}{\tag{2}}
+出射渐近给 \(j=b+O(|x|^{-1/2})\) 一致成立。对任意紧参数段包含于 \((1/b,\infty)\)，正部在 E 内只在一个固定有界区域可能非零。每个 t 对参数连续，故可取可数稠密集的下确界，L 可测且被任一固定试探参数的有界紧支截面函数控制。由 (1)，
+\fitformula{13}{3em}{\sum_{\Omega}|\Omega_t|\le L_n(t),\qquad
+ \#\{\Omega\}\,A<\int_{\mathbb R}L_n(t)\,dt}{\tag{3}}
+只要有至少一个口袋。先对有限个\textbf{互不相交}的口袋求和即可，不能把不同候选中重叠的口袋重复相加。该结论也适用于同一参考 S 与一整个有限同列族的共同包壳形成的完整口袋。若右侧 \(\le A\)，则所有同列 D 满足 \(D\subseteq S\)。允许按 t 择任意可测分段试探参数给上估。只截取有限观察框去做最优化通常低估连续全域预算。
+
+还有一个无须整面积积分的分隔法。若已知所有口袋均在有界框内，只在框内积分即可。若框内某条截线上 \(j>0\) 于 E，则由 (1) 及截面开放性，口袋在这条线上为空。连通性使口袋落在分隔线的一段开带中，对每带可以分别用 (3) 或下节谱界。若只知几乎处处正性，也须确证所用每条分隔线本身的截面结论。
+
+\pdfbookmark[2]{3 谱阈值的等号也排除}{b10003}
+\subsection*{\sffamily\color{ink}3\quad 谱阈值的等号也排除}
+
+对任意可测截面上界 L（例如 (2) 或分隔后的带内上界），令
+\fitformula{14}{0pt}{\mathcal D_L=\{f\in H^1(\mathbb R):f=0\text{ a.e. on }\{L=0\},
+                           \ \int_{L>0}|f|^2/L^2<\infty\}.}{}
+令 \(\lambda[L]\) 是 \(\int(|f'|^2+\pi^2|f|^2/L^2)/\int |f|^2\) 对非零 f 的下确界，零分母区域的势能按上述定义积分。若无非零 f，取 \(+\infty\)。当 L 只用于某开带时在带外置零。
+
+把 U 在口袋外置零为 W。令 \(N(t)=\|W(t,\cdot)\|_2\)。Hilbert 值 Sobolev 范数不等式给 \(N\in H^1\) 且 \(|N'|\le\|W_t\|_2\)。由 \(C_c^\infty(\Omega)\) 逼近并抽子列，几乎处处每片都在 \(H^1_0(\Omega_t)\) 中。逐段作一维 Dirichlet 比较，段长至多为截长和，得
+\fitformula{15}{3em}{\int |N'|^2+\pi^2\int_{L>0} N^2/L^2
+ \ \le\ \int_\Omega|\nabla U|^2=k^2\int N^2 .}{\tag{4}}
+事实上首个不等号严格。若取等，两个非负差均消失。在连续 N 的一段正开区间 I 上，按实 Hilbert 内积取等，\(W_t=(N'/N)W\) 几乎处处。于是 \(W(t,\cdot)=N(t)g\)，g 是一个与 t 无关的单位向量。再选该区间内一个取等的正常横截面。横向 Poincaré 等号要求有一个区间长度恰为 L 且等于该截面的总长，g 是该区间第一正弦模乘单一复常数，其余处零。故 U 在非空开集 \(\Omega\cap\{t\in I\}\) 上实相位共线，唯一延拓至 E 与固定入射矛盾。因而
+\fitformula{16}{3em}{\lambda[L]\ge k^2\quad\Longrightarrow\quad
+                        \text{该带无口袋}.}{\tag{5}}
+若每个 L 几乎处处为正的开区间长度至多 \(\pi/k\)，对 \(\{N>0\}\) 的每个分量用纵向 Poincaré 即可排除。特别地，单条带宽 \(\le\pi/k\) 直接排除。若 n 未归一化，须将 t 还原成距离，原 t 坐标的导数项乘 \(|n|^2\)，面积积分乘 \(1/|n|\)，带宽上限为 \(\pi|n|/k\)。
+
+\pdfbookmark[2]{4 从单侧包含到唯一}{b11253}
+\subsection*{\sffamily\color{ink}4\quad 从单侧包含到唯一}
+
+若任一以上证书迫所有同列 \(D\subseteq S\)，则 \(G_{\{S,D\}}=E\)。若 \(D\ne S\)，交换参考侧，PI519 §2 给出非空 \(\Omega\subset S_j\) 作为 \(S\setminus\overline D\) 的分量，面积 \(>A\)，并有至少三个计重 Dirichlet 特征值 \(\le k^2\)。所以每个 \(S_j\) 满足 \(|S_j|\le A\) 或 \(N_{\le k^2}(S_j)\le2\)，就足以保证唯一。条件可逐组件任选，后一条件包含 \(\lambda_2(S_j)>k^2\)。若两个待比较的障碍都通过单侧包含判据，互含也直接给唯一。这里没有假设对手的谱、尺寸、组件数或零流带形状。
+
+\pdfbookmark[2]{5 独立检查}{b11682}
+\subsection*{\sffamily\color{ink}5\quad 独立检查}
+
+{\small\ttfamily check\_\allowbreak{}pi520\_\allowbreak{}g4\_\allowbreak{}flux.\allowbreak{}py} 用不同相位的超定边界配置法，解析导数与差分相核，独立线性规划检验截面排序，在 \(\lambda\downarrow 1/b\) 端点保留限制。取 \(k=1,d=(1,0)\) 及圆心 \((0,\pm11/5)\) 的两个开单位盘。截阶 18 和 24，网格 0.06，半宽 15，均为 \(j_{\min}\simeq-0.68335936\)，框内预算 17.505364。错位网格 0.03 给 17.518800，半宽 24、步长 0.05 给 17.509822。均仅为诊断。
+
+另文 PI520 区间附录与 {\small\ttfamily check\_\allowbreak{}pi520\_\allowbreak{}g4\_\allowbreak{}flux\_\allowbreak{}cert.\allowbreak{}py} 用全阶尾界和区间运算证明同一例严格通过分带证书，且存在负流。取得的是一个参考障碍对任意对手的唯一性证书。其数值估计没有进入 §§1–4 的一般证明。
+
+
+\clearpage
+\pdfbookmark[1]{PI520 · 两圆盘回流例的严格包络}{b12322}
+\section*{\sffamily\color{accent}PI520 · 两圆盘回流例的严格包络}
+
+本附录只核验 \(k=1,d=(1,0)\)，\(S=B_1((0,11/5))\cup B_1((0,-11/5))\)。对手仍为合同中的任意有限并。使用 {\small\ttfamily check\_\allowbreak{}pi520\_\allowbreak{}g4\_\allowbreak{}flux\_\allowbreak{}cert.\allowbreak{}py}，Python 3.11.2，python-flint 0.9.0，Arb/Acb 144 位单线程。浮点数仅用于显示耗时和两个中间上界，断言全部用球或整数。在本例证明 \(F_D=F_S\Rightarrow D=S\) 且 \(J_x(-18/5,0)<-0.68\)。这与普通网格计算是独立的两次求解。
+
+\pdfbookmark[2]{1 全阶径向界}{b12771}
+\subsection*{\sffamily\color{ink}1\quad 全阶径向界}
+
+写 \(H_n=H_n^{(1)},\ D_n=2^{n-1}(n-1)!\)（\(n\ge1\)）。用于全外域的保守上界为
+\fitformula{17}{0pt}{|H_n(r)|\le h_n(r)=\sqrt{2/(\pi r)}\exp(|n^2-1/4|/r).}{}
+确实，\(\sqrt r H_n\) 满足 \(v''+v=(n^2-1/4)v/r^2\)。从无穷远的出射主项对该方程作反向变常数，实轴正弦核至多为一，Volterra 迭代即给此界。负阶按 \(H_{-n}=(-1)^n H_n\)。脚本验证 \(h_0(1),h_1(1)<2\)，\(h_0(12/5),h_1(12/5)<1\)，\(|H_1(1)|>|H_0(1)|>7/10\)，\(|H_2(1)|>8/5\)。
+
+由 \(H_{n+1}=2nH_n/r-H_{n-1}\)，在 1 处归纳 \(|H_{n+1}/H_n|\ge n\) 对 \(n\ge1\) 成立。故从第二阶起归一化下界的乘子至少 \(1-1/(2n(n-1))\)，这些乘子之积至少 \(1-1/2\)，得 \(|H_n(1)|>(2/5)D_n\)。对 \(r\ge1\)，\(|H_n(r)|/D_n\) 在前两阶至多 3，此后累计放大至多 \(\exp(\sum_{n\ge2}1/(4n(n-1)))\)，故至多 4。对 \(r\ge12/5\)，改估 \(2^n|H_n(r)|/D_n\)，前两阶至多 4，后续递推系数为 \(2/r,1/(n(n-1))\)，故至多 \(4e<12\)。从而
+\fitformula{18}{0pt}{\sup_{r\ge12/5}|H_j(r)/H_j(1)|
+             \le\min(20,40\,2^{-|j|}) .}{}
+对 \(r\ge1\) 的归一化出射基 \(\mathcal H_j=H_j(r)e^{ij\theta}/H_j(1)\)，由相邻两阶的一阶导数公式，\(|\mathcal H_j|,|\partial_x\mathcal H_j|\le11(1+|j|)\)，低阶 0、1 用上述原始界即可。
+
+\pdfbookmark[2]{2 验证傅里叶系统的无限尾}{b13785}
+\subsection*{\sffamily\color{ink}2\quad 验证傅里叶系统的无限尾}
+
+关于 x 轴反射保持入射和两盘。上盘的归一化系数记为 \(b_j\)，下盘为 \(b_{-j}\)。上盘边界方程为
+\fitformula{19}{0pt}{(I+T)b=g,\quad g_n=-i^nJ_n(1),\quad
+ T_{nj}=\frac{J_n(1)H_{-j-n}(22/5)i^{-j-n}}{H_{-j}(1)} .}{}
+此平移公式亦可直接由正则展开核对。围绕上圆心，将下圆心的未归一化 \((-j)\) 阶波写成 \(J_n(r)e^{in\theta}\) 系列。对 \(n\ge0\) 在中心施加 \((\partial_x-i\partial_y)^n\) 取第 n 个系数，负阶用 \((-\partial_x-i\partial_y)^{-n}\)，相邻阶公式给上述因子。中心间方向为 \(+i\)。这是同一固定入射，非多入射拟合。
+
+取 \(\ell^1\) 权 \(w_n=1+|n|\)。正则场从半径 2 到 1 的模系数比至多 \(5\,2^{-|n|}\)，由 Bessel 交错级数 \( |J_n(1)|\le2^{-n}/n!,\ J_n(2)\ge(1-1/(n+1))/n!\) 对 \(n\ge1\) 及脚本 \(J_0(2)>1/5\) 得到。半径 2 上与另一圆心的距离至少 \(12/5\)。因此
+\fitformula{20}{0pt}{|T_{nj}|\le5\,2^{-|n|}\min(20,40\,2^{-|j|}).}{}
+令 \(P=48\)，仅保留 \(|n|,|j|\le P\) 的 T 为 \(T_P\)，在其余阶保留单位算子。记 \(d_P=2(P+3)2^{-P}\)，由 \(\sum w_n2^{-|n|}=7\) 得
+\fitformula{21}{0pt}{\|g-g_P\|\le d_P,\quad
+ \|T-T_P\|\le\epsilon=100d_P+1400/(2^{P+1}(P+2)).}{}
+有限 97 阶方阵的球逆验证 \(\|(I+T_P)^{-1}\|<40\)，\(b^P=(I+T_P)^{-1}g_P\) 范数小于 8。因 \(40\epsilon<1\)，
+\fitformula{22}{0pt}{\|b-b^P\|\le40(d_P+\epsilon\|b^P\|)/(1-40\epsilon)<6\cdot10^{-9}.}{}
+该无限系统的解确实构造真实场。径向界给边界及一阶收敛，由上式的行衰减又得高阶收敛。出射性可在任一包围圆用有限和的外 Green 表示取极限获得，再用外 Dirichlet 唯一性。再舍弃 \(18<|j|\le48\)，其加权范数小于 \(5.34\cdot10^{-12}\)。两盘对 U 及 \(U_x\) 的总截断误差分别至多 e，取 e 为脚本两项误差和乘 22，\(e<2\cdot10^{-7}\)。
+
+\pdfbookmark[2]{3 无穷远与区间覆盖}{b15122}
+\subsection*{\sffamily\color{ink}3\quad 无穷远与区间覆盖}
+
+设 \(a_j=b^P_j/H_j(1),\ |j|\le18\)。两圆心距离均不小于 24 的点上
+\fitformula{23}{0pt}{|U-e^{ix}|\le 2\sum |a_j| h_j(24)+e < 0.962 .}{}
+若存在同列 D 伸出矩形 \((-24,24)\times(-27,27)\)，取相应有向坐标最大点，沿该坐标向外的射线比较，极限迫 \(U=0\)，矛盾。所以全部口袋都在矩形内。这里仅在已证矩形内计通量，未把有限观察框当作全平面。
+
+对每个待覆盖矩形取中心、半宽 \(u,v\)，\(\delta^2=u^2+v^2\)。若中心到某盘心的距离减 \(\delta\) 未证至少 1，则继续细分。否则按该差的向下网格端点估计径向界，以 \(h_0,h_1\) 起步用绝对值三项递推得到 \(B_n\)。对截断场的任意单位方向 l 阶导数，及由 l 个单位向量给出的混合导数，取
+\fitformula{24}{0pt}{M_l=1+\sum_{\rm disks}\sum_{j=-18}^{18}|a_j|\,2^{-l}
+                \sum_{i=0}^l\binom{l}{i}B_{|j+l-2i|}.}{}
+这是将每个实方向导数拆成两个系数模 \(1/2\) 的升降阶导数。下盘按 y 反射处理。设 \(j^P\) 为此 18 阶场计算的流分量，截断误差至多 \(e(M_0+M_1+e)\)。脚本用球直接计算中心的 \(j^P,\partial_xj^P,\partial_yj^P\)。沿任意单位方向其二阶导数绝对值至多 \(3M_1M_2+M_0M_3\)。故下界为
+\fitformula{25}{0pt}{\underline j=j^P-u|\partial_xj^P|-v|\partial_y j^P|
+       -\delta^2(3M_1M_2+M_0M_3)/2-e(M_0+M_1+e)}{}
+的球下端点。沿线取 \(u=0\)，另用 y 反射对称性。负流测试用中心球的上端得到 \(J_x(-18/5,0)<-0.68\)。
+
+\pdfbookmark[2]{4 严格排除}{b16125}
+\subsection*{\sffamily\color{ink}4\quad 严格排除}
+
+两侧端点 \(-24,24\) 之间加入下列竖线
+\fitformula{26}{0pt}{-21,-18,-15,-12,-9,-6,-1.5,1.5,4.5,5.5,8.5,11.5,14.5,17.5,20.5,23.5 .}{}
+这些线都离开两盘。脚本对 \(0\le y\le27\) 自适应二分，在全部 1765 个最终子段验证 \(\underline j>0\)。故由 PI520 (1) 没有完整口袋能越过上述任一竖线。除 \(-6<x<-1.5\) 外，所有带的宽至多 \(3<\pi\)，纵向 Poincaré 已排除。
+
+余带选 \(\lambda=2\)，在上半矩形细分，若 \(\underline j>1/2\) 则计零，否则细分至半宽均 \(\le 1/16\)，以 \(8uv(1-2\underline j)\) 计入上下两半的总面积上界。累计 4607 个叶矩形，得到
+\fitformula{27}{0pt}{|\Omega|\le\int_{-6}^{-1.5}\int_{-27}^{27}(1-2j)_+\,dy\,dx
+       \le 31.706292 <31.71<2\pi(12/5)^2<A.}{}
+最后用 \(J_0(12/5)>0\) 的球检验及 \(0<r\le12/5\) 上 \(J_1(r)>0\)（交错级数首两项）得 \(j_{0,1}>12/5\)。余带也不可能。故 \(D\subseteq S\)。每个组件面积 \(\pi<A\)，由 PI520 §4 得 \(D=S\)。
+
+该例只核验单侧判据的非空适用范围。一般组件无这些双盘特有的数值上界。
+
+
+\clearpage
+\pdfbookmark[1]{PI521 · 同列二分的谱计数和互不相交口袋}{b16932}
+\section*{\sffamily\color{accent}PI521 · 同列二分的谱计数和互不相交口袋}
+
+以下逐分量收紧 PI519 的谱计数。仍用固定 k 和 d 的真实场，任意有限合法障碍并，允许空障碍。对有界开集 X 记 \(N(X)=N_{\le k^2}(-\Delta_{X,D})\)，按重数计，\(N(\varnothing)=0\)。对非光滑开集用 \(H^1_0(X)\) 的 Dirichlet 实现。零延拓至一只大圆盘给紧嵌入及有限低谱。沿用 PI519 的 \(T,H_T,B_T,A\)。
+
+\pdfbookmark[2]{1 两个计数差}{b17247}
+\subsection*{\sffamily\color{ink}1\quad 两个计数差}
+
+记
+\fitformula{28}{0pt}{X_T=\operatorname{int}H_T,\quad P_T=N(X_T)-N(B_T),\qquad
+ I_T=\bigcap_{D\in T}\overline D,\qquad Y_T=X_T\setminus I_T.}{}
+\(I_T\) 允许有各候选只是部分重叠的区域。对非空子族 \(T'\subset T\)，有 \(X_{T'}\subseteq X_T\)、\(I_{T'}\supseteq I_T\)、\(Y_{T'}\subseteq Y_T\)。我们证明
+\fitformula{29}{3em}{\lceil\log_2|T|\rceil\le\lfloor N(Y_T)/3\rfloor
+             \le\lfloor P_T/3\rfloor.}{\tag{1}}
+若有预给包围域 R 包含 \(H_T\)，可进一步用 \(N(R)\) 替换 \(P_T\)。按 PI519 对全部候选取同一包围圆盘即可。
+
+证明要点是每次沿一条父子边 \(T\to T'\) 都能取出连通口袋
+\fitformula{30}{3em}{Q\subset Y_T,\qquad Q\cap Y_{T'}=\varnothing,\qquad
+          |Q|>A,\qquad N(Q)\ge3.}{\tag{2}}
+按 PI519 §3 的暴露组件 O 分裂。若壳缩小，取 \(Q\) 为 \(X_T\cap G_{T'}\) 的一个分量。它既避开 \(I_T\subseteq H_{T'}\)，又避开 \(X_{T'}\)。若 \(T'=T_+\) 保留侧壳不变，取删去侧 \(X_T\cap G_{T_-}\) 在 O 内的那个分量 Q。此时 \(I_T\subseteq H_{T_-}\) 仍与 Q 不交，且 \(Q\subset O\subset I_{T_+}\)。这里不能改为只在保留侧找差集。PI519 §2 给严格面积与两实本征函数，连通开域第一本征值简单，所以至少有一个严格低谱和两个恰在阈值的模，即 \(N(Q)\ge3\)。
+
+对不交开子域，将各自的 \(H^1_0\) 低谱空间零延拓后相加，函数及梯度的交叉积分皆为零，由极小极大原理，\(N(Y_T)\ge N(Y_{T'})+N(Q)\)。对 \(B_T,Y_T\subset X_T\) 同理，\(P_T\ge N(Y_T)\)。若直接对 P 做差，壳缩小时 \(N(X_T)\ge N(X_{T'})+N(Q)\)，否则 \(N(B_{T_+})\ge N(B_T)+N(Q)\)，另一个差非负，故每条边 P 也至少降三。沿最长枝即得 (1)。这里把含等号的 N 换为严格小于的计数不能保证每室都有三维。
+
+\pdfbookmark[2]{2 分组件选更强的预算}{b18527}
+\subsection*{\sffamily\color{ink}2\quad 分组件选更强的预算}
+
+沿一条树枝，由于 \(Y_T\) 单调缩小，(2) 取出的口袋两两不交。每个口袋连通，故属于最初 \(Y_T\) 的某一个连通分量 C。若 C 内出现 \(h_C>0\) 个口袋，则 \(h_CA<|C|\)，\(3h_C\le N(C)\)。从而
+\fitformula{31}{3em}{\boxed{\displaystyle \lceil\log_2|T|\rceil\ \le\
+ \sum_{C\in\pi_0(Y_T)}
+ \min\big\{\lceil |C|/A\rceil-1,\ \lfloor N(C)/3\rfloor\big\}.}}{\tag{3}}
+无分量时和为零。即使只按开集至多可数个分量论证，也仅有限项能为正。与只从总量取较小者相比，(3) 允许不同分量受不同预算控制。适用于整个有限同列族或其任一非空子族。这里的组件依赖实际候选，不能只用未知的 \(Y_T\) 声称已有单侧证书。
+
+一项可从参考场使用的推论是，若 PI520 使所有同列 \(D\subseteq S\)，对 \(T\) 加入 S 后 \(X_T=S\)。在 (2) 中直接按参考组件 \(S_j\) 归类，得
+\fitformula{32}{0pt}{\log_2|\mathcal D|\le\sum_j
+       \min\{\lceil |S_j|/A\rceil-1,\lfloor N(S_j)/3\rfloor\}.}{}
+这给 PI520 §4 的定量形式，允许不少参考分量没有单独通过唯一性条件。
+
+\pdfbookmark[2]{3 独立压力测试及剩余问题}{b19282}
+\subsection*{\sffamily\color{ink}3\quad 独立压力测试及剩余问题}
+
+{\small\ttfamily check\_\allowbreak{}pi521\_\allowbreak{}g4\_\allowbreak{}packing.\allowbreak{}py} 以二维整数网格模型独立重建填充、共有完整组件和全部共同占据单元，再对树枝实际检查口袋互不相交性与谱直和，含 2938 节点、2544 个壳严格缩小、330 个壳不变分支和 601 个余区分离节点。测试中曾发现按相邻单元中心放置自由度会跨界耦合，不能模拟连续 Dirichlet 零延拓。改成仅在四邻接单元都属于该开域的内顶点放置自由度。另检正方形谱的 \(2,5,5\) 区分严格与非严格计数。几何模型与浮点特征值仅是反检，证明用 §1 的连续变分论证。
+
+(3) 不能排除还有足够面积和低谱的一只口袋。
+
+
+\clearpage
+\pdfbookmark[1]{PI522 · 单侧顺流假设在非圆壁上的失效}{b19740}
+\section*{\sffamily\color{accent}PI522 · 单侧顺流假设在非圆壁上的失效}
+
+这里否证一个可能的中间假设，不是远场相同的反例。PI520 的截面判据继续有效。用到不同 k 的分析族只是构造和研究正问题的工具，没有向测量添加任何数据。
+
+\pdfbookmark[2]{1 结论和量词}{b19925}
+\subsection*{\sffamily\color{ink}1\quad 结论和量词}
+
+固定一个非圆的单组件正则实解析 Jordan 障碍 S。存在依赖 S 的有限方向集 D，使每个固定 \(d\notin D\) 有至多局部有限的例外波数集 \(Z_d\subset(0,\infty)\)。对每个 \(k\notin Z_d\)，任意薄的外领内都存在非空开集使
+\fitformula{33}{0pt}{J\cdot d<0,\qquad J=\operatorname{Im}(\overline U\nabla U).}{}
+例外波数可依赖方向，不声称存在共同离散集。对任意给定 \(k_0,d_0\)，都有严格凸的非圆椭圆使这个不等式出现在任意薄的外领。也可从任一固定非圆形状通过旋转与充分小的缩放得到该结论。结论不评价这些障碍的同列候选个数。
+
+\pdfbookmark[2]{2 壁面展开}{b20341}
+\subsection*{\sffamily\color{ink}2\quad 壁面展开}
+
+取规范外图 \(\Phi(\zeta)=c+a\zeta+O(\zeta^{-1}),\ a>0\)，实解析壁给跨单位圆的正则共形延拓。平移消去 c，平移引起的全场公共相因子不改变 J。令 \(d=e^{i\alpha}, X(\theta)=\Phi(e^{i\theta}), h=|X'|,\ q=\partial_\nu U,\ Q=hq\)。r 是沿障碍外法向的距离，曲率取外平行线尺度 \(h(1+\kappa r)\) 的约定。Helmholtz 方程及零边值得
+\fitformula{34}{0pt}{U(X+r\nu)=rq-\tfrac12\kappa r^2q+O(r^3).}{}
+二阶系数是 q 的实倍数，故法向流为 \(O(r^3)\)。沿切线用 \(\operatorname{Im}(\bar q q')=h^{-2}\operatorname{Im}(\bar Q Q')\) 得
+\fitformula{35}{3em}{J(X+r\nu)\cdot d=
+          r^2\,\frac{d\cdot X'}{h^4}\operatorname{Im}(\bar Q Q')+O(r^3).}{\tag{1}}
+所有余项在固定波数的局部闭弧上一致。若 \(d\cdot X'\) 在某点变号且 \(\operatorname{Im}(\bar Q Q')\) 在该点非零，取一侧小闭子弧即得所需开区。
+
+\pdfbookmark[2]{3 低频的加权通量}{b21047}
+\subsection*{\sffamily\color{ink}3\quad 低频的加权通量}
+
+在圆参数上用测度 \(d\theta\) 写单层算子 \(S_k\)，核为 \((i/4)H_0^{(1)}(k|X-Y|)\)。取障碍指向外部的法向，实际总场满足 \(S_k Q=e^{ikd\cdot X}\)。置
+\fitformula{36}{0pt}{S_0(\theta,\varphi)=-\log|X(\theta)-X(\varphi)|/(2\pi),\quad
+ L=\log(2/(ka))-\gamma+i\pi/2 .}{}
+记 \(\Pi_0\) 为取均值的常值投影。小正 k 时有
+\fitformula{37}{3em}{S_k=S_0+(\log(2/k)-\gamma+i\pi/2)\Pi_0+\mathcal E_k,\qquad
+ \|\mathcal E_k\|_{H^2\to H^3}=O(k^2(1+|\log k|)).}{\tag{2}}
+具体地，Bessel 零阶幂级数中 \(J_0(s)=\sum_{l\ge0}(-s^2/4)^l/(l!)^2\)，\(Y_0(s)\) 减去 \(2(\log(s/2)+\gamma)J_0(s)/\pi\) 后为无常数项的偶整级数，系数至多多一个调和数因子。把距离对数写成圆弦长对数加光滑核，后者因正则嵌入在全环面光滑。实距离平方本身光滑。余项遂为一个光滑核加上
+\fitformula{38}{0pt}{|e^{i\theta}-e^{i\varphi}|^2\log|e^{i\theta}-e^{i\varphi}|
+                         \, b_k(\theta,\varphi)}{}
+型的核。任意固定阶光滑系数范数为 \(O(k^2(1+|\log k|))\)。圆对数的非零 Fourier 系数为 \(-1/(2|n|)\)，乘弦长平方给二阶差分 \(O((1+|n|)^{-3})\)。将光滑系数展成双 Fourier 级数，左右调制在 \(H^2,H^3\) 上的范数只按相应多项式增长，绝对可和。得 (2)，且余项为 \(H^2\to H^3\) 的紧算子。这种分离在正实轴附近任一紧 k 段同样给局部全纯算子族，取同一对数支。
+
+\(S_0 1=-\log a\)。对固定 \(\theta\)，商 \((\Phi(\zeta)-X(\theta))/(\zeta-e^{i\theta})\) 在闭外域无零且无穷处为 a，模的对数均值为 \(\log a\)。圆弦长对数均值为零。实对称性给零均值空间不变。在该空间 \(S_0\) 是符号 \(1/(2|n|)\) 的圆卷积加光滑核，故 \(H^2\to H^3\) 指标零。若密度给零迹，零总质量使对数层势衰减，内外均由调和唯一性为零，法导跳跃给密度零。于是 (2) 中的主算子在常值上是 L，在余空间有固定有界逆，充分小 k 时全逆一致有界。
+
+关键归一化为
+\fitformula{39}{0pt}{S_0(2a\cos(\theta-\alpha))=d\cdot X.}{}
+取内解 \(d\cdot x\)，外解在 \(x=\Phi(\zeta)\) 写成
+\fitformula{40}{0pt}{d\cdot x-a\,\operatorname{Re}\big(e^{-i\alpha}(\zeta-1/\bar\zeta)\big).}{}
+外解衰减，两迹相同，内减外的外法导差乘 h 是 \(2a\cos(\theta-\alpha)\)。与这个零均值密度的对数层势相减，全平面调和且衰减，故得式。于是由 (2) 和 \(H^2(\mathbb T)\hookrightarrow C^1\)，
+\fitformula{41}{3em}{\begin{aligned}
+ Q&=1/L+2ika\cos(\theta-\alpha)+O_{C^1}(k^2(1+|\log k|)),\\
+ \operatorname{Im}(\bar Q Q')&=-2ka\,\operatorname{Re}(1/L)\sin(\theta-\alpha)
+                                      +o(k/|\log k|).                          
+ \end{aligned}}{\tag{3}}
+
+
+\pdfbookmark[2]{4 方向、波数及严格凸反例}{b22978}
+\subsection*{\sffamily\color{ink}4\quad 方向、波数及严格凸反例}
+
+若 \(d\cdot X'=0\) 且 \(\sin(\theta-\alpha)=0\)，由 \(X'=ie^{i\theta}\Phi'(e^{i\theta})\) 得 \(\operatorname{Im}\Phi'=0\)。若后者在圆上恒零，外部最大值原理及无穷远归一化迫 \(\Phi'\) 为实常数，S 为圆。故非圆时只有有限个这样的角，剔除各角的两个径向方向。其余方向取 \(d\cdot X\) 的一个最大点。非恒实解析函数在该处有严格局部极大，导数变号，无须曲率非零。由 (3) 得 (1) 的变号机制在小正 k 成立。
+
+对任一这样固定的方向与所选最大点，\(S_k:H^2\to H^3\) 在含正实轴的割平面为指标零解析 Fredholm 族。可用 (2) 的卷积拆分和常列补秩得到固定可逆主部加解析紧余项。小正 k 可逆，故逆为亚纯。具体而言，每点可用有限秩补项恢复可逆，局部约为有限解析行列式，从小正 k 沿连通域延拓，奇异点至多离散。除离散集外实际 Q 等于此逆解。在固定角度，\(Q,Q'\) 可作 k 的亚纯函数，用 \(f^\#(k)=\overline{f(\bar k)}\) 得
+\fitformula{42}{0pt}{(Q^\#Q'-Q(Q')^\#)/(2i).}{}
+它由 (3) 不恒零，故实轴零点及可能的极点并上算子奇异点仍局部有限。此法允许把全部单层例外波数放入例外集，没有对共振处直接求逆。
+
+具体取 \(\Phi(\zeta)=\zeta+i/(3\zeta)\)，它是旋转的非退化椭圆外图。取 \(d=1,\theta=\tfrac12\arctan(1/3)\)，有 \(d\cdot X'=-\sin\theta+\cos\theta/3>0,\sin\theta>0\)。由 (1)、(3) 小 k 下真壁外有负流。给定 \(k_0,d_0\)，选 \(Q_d\) 旋转 1 至 \(d_0\)，取形状 \(\sigma Q_d S\)，\(\sigma k_0\) 在上述小波数段内。空间换元使流矢量乘正数 \(1/\sigma\) 再旋转，符号保留。原问题仍只使用一个固定物理入射，未对实测数据求导。
+
+\pdfbookmark[2]{5 独立反检}{b24010}
+\subsection*{\sffamily\color{ink}5\quad 独立反检}
+
+{\small\ttfamily check\_\allowbreak{}pi522\_\allowbreak{}g4\_\allowbreak{}backflow.\allowbreak{}py} 以周期对数卷积精确权重和光滑余项求解，未使用内部点源。117 与 185 节点，检验外法向、共形尺度四次方、旋转和缩放，另测对齐椭圆、圆与多项 Laurent 外图。\(k=0.01\) 的 (1) 二阶系数约 \(-1.2662934921\,10^{-4}\)，低频首项 \(-1.2727099893\,10^{-4}\)。在 2 和 8 首项预测与直接计算恰好异号，不能用低频项直接外推。数值只作反检。
+
+此反证停用“凸性保证全域 \(J\cdot d\ge0\)”这条充分路线，保留 PI520 的整截面法。未推出截面预算必失败，也未构造同列异形对。
+
+
+\clearpage
+\pdfbookmark[1]{PI523 · 单侧包围定理与任意多组的实能控制}{b24483}
+\section*{\sffamily\color{accent}PI523 · 单侧包围定理与任意多组的实能控制}
+
+尺度归一化 \(x\mapsto kx\)，写 \(k=1\)。只限制参考障碍 S，对手 D 的位置、尺寸、组件数均未知，允许任意合法开集。
+
+\pdfbookmark[2]{1 局部系数的精确椭球}{b24665}
+\subsection*{\sffamily\color{ink}1\quad 局部系数的精确椭球}
+
+把 S 的组件分为有限组，每组严格含于半径 a 的开盘，盘间正距。从真实 Green 表示按真壁分组，每组出射场写成系数 \(b_n\) 的 \(H_n=H_n^{(1)}\) 圆波。该组的圆心取为原点，正则入射（原平面波及其他组）写成 \(p_n J_n\)。\(p_n\) 全是一个固定实际解的系数，未作新的照明。迹 \(g_n=p_n J_n(a)+b_n H_n(a)\)。设 \(J_n(a)\ne0\) 对各 n 成立，v 为整盘同迹正则解。将实际 U 向本组障碍内补零成 \(\check U\)，令 \(F=\check U-v\in H^1_0(B_a)\)。取 \(Q(f)=\int_{B_a}(|\nabla f|^2-|f|^2)\)。由 v 的弱方程，\(Q(F)=Q(\check U)-Q(v)\)。在 r=a 圆外法向取径向增加，Wronskian 给出
+\fitformula{43}{0pt}{a(U_r-v_r)_n=\frac{2i b_n}{\pi J_n(a)}.}{}
+故对 \(D_n=Y_n(a)/J_n(a)\)，
+\fitformula{44}{3em}{\frac14 Q(F)=\sum_n(D_n|b_n|^2-\operatorname{Im}(b_n\bar p_n)),\qquad
+       \sum_n(|b_n|^2+\operatorname{Re}(b_n\bar p_n))=0.}{\tag{1}}
+第二式是同一复边界积分的虚部，因实能与真壁零边而消失。第一式对大 a 仍是恒等式，未保证非负。谱分解为 \(\sum_l(\lambda_l-1)|\langle F,v_l\rangle|^2\)，负项恰来自整盘 \(\lambda_l<1\) 的有限维真实投影。频率使整盘同迹问题有极点时不使用这套同迹公式。
+
+取 \(a<j_{0,1}\) 及 \(w_n=t-D_n>0,\ g=\sqrt{1+t^2}\)，则 \(Q(F)\ge0\)。从 (1) 配方，
+\fitformula{45}{3em}{\sum_{n\in\mathbb Z} w_n\left|b_n+\frac{(t+i)p_n}{2w_n}\right|^2
+ \le\frac{g^2}{4}\sum_n|p_n|^2/w_n,\qquad
+          \|b\|_w\le g\|p\|_{1/w}.}{\tag{2}}
+所有圆波的角基都是 \(e^{in\theta}\)。为核对收敛，按真壁积分展开局部源，源半径至多 \(\rho<a\) 给 \(b_n=O((\rho/2)^m/m!)\)，\(m=|n|\)。正则场在略大圆 \(\rho'>a\) 有界，\(p_n=O(m!(2/\rho')^m)\)。固定正自变量时 \(J_m(a)\sim(a/2)^m/m!\)，\(-Y_m(a)\sim(m-1)!(2/a)^m/\pi\)，故两加权范数有限。正则平移及各式的无限和均可从绝对收敛的展开求得。
+
+\pdfbookmark[2]{2 单组提案的常数}{b26051}
+\subsection*{\sffamily\color{ink}2\quad 单组提案的常数}
+
+用 \href{https://dlmf.nist.gov/10.9.E30}{NIST DLMF 10.9.30 的 Nicholson 公式} 和 \href{https://dlmf.nist.gov/10.32.E9}{10.32.9 的正核表示}。对实 \(r>0\)，
+\fitformula{46}{0pt}{|H_n(r)|^2=\frac8{\pi^2}\int_0^\infty
+                 K_0(2r\sinh u)\cosh(2nu)\,du.}{}
+因此模随 r 递减，随 \(|n|\) 递增。置 \(R=3.83,t=3/2,\ B_i=\sum_n |H_n(R)|^i/w_n\)，在一组时 \(|p_n|=1\)，从 (2) 的中心项和半径项得
+\fitformula{47}{3em}{|s(x)|\le\frac{g}{2}(B_1+\sqrt{B_0 B_2}),\quad |x|\ge R.}{\tag{3}}
+在 \(a=0.92\) 有 \(B_0<1.34178,\ B_1<0.55171,\ B_2<0.226951\)，(3) 小于 0.99473。圆外总场无零。若同列 D 有闭包点在圆外或圆上，最大径点沿外径线相认会迫该处真实 \(U_S=0\)，矛盾。
+
+\pdfbookmark[2]{3 任意多组的组间估计}{b26708}
+\subsection*{\sffamily\color{ink}3\quad 任意多组的组间估计}
+
+写 \(d_{ij}=|c_i-c_j|,\ \epsilon=\max_i\sum_{j\ne i}d_{ij}^{-1/2}\)，
+\fitformula{48}{0pt}{D_w=\sum_{n\in\mathbb Z} (|n|!)^2/w_n .}{}
+先证 \(r\ge12\) 时 \(\sqrt r\,|H_l(r)|\le A_l=\lfloor l/2\rfloor!\lceil l/2\rceil!\)，\(l\ge0\)。在 Nicholson 积分内令 \(x=r\sinh u\)，\(r|H_l(r)|^2\) 的核含 \(\cosh(2lu)/\cosh u\)。\(l\ge1\) 时此比随 u 增加，故随 r 递减。\(l=0\) 时比至多一，由 \(K_0\) 的正核表示积分得上界 \(2/\pi\)。脚本在 12 验证 \(l=1,2\) 两值的平方根分别小于 0.799 与 0.804。其余用三项递推及 \(1+l/6\le\lceil(l+1)/2\rceil=A_{l+1}/A_l\) 归纳。
+
+只在 \(d_{ij}\ge24\) 使用下式。Graf 正则平移矩阵项绝对值为 \(|H_{m-n}(d_{ij})|\)，亦可按 PI520 附录的中心微分法求得。因 \(A_{|m-n|}\le A_{|m|+|n|}\le |m|!|n|!\)，平移的 \(\ell^2(w)\to\ell^2(1/w)\) 范数至多 \(D_w/\sqrt{d_{ij}}\)。令 \(X=\max_i\|b_i\|_w\)，则
+\fitformula{49}{0pt}{X\le g(\sqrt{B_0}+D_w\epsilon X).}{}
+对同时在所有 R 圆外的点取最近中心 i，其余距离至少 \(d_{ij}/2\)。最近组用 \(B_2\) 加权，余组用上述阶乘界，得到
+\fitformula{50}{3em}{|s(x)|\le\frac{g\sqrt{B_0}\,(\sqrt{B_2}+\sqrt{2D_w}\epsilon)}
+                         {1-gD_w\epsilon}.}{\tag{4}}
+所用四组上限均使分母为正。表中最后一列特意把分母进一步减为 \(1-2gD_w\epsilon\)。
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{lrrrr}\hline
+a & \(\epsilon\) 上限 & \(D_w\) 上界 & (4) 上界 & 较粗上界\\
+\hline
+0.25 & 0.20 & 0.498 & 0.752 & 0.963\\
+0.65 & 0.04 & 1.082 & 0.890 & 0.972\\
+0.80 & 0.015 & 1.439 & 0.952 & 0.992\\
+0.92 & 0.0004 & 1.842 & 0.998 & 0.9991\\
+\hline\end{tabular}\end{center}
+
+\pdfbookmark[2]{4 从包围到唯一及尾项复核}{b28129}
+\subsection*{\sffamily\color{ink}4\quad 从包围到唯一及尾项复核}
+
+所有大圆盘互离。外部开集连通。若 \(\overline D\) 出此开盘并，先考虑有点严格在闭盘并外的情形。从远处在闭盘并的外部走向该点，第一次遇 \(\overline D\) 的位置迫 \(U_S=0\)。若仅在某个大圆上接触，沿大圆外侧局部近点并由连通性相认也有矛盾。故两候选连同共同填充均严格置于大盘并内。若不同，PI519 §2 至少给一个真实连通缺口，位于单只大盘中，需要 \(N_{\le1}\ge3\)。但 \(j_{1,1}>3.83\)，故该盘只有一个不高于 1 的 Dirichlet 模。这个圆盘谱结论也由角向分离、径向变分随角阶递增，以及 \(J_0'=-J_1\) 得到。验证 \(j_{1,1}\) 时用 \(u=x^2/4\)，\(8J_2(x)/x^2\) 在 \(0<x\le3.83\) 的下界为递减的 \(1-u/3+u^2/24-u^3/360>0\)。故 \(J_1(x)/x\) 递减，而端点正。
+
+{\small\ttfamily check\_\allowbreak{}pi523\_\allowbreak{}g4\_\allowbreak{}container.\allowbreak{}py} 用 256 位实复球核对 (1) 的符号，配合解析尾界严格检验各常数。\(n=0\) 项单算，\(Y_0(0.92)>0\)。四种 a 均小于 1。由初值及递推，\(Y_n<0\) 对 \(n\ge1\)，且 \((-Y_{n+1})/(-Y_n)\ge n/a\)。交错幂级数给 \(0<J_{n+1}/J_n\le a/(n+1)\)。因 \(-D_{10}>19t\) 后续递增，
+\fitformula{51}{0pt}{\frac{w_n}{w_{n+1}}\le \frac{20a^2}{19n(n+1)},\qquad n\ge10.}{}
+阶乘平方加权时相邻比至多 \(22a^2/19<1\)。用 \(|H_{n+1}(R)|/|H_n(R)|\le1+2n/R\)，前三和比至多 \(2a^2(2/R+1/10)^2<0.656\)。从已含的第 10 阶后补几何级数，两侧阶均计。
+
+恢复尺度后 \(a\) 为波数乘各组包围半径，\(d_{ij}\) 为波数乘实际距离。可取任意多组并增大距离，总直径、总面积与组件数无统一上限。此为带参考布局条件的单侧充分定理，未排除密集大组的负谱项。
+
+
+\clearpage
+\pdfbookmark[1]{PI524 · 切向双零把未知候选压入低谱矩形}{b29265}
+\section*{\sffamily\color{accent}PI524 · 切向双零把未知候选压入低谱矩形}
+
+\pdfbookmark[2]{1 命题与方位}{b29373}
+\subsection*{\sffamily\color{ink}1\quad 命题与方位}
+
+若参考障碍 S 的闭包包含于一个开圆盘，半径乘 \(k\) 为 \(1.45\)，则任意合同内同列对手 D 都等于 S。只限制 S。以下缩放到 \(k=1\)，平移和旋转共同坐标后入射为 \(p=e^{ix}\)（去掉一个公共常相），圆心为原点，\(a=1.45\)。若有空障碍，用合同中空集分离。以下处理非空。
+
+用 PI523 (2)，设 \(t\in\{2,5/2,3\}, w_n=t-Y_n(a)/J_n(a)\)，
+\fitformula{52}{0pt}{C=\frac{\sqrt{1+t^2}}2\left(\sum_n w_n^{-1}\right)^{1/2},\qquad
+ L_l(r)^2=\sum_{n\in\mathbb Z}|H_{|n|+l}^{(1)}(r)|^2/w_n .}{}
+半径 \(a<j_{0,1}\)，由 \(J_0(r)\ge1-r^2/4\) 于此段即知。下文 \(H_j=H_j^{(1)}\)。各权严格正，且对 \(t=5/2\)，在 \(r\ge12\) 有 \(|s_S|\le 2 C L_0(12)<0.926\)，见第 3 节。D 的最大径点向无穷的径线在共同外域，故该点不可能在 \(r\ge12\)。同理在 D 的横向或纵向支撑直线上，若接触点 \(X\) 的 \(r>a\)，向外的平行射线未必避 S。所以下文只在支撑线\textbf{整条}避开闭圆的情形使用。此时外半平面在共同无界外域，在接触点附近的 D 光滑外侧同样相认，由连续性和真壁零迹
+\fitformula{53}{0pt}{U_S(X)=\partial_e U_S(X)=0}{}
+其中 \(e\) 是固定单位切向量。曲率可为零。仅用原入射，未引入新的观测。
+
+\pdfbookmark[2]{2 支撑函数的区间证书}{b30208}
+\subsection*{\sffamily\color{ink}2\quad 支撑函数的区间证书}
+
+取 \(N=20,\ f_n=H_n(r)e^{in\theta}\)（有符号整数），\(j_n=(f_n,\partial_e f_n)^T\)。令 \(M\) 的列为 \(j_n/\sqrt{w_n}\)，\(Q=(p,\partial_e p)^T-\frac{t+i}{2}\sum_{|n|\le N}i^n j_n/w_n\)。由椭球配方，真射流在截断部分为 \(Q+Mu\)，\(\|u\|\le C\)。遗漏的两个分量分别有界
+\fitformula{54}{0pt}{T_l=2 C_{\max}\left(\sum_{|n|>N}|H_{|n|+l}(2.34)|^2/w_n(2)\right)^{1/2},\quad l=0,1 ,}{}
+其中 \(C_{\max}\) 取三个 t 的最大上界。这使用总出射列加权范数至多 \(2C\)，以及 \(|H_n|\) 随 \(|n|\) 增、随 r 减。对任意 l 个实单位方向的混合导数， \(|D^l f_n|\le |H_{|n|+l}|\)，因 \(\partial_x\pm i\partial_y\) 使有符号阶升降 1，每次实方向导数只是两者模 \(1/2\) 系数之和。故对常行向量 \(b=(b_0,b_1)\) 只需验
+\fitformula{55}{3em}{F(X)=\Re(bQ)-C\|bM\|_2-|b_0|T_0-|b_1|T_1>0.}{\tag{1}}
+每个小矩形在中心 \(X_0\) 取 \(b=Q^*\operatorname{adj}(MM^*)\) 并保持不动。实球、复球均按包含运算，C 用上界代替，尾数也只取上界。令 \(s=\|bM(X_0)\|>0\)，半边长为 \(d_x,d_y\)，\(\delta^2=d_x^2+d_y^2\)。对整个小矩形，(1) 从中心损失至多
+\fitformula{56}{3em}{d_x|F_x|+d_y|F_y|+
+ \frac{\delta^2}{2}\left[
+ |b_0|(1+2CL_2)+|b_1|(1+2CL_3)
+ +\frac C s (|b_0|L_1+|b_1|L_2)^2
+ \right].}{\tag{2}}
+梯度只在中心取，\(L_l\) 在整块的半径下界取。证明是先把 \(Q,M\) 各作一次 Taylor 展开，中心列的加权系数范数至多 C，加上球半径 C 得两项 \(2C\)。用三角不等式移掉矩阵二阶余项后，对剩余线性项用 \(\|v+u\|\le s+\Re\langle v,u\rangle/s+\|u\|^2/(2s)\)，\(\|v\|=s\)。这避免了对邻点矩阵作可逆假设。
+
+计算中 \(G=MM^*\) 左下项为 \(e_r\sum H'_n\overline{H_n}/w_n\)，右下项为 \(e_r^2\sum |H'_n|^2/w_n+e_\theta^2\sum n^2|H_n|^2/(r^2w_n)\)。相反阶的交叉项抵消。对中心场，\((-i)^nH_{-n}=i^n H_n\)，可合并为余弦。分别对其极坐标梯度及 Hessian 求导。独立脚本从有符号阶的 Cartesian 升降式检查上述公式。可只算 \(y\ge0\)，因为反射仅置换列并乘符号，竖向导数亦反号，故射流椭球与原点分离的判定不变。这没有假设 S 对称。
+
+\pdfbookmark[2]{3 尾和、全覆盖与谱矛盾}{b31730}
+\subsection*{\sffamily\color{ink}3\quad 尾和、全覆盖与谱矛盾}
+
+\(J_n(a)\) 的交错级数给 \(0<J_{n+1}/J_n\le \frac{a}{2(n+1)}(1-a^2/(4(n+1)))^{-1}\)。在阶 1、2 检验初值后，递推得 \(Y_n(a)<0\) 对 \(n\ge1\) 成立， \(Y_{n+1}/Y_n\ge n/a\)，且 \(n\ge3\) 时下界可换为 \((2n/a)(1-a^2/(2n(n-1)))\)。在 \(n=20\) 有 \(-Y_n/J_n>20\max t\)，随后递增，故 \(n\ge20\) 时 \(w_n/w_{n+1}<0.62/n^2<1/500\)。对 \(l\le3\) 及 \(r\ge2.34\)，由三项递推和模的单调性，\(L_l^2\) 中逐阶相邻项比至多 \(0.62(1/20+2(1+3/20)/2.34)^2<0.7\)。末阶之后各补第 20 阶的 \(1/499\) 或 \(7/3\) 倍，包含两侧阶。实际遗漏射流上界 \(T_0<0.0000709,\ T_1<0.001208\)。
+
+{\small\ttfamily check\_\allowbreak{}pi524\_\allowbreak{}g4\_\allowbreak{}tangent.\allowbreak{}py} 使用 136 位 Arb 球和有理端点。从下列三个完整闭矩形递归沿较长边二分，每块只在其已位于 \(r>12\) 或某个 t 通过 (1)–(2) 且还有 \(10^{-6}\) 余量时停止。浮点只建议半径分桶，每个分桶均重新用真球检验下界或使用初始方位给的 2.34。深度上限 32，失败即报错，不跳过薄片。
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\begin{tabular}{lrr}\hline
+区域 & e & 叶数\\
+\hline
+\([8.95,12]\times[0,12]\) & 竖 & 536\\
+\([-12,-3.4]\times[0,12]\) & 竖 & 1080\\
+\([-12,12]\times[2.34,12]\) & 横 & 6706\\
+\hline\end{tabular}\end{center}
+
+故 \(\overline D\) 严格位于 \((-3.4,8.95)\times(-2.34,2.34)\)。 S 与共同填充也在该矩形内。矩形第三 Dirichlet 本征值为
+\fitformula{57}{0pt}{\min\{(3\pi/12.35)^2+(\pi/4.68)^2,\;(\pi/12.35)^2+(2\pi/4.68)^2\}>1 .}{}
+若两障碍不同，PI519 §2 的一个连通完整口袋要求三维不高于 1 的谱子空间，零延拓与极小极大原理矛盾。
+
+{\small\ttfamily check\_\allowbreak{}pi524\_\allowbreak{}g4\_\allowbreak{}jets.\allowbreak{}py} 的 396 次双精度交叉检查只作公式反检。在 \((8,0)\) 的竖切向，两射流判据对三个 t 同时失败，不能直接把上游方法用于强行缩短前向边。相对 PI523 本轮新用支撑直线的第二个零约束，未把有限布局当全类证明。
+
+
+\end{document}

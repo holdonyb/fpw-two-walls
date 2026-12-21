@@ -1,0 +1,399 @@
+[
+ {
+  "kind": "other",
+  "line": 7,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.planeWave",
+  "type": "ℝ → ℂ → ℂ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 11,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.second",
+  "type": "(ℂ → ℂ) → ℂ → ℂ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.Helmholtz",
+  "type": "ℝ → (ℂ → ℂ) → Set ℂ → Prop",
+  "uses": [
+   "FPW.Helmholtz._proof_1",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 19,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.planePhase",
+  "type": "ℝ → ℂ → ℂ →L[ℝ] ℂ",
+  "uses": [
+   "FPW.planePhase._proof_1",
+   "FPW.planePhase._proof_2",
+   "FPW.planePhase._proof_3",
+   "FPW.planePhase._proof_4",
+   "FPW.planePhase._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.planePhase_apply",
+  "type": "∀ (k : ℝ) (d e : ℂ), (FPW.planePhase k d) e = Complex.I * ↑(k * (star d * e).re)",
+  "uses": [
+   "FPW.planePhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.norm_planeWave",
+  "type": "∀ (k : ℝ) (d x : ℂ), ‖FPW.planeWave k d x‖ = 1",
+  "uses": [
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.planeWave_ne_zero",
+  "type": "∀ (k : ℝ) (d x : ℂ), FPW.planeWave k d x ≠ 0",
+  "uses": [
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.contDiff_planeWave",
+  "type": "∀ (k : ℝ) (d : ℂ) {n : WithTop ℕ∞}, ContDiff ℝ n (FPW.planeWave k d)",
+  "uses": [
+   "FPW.planePhase",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.hasFDerivAt_planeWave",
+  "type": "∀ (k : ℝ) (d x : ℂ), HasFDerivAt (FPW.planeWave k d) (FPW.planeWave k d x • FPW.planePhase k d) x",
+  "uses": [
+   "FPW.planePhase",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.fderiv_planeWave_apply",
+  "type": "∀ (k : ℝ) (d e x : ℂ), (fderiv ℝ (FPW.planeWave k d) x) e = FPW.planeWave k d x * (FPW.planePhase k d) e",
+  "uses": [
+   "FPW.hasFDerivAt_planeWave",
+   "FPW.planePhase",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 45,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.second_planeWave",
+  "type": "∀ (k : ℝ) (d e x : ℂ), FPW.second (FPW.planeWave k d) e x = (FPW.planePhase k d) e ^ 2 * FPW.planeWave k d x",
+  "uses": [
+   "FPW.fderiv_planeWave_apply",
+   "FPW.hasFDerivAt_planeWave",
+   "FPW.planePhase",
+   "FPW.planeWave",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 53,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.planePhase_sq_add",
+  "type": "∀ (k : ℝ) {d : ℂ}, ‖d‖ = 1 → (FPW.planePhase k d) 1 ^ 2 + (FPW.planePhase k d) Complex.I ^ 2 = -↑k ^ 2",
+  "uses": [
+   "FPW.planePhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 63,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.planeWave_helmholtz",
+  "type": "∀ (k : ℝ) {d : ℂ}, ‖d‖ = 1 → ∀ (D : Set ℂ), FPW.Helmholtz k (FPW.planeWave k d) D",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.contDiff_planeWave",
+   "FPW.planePhase",
+   "FPW.planePhase_sq_add",
+   "FPW.planeWave",
+   "FPW.second",
+   "FPW.second_planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 76,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.Helmholtz.mono",
+  "type": "∀ {k : ℝ} {u : ℂ → ℂ} {D E : Set ℂ}, FPW.Helmholtz k u D → E ⊆ D → FPW.Helmholtz k u E",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "_private.FPW.PlaneWave.0.FPW.diff_fderiv_apply",
+  "type": "∀ {u : ℂ → ℂ} {D : Set ℂ}, ContDiffOn ℝ 2 u D → IsOpen D → ∀ {x : ℂ}, x ∈ D → ∀ (e : ℂ), DifferentiableAt ℝ (fun y => (fderiv ℝ u y) e) x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 88,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.second_add",
+  "type": "∀ {u v : ℂ → ℂ} {D : Set ℂ},\n  ContDiffOn ℝ 2 u D →\n    ContDiffOn ℝ 2 v D → IsOpen D → ∀ (e : ℂ) {x : ℂ}, x ∈ D → FPW.second (fun y => u y + v y) e x = FPW.second u e x + FPW.second v e x",
+  "uses": [
+   "FPW.second",
+   "_private.FPW.PlaneWave.0.FPW.diff_fderiv_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 102,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.second_const_mul",
+  "type": "∀ {u : ℂ → ℂ} {D : Set ℂ}, ContDiffOn ℝ 2 u D → IsOpen D → ∀ (c e : ℂ) {x : ℂ}, x ∈ D → FPW.second (fun y => c * u y) e x = c * FPW.second u e x",
+  "uses": [
+   "FPW.second",
+   "_private.FPW.PlaneWave.0.FPW.diff_fderiv_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 115,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.Helmholtz.add",
+  "type": "∀ {k : ℝ} {u v : ℂ → ℂ} {D : Set ℂ}, FPW.Helmholtz k u D → FPW.Helmholtz k v D → IsOpen D → FPW.Helmholtz k (fun x => u x + v x) D",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second",
+   "FPW.second_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 125,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.Helmholtz.const_mul",
+  "type": "∀ {k : ℝ} {u : ℂ → ℂ} {D : Set ℂ}, FPW.Helmholtz k u D → IsOpen D → ∀ (c : ℂ), FPW.Helmholtz k (fun x => c * u x) D",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second",
+   "FPW.second_const_mul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 134,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.Helmholtz.sub",
+  "type": "∀ {k : ℝ} {u v : ℂ → ℂ} {D : Set ℂ}, FPW.Helmholtz k u D → FPW.Helmholtz k v D → IsOpen D → FPW.Helmholtz k (fun x => u x - v x) D",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz.add",
+   "FPW.Helmholtz.const_mul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 139,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.second_smul",
+  "type": "∀ (c : ℂ) (u : ℂ → ℂ) (e x : ℂ), FPW.second (c • u) e x = c * FPW.second u e x",
+  "uses": [
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 147,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.Helmholtz.smul",
+  "type": "∀ {k : ℝ} {u : ℂ → ℂ} {D : Set ℂ}, FPW.Helmholtz k u D → ∀ (c : ℂ), FPW.Helmholtz k (c • u) D",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second",
+   "FPW.second_smul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 156,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.Helmholtz.neg",
+  "type": "∀ {k : ℝ} {u : ℂ → ℂ} {D : Set ℂ}, FPW.Helmholtz k u D → FPW.Helmholtz k (fun x => -u x) D",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz.smul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 160,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.Helmholtz.zero",
+  "type": "∀ (k : ℝ) (D : Set ℂ), FPW.Helmholtz k (fun x => 0) D",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 166,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.second_congr",
+  "type": "∀ {u v : ℂ → ℂ} {x : ℂ}, u =ᶠ[nhds x] v → ∀ (e : ℂ), FPW.second u e x = FPW.second v e x",
+  "uses": [
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 174,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.Helmholtz.congr",
+  "type": "∀ {k : ℝ} {u v : ℂ → ℂ} {D : Set ℂ}, FPW.Helmholtz k u D → IsOpen D → Set.EqOn u v D → FPW.Helmholtz k v D",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second",
+   "FPW.second_congr"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.Helmholtz._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.planePhase._proof_1",
+  "type": "SMulCommClass ℝ ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.planePhase._proof_2",
+  "type": "ContinuousConstSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.planePhase._proof_3",
+  "type": "RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.planePhase._proof_4",
+  "type": "SMulCommClass ℝ ℝ ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.planePhase._proof_5",
+  "type": "ContinuousConstSMul ℝ ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.planeWave.eq_1",
+  "type": "∀ (k : ℝ) (d x : ℂ), FPW.planeWave k d x = Complex.exp (Complex.I * ↑(k * (star d * x).re))",
+  "uses": [
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.PlaneWave",
+  "module": "FPW.PlaneWave",
+  "name": "FPW.second.eq_1",
+  "type": "∀ (u : ℂ → ℂ) (e x : ℂ), FPW.second u e x = (fderiv ℝ (fun y => (fderiv ℝ u y) e) x) e",
+  "uses": [
+   "FPW.second"
+  ]
+ }
+]

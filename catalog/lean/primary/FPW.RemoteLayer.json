@@ -1,0 +1,1759 @@
+[
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.major_radius",
+  "type": "∀ {c : ℕ → ℂ},\n  FPW.WallLayerKernel.Majorized c →\n    ∀ (A : Type u_2) [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A], (FormalMultilinearSeries.ofScalars A c).radius = ⊤",
+  "uses": [
+   "FPW.WallLayerKernel.Majorized",
+   "FPW.WallLayerKernel.Majorized.radius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.major_analytic",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {c : ℕ → ℂ},\n  FPW.WallLayerKernel.Majorized c → ∀ (w : A), AnalyticAt ℂ (FormalMultilinearSeries.ofScalarsSum c) w",
+  "uses": [
+   "FPW.RemoteLayer.major_radius",
+   "FPW.WallLayerKernel.Majorized"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.major_eval",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {c : ℕ → ℂ},\n  FPW.WallLayerKernel.Majorized c →\n    ∀ (w : A) (φ : A →ₐ[ℂ] ℂ), φ (FormalMultilinearSeries.ofScalarsSum c w) = FormalMultilinearSeries.ofScalarsSum c (φ w)",
+  "uses": [
+   "FPW.RemoteLayer.major_radius",
+   "FPW.WallLayerKernel.Majorized",
+   "FPW.WallLayerKernel.Majorized.hasSum"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 50,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.invCoeff",
+  "type": "ℕ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.invCoeff_bound",
+  "type": "∀ (n : ℕ), ‖FPW.RemoteLayer.invCoeff n‖ ≤ 1",
+  "uses": [
+   "FPW.RemoteLayer.invCoeff",
+   "FPW.RemoteLayer.invCoeff.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.small_radius",
+  "type": "∀ (A : Type u_2) [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A], 0 < (FormalMultilinearSeries.ofScalars A FPW.RemoteLayer.invCoeff).radius",
+  "uses": [
+   "FPW.RemoteLayer.invCoeff",
+   "FPW.RemoteLayer.invCoeff_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 71,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.negLog",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [NormedAlgebra ℂ A] → A → A",
+  "uses": [
+   "FPW.RemoteLayer.invCoeff",
+   "FPW.RemoteLayer.negLog._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 73,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.negLog_analytic_zero",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A], AnalyticAt ℂ FPW.RemoteLayer.negLog 0",
+  "uses": [
+   "FPW.RemoteLayer.invCoeff",
+   "FPW.RemoteLayer.negLog",
+   "FPW.RemoteLayer.small_radius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 77,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.geom",
+  "type": "{A : Type u_1} → [NormedCommRing A] → A → A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 79,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.geom_eval",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {z : A},\n  (Summable fun n => ‖z ^ n‖) → ∀ (φ : A →ₐ[ℂ] ℂ), ‖φ z‖ < 1 → φ (FPW.RemoteLayer.geom z) = (1 - φ z)⁻¹",
+  "uses": [
+   "FPW.RemoteLayer.geom"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 86,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.negLog_eval",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {z : A},\n  (Summable fun n => ‖z ^ n‖) → ∀ (φ : A →ₐ[ℂ] ℂ), ‖φ z‖ < 1 → φ (FPW.RemoteLayer.negLog z) = -Complex.log (1 - φ z)",
+  "uses": [
+   "FPW.RemoteLayer.invCoeff",
+   "FPW.RemoteLayer.invCoeff_bound",
+   "FPW.RemoteLayer.negLog",
+   "FPW.RemoteLayer.negLog._proof_1",
+   "FPW.RemoteLayer.negLog.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 100,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.norm_series",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] {z : A}, ‖z‖ < 1 → Summable fun n => ‖z ^ n‖",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 115,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference",
+  "type": "(A : Type u_2) → [inst : NormedCommRing A] → [NormedSpace ℝ A] → Type u_2",
+  "uses": [
+   "FPW.RemoteLayer.Reference.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 115,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.casesOn",
+  "type": "{A : Type u_2} →\n  [inst : NormedCommRing A] →\n    [inst_1 : NormedSpace ℝ A] →\n      {motive : FPW.RemoteLayer.Reference A → Sort u} →\n        (t : FPW.RemoteLayer.Reference A) →\n          ((R : ℝ) → (D U Z : A) → (reflect : A →L[ℝ] A) → motive { R := R, D := D, U := U, Z := Z, reflect := reflect }) → motive t",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.mk",
+   "FPW.RemoteLayer.Reference.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 115,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.mk",
+  "type": "{A : Type u_2} → [inst : NormedCommRing A] → [inst_1 : NormedSpace ℝ A] → ℝ → A → A → A → (A →L[ℝ] A) → FPW.RemoteLayer.Reference A",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 115,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.mk.noConfusion",
+  "type": "{A : Type u_2} →\n  {inst : NormedCommRing A} →\n    {inst_1 : NormedSpace ℝ A} →\n      {P : Sort u} →\n        {R : ℝ} →\n          {D U Z : A} →\n            {reflect : A →L[ℝ] A} →\n              {R' : ℝ} →\n                {D' U' Z' : A} →\n                  {reflect' : A →L[ℝ] A} →\n                    { R := R, D := D, U := U, Z := Z, reflect := reflect } = { R := R', D := D', U := U', Z := Z', reflect := reflect' } →\n                      (R = R' → D ≍ D' → U ≍ U' → Z ≍ Z' → reflect ≍ reflect' → P) → P",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.mk",
+   "FPW.RemoteLayer.Reference.noConfusion"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 115,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.noConfusion",
+  "type": "{P : Sort u} →\n  {A : Type u_2} →\n    {inst : NormedCommRing A} →\n      {inst_1 : NormedSpace ℝ A} →\n        {t : FPW.RemoteLayer.Reference A} →\n          {A' : Type u_2} →\n            {inst' : NormedCommRing A'} →\n              {inst'_1 : NormedSpace ℝ A'} →\n                {t' : FPW.RemoteLayer.Reference A'} →\n                  A = A' → inst ≍ inst' → inst_1 ≍ inst'_1 → t ≍ t' → FPW.RemoteLayer.Reference.noConfusionType P t t'",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.casesOn",
+   "FPW.RemoteLayer.Reference.noConfusionType"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 115,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.rec",
+  "type": "{A : Type u_2} →\n  [inst : NormedCommRing A] →\n    [inst_1 : NormedSpace ℝ A] →\n      {motive : FPW.RemoteLayer.Reference A → Sort u} →\n        ((R : ℝ) → (D U Z : A) → (reflect : A →L[ℝ] A) → motive { R := R, D := D, U := U, Z := Z, reflect := reflect }) →\n          (t : FPW.RemoteLayer.Reference A) → motive t",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 115,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.recOn",
+  "type": "{A : Type u_2} →\n  [inst : NormedCommRing A] →\n    [inst_1 : NormedSpace ℝ A] →\n      {motive : FPW.RemoteLayer.Reference A → Sort u} →\n        (t : FPW.RemoteLayer.Reference A) →\n          ((R : ℝ) → (D U Z : A) → (reflect : A →L[ℝ] A) → motive { R := R, D := D, U := U, Z := Z, reflect := reflect }) → motive t",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.mk",
+   "FPW.RemoteLayer.Reference.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 116,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.R",
+  "type": "{A : Type u_2} → [inst : NormedCommRing A] → [inst_1 : NormedSpace ℝ A] → FPW.RemoteLayer.Reference A → ℝ",
+  "uses": [
+   "FPW.RemoteLayer.Reference"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 117,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.D",
+  "type": "{A : Type u_2} → [inst : NormedCommRing A] → [inst_1 : NormedSpace ℝ A] → FPW.RemoteLayer.Reference A → A",
+  "uses": [
+   "FPW.RemoteLayer.Reference"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 118,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.U",
+  "type": "{A : Type u_2} → [inst : NormedCommRing A] → [inst_1 : NormedSpace ℝ A] → FPW.RemoteLayer.Reference A → A",
+  "uses": [
+   "FPW.RemoteLayer.Reference"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 119,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.Z",
+  "type": "{A : Type u_2} → [inst : NormedCommRing A] → [inst_1 : NormedSpace ℝ A] → FPW.RemoteLayer.Reference A → A",
+  "uses": [
+   "FPW.RemoteLayer.Reference"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 120,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.reflect",
+  "type": "{A : Type u_2} → [inst : NormedCommRing A] → [inst_1 : NormedSpace ℝ A] → FPW.RemoteLayer.Reference A → A →L[ℝ] A",
+  "uses": [
+   "FPW.RemoteLayer.Reference"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 126,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.small",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → FPW.RemoteLayer.Reference A → A → A",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.D",
+   "FPW.RemoteLayer.Reference.U",
+   "FPW.RemoteLayer.Reference.Z",
+   "FPW.RemoteLayer.geom"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 128,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.phaseLog",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → FPW.RemoteLayer.Reference A → A → A",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.Z",
+   "FPW.RemoteLayer.Reference.small",
+   "FPW.RemoteLayer.negLog"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 130,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.logNorm",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → FPW.RemoteLayer.Reference A → A → A",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.R",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.Reference.phaseLog",
+   "FPW.RemoteLayer.Reference.reflect"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 134,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.kernel",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → FPW.RemoteLayer.Reference A → A → A",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.logNorm",
+   "FPW.RemoteLayer.Reference.reflect",
+   "FPW.RemoteLayer.negLog._proof_1",
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 140,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.small_analytic",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (p : FPW.RemoteLayer.Reference A), AnalyticAt ℝ p.small p.D",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.D",
+   "FPW.RemoteLayer.Reference.U",
+   "FPW.RemoteLayer.Reference.Z",
+   "FPW.RemoteLayer.Reference.small",
+   "FPW.RemoteLayer.geom"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 144,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.small_zero",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (p : FPW.RemoteLayer.Reference A), p.small p.D = 0",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.D",
+   "FPW.RemoteLayer.Reference.U",
+   "FPW.RemoteLayer.Reference.Z",
+   "FPW.RemoteLayer.Reference.small",
+   "FPW.RemoteLayer.geom"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 146,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.phaseLog_analytic",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] (p : FPW.RemoteLayer.Reference A),\n  AnalyticAt ℝ p.phaseLog p.D",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.D",
+   "FPW.RemoteLayer.Reference.Z",
+   "FPW.RemoteLayer.Reference.phaseLog",
+   "FPW.RemoteLayer.Reference.small",
+   "FPW.RemoteLayer.Reference.small_analytic",
+   "FPW.RemoteLayer.Reference.small_zero",
+   "FPW.RemoteLayer.negLog",
+   "FPW.RemoteLayer.negLog_analytic_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 150,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.logNorm_analytic",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] (p : FPW.RemoteLayer.Reference A),\n  AnalyticAt ℝ p.logNorm p.D",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.D",
+   "FPW.RemoteLayer.Reference.R",
+   "FPW.RemoteLayer.Reference.logNorm",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.Reference.phaseLog",
+   "FPW.RemoteLayer.Reference.phaseLog_analytic",
+   "FPW.RemoteLayer.Reference.reflect"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 154,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.kernel_analytic",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] (p : FPW.RemoteLayer.Reference A),\n  AnalyticAt ℝ p.kernel p.D",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.D",
+   "FPW.RemoteLayer.Reference.kernel",
+   "FPW.RemoteLayer.Reference.logNorm",
+   "FPW.RemoteLayer.Reference.logNorm_analytic",
+   "FPW.RemoteLayer.Reference.reflect",
+   "FPW.RemoteLayer.major_analytic",
+   "FPW.RemoteLayer.negLog._proof_1",
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.eCoeff_majorized",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff_majorized",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 163,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.Close",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → FPW.RemoteLayer.Reference A → A → Prop",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.small"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 166,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.eventually_close",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (p : FPW.RemoteLayer.Reference A), ∀ᶠ (x : A) in nhds p.D, p.Close x",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.Close",
+   "FPW.RemoteLayer.Reference.D",
+   "FPW.RemoteLayer.Reference.small",
+   "FPW.RemoteLayer.Reference.small_analytic",
+   "FPW.RemoteLayer.Reference.small_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 173,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "_private.FPW.RemoteLayer.0.FPW.RemoteLayer.Reference.factor_scalar",
+  "type": "∀ {u d z x : ℂ} {R : ℝ},\n  ‖u‖ = R⁻¹ →\n    d * u = 1 - z →\n      ‖z‖ < 1 →\n        0 < R → ‖(d - x) * u * (1 - z)⁻¹‖ < 1 → 0 < ‖x‖ ∧ Real.log ‖x‖ = Real.log R + Real.log ‖1 - z‖ + Real.log ‖1 - (d - x) * u * (1 - z)⁻¹‖",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 201,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.kernel_eval",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] (p : FPW.RemoteLayer.Reference A) {x : A},\n  p.Close x →\n    0 < p.R →\n      (Summable fun n => ‖p.Z ^ n‖) →\n        ∀ (φ : A →ₐ[ℂ] ℂ),\n          (∀ (y : A), φ (p.reflect y) = (starRingEnd ℂ) (φ y)) →\n            ‖φ p.U‖ = p.R⁻¹ → φ p.D * φ p.U = 1 - φ p.Z → ‖φ p.Z‖ < 1 → 0 < ‖φ x‖ ∧ φ (p.kernel x) = FPW.physicalH0 ‖φ x‖",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.Close",
+   "FPW.RemoteLayer.Reference.D",
+   "FPW.RemoteLayer.Reference.R",
+   "FPW.RemoteLayer.Reference.U",
+   "FPW.RemoteLayer.Reference.Z",
+   "FPW.RemoteLayer.Reference.kernel",
+   "FPW.RemoteLayer.Reference.kernel.eq_1",
+   "FPW.RemoteLayer.Reference.logNorm",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.Reference.logNorm.eq_1",
+   "FPW.RemoteLayer.Reference.phaseLog",
+   "FPW.RemoteLayer.Reference.phaseLog.eq_1",
+   "FPW.RemoteLayer.Reference.reflect",
+   "FPW.RemoteLayer.Reference.small",
+   "FPW.RemoteLayer.Reference.small.eq_1",
+   "FPW.RemoteLayer.geom",
+   "FPW.RemoteLayer.geom_eval",
+   "FPW.RemoteLayer.major_eval",
+   "FPW.RemoteLayer.negLog",
+   "FPW.RemoteLayer.negLog._proof_1",
+   "FPW.RemoteLayer.negLog_eval",
+   "FPW.RemoteLayer.norm_series",
+   "FPW.WallLayerKernel.E",
+   "FPW.WallLayerKernel.J",
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.eCoeff_majorized",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.WallLayerKernel.jCoeff_majorized",
+   "FPW.WallLayerKernel.physical_split",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0",
+   "_private.FPW.RemoteLayer.0.FPW.RemoteLayer.Reference.factor_scalar"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 242,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.integrate",
+  "type": "{α : Type u_1} →\n  [inst : TopologicalSpace α] →\n    [inst_1 : MeasurableSpace α] →\n      {μ : MeasureTheory.Measure α} →\n        {A : Type u_2} → [inst_2 : NormedAddCommGroup A] → [NormedSpace ℂ A] → BoundedContinuousFunction α A → ↥(MeasureTheory.Lp ℂ 2 μ) → A",
+  "uses": [
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.integrate._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 244,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.integrable",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] [OpensMeasurableSpace α] [SecondCountableTopology α]\n  {μ : MeasureTheory.Measure α} [MeasureTheory.IsFiniteMeasure μ] {A : Type u_2} [inst_5 : NormedAddCommGroup A] [inst_6 : NormedSpace ℂ A]\n  (f : BoundedContinuousFunction α A) (ρ : ↥(MeasureTheory.Lp ℂ 2 μ)), MeasureTheory.Integrable (fun t => ↑↑ρ t • f t) μ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 249,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.integrate_bound",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] [OpensMeasurableSpace α] [SecondCountableTopology α]\n  {μ : MeasureTheory.Measure α} [MeasureTheory.IsFiniteMeasure μ] {A : Type u_2} [inst_5 : NormedAddCommGroup A] [inst_6 : NormedSpace ℂ A]\n  (f : BoundedContinuousFunction α A) (ρ : ↥(MeasureTheory.Lp ℂ 2 μ)), ‖FPW.RemoteLayer.integrate f ρ‖ ≤ √(μ.real Set.univ) * ‖f‖ * ‖ρ‖",
+  "uses": [
+   "FPW.HankelArray.center_density_L1",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.integrable",
+   "FPW.RemoteLayer.integrate"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 264,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.integrate_add",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] [OpensMeasurableSpace α] [SecondCountableTopology α]\n  {μ : MeasureTheory.Measure α} [MeasureTheory.IsFiniteMeasure μ] {A : Type u_2} [inst_5 : NormedAddCommGroup A] [inst_6 : NormedSpace ℂ A]\n  (f g : BoundedContinuousFunction α A) (ρ : ↥(MeasureTheory.Lp ℂ 2 μ)),\n  FPW.RemoteLayer.integrate (f + g) ρ = FPW.RemoteLayer.integrate f ρ + FPW.RemoteLayer.integrate g ρ",
+  "uses": [
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.integrable",
+   "FPW.RemoteLayer.integrate",
+   "FPW.RemoteLayer.integrate.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 270,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.integrate_smul",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] {μ : MeasureTheory.Measure α} {A : Type u_2}\n  [inst_2 : NormedAddCommGroup A] [inst_3 : NormedSpace ℂ A] (c : ℂ) (f : BoundedContinuousFunction α A) (ρ : ↥(MeasureTheory.Lp ℂ 2 μ)),\n  FPW.RemoteLayer.integrate (c • f) ρ = c • FPW.RemoteLayer.integrate f ρ",
+  "uses": [
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.integrate",
+   "FPW.RemoteLayer.integrate.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 275,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.integrate_add_right",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] [OpensMeasurableSpace α] [SecondCountableTopology α]\n  {μ : MeasureTheory.Measure α} [MeasureTheory.IsFiniteMeasure μ] {A : Type u_2} [inst_5 : NormedAddCommGroup A] [inst_6 : NormedSpace ℂ A]\n  (f : BoundedContinuousFunction α A) (ρ σ : ↥(MeasureTheory.Lp ℂ 2 μ)),\n  FPW.RemoteLayer.integrate f (ρ + σ) = FPW.RemoteLayer.integrate f ρ + FPW.RemoteLayer.integrate f σ",
+  "uses": [
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.integrable",
+   "FPW.RemoteLayer.integrate",
+   "FPW.RemoteLayer.integrate.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 283,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.integrate_smul_right",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] {μ : MeasureTheory.Measure α} {A : Type u_2}\n  [inst_2 : NormedAddCommGroup A] [inst_3 : NormedSpace ℂ A] (c : ℂ) (f : BoundedContinuousFunction α A) (ρ : ↥(MeasureTheory.Lp ℂ 2 μ)),\n  FPW.RemoteLayer.integrate f (c • ρ) = c • FPW.RemoteLayer.integrate f ρ",
+  "uses": [
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.integrate",
+   "FPW.RemoteLayer.integrate.eq_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 290,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.integrateCLM",
+  "type": "{α : Type u_1} →\n  [inst : TopologicalSpace α] →\n    [inst_1 : MeasurableSpace α] →\n      [OpensMeasurableSpace α] →\n        [SecondCountableTopology α] →\n          {A : Type u_2} →\n            [inst_4 : NormedAddCommGroup A] →\n              [inst_5 : NormedSpace ℂ A] →\n                (μ : MeasureTheory.Measure α) →\n                  [MeasureTheory.IsFiniteMeasure μ] → BoundedContinuousFunction α A →L[ℂ] ↥(MeasureTheory.Lp ℂ 2 μ) →L[ℂ] A",
+  "uses": [
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.integrate",
+   "FPW.RemoteLayer.integrate._proof_1",
+   "FPW.RemoteLayer.integrateCLM._proof_1",
+   "FPW.RemoteLayer.integrateCLM._proof_2",
+   "FPW.RemoteLayer.integrate_add",
+   "FPW.RemoteLayer.integrate_add_right",
+   "FPW.RemoteLayer.integrate_bound",
+   "FPW.RemoteLayer.integrate_smul",
+   "FPW.RemoteLayer.integrate_smul_right"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 297,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.integrate_eval",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] [inst_2 : OpensMeasurableSpace α] [inst_3 : SecondCountableTopology α]\n  {μ : MeasureTheory.Measure α} [inst_4 : MeasureTheory.IsFiniteMeasure μ] {A : Type u_2} [inst_5 : NormedAddCommGroup A]\n  [inst_6 : NormedSpace ℂ A] [CompleteSpace A] (f : BoundedContinuousFunction α A) (ρ : ↥(MeasureTheory.Lp ℂ 2 μ)) (L : A →L[ℂ] ℂ),\n  L (((FPW.RemoteLayer.integrateCLM μ) f) ρ) = ∫ (t : α), ↑↑ρ t * L (f t) ∂μ",
+  "uses": [
+   "FPW.RemoteLayer.integrable",
+   "FPW.RemoteLayer.integrateCLM"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 310,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Bundle",
+  "type": "(α : Type u_2) → [TopologicalSpace α] → ℕ → Type u_2",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 312,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.constant",
+  "type": "(α : Type u_2) → [inst : TopologicalSpace α] → (q : ℕ) → [inst_1 : NeZero q] → ↥(FPW.EndpointAlg q) →L[ℂ] FPW.RemoteLayer.Bundle α q",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.constant._proof_1",
+   "FPW.RemoteLayer.constant._proof_2",
+   "FPW.RemoteLayer.constant._proof_3",
+   "FPW.RemoteLayer.constant._proof_4",
+   "FPW.RemoteLayer.constant._proof_5",
+   "FPW.RemoteLayer.constant._proof_6"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 320,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.liftPoint",
+  "type": "(q : ℕ) → [inst : NeZero q] → ℂ →L[ℂ] ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.RemoteLayer.liftPoint._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 326,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.source",
+  "type": "{α : Type u_1} → [inst : TopologicalSpace α] → (q : ℕ) → [inst_1 : NeZero q] → BoundedContinuousFunction α ℂ →L[ℂ] FPW.RemoteLayer.Bundle α q",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.liftPoint"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 329,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.distance",
+  "type": "{α : Type u_1} →\n  [inst : TopologicalSpace α] → {q : ℕ} → [NeZero q] → ↥(FPW.EndpointAlg q) → BoundedContinuousFunction α ℂ → FPW.RemoteLayer.Bundle α q",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.constant",
+   "FPW.RemoteLayer.constant._proof_1",
+   "FPW.RemoteLayer.constant._proof_2",
+   "FPW.RemoteLayer.constant._proof_3",
+   "FPW.RemoteLayer.distance._proof_1",
+   "FPW.RemoteLayer.distance._proof_2",
+   "FPW.RemoteLayer.distance._proof_3",
+   "FPW.RemoteLayer.distance._proof_4",
+   "FPW.RemoteLayer.distance._proof_5",
+   "FPW.RemoteLayer.source"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 332,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.atPoint",
+  "type": "{α : Type u_1} → [inst : TopologicalSpace α] → (q : ℕ) → [inst_1 : NeZero q] → ℝ → α → FPW.RemoteLayer.Bundle α q →ₐ[ℂ] ℂ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.atPoint._proof_1",
+   "FPW.RemoteLayer.atPoint._proof_2",
+   "FPW.RemoteLayer.atPoint._proof_3",
+   "FPW.RemoteLayer.atPoint._proof_4",
+   "FPW.RemoteLayer.atPoint._proof_5",
+   "FPW.RemoteLayer.atPoint._proof_6",
+   "FPW.RemoteLayer.atPoint._proof_7",
+   "FPW.RemoteLayer.constant._proof_2",
+   "FPW.RemoteLayer.constant._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 340,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.distance_eval",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] {q : ℕ} [inst_1 : NeZero q] (X : ↥(FPW.EndpointAlg q)) (Y : BoundedContinuousFunction α ℂ) (θ : ℝ)\n  (t : α), (FPW.RemoteLayer.atPoint q θ t) (FPW.RemoteLayer.distance X Y) = (FPW.EndpointAlg.eval q θ) X - Y t",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.atPoint",
+   "FPW.RemoteLayer.distance"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 346,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.distance_analytic",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] {q : ℕ} [inst_1 : NeZero q] {G : Type u_2} [inst_2 : NormedAddCommGroup G] [inst_3 : NormedSpace ℝ G]\n  {X : G → ↥(FPW.EndpointAlg q)} {Y : G → BoundedContinuousFunction α ℂ} {g : G},\n  AnalyticAt ℝ X g → AnalyticAt ℝ Y g → AnalyticAt ℝ (fun h => FPW.RemoteLayer.distance (X h) (Y h)) g",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instIsScalarTowerRealComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.constant",
+   "FPW.RemoteLayer.constant._proof_1",
+   "FPW.RemoteLayer.constant._proof_2",
+   "FPW.RemoteLayer.constant._proof_3",
+   "FPW.RemoteLayer.distance",
+   "FPW.RemoteLayer.distance._proof_3",
+   "FPW.RemoteLayer.distance._proof_4",
+   "FPW.RemoteLayer.distance._proof_5",
+   "FPW.RemoteLayer.source"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 353,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.reference",
+  "type": "{α : Type u_1} →\n  [inst : TopologicalSpace α] →\n    (q : ℕ) → [inst_1 : NeZero q] → ℝ → BoundedContinuousFunction α ℂ → FPW.RemoteLayer.Reference (FPW.RemoteLayer.Bundle α q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.conjugate",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.mk",
+   "FPW.RemoteLayer.atPoint._proof_1",
+   "FPW.RemoteLayer.atPoint._proof_2",
+   "FPW.RemoteLayer.constant",
+   "FPW.RemoteLayer.constant._proof_1",
+   "FPW.RemoteLayer.constant._proof_2",
+   "FPW.RemoteLayer.constant._proof_3",
+   "FPW.RemoteLayer.distance",
+   "FPW.RemoteLayer.distance._proof_3",
+   "FPW.RemoteLayer.distance._proof_4",
+   "FPW.RemoteLayer.distance._proof_5",
+   "FPW.RemoteLayer.source"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 362,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.referenceZ_apply",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] (q : ℕ) [inst_1 : NeZero q] (R : ℝ) (Y : BoundedContinuousFunction α ℂ) (t : α),\n  (FPW.RemoteLayer.reference q R Y).Z t = FPW.EndpointAlg.mode q (-1) (Y t * (↑R)⁻¹)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.algebraMap_eq_mode",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode_mul_mode",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.Reference.Z",
+   "FPW.RemoteLayer.reference"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 367,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.referenceZ_norm",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] {R : ℝ} {Y : BoundedContinuousFunction α ℂ} (q : ℕ) [inst_1 : NeZero q],\n  ‖Y‖ < R → ∀ (n : ℕ), ‖(FPW.RemoteLayer.reference q R Y).Z ^ n‖ ≤ FPW.EndpointAlg.factor q * (FPW.stripBracket ↑n ^ q * (‖Y‖ / R) ^ n)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.factor_pos",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode_pow",
+   "FPW.EndpointAlg.norm_mode",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.Reference.Z",
+   "FPW.RemoteLayer.reference",
+   "FPW.RemoteLayer.referenceZ_apply",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 385,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "_private.FPW.RemoteLayer.0.FPW.RemoteLayer.bracket_le",
+  "type": "∀ {n : ℕ}, 0 < n → FPW.stripBracket ↑n ≤ 2 * ↑n",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket.eq_1",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 393,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.referenceZ_summable",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] {R : ℝ} {Y : BoundedContinuousFunction α ℂ} (q : ℕ) [inst_1 : NeZero q],\n  ‖Y‖ < R → Summable fun n => ‖(FPW.RemoteLayer.reference q R Y).Z ^ n‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.factor_pos",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.Reference.Z",
+   "FPW.RemoteLayer.reference",
+   "FPW.RemoteLayer.referenceZ_norm",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "_private.FPW.RemoteLayer.0.FPW.RemoteLayer.bracket_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 409,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.referenceD_eval",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] {R : ℝ} {Y : BoundedContinuousFunction α ℂ} (q : ℕ) [inst_1 : NeZero q],\n  ‖Y‖ < R →\n    ∀ (θ : ℝ) (t : α),\n      (FPW.RemoteLayer.atPoint q θ t) (FPW.RemoteLayer.reference q R Y).D * (FPW.RemoteLayer.atPoint q θ t) (FPW.RemoteLayer.reference q R Y).U =\n        1 - (FPW.RemoteLayer.atPoint q θ t) (FPW.RemoteLayer.reference q R Y).Z",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode_unit",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.Reference.D",
+   "FPW.RemoteLayer.Reference.U",
+   "FPW.RemoteLayer.Reference.Z",
+   "FPW.RemoteLayer.atPoint",
+   "FPW.RemoteLayer.reference"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 419,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.kernel_distance_eval",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] {R : ℝ} {Y : BoundedContinuousFunction α ℂ} (q : ℕ) [inst_1 : NeZero q],\n  ‖Y‖ < R →\n    ∀ {X : ↥(FPW.EndpointAlg q)} {V : BoundedContinuousFunction α ℂ},\n      (FPW.RemoteLayer.reference q R Y).Close (FPW.RemoteLayer.distance X V) →\n        ∀ (θ : ℝ) (t : α),\n          0 < ‖(FPW.EndpointAlg.eval q θ) X - V t‖ ∧\n            (FPW.EndpointAlg.eval q θ) (((FPW.RemoteLayer.reference q R Y).kernel (FPW.RemoteLayer.distance X V)) t) =\n              FPW.physicalH0 ‖(FPW.EndpointAlg.eval q θ) X - V t‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.eval_conjugate",
+   "FPW.EndpointAlg.eval_mode",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instCompleteSpaceSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.norm_phase",
+   "FPW.EndpointAlg.phase",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.Reference.Close",
+   "FPW.RemoteLayer.Reference.U",
+   "FPW.RemoteLayer.Reference.Z",
+   "FPW.RemoteLayer.Reference.kernel",
+   "FPW.RemoteLayer.Reference.kernel_eval",
+   "FPW.RemoteLayer.atPoint",
+   "FPW.RemoteLayer.distance",
+   "FPW.RemoteLayer.distance_eval",
+   "FPW.RemoteLayer.reference",
+   "FPW.RemoteLayer.referenceD_eval",
+   "FPW.RemoteLayer.referenceZ_apply",
+   "FPW.RemoteLayer.referenceZ_summable",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 447,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Inputs",
+  "type": "{α : Type u_1} → [TopologicalSpace α] → [inst : MeasurableSpace α] → ℕ → MeasureTheory.Measure α → Type (max 0 u_1)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.integrate._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 449,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.layer",
+  "type": "{α : Type u_1} →\n  [inst : TopologicalSpace α] →\n    [inst_1 : MeasurableSpace α] →\n      [OpensMeasurableSpace α] →\n        [SecondCountableTopology α] →\n          (q : ℕ) →\n            [NeZero q] →\n              (μ : MeasureTheory.Measure α) →\n                [MeasureTheory.IsFiniteMeasure μ] → ℝ → BoundedContinuousFunction α ℂ → FPW.RemoteLayer.Inputs q μ → ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.Inputs",
+   "FPW.RemoteLayer.Reference.kernel",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.distance",
+   "FPW.RemoteLayer.distance._proof_5",
+   "FPW.RemoteLayer.integrate._proof_1",
+   "FPW.RemoteLayer.integrateCLM",
+   "FPW.RemoteLayer.layer._proof_1",
+   "FPW.RemoteLayer.layer._proof_2",
+   "FPW.RemoteLayer.layer._proof_3",
+   "FPW.RemoteLayer.layer._proof_4",
+   "FPW.RemoteLayer.layer._proof_5",
+   "FPW.RemoteLayer.layer._proof_6",
+   "FPW.RemoteLayer.layer._proof_7",
+   "FPW.RemoteLayer.reference"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 456,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.input_analytic",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] {μ : MeasureTheory.Measure α} (q : ℕ) [inst_2 : NeZero q]\n  (p : FPW.RemoteLayer.Inputs q μ), AnalyticAt ℝ (fun t => FPW.RemoteLayer.distance t.1 t.2.1) p",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.Inputs",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.distance",
+   "FPW.RemoteLayer.distance_analytic",
+   "FPW.RemoteLayer.integrate._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 464,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.layer_analytic",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] [inst_2 : OpensMeasurableSpace α] [inst_3 : SecondCountableTopology α]\n  {μ : MeasureTheory.Measure α} [inst_4 : MeasureTheory.IsFiniteMeasure μ] {R : ℝ} {Y : BoundedContinuousFunction α ℂ} (q : ℕ)\n  [inst_5 : NeZero q],\n  ‖Y‖ < R → ∀ (ρ : ↥(MeasureTheory.Lp ℂ 2 μ)), AnalyticAt ℝ (FPW.RemoteLayer.layer q μ R Y) (FPW.EndpointAlg.mode q 1 ↑R, Y, ρ)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instCompleteSpaceSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instIsScalarTowerRealComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.Inputs",
+   "FPW.RemoteLayer.Reference.kernel",
+   "FPW.RemoteLayer.Reference.kernel_analytic",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.distance",
+   "FPW.RemoteLayer.input_analytic",
+   "FPW.RemoteLayer.integrate._proof_1",
+   "FPW.RemoteLayer.integrateCLM",
+   "FPW.RemoteLayer.layer",
+   "FPW.RemoteLayer.reference"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 478,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.eventually_layer_eval",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] [inst_2 : OpensMeasurableSpace α] [inst_3 : SecondCountableTopology α]\n  {μ : MeasureTheory.Measure α} [inst_4 : MeasureTheory.IsFiniteMeasure μ] {R : ℝ} {Y : BoundedContinuousFunction α ℂ} (q : ℕ)\n  [inst_5 : NeZero q],\n  ‖Y‖ < R →\n    ∀ (ρ : ↥(MeasureTheory.Lp ℂ 2 μ)),\n      ∀ᶠ (p : FPW.RemoteLayer.Inputs q μ) in nhds (FPW.EndpointAlg.mode q 1 ↑R, Y, ρ),\n        ∀ (θ : ℝ),\n          (FPW.EndpointAlg.eval q θ) (FPW.RemoteLayer.layer q μ R Y p) =\n            FPW.layerField μ (⇑p.2.1) (↑↑p.2.2) FPW.physicalH0 ((FPW.EndpointAlg.eval q θ) p.1)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.evalCLM",
+   "FPW.EndpointAlg.evalCLM_apply",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instCompleteSpaceSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.Inputs",
+   "FPW.RemoteLayer.Reference.Close",
+   "FPW.RemoteLayer.Reference.D",
+   "FPW.RemoteLayer.Reference.eventually_close",
+   "FPW.RemoteLayer.Reference.kernel",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.distance",
+   "FPW.RemoteLayer.distance._proof_5",
+   "FPW.RemoteLayer.input_analytic",
+   "FPW.RemoteLayer.integrate._proof_1",
+   "FPW.RemoteLayer.integrateCLM",
+   "FPW.RemoteLayer.integrate_eval",
+   "FPW.RemoteLayer.kernel_distance_eval",
+   "FPW.RemoteLayer.layer",
+   "FPW.RemoteLayer.layer._proof_1",
+   "FPW.RemoteLayer.layer._proof_2",
+   "FPW.RemoteLayer.layer._proof_3",
+   "FPW.RemoteLayer.layer._proof_4",
+   "FPW.RemoteLayer.layer._proof_5",
+   "FPW.RemoteLayer.layer._proof_6",
+   "FPW.RemoteLayer.layer._proof_7",
+   "FPW.RemoteLayer.layer.eq_1",
+   "FPW.RemoteLayer.reference",
+   "FPW.layerField",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference._sizeOf_1",
+  "type": "{A : Type u_2} → {inst : NormedCommRing A} → {inst_1 : NormedSpace ℝ A} → [SizeOf A] → FPW.RemoteLayer.Reference A → ℕ",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference._sizeOf_inst",
+  "type": "(A : Type u_2) → {inst : NormedCommRing A} → {inst_1 : NormedSpace ℝ A} → [SizeOf A] → SizeOf (FPW.RemoteLayer.Reference A)",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference._sizeOf_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.ctorIdx",
+  "type": "{A : Type u_2} → {inst : NormedCommRing A} → {inst_1 : NormedSpace ℝ A} → FPW.RemoteLayer.Reference A → ℕ",
+  "uses": [
+   "FPW.RemoteLayer.Reference"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.kernel.eq_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (p : FPW.RemoteLayer.Reference A) (x : A),\n  p.kernel x =\n    (algebraMap ℂ A) FPW.hankelLogFactor *\n      (FormalMultilinearSeries.ofScalarsSum FPW.WallLayerKernel.jCoeff (x * p.reflect x) * p.logNorm x +\n        FormalMultilinearSeries.ofScalarsSum FPW.WallLayerKernel.eCoeff (x * p.reflect x))",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.kernel",
+   "FPW.RemoteLayer.Reference.logNorm",
+   "FPW.RemoteLayer.Reference.reflect",
+   "FPW.RemoteLayer.negLog._proof_1",
+   "FPW.WallLayerKernel.eCoeff",
+   "FPW.WallLayerKernel.jCoeff",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.logNorm._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.logNorm.eq_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (p : FPW.RemoteLayer.Reference A) (x : A),\n  p.logNorm x = (algebraMap ℂ A) ↑(Real.log p.R) - (algebraMap ℂ A) (1 / 2) * (p.phaseLog x + p.reflect (p.phaseLog x))",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.R",
+   "FPW.RemoteLayer.Reference.logNorm",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.Reference.phaseLog",
+   "FPW.RemoteLayer.Reference.reflect"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.mk._flat_ctor",
+  "type": "{A : Type u_2} → [inst : NormedCommRing A] → [inst_1 : NormedSpace ℝ A] → ℝ → A → A → A → (A →L[ℝ] A) → FPW.RemoteLayer.Reference A",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.mk.inj",
+  "type": "∀ {A : Type u_2} {inst : NormedCommRing A} {inst_1 : NormedSpace ℝ A} {R : ℝ} {D U Z : A} {reflect : A →L[ℝ] A} {R_1 : ℝ} {D_1 U_1 Z_1 : A}\n  {reflect_1 : A →L[ℝ] A},\n  { R := R, D := D, U := U, Z := Z, reflect := reflect } = { R := R_1, D := D_1, U := U_1, Z := Z_1, reflect := reflect_1 } →\n    R = R_1 ∧ D = D_1 ∧ U = U_1 ∧ Z = Z_1 ∧ reflect = reflect_1",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.mk",
+   "FPW.RemoteLayer.Reference.mk.noConfusion"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.mk.injEq",
+  "type": "∀ {A : Type u_2} [inst : NormedCommRing A] [inst_1 : NormedSpace ℝ A] (R : ℝ) (D U Z : A) (reflect : A →L[ℝ] A) (R_1 : ℝ) (D_1 U_1 Z_1 : A)\n  (reflect_1 : A →L[ℝ] A),\n  ({ R := R, D := D, U := U, Z := Z, reflect := reflect } = { R := R_1, D := D_1, U := U_1, Z := Z_1, reflect := reflect_1 }) =\n    (R = R_1 ∧ D = D_1 ∧ U = U_1 ∧ Z = Z_1 ∧ reflect = reflect_1)",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.mk",
+   "FPW.RemoteLayer.Reference.mk.inj"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.mk.sizeOf_spec",
+  "type": "∀ {A : Type u_2} [inst : NormedCommRing A] [inst_1 : NormedSpace ℝ A] [inst_2 : SizeOf A] (R : ℝ) (D U Z : A) (reflect : A →L[ℝ] A),\n  sizeOf { R := R, D := D, U := U, Z := Z, reflect := reflect } = 1 + sizeOf R + sizeOf D + sizeOf U + sizeOf Z + sizeOf reflect",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference._sizeOf_inst",
+   "FPW.RemoteLayer.Reference.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.noConfusionType",
+  "type": "Sort u →\n  {A : Type u_2} →\n    [inst : NormedCommRing A] →\n      [inst_1 : NormedSpace ℝ A] →\n        FPW.RemoteLayer.Reference A →\n          {A' : Type u_2} → [inst' : NormedCommRing A'] → [inst'_1 : NormedSpace ℝ A'] → FPW.RemoteLayer.Reference A' → Sort u",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.casesOn"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.phaseLog.eq_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (p : FPW.RemoteLayer.Reference A) (x : A),\n  p.phaseLog x = FPW.RemoteLayer.negLog p.Z + FPW.RemoteLayer.negLog (p.small x)",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.Z",
+   "FPW.RemoteLayer.Reference.phaseLog",
+   "FPW.RemoteLayer.Reference.small",
+   "FPW.RemoteLayer.negLog"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.Reference.small.eq_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (p : FPW.RemoteLayer.Reference A) (x : A),\n  p.small x = (p.D - x) * p.U * FPW.RemoteLayer.geom p.Z",
+  "uses": [
+   "FPW.RemoteLayer.Reference",
+   "FPW.RemoteLayer.Reference.D",
+   "FPW.RemoteLayer.Reference.U",
+   "FPW.RemoteLayer.Reference.Z",
+   "FPW.RemoteLayer.Reference.small",
+   "FPW.RemoteLayer.geom"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.atPoint._proof_1",
+  "type": "∀ (q : ℕ) [inst : NeZero q], BoundedMul ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.atPoint._proof_2",
+  "type": "∀ (q : ℕ) [inst : NeZero q], ContinuousMul ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.atPoint._proof_3",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (θ : ℝ), (FPW.EndpointAlg.eval q θ) 1 = 1",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.atPoint._proof_4",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] (q : ℕ) [inst_1 : NeZero q] (θ : ℝ) (t : α) (x x_1 : FPW.RemoteLayer.Bundle α q),\n  (FPW.EndpointAlg.eval q θ) (x t * x_1 t) = (FPW.EndpointAlg.eval q θ) (x t) * (FPW.EndpointAlg.eval q θ) (x_1 t)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.atPoint._proof_5",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (θ : ℝ), (FPW.EndpointAlg.eval q θ) 0 = 0",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.atPoint._proof_6",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] (q : ℕ) [inst_1 : NeZero q] (θ : ℝ) (t : α) (x x_1 : FPW.RemoteLayer.Bundle α q),\n  (FPW.EndpointAlg.eval q θ) (x t + x_1 t) = (FPW.EndpointAlg.eval q θ) (x t) + (FPW.EndpointAlg.eval q θ) (x_1 t)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instCompleteSpaceSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.atPoint._proof_7",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (θ : ℝ) (r : ℂ), (FPW.EndpointAlg.eval q θ) ((algebraMap ℂ ↥(FPW.EndpointAlg q)) r) = (algebraMap ℂ ℂ) r",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.constant._proof_1",
+  "type": "∀ (q : ℕ) [inst : NeZero q], IsBoundedSMul ℂ ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.constant._proof_2",
+  "type": "∀ (q : ℕ) [inst : NeZero q], BoundedAdd ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.constant._proof_3",
+  "type": "∀ (q : ℕ) [inst : NeZero q], ContinuousAdd ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.constant._proof_4",
+  "type": "∀ (α : Type u_1) [inst : TopologicalSpace α] (q : ℕ) [inst_1 : NeZero q] (x x_1 : ↥(FPW.EndpointAlg q)),\n  BoundedContinuousFunction.const α (x + x_1) = BoundedContinuousFunction.const α (x + x_1)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.constant._proof_5",
+  "type": "∀ (α : Type u_1) [inst : TopologicalSpace α] (q : ℕ) [inst_1 : NeZero q] (x : ℂ) (x_1 : ↥(FPW.EndpointAlg q)),\n  BoundedContinuousFunction.const α (x • x_1) = BoundedContinuousFunction.const α (x • x_1)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.constant._proof_6",
+  "type": "∀ (α : Type u_1) [inst : TopologicalSpace α] (q : ℕ) [inst_1 : NeZero q] (u : ↥(FPW.EndpointAlg q)),\n  ‖{ toFun := BoundedContinuousFunction.const α, map_add' := ⋯, map_smul' := ⋯ } u‖ ≤ 1 * ‖u‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.constant._proof_1",
+   "FPW.RemoteLayer.constant._proof_2",
+   "FPW.RemoteLayer.constant._proof_3",
+   "FPW.RemoteLayer.constant._proof_4",
+   "FPW.RemoteLayer.constant._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.distance._proof_1",
+  "type": "∀ {q : ℕ} [inst : NeZero q], BoundedSub ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.distance._proof_2",
+  "type": "∀ {q : ℕ} [NeZero q], ContinuousSub ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.distance._proof_3",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.distance._proof_4",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.distance._proof_5",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.integrate._proof_1",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.integrate.eq_1",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] {μ : MeasureTheory.Measure α} {A : Type u_2}\n  [inst_2 : NormedAddCommGroup A] [inst_3 : NormedSpace ℂ A] (f : BoundedContinuousFunction α A) (ρ : ↥(MeasureTheory.Lp ℂ 2 μ)),\n  FPW.RemoteLayer.integrate f ρ = ∫ (t : α), ↑↑ρ t • f t ∂μ",
+  "uses": [
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.integrate",
+   "FPW.RemoteLayer.integrate._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.integrateCLM._proof_1",
+  "type": "RingHomIsometric (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.integrateCLM._proof_2",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.invCoeff.eq_1",
+  "type": "∀ (n : ℕ), FPW.RemoteLayer.invCoeff n = (↑n)⁻¹",
+  "uses": [
+   "FPW.RemoteLayer.invCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.layer._proof_1",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.layer._proof_2",
+  "type": "∀ (q : ℕ), BoundedAdd ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.layer._proof_3",
+  "type": "∀ (q : ℕ), ContinuousAdd ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.layer._proof_4",
+  "type": "∀ (q : ℕ), IsTopologicalAddGroup ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.layer._proof_5",
+  "type": "∀ (q : ℕ), IsBoundedSMul ℂ ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.layer._proof_6",
+  "type": "∀ (q : ℕ), SMulCommClass ℂ ℂ ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.layer._proof_7",
+  "type": "∀ (q : ℕ), ContinuousConstSMul ℂ ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.layer.eq_1",
+  "type": "∀ {α : Type u_1} [inst : TopologicalSpace α] [inst_1 : MeasurableSpace α] [inst_2 : OpensMeasurableSpace α] [inst_3 : SecondCountableTopology α]\n  (q : ℕ) [inst_4 : NeZero q] (μ : MeasureTheory.Measure α) [inst_5 : MeasureTheory.IsFiniteMeasure μ] (R : ℝ) (Y : BoundedContinuousFunction α ℂ)\n  (p : FPW.RemoteLayer.Inputs q μ),\n  FPW.RemoteLayer.layer q μ R Y p =\n    ((FPW.RemoteLayer.integrateCLM μ) ((FPW.RemoteLayer.reference q R Y).kernel (FPW.RemoteLayer.distance p.1 p.2.1))) p.2.2",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.RemoteLayer.Bundle",
+   "FPW.RemoteLayer.Inputs",
+   "FPW.RemoteLayer.Reference.kernel",
+   "FPW.RemoteLayer.Reference.logNorm._proof_1",
+   "FPW.RemoteLayer.distance",
+   "FPW.RemoteLayer.distance._proof_5",
+   "FPW.RemoteLayer.integrate._proof_1",
+   "FPW.RemoteLayer.integrateCLM",
+   "FPW.RemoteLayer.layer",
+   "FPW.RemoteLayer.layer._proof_1",
+   "FPW.RemoteLayer.layer._proof_2",
+   "FPW.RemoteLayer.layer._proof_3",
+   "FPW.RemoteLayer.layer._proof_4",
+   "FPW.RemoteLayer.layer._proof_5",
+   "FPW.RemoteLayer.layer._proof_6",
+   "FPW.RemoteLayer.layer._proof_7",
+   "FPW.RemoteLayer.reference"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.liftPoint._proof_1",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (z : ℂ), ‖(Algebra.linearMap ℂ ↥(FPW.EndpointAlg q)) z‖ ≤ ‖1‖ * ‖z‖",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.negLog._proof_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A], IsTopologicalRing A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FPW.RemoteLayer.negLog.eq_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (z : A),\n  FPW.RemoteLayer.negLog z = FormalMultilinearSeries.ofScalarsSum FPW.RemoteLayer.invCoeff z",
+  "uses": [
+   "FPW.RemoteLayer.invCoeff",
+   "FPW.RemoteLayer.negLog",
+   "FPW.RemoteLayer.negLog._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteLayer",
+  "module": "FPW.RemoteLayer",
+  "name": "FormalMultilinearSeries.ofScalarsSum.eq_1",
+  "type": "∀ {𝕜 : Type u_1} {E : Type u_2} [inst : Field 𝕜] [inst_1 : Ring E] [inst_2 : Algebra 𝕜 E] [inst_3 : TopologicalSpace E]\n  [inst_4 : IsTopologicalRing E] (c : ℕ → 𝕜), FormalMultilinearSeries.ofScalarsSum c = (FormalMultilinearSeries.ofScalars E c).sum",
+  "uses": []
+ }
+]

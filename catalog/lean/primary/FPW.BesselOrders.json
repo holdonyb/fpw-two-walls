@@ -1,0 +1,526 @@
+[
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselMoment",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.besselMoment._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselMoment_zero",
+  "type": "∀ (n : ℕ), FPW.besselMoment n 0 = ∫ (t : ℝ) in 0..2 * Real.pi, Real.sin t ^ (2 * n)",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselMoment._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselMoment_zero_succ",
+  "type": "∀ (n : ℕ), FPW.besselMoment (n + 1) 0 = (2 * ↑n + 1) / (2 * ↑n + 2) * FPW.besselMoment n 0",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselMoment_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselMoment_zero_pos",
+  "type": "∀ (n : ℕ), 0 < FPW.besselMoment n 0",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselMoment_zero",
+   "FPW.besselMoment_zero_succ"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 41,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "_private.FPW.BesselOrders.0.FPW.besselMomentD",
+  "type": "ℕ → ℝ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "_private.FPW.BesselOrders.0.FPW.besselMomentD_abs_le",
+  "type": "∀ (n : ℕ) (x t : ℝ), |FPW.besselMomentD✝ n x t| ≤ 1",
+  "uses": [
+   "_private.FPW.BesselOrders.0.FPW.besselMomentD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 50,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "_private.FPW.BesselOrders.0.FPW.besselMoment_integral_ibp",
+  "type": "∀ (n : ℕ) (x : ℝ), ∫ (t : ℝ) in 0..2 * Real.pi, FPW.besselMomentD✝ n x t = x / (2 * ↑n + 1) * FPW.besselMoment (n + 1) x",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselMoment._proof_1",
+   "_private.FPW.BesselOrders.0.FPW.besselMomentD",
+   "_private.FPW.BesselOrders.0.FPW.besselMoment_integral_ibp._proof_1_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 79,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.hasDerivAt_besselMoment",
+  "type": "∀ (n : ℕ) (x : ℝ), HasDerivAt (FPW.besselMoment n) (-(x / (2 * ↑n + 1) * FPW.besselMoment (n + 1) x)) x",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselMoment._proof_1",
+   "_private.FPW.BesselOrders.0.FPW.besselMomentD",
+   "_private.FPW.BesselOrders.0.FPW.besselMomentD_abs_le",
+   "_private.FPW.BesselOrders.0.FPW.besselMoment_integral_ibp"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 101,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselShape",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.besselMoment"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 103,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselShape_zero",
+  "type": "∀ (n : ℕ), FPW.besselShape n 0 = 1",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselMoment_zero_pos",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 106,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.hasDerivAt_besselShape",
+  "type": "∀ (n : ℕ) (x : ℝ), HasDerivAt (FPW.besselShape n) (-(x / (2 * (↑n + 1)) * FPW.besselShape (n + 1) x)) x",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselMoment_zero_pos",
+   "FPW.besselMoment_zero_succ",
+   "FPW.besselShape",
+   "FPW.hasDerivAt_besselMoment"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 114,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselLeading",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.besselMoment._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 116,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselLeading_succ",
+  "type": "∀ (n : ℕ) (x : ℝ), FPW.besselLeading (n + 1) x = x / (2 * (↑n + 1)) * FPW.besselLeading n x",
+  "uses": [
+   "FPW.besselLeading",
+   "FPW.besselMoment._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 123,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.hasDerivAt_besselLeading",
+  "type": "∀ (n : ℕ) {x : ℝ}, x ≠ 0 → HasDerivAt (FPW.besselLeading n) (↑n / x * FPW.besselLeading n x) x",
+  "uses": [
+   "FPW.besselLeading",
+   "FPW.besselMoment._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 133,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselJ",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.besselLeading",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 135,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.continuous_besselJ",
+  "type": "∀ (n : ℕ), Continuous (FPW.besselJ n)",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselLeading",
+   "FPW.besselMoment._proof_1",
+   "FPW.besselShape",
+   "FPW.hasDerivAt_besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 141,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.hasDerivAt_besselJ",
+  "type": "∀ (n : ℕ) {x : ℝ}, x ≠ 0 → HasDerivAt (FPW.besselJ n) (↑n / x * FPW.besselJ n x - FPW.besselJ (n + 1) x) x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselLeading",
+   "FPW.besselLeading_succ",
+   "FPW.besselShape",
+   "FPW.hasDerivAt_besselLeading",
+   "FPW.hasDerivAt_besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 148,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.deriv_besselJ",
+  "type": "∀ (n : ℕ) {x : ℝ}, x ≠ 0 → deriv (FPW.besselJ n) x = ↑n / x * FPW.besselJ n x - FPW.besselJ (n + 1) x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.hasDerivAt_besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 152,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselJ_zero_eq",
+  "type": "FPW.besselJ 0 = FPW.besselJ0",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ0",
+   "FPW.besselJ0._proof_1",
+   "FPW.besselLeading",
+   "FPW.besselMoment",
+   "FPW.besselMoment._proof_1",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 156,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselJ_one_eq",
+  "type": "FPW.besselJ 1 = FPW.besselJ1",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.besselJ1_zero",
+   "FPW.besselJ_zero_eq",
+   "FPW.besselLeading",
+   "FPW.besselMoment._proof_1",
+   "FPW.besselShape",
+   "FPW.deriv_besselJ",
+   "FPW.deriv_besselJ0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 164,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "_private.FPW.BesselOrders.0.FPW.besselJ_rec_of_lower",
+  "type": "∀ (n : ℕ) {x : ℝ},\n  x ≠ 0 →\n    HasDerivAt (FPW.besselJ (n + 1)) (FPW.besselJ n x - (↑n + 1) / x * FPW.besselJ (n + 1) x) x →\n      FPW.besselJ (n + 2) x = 2 * (↑n + 1) / x * FPW.besselJ (n + 1) x - FPW.besselJ n x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.hasDerivAt_besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 173,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.hasDerivAt_besselJ_succ",
+  "type": "∀ (n : ℕ) {x : ℝ}, x ≠ 0 → HasDerivAt (FPW.besselJ (n + 1)) (FPW.besselJ n x - (↑n + 1) / x * FPW.besselJ (n + 1) x) x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.besselJ_one_eq",
+   "FPW.besselJ_zero_eq",
+   "FPW.hasDerivAt_besselJ",
+   "FPW.hasDerivAt_besselJ1",
+   "_private.FPW.BesselOrders.0.FPW.besselJ_rec_of_lower"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 194,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselJ_rec",
+  "type": "∀ (n : ℕ) {x : ℝ}, x ≠ 0 → FPW.besselJ (n + 2) x = 2 * (↑n + 1) / x * FPW.besselJ (n + 1) x - FPW.besselJ n x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.hasDerivAt_besselJ_succ",
+   "_private.FPW.BesselOrders.0.FPW.besselJ_rec_of_lower"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 198,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselJ_ode",
+  "type": "∀ (n : ℕ) {x : ℝ}, x ≠ 0 → deriv (deriv (FPW.besselJ n)) x + deriv (FPW.besselJ n) x / x + (1 - ↑n ^ 2 / x ^ 2) * FPW.besselJ n x = 0",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.deriv_besselJ",
+   "FPW.hasDerivAt_besselJ",
+   "FPW.hasDerivAt_besselJ_succ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselJ.eq_1",
+  "type": "∀ (n : ℕ) (x : ℝ), FPW.besselJ n x = FPW.besselLeading n x * FPW.besselShape n x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselLeading",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselLeading.eq_1",
+  "type": "∀ (n : ℕ) (x : ℝ), FPW.besselLeading n x = (x / 2) ^ n / ↑n.factorial",
+  "uses": [
+   "FPW.besselLeading",
+   "FPW.besselMoment._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselLeading_succ._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselLeading_succ._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselLeading_succ._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselLeading_succ._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselLeading_succ._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselLeading_succ._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselLeading_succ._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselMoment._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselMoment.eq_1",
+  "type": "∀ (n : ℕ) (x : ℝ), FPW.besselMoment n x = ∫ (t : ℝ) in 0..2 * Real.pi, Real.sin t ^ (2 * n) * Real.cos (x * Real.cos t)",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselMoment._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.besselShape.eq_1",
+  "type": "∀ (n : ℕ) (x : ℝ), FPW.besselShape n x = FPW.besselMoment n x / FPW.besselMoment n 0",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.hasDerivAt_besselShape._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.hasDerivAt_besselShape._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.hasDerivAt_besselShape._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.hasDerivAt_besselShape._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.hasDerivAt_besselShape._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.hasDerivAt_besselShape._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "FPW.hasDerivAt_besselShape._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "_private.FPW.BesselOrders.0.FPW.besselMomentD.eq_1",
+  "type": "∀ (n : ℕ) (x t : ℝ), FPW.besselMomentD✝ n x t = Real.sin t ^ (2 * n) * Real.cos t * Real.sin (x * Real.cos t)",
+  "uses": [
+   "_private.FPW.BesselOrders.0.FPW.besselMomentD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselOrders",
+  "module": "FPW.BesselOrders",
+  "name": "_private.FPW.BesselOrders.0.FPW.besselMoment_integral_ibp._proof_1_1",
+  "type": "∀ (n : ℕ), 2 * n + 1 = 0 → False",
+  "uses": []
+ }
+]

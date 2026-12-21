@@ -1,0 +1,70 @@
+[
+ {
+  "kind": "other",
+  "line": 10,
+  "lookup": "FPW.FarField",
+  "module": "FPW.FarField",
+  "name": "FPW.Field",
+  "type": "Type",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 12,
+  "lookup": "FPW.FarField",
+  "module": "FPW.FarField",
+  "name": "FPW.Sommerfeld",
+  "type": "ℝ → FPW.Field → Prop",
+  "uses": [
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 17,
+  "lookup": "FPW.FarField",
+  "module": "FPW.FarField",
+  "name": "FPW.farTrace",
+  "type": "ℝ → FPW.Field → ℝ → ℂ → ℂ",
+  "uses": [
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 21,
+  "lookup": "FPW.FarField",
+  "module": "FPW.FarField",
+  "name": "FPW.FarExpansion",
+  "type": "ℝ → FPW.Field → FPW.Field → Prop",
+  "uses": [
+   "FPW.Field",
+   "FPW.farTrace"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 25,
+  "lookup": "FPW.FarField",
+  "module": "FPW.FarField",
+  "name": "FPW.SameData",
+  "type": "FPW.Field → FPW.Field → Prop",
+  "uses": [
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 27,
+  "lookup": "FPW.FarField",
+  "module": "FPW.FarField",
+  "name": "FPW.FarExpansion.unique",
+  "type": "∀ {k : ℝ} {s F G : FPW.Field}, FPW.FarExpansion k s F → FPW.FarExpansion k s G → FPW.SameData F G",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.SameData",
+   "FPW.farTrace"
+  ]
+ }
+]

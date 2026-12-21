@@ -1,0 +1,89 @@
+Running check_pi519_g4_count.py  3e347b5fab01566707658737990db8a003138ceb71f558e23e67ea01190c24f6
+subfamilies, hole cases, unchanged +, nested remnants, both shrink, missed exposure, tested gap components, whole-gap errors: [4492, 220, 1986, 62, 16122, 0, 109113, 23]
+PI519 PASS. Geometric tests only. No collision inferred.
+Running check_pi520_g4_flux.py  3197d350b84e3fd5c6f546aed063a63e2b917b42b2919394eac2096158fb08dd
+dual LP and cut-off, annular cancellation, two-phase strictness PASS
+strict pocket floor 36.336829071074455
+order=18 h=0.06 halfwidth=15.0 offset=0 wall=2.63e-13 diff=1.06e-10 min=-0.68335936 x=-3.6000+0.0000j box_dual=17.505364276 transverse_edge=0.740100 lambda1=0 negcols=90
+order=24 h=0.06 halfwidth=15.0 offset=0 wall=8.48e-15 diff=8.61e-11 min=-0.68335936 x=-3.6000+0.0000j box_dual=17.505364276 transverse_edge=0.740100 lambda1=0 negcols=90
+order=24 h=0.03 halfwidth=15.0 offset=0.5 wall=8.48e-15 diff=8.61e-11 min=-0.68337986 x=-3.6150-0.0150j box_dual=17.518800361 transverse_edge=0.739743 lambda1=0 negcols=177
+order=24 h=0.05 halfwidth=24.0 offset=0.5 wall=8.48e-15 diff=8.61e-11 min=-0.68320389 x=-3.6250-0.0250j box_dual=17.509822387 transverse_edge=0.802364 lambda1=0 negcols=106
+PI520 sampled diagnostics PASS. No infinite-exterior or grid error bound.
+Running check_pi520_g4_flux_cert.py  e94b8dff066a7737d30d0c3f515399e8876339eb961bddbfba49227836f47d7d
+finite inverse, solution l1(w) upper 3.5565587237753125 3.9203496751962907
+full coefficient validation, bound [5.70486969887787876320047238628198625e-9 +/- 3.24e-45]
+discarded l1(w) [5.33966428772244801539008e-12 +/- 2.23e-36]
+exterior amplitude upper [0.9615389102562095176495542423131655 +/- 6.77e-35]
+negative flux [-0.6833593617407674957491849331779897976 +/- 4.38e-38] error <= [9.56808162958611794075078566e-7 +/- 3.58e-34]
+vertical slabs passed, leaves 1765 seconds 7.664915200002724
+allowed area bound [31.70629156535502209799471544333884875202 +/- 4.32e-39] leaves 6372 seconds 23.97405489999801
+PI520 validated exclusion PASS
+Running check_pi521_g4_packing.py  6cddf8f3e7c11f258091e4ea9143ce26bd16ec32d6af66e967cc0d44f15a25d9
+PI521 tested nodes, partial common area, split regions, strict drops, unchanged hull: [2938, 1, 601, 2544, 330]
+spectral comparison cache: CacheInfo(hits=33520, misses=1730, maxsize=None, currsize=1730)
+PI521 PASS, finite geometry and min-max diagnostics only.
+Running check_pi522_g4_backflow.py  15971a4ca43b37b2aa289e127bb8c74133d499d9c5302a0ee1d2ade6db3db7c3
+k=0.0002 coefficient=-1.4964306711e-06 leading=-1.496536502e-06 scaled_C1=0.210212
+k=0.001 coefficient=-9.045386307e-06 leading=-9.0491761524e-06 scaled_C1=0.253158
+k=0.01 coefficient=-0.00012662934921 leading=-0.00012727099893 scaled_C1=0.359671
+k=0.06 coefficient=-0.0010335329954 leading=-0.001061671715 scaled_C1=0.549814
+k=0.1 coefficient=-0.0018698116146 leading=-0.0019407613934 scaled_C1=0.653729
+k=0.5 coefficient=-0.010323293976 leading=-0.0086476216448 scaled_C1=1.483247
+k=2 coefficient=-0.025094793906 leading=+0.027509987549 scaled_C1=1.454643
+k=8 coefficient=-0.012262540233 leading=+0.16580043294 scaled_C1=0.633081
+PI522 PASS. Product-integration diagnostics only.
+Running check_pi523_g4_container.py  433b3e1ebb5c105b2be48a1774a4336b37bddcaabd4e02e04cf464f3880c0e4f
+a, eps, D upper, original upper, enlarged-denominator-cost upper 0.25000000000 [0.20000000000 +/- 1e-16] [0.49768156436 +/- 3.78e-12] [0.75180325383 +/- 3.90e-12] [0.96222485807 +/- 4.04e-12]
+a, eps, D upper, original upper, enlarged-denominator-cost upper [0.65000000000 +/- 1e-16] [0.040000000000 +/- 1e-17] [1.0811733981 +/- 2.03e-11] [0.88941262863 +/- 4.71e-12] [0.97156523733 +/- 2.94e-12]
+a, eps, D upper, original upper, enlarged-denominator-cost upper [0.80000000000 +/- 1e-16] [0.015000000000 +/- 1e-17] [1.4380905152 +/- 3.17e-12] [0.95167241517 +/- 1.52e-12] [0.99180254107 +/- 3.35e-12]
+a, eps, D upper, original upper, enlarged-denominator-cost upper [0.92000000000 +/- 1e-16] [0.00040000000000 +/- 1e-19] [1.8419259554 +/- 3.08e-11] [0.99775519402 +/- 2.24e-12] [0.99908397395 +/- 3.92e-12]
+PI523 PASS. The analytic comparison controls uncomputed orders.
+Running check_pi524_g4_jets.py  0fd285b80c60a368f205c1dededfc605c0912a59ebb591ff2d23981f987314f2
+396 signed-order jet checks, max Gram discrepancy 2.7755575615628914e-16
+PI524 independent diagnostic PASS
+Running check_pi524_g4_tangent.py  60165566fa2c16bff0cad0a485403c5c9991732a72ca7d4679dc1d8627b8c0bc
+far amplitude < [0.924791541 +/- 2.46e-10] true omitted jets <= [7.087951e-5 +/- 3.47e-12] [0.001207233 +/- 3.10e-10]
+right boxes 536 tests 908 s 2.48
+left boxes 1080 tests 1321 s 5.17
+top boxes 6706 tests 11641 s 24.81
+PI524 PASS. Every support-line obstacle is contained in the rectangle.
+Running check_pi525_g2_ring.py  8f098f16998f0b89b142a08468ba843f78b32db83e97dae70d9fed3539ba4875
+full finite modes 128 7 sigma 0.01196161795192552 wall 3.8040208708037614e-14 optical 3.9204229116955526e-15
+full finite modes 256 7 sigma 0.0016957854572180102 wall 6.961231303262748e-14 optical 6.24163919578026e-16
+full finite modes 512 7 sigma 0.00011828819514836623 wall 2.0450661459211725e-13 optical 1.004248107538582e-15
+full finite modes 1024 7 sigma 2.9701483397044157e-06 wall 2.0463172287702298e-13 optical 1.3964591100834463e-15
+norm and focus 524288 1.3636827493699915 0.009821786483837372
+scalar 4096 A/N^1/3 1.3006019781942484 directed 0.10211573669917075 all mean interactions 0.15868551574377338 feedback norm 0.06745455260858996 loop 1.276831898851135e-15 optical 1.841304886340822e-13
+scalar 16384 A/N^1/3 1.3288580107520602 directed 0.051263142938665525 all mean interactions 0.06877165812582826 feedback norm 0.03291458278633232 loop 1.4217791915866692e-15 optical 5.828670879282072e-16
+scalar 65536 A/N^1/3 1.347509058313688 directed 0.026560911079309912 all mean interactions 0.04737370046185098 feedback norm 0.016553924544015487 loop 9.155133597044475e-16 optical 6.349087922075114e-16
+PASS finite diagnostics only
+Running check_pi525_g2_shell.py  633cd4cdf58a1995b43e8b0c0edae530f9c49f8e5fd4b9aa05dd7319f8a0fc5a
+zero mode (3.2465172580565516+6.745814461477172e-16j) order 1..50000 singular extremes 0.2956088127588249 42.52064517768212
+weighted kernel and Poisson max 1.0 1.0
+two separated angular endpoints on a plane wave 5.600409760249278e-14
+two-wall directional derivative scaled discrepancy 6.635268669274011e-10
+negative control: (g=10, outgoing=28) interior interpolation misses wall 0.029031462219406057
+truncation 5 omitted Im(F0) 1.1498039046082136e-14 outer,inner,flux,factor (np.float64(2.7959827272056073e-05), np.float64(6.930289502507169e-16), np.float64(2.1713993785966593e-20), np.float64(2.1054670191576617))
+truncation 10 omitted Im(F0) -8.575971456822609e-16 outer,inner,flux,factor (np.float64(8.565490939328142e-07), np.float64(7.020760777613437e-16), np.float64(8.127538514607216e-20), np.float64(2.105466995084034))
+truncation 15 omitted Im(F0) -3.141282836847139e-19 outer,inner,flux,factor (np.float64(1.5714930929059534e-09), np.float64(4.497843732784492e-13), np.float64(1.4342659445799655e-20), np.float64(2.1054669806158235))
+truncation 20 omitted Im(F0) 2.907708127681257e-20 outer,inner,flux,factor (np.float64(1.3774060983257223e-11), np.float64(9.5178931979839e-13), np.float64(2.0834727072659865e-20), np.float64(2.105466980587393))
+holdout on 85 outgoing modes (np.float64(1.3774071738546088e-11), np.float64(1.0794851183270376e-15), np.float64(1.0053237395340115e-19), np.float64(2.105466980587393))
+PASS diagnostic only, no mathematical gate decided
+Running check_pi526_g2_array.py  725a25e0a6638a57b5e23ba0080c63407a8b77cb798cd0599675acb2e48f1569
+grid 4096 calibrated leading average error 1.75184855130686 selected 2730 share 0.66650390625 discrepancy 0.0007125175090664269
+grid 65536 calibrated leading average error 0.5914996515796308 selected 43691 share 0.6666717529296875 discrepancy 3.880161813603182e-05
+q=1,2,4,16,64,256 with D=100q [np.float64(0.0), np.float64(0.02034), np.float64(0.03894), np.float64(0.06034), np.float64(0.07086), np.float64(0.07612)]
+PASS finite independent diagnostics only
+Running check_pi526_g2_sparse.py  60308a0c31d8af9e6a9f8b1f438e6392944e45cf9c9ed7509615fac3bf06c38e
+N 1024 ||A|| 0.76347 beta||A|| 0.13496 fraction 0.6924 rounded error 0.031691 rapid modes 0.13343 monopole error 0.44356
+N 4096 ||A|| 0.75678 beta||A|| 0.0946 fraction 0.6716 rounded error 0.021212 rapid modes 0.04519 monopole error 0.4057
+N 16384 ||A|| 0.81466 beta||A|| 0.07201 fraction 0.66 rounded error 0.016923 rapid modes 0.03576 monopole error 0.30768
+N 65536 ||A|| 0.84728 beta||A|| 0.05296 fraction 0.6681 rounded error 0.007874 rapid modes 0.00521 monopole error 0.28021
+N 131072 ||A|| 0.5929 beta||A|| 0.03116 fraction 0.666 rounded error 0.005519 rapid modes 0.00662 monopole error 0.22512
+PASS sparse scale diagnostic, no endpoint inferred
+Running check_pi526_g2_spectrum.py  a7d33878c0461d22ee507315daa7d2c8233025939b8125f9b43a5e56795aad1b
+annular first radial eigenvalues, orders 0..3 [0.9648117658694305, 0.9999999999999998, 1.1053257634741738, 1.2800791972500127]
+min/max shape split abs(h2) 0.27910830856734226 0.2791083085673424
+time reversal residual 2.2215299868541707e-16
+PASS finite stress only
+CHECKS PASSED (13). See the individual scopes. This is separate from Lean.

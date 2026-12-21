@@ -1,0 +1,619 @@
+[
+ {
+  "kind": "other",
+  "line": 24,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.halfLog",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.LogCircleAux.halfLog._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 26,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.wave",
+  "type": "ℂ → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 28,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.evenWave",
+  "type": "ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.wave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 30,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.moment",
+  "type": "ℤ → ℂ",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.halfLog"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.halfLog_int",
+  "type": "IntervalIntegrable FPW.LogCircleAux.halfLog MeasureTheory.volume 0 Real.pi",
+  "uses": [
+   "FPW.LogCircleAux.halfLog"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.halfLog_complex_int",
+  "type": "IntervalIntegrable (fun t => ↑(FPW.LogCircleAux.halfLog t)) MeasureTheory.volume 0 Real.pi",
+  "uses": [
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.halfLog_int"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.moment_zero",
+  "type": "FPW.LogCircleAux.moment 0 = 0",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.moment"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 56,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.wave_continuous",
+  "type": "∀ (u : ℂ), Continuous (FPW.LogCircleAux.wave u)",
+  "uses": [
+   "FPW.LogCircleAux.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 60,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.wave_deriv",
+  "type": "∀ (u : ℂ) (t : ℝ), HasDerivAt (FPW.LogCircleAux.wave u) (u * Complex.I * FPW.LogCircleAux.wave u t) t",
+  "uses": [
+   "FPW.LogCircleAux.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 66,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.evenWave_int",
+  "type": "∀ (n : ℤ), IntervalIntegrable (FPW.LogCircleAux.evenWave n) MeasureTheory.volume 0 Real.pi",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.wave",
+   "FPW.LogCircleAux.wave_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 69,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.weighted_int",
+  "type": "∀ (n : ℤ), IntervalIntegrable (fun t => FPW.LogCircleAux.evenWave n t * ↑(FPW.LogCircleAux.halfLog t)) MeasureTheory.volume 0 Real.pi",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.halfLog_complex_int",
+   "FPW.LogCircleAux.wave",
+   "FPW.LogCircleAux.wave_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 73,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.evenWave_integral",
+  "type": "∀ (n : ℤ), ∫ (t : ℝ) in 0..Real.pi, FPW.LogCircleAux.evenWave n t = if n = 0 then ↑Real.pi else 0",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.evenWave_int",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.wave",
+   "FPW.LogCircleAux.wave_deriv"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 90,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.weight",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.LogCircleAux.halfLog"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 92,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.weight_continuous",
+  "type": "Continuous FPW.LogCircleAux.weight",
+  "uses": [
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 99,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.weight_deriv",
+  "type": "∀ t ∈ Set.Ioo 0 Real.pi, HasDerivAt FPW.LogCircleAux.weight (Real.cos t * (FPW.LogCircleAux.halfLog t + 1)) t",
+  "uses": [
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.weight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 114,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.prim",
+  "type": "ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.wave",
+   "FPW.LogCircleAux.weight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 117,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.rhs",
+  "type": "ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.halfLog._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 122,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.evenWave_next",
+  "type": "∀ (n : ℤ) (t : ℝ), FPW.LogCircleAux.evenWave (n + 1) t = FPW.LogCircleAux.wave (2 * ↑n + 1) t * (↑(Real.cos t) + ↑(Real.sin t) * Complex.I)",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 132,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.evenWave_prev",
+  "type": "∀ (n : ℤ) (t : ℝ), FPW.LogCircleAux.evenWave n t = FPW.LogCircleAux.wave (2 * ↑n + 1) t * (↑(Real.cos t) - ↑(Real.sin t) * Complex.I)",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 141,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.prim_deriv",
+  "type": "∀ (n : ℤ), ∀ t ∈ Set.Ioo 0 Real.pi, HasDerivAt (FPW.LogCircleAux.prim n) (FPW.LogCircleAux.rhs n t) t",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.evenWave_next",
+   "FPW.LogCircleAux.evenWave_prev",
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.prim",
+   "FPW.LogCircleAux.rhs",
+   "FPW.LogCircleAux.rhs.eq_1",
+   "FPW.LogCircleAux.wave",
+   "FPW.LogCircleAux.wave_deriv",
+   "FPW.LogCircleAux.weight",
+   "FPW.LogCircleAux.weight.eq_1",
+   "FPW.LogCircleAux.weight_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 153,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.recurrence",
+  "type": "∀ (n : ℤ),\n  ↑(n + 1) * FPW.LogCircleAux.moment (n + 1) - ↑n * FPW.LogCircleAux.moment n +\n      1 / 2 * ((if n + 1 = 0 then ↑Real.pi else 0) + if n = 0 then ↑Real.pi else 0) =\n    0",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.evenWave_int",
+   "FPW.LogCircleAux.evenWave_integral",
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.moment",
+   "FPW.LogCircleAux.prim",
+   "FPW.LogCircleAux.prim_deriv",
+   "FPW.LogCircleAux.rhs",
+   "FPW.LogCircleAux.wave",
+   "FPW.LogCircleAux.wave_continuous",
+   "FPW.LogCircleAux.weight",
+   "FPW.LogCircleAux.weight_continuous",
+   "FPW.LogCircleAux.weighted_int"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 176,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.moment_succ",
+  "type": "∀ (k : ℕ), ↑(↑k + 1) * FPW.LogCircleAux.moment (↑k + 1) = -↑Real.pi / 2",
+  "uses": [
+   "FPW.LogCircleAux.moment",
+   "FPW.LogCircleAux.moment_succ._proof_1_1",
+   "FPW.LogCircleAux.moment_succ._proof_1_2",
+   "FPW.LogCircleAux.recurrence"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 189,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.moment_neg",
+  "type": "∀ (n : ℤ), FPW.LogCircleAux.moment (-n) = FPW.LogCircleAux.moment n",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.halfLog.eq_1",
+   "FPW.LogCircleAux.moment",
+   "FPW.LogCircleAux.moment.eq_1",
+   "FPW.LogCircleAux.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 205,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.moment_eval",
+  "type": "∀ (n : ℤ), FPW.LogCircleAux.moment n = ↑Real.pi * if n = 0 then 0 else -1 / (2 * ↑n.natAbs)",
+  "uses": [
+   "FPW.LogCircleAux.moment",
+   "FPW.LogCircleAux.moment_eval._proof_1_1",
+   "FPW.LogCircleAux.moment_eval._proof_1_2",
+   "FPW.LogCircleAux.moment_neg",
+   "FPW.LogCircleAux.moment_succ",
+   "FPW.LogCircleAux.moment_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 224,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.chord_halfLog",
+  "type": "∀ t ∈ Set.Ioo 0 Real.pi, Real.log ‖Complex.exp (↑(2 * t) * Complex.I) - 1‖ = FPW.LogCircleAux.halfLog t",
+  "uses": [
+   "FPW.LogCircleAux.halfLog"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 237,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.logCircleCoeff",
+  "type": "ℤ → ℂ",
+  "uses": [
+   "FPW.LogCircleAux.halfLog._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 243,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.logCircleCoeff_eq",
+  "type": "∀ (n : ℤ), FPW.logCircleCoeff n = if n = 0 then 0 else -1 / (2 * ↑n.natAbs)",
+  "uses": [
+   "FPW.LogCircleAux.chord_halfLog",
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.evenWave.eq_1",
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.moment",
+   "FPW.LogCircleAux.moment_eval",
+   "FPW.LogCircleAux.moment_neg",
+   "FPW.LogCircleAux.wave",
+   "FPW.LogCircleAux.wave.eq_1",
+   "FPW.logCircleCoeff",
+   "FPW.logCircleCoeff.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 266,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.logCircleCoeff_zero",
+  "type": "FPW.logCircleCoeff 0 = 0",
+  "uses": [
+   "FPW.logCircleCoeff",
+   "FPW.logCircleCoeff_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 269,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.logCircleCoeff_ne_zero",
+  "type": "∀ {n : ℤ}, n ≠ 0 → FPW.logCircleCoeff n = -1 / (2 * ↑n.natAbs)",
+  "uses": [
+   "FPW.logCircleCoeff",
+   "FPW.logCircleCoeff_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.evenWave.eq_1",
+  "type": "∀ (n : ℤ), FPW.LogCircleAux.evenWave n = FPW.LogCircleAux.wave (2 * ↑n)",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.evenWave_integral._simp_1_3",
+  "type": "(Complex.I = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.halfLog._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.halfLog.eq_1",
+  "type": "∀ (t : ℝ), FPW.LogCircleAux.halfLog t = Real.log 2 + Real.log (Real.sin t)",
+  "uses": [
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.halfLog._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.moment.eq_1",
+  "type": "∀ (n : ℤ), FPW.LogCircleAux.moment n = ∫ (t : ℝ) in 0..Real.pi, FPW.LogCircleAux.evenWave n t * ↑(FPW.LogCircleAux.halfLog t)",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.moment"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.moment_eval._proof_1_1",
+  "type": "∀ (n : ℤ), 0 < |n| → ¬|n| = ↑(|n| - 1).toNat + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.moment_eval._proof_1_2",
+  "type": "∀ (n : ℤ), ¬n = 0 → ∀ (m : ℕ), n.natAbs = 0 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.moment_succ._proof_1_1",
+  "type": "∀ (k : ℕ), ↑k + 1 + 1 = 0 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.moment_succ._proof_1_2",
+  "type": "∀ (k : ℕ), ↑k + 1 = 0 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.prim.eq_1",
+  "type": "∀ (n : ℤ) (t : ℝ), FPW.LogCircleAux.prim n t = FPW.LogCircleAux.wave (2 * ↑n + 1) t * ↑(FPW.LogCircleAux.weight t)",
+  "uses": [
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.prim",
+   "FPW.LogCircleAux.wave",
+   "FPW.LogCircleAux.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.rhs.eq_1",
+  "type": "∀ (n : ℤ) (t : ℝ),\n  FPW.LogCircleAux.rhs n t =\n    ↑(n + 1) * (FPW.LogCircleAux.evenWave (n + 1) t * ↑(FPW.LogCircleAux.halfLog t)) -\n        ↑n * (FPW.LogCircleAux.evenWave n t * ↑(FPW.LogCircleAux.halfLog t)) +\n      1 / 2 * (FPW.LogCircleAux.evenWave (n + 1) t + FPW.LogCircleAux.evenWave n t)",
+  "uses": [
+   "FPW.LogCircleAux.evenWave",
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogCircleAux.rhs"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.wave.eq_1",
+  "type": "∀ (u : ℂ) (t : ℝ), FPW.LogCircleAux.wave u t = Complex.exp (u * ↑t * Complex.I)",
+  "uses": [
+   "FPW.LogCircleAux.wave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.LogCircleAux.weight.eq_1",
+  "type": "∀ (t : ℝ), FPW.LogCircleAux.weight t = Real.sin t * FPW.LogCircleAux.halfLog t",
+  "uses": [
+   "FPW.LogCircleAux.halfLog",
+   "FPW.LogCircleAux.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.logCircleCoeff.eq_1",
+  "type": "∀ (n : ℤ),\n  FPW.logCircleCoeff n =\n    (2 * ↑Real.pi)⁻¹ * ∫ (t : ℝ) in 0..2 * Real.pi, Complex.exp (-↑n * ↑t * Complex.I) * ↑(Real.log ‖Complex.exp (↑t * Complex.I) - 1‖)",
+  "uses": [
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.logCircleCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.logCircleCoeff_eq._simp_1_10",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.logCircleCoeff_eq._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.logCircleCoeff_eq._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.logCircleCoeff_eq._simp_1_6",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.logCircleCoeff_eq._simp_1_7",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.logCircleCoeff_eq._simp_1_8",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircleAux",
+  "module": "FPW.LogCircleAux",
+  "name": "FPW.logCircleCoeff_eq._simp_1_9",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ }
+]

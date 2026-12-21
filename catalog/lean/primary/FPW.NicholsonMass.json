@@ -1,0 +1,337 @@
+[
+ {
+  "kind": "other",
+  "line": 11,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernel",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.kernel._proof_1",
+   "FPW.macdonaldMoment"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 12,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernelD",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.kernel._proof_1",
+   "FPW.macdonaldMoment"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 14,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "_private.FPW.NicholsonMass.0.FPW.Nicholson.sech_half_deriv",
+  "type": "∀ (u : ℝ), HasDerivAt (fun v => -Real.arctan (Real.exp (-v))) (2 * Real.cosh u)⁻¹ u",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "_private.FPW.NicholsonMass.0.FPW.Nicholson.sech_half_limit",
+  "type": "Filter.Tendsto (fun u => -Real.arctan (Real.exp (-u))) Filter.atTop (nhds 0)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "_private.FPW.NicholsonMass.0.FPW.Nicholson.sech_half_int",
+  "type": "MeasureTheory.IntegrableOn (fun u => (2 * Real.cosh u)⁻¹) (Set.Ioi 0) MeasureTheory.volume",
+  "uses": [
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.sech_half_deriv",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.sech_half_limit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 39,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "_private.FPW.NicholsonMass.0.FPW.Nicholson.sech_half_mass",
+  "type": "∫ (u : ℝ) in Set.Ioi 0, (2 * Real.cosh u)⁻¹ = Real.pi / 4",
+  "uses": [
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.sech_half_deriv",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.sech_half_int",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.sech_half_limit"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 45,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "_private.FPW.NicholsonMass.0.FPW.Nicholson.density",
+  "type": "ℝ → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.kernel._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "_private.FPW.NicholsonMass.0.FPW.Nicholson.density_int",
+  "type": "∀ (u : ℝ), MeasureTheory.IntegrableOn (fun z => FPW.Nicholson.density✝ z u) (Set.Ioi 0) MeasureTheory.volume",
+  "uses": [
+   "FPW.Nicholson.kernel._proof_1",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 56,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "_private.FPW.NicholsonMass.0.FPW.Nicholson.density_mass",
+  "type": "∀ (u : ℝ), ∫ (z : ℝ) in Set.Ioi 0, FPW.Nicholson.density✝ z u = (2 * Real.cosh u)⁻¹",
+  "uses": [
+   "FPW.Nicholson.kernel._proof_1",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 66,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "_private.FPW.NicholsonMass.0.FPW.Nicholson.density_prod",
+  "type": "MeasureTheory.Integrable (Function.uncurry FPW.Nicholson.density✝)\n  ((MeasureTheory.volume.restrict (Set.Ioi 0)).prod (MeasureTheory.volume.restrict (Set.Ioi 0)))",
+  "uses": [
+   "FPW.Nicholson.kernel._proof_1",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density_int",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density_mass",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.sech_half_int"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 77,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernel_eq",
+  "type": "∀ (z : ℝ), FPW.Nicholson.kernel z = ∫ (u : ℝ) in Set.Ioi 0, FPW.Nicholson.density✝ z u",
+  "uses": [
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel._proof_1",
+   "FPW.macdonaldDensity",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernel_integrable",
+  "type": "MeasureTheory.IntegrableOn FPW.Nicholson.kernel (Set.Ioi 0) MeasureTheory.volume",
+  "uses": [
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel_eq",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density_prod"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 84,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernel_mass",
+  "type": "∫ (z : ℝ) in Set.Ioi 0, FPW.Nicholson.kernel z = Real.pi / 4",
+  "uses": [
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel_eq",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density_mass",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density_prod",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.sech_half_mass"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 90,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernel_pos",
+  "type": "∀ {z : ℝ}, 0 < z → 0 < FPW.Nicholson.kernel z",
+  "uses": [
+   "FPW.MacdonaldData.pos₀",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel._proof_1",
+   "FPW.macdonaldMoment",
+   "FPW.macdonaldMoment_data"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 93,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernel_deriv",
+  "type": "∀ {z : ℝ}, 0 < z → HasDerivAt FPW.Nicholson.kernel (FPW.Nicholson.kernelD z) z",
+  "uses": [
+   "FPW.MacdonaldData.deriv₀",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel._proof_1",
+   "FPW.Nicholson.kernelD",
+   "FPW.macdonaldMoment",
+   "FPW.macdonaldMoment_data"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 99,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernelD_deriv",
+  "type": "∀ {z : ℝ}, 0 < z → HasDerivAt FPW.Nicholson.kernelD (4 * FPW.Nicholson.kernel z - FPW.Nicholson.kernelD z / z) z",
+  "uses": [
+   "FPW.MacdonaldData.deriv₁",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel._proof_1",
+   "FPW.Nicholson.kernelD",
+   "FPW.macdonaldMoment",
+   "FPW.macdonaldMoment_data"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 109,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernel_half_integrable",
+  "type": "MeasureTheory.IntegrableOn (fun z => FPW.Nicholson.kernel (z / 2)) (Set.Ioi 0) MeasureTheory.volume",
+  "uses": [
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel_integrable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 114,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernel_shift",
+  "type": "∀ {z : ℝ}, 0 < z → FPW.Nicholson.kernel z * Real.exp z ≤ FPW.Nicholson.kernel (z / 2)",
+  "uses": [
+   "FPW.MacdonaldData.integrable₀",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel._proof_1",
+   "FPW.Nicholson.kernel_eq",
+   "FPW.macdonaldMoment",
+   "FPW.macdonaldMoment_data",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 123,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernelD_bound",
+  "type": "∀ {z : ℝ}, 0 < z → z * |FPW.Nicholson.kernelD z| ≤ 2 * FPW.Nicholson.kernel (z / 2)",
+  "uses": [
+   "FPW.MacdonaldData.integrable₀",
+   "FPW.MacdonaldData.integrable₁",
+   "FPW.MacdonaldData.integral₀",
+   "FPW.MacdonaldData.integral₁",
+   "FPW.MacdonaldData.lt₁",
+   "FPW.MacdonaldData.pos₀",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel._proof_1",
+   "FPW.Nicholson.kernel.eq_1",
+   "FPW.Nicholson.kernelD",
+   "FPW.Nicholson.kernelD.eq_1",
+   "FPW.macdonaldMoment",
+   "FPW.macdonaldMoment_data"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 143,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernel_vanish_zero",
+  "type": "Filter.Tendsto (fun z => z * FPW.Nicholson.kernel z) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+  "uses": [
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel._proof_1",
+   "FPW.Nicholson.kernel_vanish_zero._simp_1_1",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.sech_half_int"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernel._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernel.eq_1",
+  "type": "∀ (z : ℝ), FPW.Nicholson.kernel z = FPW.macdonaldMoment 0 (2 * z)",
+  "uses": [
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel._proof_1",
+   "FPW.macdonaldMoment"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernelD.eq_1",
+  "type": "∀ (z : ℝ), FPW.Nicholson.kernelD z = -2 * FPW.macdonaldMoment 1 (2 * z)",
+  "uses": [
+   "FPW.Nicholson.kernel._proof_1",
+   "FPW.Nicholson.kernelD",
+   "FPW.macdonaldMoment"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "FPW.Nicholson.kernel_vanish_zero._simp_1_1",
+  "type": "∀ (z : ℝ), ∫ (u : ℝ) in Set.Ioi 0, FPW.Nicholson.density✝ z u = FPW.Nicholson.kernel z",
+  "uses": [
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel_eq",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonMass",
+  "module": "FPW.NicholsonMass",
+  "name": "_private.FPW.NicholsonMass.0.FPW.Nicholson.density.eq_1",
+  "type": "∀ (z u : ℝ), FPW.Nicholson.density✝ z u = Real.exp (-(2 * z) * Real.cosh u)",
+  "uses": [
+   "FPW.Nicholson.kernel._proof_1",
+   "_private.FPW.NicholsonMass.0.FPW.Nicholson.density"
+  ]
+ }
+]

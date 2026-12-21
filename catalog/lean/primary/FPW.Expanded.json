@@ -1,0 +1,27 @@
+[
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.Expanded",
+  "module": "FPW.Expanded",
+  "name": "FPW.explicit_counterexamples",
+  "type": "∀ (k : ℝ),\n  0 < k →\n    ∀ (d : ℂ),\n      ‖d‖ = 1 →\n        ∃ D E s F u v,\n          D.Nonempty ∧\n            E.Nonempty ∧\n              D ⊂ E ∧\n                closure D ⊂ closure E ∧\n                  (∀ (H : Set ℂ),\n                      H = D ∨ H = E →\n                        IsConnected (closure H)ᶜ ∧\n                          ∃ n U,\n                            H = ⋃ i, U i ∧\n                              (∀ (i : Fin n),\n                                  IsOpen (U i) ∧\n                                    IsConnected (U i) ∧\n                                      Bornology.IsBounded (U i) ∧\n                                        ∃ c,\n                                          Set.range c = frontier (U i) ∧\n                                            (∀ (t : ℝ), AnalyticAt ℝ c t ∧ deriv c t ≠ 0) ∧\n                                              ∀ (t r : ℝ), c t = c r ↔ ∃ m, t - r = ↑m * (2 * Real.pi)) ∧\n                                ∀ (i j : Fin n), i ≠ j → Disjoint (closure (U i)) (closure (U j))) ∧\n                    (∀ (x : ℂ), u x = Complex.exp (Complex.I * ↑(k * (star d * x).re)) + s x) ∧\n                      (∀ (x : ℂ), v x = Complex.exp (Complex.I * ↑(k * (star d * x).re)) + s x) ∧\n                        (ContDiffOn ℝ 2 u (closure D)ᶜ ∧\n                            (∀ x ∈ (closure D)ᶜ,\n                                (fderiv ℝ (fun y => (fderiv ℝ u y) 1) x) 1 + (fderiv ℝ (fun y => (fderiv ℝ u y) Complex.I) x) Complex.I +\n                                    ↑k ^ 2 * u x =\n                                  0) ∧\n                              ContinuousOn u Dᶜ ∧ ∀ x ∈ frontier D, u x = 0) ∧\n                          (ContDiffOn ℝ 2 v (closure E)ᶜ ∧\n                              (∀ x ∈ (closure E)ᶜ,\n                                  (fderiv ℝ (fun y => (fderiv ℝ v y) 1) x) 1 + (fderiv ℝ (fun y => (fderiv ℝ v y) Complex.I) x) Complex.I +\n                                      ↑k ^ 2 * v x =\n                                    0) ∧\n                                ContinuousOn v Eᶜ ∧ ∀ x ∈ frontier E, v x = 0) ∧\n                            (∀ (ε : ℝ),\n                                0 < ε →\n                                  ∃ R, 0 < R ∧ ∀ r ≥ R, ∀ (e : ℂ), ‖e‖ = 1 → √r * ‖(fderiv ℝ s (↑r * e)) e - Complex.I * ↑k * s (↑r * e)‖ < ε) ∧\n                              ∃ C R,\n                                0 < C ∧\n                                  0 < R ∧ ∀ r ≥ R, ∀ (e : ℂ), ‖e‖ = 1 → ‖↑√r * Complex.exp (-Complex.I * ↑k * ↑r) * s (↑r * e) - F e‖ ≤ C / r",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Field",
+   "FPW.Helmholtz._proof_1",
+   "FPW.SameData",
+   "FPW.SharedGeometry",
+   "FPW.Solution",
+   "FPW.Solution.far",
+   "FPW.Solution.outgoing",
+   "FPW.Solution.pde",
+   "FPW.Solution.trace",
+   "FPW.Solution.wall",
+   "FPW.exterior",
+   "FPW.physical_counterexamples",
+   "FPW.second",
+   "FPW.total"
+  ]
+ }
+]

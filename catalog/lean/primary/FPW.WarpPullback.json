@@ -1,0 +1,951 @@
+[
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.Hess",
+  "type": "(ℂ → ℂ) → ℂ → ℂ →L[ℝ] ℂ →L[ℝ] ℂ",
+  "uses": [
+   "FPW.WarpPullback.Hess._proof_1",
+   "FPW.WarpPullback.Hess._proof_2",
+   "FPW.WarpPullback.Hess._proof_3",
+   "FPW.WarpPullback.Hess._proof_4"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.rotated_trace",
+  "type": "∀ (H : ℂ →L[ℝ] ℂ →L[ℝ] ℂ) (z : ℂ), (H z) z + (H (Complex.I * z)) (Complex.I * z) = ‖z‖ ^ 2 • ((H 1) 1 + (H Complex.I) Complex.I)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "_private.FPW.WarpPullback.0.FPW.WarpPullback.field_D",
+  "type": "∀ {F : ℂ → ℂ} {D : Set ℂ}, FPW.Helmholtz 1 F D → IsOpen D → ContDiffOn ℝ 1 (fderiv ℝ F) D",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 45,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "_private.FPW.WarpPullback.0.FPW.WarpPullback.hasD",
+  "type": "∀ {F : ℂ → ℂ} {D : Set ℂ}, FPW.Helmholtz 1 F D → IsOpen D → ∀ {w : ℂ}, w ∈ D → HasFDerivAt F (fderiv ℝ F w) w",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "_private.FPW.WarpPullback.0.FPW.WarpPullback.hasDD",
+  "type": "∀ {F : ℂ → ℂ} {D : Set ℂ}, FPW.Helmholtz 1 F D → IsOpen D → ∀ {w : ℂ}, w ∈ D → HasFDerivAt (fderiv ℝ F) (FPW.WarpPullback.Hess F w) w",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.WarpPullback.Hess",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.field_D"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 53,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.second_eq",
+  "type": "∀ {F : ℂ → ℂ} {D : Set ℂ}, FPW.Helmholtz 1 F D → IsOpen D → ∀ {w : ℂ}, w ∈ D → ∀ (v : ℂ), FPW.second F v w = ((FPW.WarpPullback.Hess F w) v) v",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.WarpPullback.Hess",
+   "FPW.second",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.hasDD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 60,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.pde_at",
+  "type": "∀ {F : ℂ → ℂ} {D : Set ℂ},\n  FPW.Helmholtz 1 F D →\n    IsOpen D →\n      ∀ {w : ℂ},\n        w ∈ D →\n          ∀ (z r : ℂ),\n            ((FPW.WarpPullback.Hess F w) z) z + (fderiv ℝ F w) r +\n                  (((FPW.WarpPullback.Hess F w) (Complex.I * z)) (Complex.I * z) + (fderiv ℝ F w) (-r)) +\n                ‖z‖ ^ 2 • F w =\n              0",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.WarpPullback.Hess",
+   "FPW.WarpPullback.rotated_trace",
+   "FPW.WarpPullback.second_eq",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 70,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.pos",
+  "type": "ℝ → (ℤ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 71,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.vel",
+  "type": "ℝ → (ℤ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 72,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.acc",
+  "type": "ℝ → (ℤ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.WarpCylinder.P₂",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 74,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.U",
+  "type": "ℝ → (ℤ → ℂ) → (ℂ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.WarpPullback.pos"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 76,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.Ux",
+  "type": "ℝ → (ℤ → ℂ) → (ℂ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.vel"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 79,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.Ut",
+  "type": "ℝ → (ℤ → ℂ) → (ℂ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.vel"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 82,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.Uxx",
+  "type": "ℝ → (ℤ → ℂ) → (ℂ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.WarpPullback.Hess",
+   "FPW.WarpPullback.Hess._proof_1",
+   "FPW.WarpPullback.Hess._proof_2",
+   "FPW.WarpPullback.Hess._proof_3",
+   "FPW.WarpPullback.Hess._proof_4",
+   "FPW.WarpPullback.acc",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.vel"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 86,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.Utt",
+  "type": "ℝ → (ℤ → ℂ) → (ℂ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.WarpPullback.Hess",
+   "FPW.WarpPullback.Hess._proof_1",
+   "FPW.WarpPullback.Hess._proof_2",
+   "FPW.WarpPullback.Hess._proof_3",
+   "FPW.WarpPullback.Hess._proof_4",
+   "FPW.WarpPullback.acc",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.vel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 90,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.U_periodic",
+  "type": "∀ (a : ℝ) (g : ℤ → ℂ) (F : ℂ → ℂ) (x : ℝ), Function.Periodic (FPW.WarpPullback.U a g F x) (2 * Real.pi)",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_eq_of_exp_eq",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord.eq_1",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 100,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "_private.FPW.WarpPullback.0.FPW.WarpPullback.pos_x",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s → ∀ {x : ℝ}, x ∈ Set.Ioo 0 T → ∀ (t : ℝ), HasDerivAt (fun y => FPW.WarpPullback.pos a g y t) (FPW.WarpPullback.vel a g x t) x",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_x",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.vel",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 105,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "_private.FPW.WarpPullback.0.FPW.WarpPullback.pos_xx",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s → ∀ {x : ℝ}, x ∈ Set.Ioo 0 T → ∀ (t : ℝ), HasDerivAt (fun y => FPW.WarpPullback.vel a g y t) (FPW.WarpPullback.acc a g x t) x",
+  "uses": [
+   "FPW.WarpCylinder.P_xx",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.P₂",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpPullback.acc",
+   "FPW.WarpPullback.vel",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 110,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.U_x",
+  "type": "∀ {T : ℝ} {s : ℕ} {F : ℂ → ℂ} {D : Set ℂ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      FPW.Helmholtz 1 F D →\n        IsOpen D →\n          ∀ {x : ℝ},\n            x ∈ Set.Ioo 0 T →\n              ∀ {t : ℝ}, FPW.WarpPullback.pos a g x t ∈ D → HasDerivAt (fun y => FPW.WarpPullback.U a g F y t) (FPW.WarpPullback.Ux a g F x t) x",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.vel",
+   "FPW.shapeData",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.hasD",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.pos_x"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 116,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "_private.FPW.WarpPullback.0.FPW.WarpPullback.chain_second",
+  "type": "∀ {F : ℂ → ℂ} {D : Set ℂ} {p v : ℝ → ℂ} {r : ℂ} {x : ℝ},\n  FPW.Helmholtz 1 F D →\n    IsOpen D →\n      p x ∈ D →\n        HasDerivAt p (v x) x →\n          HasDerivAt v r x →\n            HasDerivAt (fun y => (fderiv ℝ F (p y)) (v y)) (((FPW.WarpPullback.Hess F (p x)) (v x)) (v x) + (fderiv ℝ F (p x)) r) x",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.WarpPullback.Hess",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.hasDD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 123,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.U_xx",
+  "type": "∀ {T : ℝ} {s : ℕ} {F : ℂ → ℂ} {D : Set ℂ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      FPW.Helmholtz 1 F D →\n        IsOpen D →\n          ∀ {x : ℝ},\n            x ∈ Set.Ioo 0 T →\n              ∀ {t : ℝ}, FPW.WarpPullback.pos a g x t ∈ D → HasDerivAt (fun y => FPW.WarpPullback.Ux a g F y t) (FPW.WarpPullback.Uxx a g F x t) x",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.Uxx",
+   "FPW.WarpPullback.acc",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.vel",
+   "FPW.shapeData",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.chain_second",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.pos_x",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.pos_xx"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 130,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.U_t",
+  "type": "∀ {T : ℝ} {s : ℕ} {F : ℂ → ℂ} {D : Set ℂ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      FPW.Helmholtz 1 F D →\n        IsOpen D →\n          ∀ {x : ℝ},\n            x ∈ Set.Ioo 0 T →\n              ∀ {t : ℝ}, FPW.WarpPullback.pos a g x t ∈ D → HasDerivAt (FPW.WarpPullback.U a g F x) (FPW.WarpPullback.Ut a g F x t) t",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.WarpCylinder.P_t",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.Ut",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.vel",
+   "FPW.shapeData",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.hasD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 136,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.U_tt",
+  "type": "∀ {T : ℝ} {s : ℕ} {F : ℂ → ℂ} {D : Set ℂ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      FPW.Helmholtz 1 F D →\n        IsOpen D →\n          ∀ {x : ℝ},\n            x ∈ Set.Ioo 0 T →\n              ∀ {t : ℝ}, FPW.WarpPullback.pos a g x t ∈ D → HasDerivAt (FPW.WarpPullback.Ut a g F x) (FPW.WarpPullback.Utt a g F x t) t",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.WarpCylinder.P_t",
+   "FPW.WarpCylinder.P_tt",
+   "FPW.WarpPullback.Ut",
+   "FPW.WarpPullback.Utt",
+   "FPW.WarpPullback.acc",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.vel",
+   "FPW.shapeData",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.chain_second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 143,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "_private.FPW.WarpPullback.0.FPW.WarpPullback.coord_cont",
+  "type": "Continuous fun p => FPW.WarpCylinder.coord p.1 p.2",
+  "uses": [
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 147,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.pos_cont",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g → 4 ≤ s → ContinuousOn (Function.uncurry (FPW.WarpPullback.pos a g)) (FPW.WallModes.closedRegion T)",
+  "uses": [
+   "FPW.WallModes.closedRegion",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_continuousOn",
+   "FPW.WarpCylinder.strip",
+   "FPW.WarpPullback.pos",
+   "FPW.shapeData",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.coord_cont"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 154,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.vel_cont",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g → 4 ≤ s → ContinuousOn (Function.uncurry (FPW.WarpPullback.vel a g)) (FPW.WallModes.closedRegion T)",
+  "uses": [
+   "FPW.WallModes.closedRegion",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_continuousOn",
+   "FPW.WarpCylinder.strip",
+   "FPW.WarpPullback.vel",
+   "FPW.shapeData",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.coord_cont"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 162,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.acc_cont",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g → 4 ≤ s → ContinuousOn (Function.uncurry (FPW.WarpPullback.acc a g)) (FPW.WallModes.closedRegion T)",
+  "uses": [
+   "FPW.WallModes.closedRegion",
+   "FPW.WarpCylinder.P₂",
+   "FPW.WarpCylinder.P₂._proof_1",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_continuousOn",
+   "FPW.WarpCylinder.strip",
+   "FPW.WarpPullback.acc",
+   "FPW.shapeData",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.coord_cont"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 171,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "_private.FPW.WarpPullback.0.FPW.WarpPullback.region_subset",
+  "type": "∀ (T : ℝ), FPW.WallModes.region T ⊆ FPW.WallModes.closedRegion T",
+  "uses": [
+   "FPW.WallModes.closedRegion",
+   "FPW.WallModes.region"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 174,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.U_cont",
+  "type": "∀ {T : ℝ} {s : ℕ} {F : ℂ → ℂ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      ∀ {K : Set ℂ},\n        ContinuousOn F K →\n          (∀ x ∈ Set.Icc 0 T, ∀ (t : ℝ), FPW.WarpPullback.pos a g x t ∈ K) →\n            ContinuousOn (Function.uncurry (FPW.WarpPullback.U a g F)) (FPW.WallModes.closedRegion T)",
+  "uses": [
+   "FPW.WallModes.closedRegion",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.pos_cont",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 181,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.cylinder",
+  "type": "∀ {L : ℝ} {s : ℕ} {F : ℂ → ℂ} {D : Set ℂ} (a : ℝ),\n  0 ≤ L →\n    4 ≤ s →\n      ∀ (u : FPW.ModeBanach.Space) {K : Set ℂ},\n        ContinuousOn F K →\n          (∀ x ∈ Set.Icc 0 (2 * L), ∀ (t : ℝ), FPW.WarpPullback.pos a (FPW.WarpCylinder.coeff L s u) x t ∈ K) →\n            FPW.Helmholtz 1 F D →\n              IsOpen D →\n                (∀ x ∈ Set.Ioo 0 (2 * L), ∀ (t : ℝ), FPW.WarpPullback.pos a (FPW.WarpCylinder.coeff L s u) x t ∈ D) →\n                  FPW.WallModes.Cylinder L a s u (FPW.WarpPullback.U a (FPW.WarpCylinder.coeff L s u) F)\n                    (FPW.WarpPullback.Ux a (FPW.WarpCylinder.coeff L s u) F) (FPW.WarpPullback.Uxx a (FPW.WarpCylinder.coeff L s u) F)\n                    (FPW.WarpPullback.Ut a (FPW.WarpCylinder.coeff L s u) F) (FPW.WarpPullback.Utt a (FPW.WarpCylinder.coeff L s u) F)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Cylinder.mk",
+   "FPW.WallModes.closedRegion",
+   "FPW.WallModes.region",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpPullback.Hess",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.U_cont",
+   "FPW.WarpPullback.U_periodic",
+   "FPW.WarpPullback.U_t",
+   "FPW.WarpPullback.U_tt",
+   "FPW.WarpPullback.U_x",
+   "FPW.WarpPullback.U_xx",
+   "FPW.WarpPullback.Ut",
+   "FPW.WarpPullback.Utt",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.Uxx",
+   "FPW.WarpPullback.acc",
+   "FPW.WarpPullback.acc_cont",
+   "FPW.WarpPullback.pde_at",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.pos_cont",
+   "FPW.WarpPullback.vel",
+   "FPW.WarpPullback.vel_cont",
+   "FPW.shapeData",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.field_D",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.region_subset"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 215,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.pos_mem_compl",
+  "type": "∀ {L : ℝ} {s : ℕ} {a b : ℝ},\n  0 < a →\n    a < b →\n      0 < L →\n        a * Real.exp L = b →\n          ∀ {u : FPW.ModeBanach.Space},\n            4 ≤ s →\n              FPW.WarpCylinder.Small (2 * L) s (FPW.WarpCylinder.coeff L s u) →\n                ∀ {e : ℂ ≃ₜ ℂ},\n                  FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u →\n                    FPW.shapeWall e b = FPW.recoveredWall b (FPW.ModeBanach.ev L L s) u →\n                      ∀ {x : ℝ},\n                        x ∈ Set.Icc 0 (2 * L) → ∀ (t : ℝ), FPW.WarpPullback.pos a (FPW.WarpCylinder.coeff L s u) x t ∈ (FPW.shapeDomain e a)ᶜ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_inner",
+   "FPW.WarpCylinder.P_mem_exterior",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.pos.eq_1",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeWall",
+   "FPW.shapeWall_range"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 235,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.cylinder_exterior",
+  "type": "∀ {L : ℝ} {s : ℕ} {F : ℂ → ℂ} {a b : ℝ},\n  0 < a →\n    a < b →\n      0 < L →\n        a * Real.exp L = b →\n          ∀ {u : FPW.ModeBanach.Space},\n            4 ≤ s →\n              FPW.WarpCylinder.Small (2 * L) s (FPW.WarpCylinder.coeff L s u) →\n                ∀ {e : ℂ ≃ₜ ℂ},\n                  FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u →\n                    FPW.shapeWall e b = FPW.recoveredWall b (FPW.ModeBanach.ev L L s) u →\n                      ContinuousOn F (FPW.shapeDomain e a)ᶜ →\n                        FPW.Helmholtz 1 F (FPW.exterior (FPW.shapeDomain e a)) →\n                          FPW.WallModes.Cylinder L a s u (FPW.WarpPullback.U a (FPW.WarpCylinder.coeff L s u) F)\n                            (FPW.WarpPullback.Ux a (FPW.WarpCylinder.coeff L s u) F) (FPW.WarpPullback.Uxx a (FPW.WarpCylinder.coeff L s u) F)\n                            (FPW.WarpPullback.Ut a (FPW.WarpCylinder.coeff L s u) F) (FPW.WarpPullback.Utt a (FPW.WarpCylinder.coeff L s u) F)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallModes.Cylinder",
+   "FPW.WarpCylinder.P_mem_exterior",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.Ut",
+   "FPW.WarpPullback.Utt",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.Uxx",
+   "FPW.WarpPullback.cylinder",
+   "FPW.WarpPullback.pos_mem_compl",
+   "FPW.exterior",
+   "FPW.exterior_open",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 250,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.U_inner_zero",
+  "type": "∀ {L : ℝ} {s : ℕ} {F : ℂ → ℂ} {a : ℝ},\n  0 < a →\n    0 ≤ L →\n      4 ≤ s →\n        ∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n          FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u →\n            (∀ z ∈ frontier (FPW.shapeDomain e a), F z = 0) → ∀ (t : ℝ), FPW.WarpPullback.U a (FPW.WarpCylinder.coeff L s u) F 0 t = 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_inner",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.U.eq_1",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.pos.eq_1",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeWall",
+   "FPW.shapeWall_range"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 264,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.U_x_within",
+  "type": "∀ {T : ℝ} {s : ℕ} {F : ℂ → ℂ} {D : Set ℂ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      FPW.Helmholtz 1 F D →\n        IsOpen D →\n          ∀ {x : ℝ},\n            x ∈ Set.Icc 0 T →\n              ∀ {t : ℝ},\n                FPW.WarpPullback.pos a g x t ∈ D →\n                  HasDerivWithinAt (fun y => FPW.WarpPullback.U a g F y t) (FPW.WarpPullback.Ux a g F x t) (Set.Icc 0 T) x",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.WarpCylinder.P_x",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.vel",
+   "FPW.shapeData",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.hasD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 270,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.Ux_collar",
+  "type": "∀ {T : ℝ} {s : ℕ} {F : ℂ → ℂ} {D : Set ℂ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      FPW.Helmholtz 1 F D →\n        IsOpen D →\n          ∀ {c : ℝ},\n            0 ≤ c →\n              (∀ x ∈ Set.Icc c T, ∀ (t : ℝ), FPW.WarpPullback.pos a g x t ∈ D) →\n                ContinuousOn (Function.uncurry (FPW.WarpPullback.Ux a g F)) (Set.Icc c T ×ˢ Set.univ)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.WallModes.closedRegion",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.pos_cont",
+   "FPW.WarpPullback.vel",
+   "FPW.WarpPullback.vel_cont",
+   "FPW.shapeData",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.field_D"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 279,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.Ux_collar_exterior",
+  "type": "∀ {L : ℝ} {s : ℕ} {F : ℂ → ℂ} {a b : ℝ},\n  0 < a →\n    a < b →\n      0 < L →\n        a * Real.exp L = b →\n          ∀ {u : FPW.ModeBanach.Space},\n            4 ≤ s →\n              FPW.WarpCylinder.Small (2 * L) s (FPW.WarpCylinder.coeff L s u) →\n                ∀ {e : ℂ ≃ₜ ℂ},\n                  FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u →\n                    FPW.shapeWall e b = FPW.recoveredWall b (FPW.ModeBanach.ev L L s) u →\n                      FPW.Helmholtz 1 F (FPW.exterior (FPW.shapeDomain e a)) →\n                        ContinuousOn (Function.uncurry (FPW.WarpPullback.Ux a (FPW.WarpCylinder.coeff L s u) F)) (Set.Icc L (2 * L) ×ˢ Set.univ)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P_mem_exterior",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.Ux_collar",
+   "FPW.exterior",
+   "FPW.exterior_open",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 292,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.physical_exterior",
+  "type": "∀ {L : ℝ} {s : ℕ} {F : ℂ → ℂ} {a b : ℝ},\n  0 < a →\n    a < b →\n      0 < L →\n        a * Real.exp L = b →\n          ∀ {u : FPW.ModeBanach.Space},\n            4 ≤ s →\n              FPW.WarpCylinder.Small (2 * L) s (FPW.WarpCylinder.coeff L s u) →\n                ∀ {e : ℂ ≃ₜ ℂ},\n                  FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u →\n                    FPW.shapeWall e b = FPW.recoveredWall b (FPW.ModeBanach.ev L L s) u →\n                      ContinuousOn F (FPW.shapeDomain e a)ᶜ →\n                        FPW.Helmholtz 1 F (FPW.exterior (FPW.shapeDomain e a)) →\n                          (∀ z ∈ frontier (FPW.shapeDomain e a), F z = 0) →\n                            FPW.WallSolution.Physical L a s u (FPW.WallModes.mode (FPW.WarpPullback.U a (FPW.WarpCylinder.coeff L s u) F))\n                              (FPW.WallModes.mode (FPW.WarpPullback.Ux a (FPW.WarpCylinder.coeff L s u) F))",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallModes.Cylinder.physical",
+   "FPW.WallModes.mode",
+   "FPW.WallSolution.Physical",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.U_inner_zero",
+   "FPW.WarpPullback.Ut",
+   "FPW.WarpPullback.Utt",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.Uxx",
+   "FPW.WarpPullback.cylinder_exterior",
+   "FPW.exterior",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 306,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.terminal_exterior",
+  "type": "∀ {L : ℝ} {s : ℕ} {F : ℂ → ℂ} {a b : ℝ},\n  0 < a →\n    a < b →\n      0 < L →\n        a * Real.exp L = b →\n          ∀ {u : FPW.ModeBanach.Space},\n            4 ≤ s →\n              FPW.WarpCylinder.Small (2 * L) s (FPW.WarpCylinder.coeff L s u) →\n                ∀ {e : ℂ ≃ₜ ℂ},\n                  FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u →\n                    FPW.shapeWall e b = FPW.recoveredWall b (FPW.ModeBanach.ev L L s) u →\n                      ContinuousOn F (FPW.shapeDomain e a)ᶜ →\n                        FPW.Helmholtz 1 F (FPW.exterior (FPW.shapeDomain e a)) →\n                          (∀ z ∈ frontier (FPW.shapeDomain e a), F z = 0) →\n                            ∀ {z : ↥FPW.StripEndpoint},\n                              (FPW.StripPacked.endpoint s z = fun n =>\n                                  FPW.WallModes.mode (FPW.WarpPullback.U a (FPW.WarpCylinder.coeff L s u) F) n (2 * L)) →\n                                ∀ (K : ℕ),\n                                  FPW.WallSolution.Terminal L a s K u z\n                                    (FPW.WallModes.mode (FPW.WarpPullback.U a (FPW.WarpCylinder.coeff L s u) F))\n                                    (FPW.WallModes.mode (FPW.WarpPullback.Ux a (FPW.WarpCylinder.coeff L s u) F))",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.WallModes.Cylinder.terminal",
+   "FPW.WallModes.mode",
+   "FPW.WallSolution.Terminal",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.U_inner_zero",
+   "FPW.WarpPullback.Ut",
+   "FPW.WarpPullback.Utt",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.Ux_collar_exterior",
+   "FPW.WarpPullback.Uxx",
+   "FPW.WarpPullback.cylinder_exterior",
+   "FPW.exterior",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 329,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.pos_mem_ball",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {a R : ℝ},\n  0 < a →\n    FPW.shapeData T s g →\n      4 ≤ s →\n        a * Real.exp T * (1 + FPW.WarpCylinder.budget T s g) < R →\n          ∀ {x : ℝ}, x ∈ Set.Icc 0 T → ∀ (t : ℝ), FPW.WarpPullback.pos a g x t ∈ Metric.ball 0 R",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_norm_bound",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpPullback.pos",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 334,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.eventually_chart_in_ball",
+  "type": "∀ {L a R : ℝ},\n  0 < a →\n    0 ≤ L →\n      ∀ (s : ℕ),\n        a * Real.exp (2 * L) < R →\n          ∀ᶠ (u : FPW.ModeBanach.Space) in nhds 0,\n            a * Real.exp (2 * L) * (1 + FPW.WarpCylinder.budget (2 * L) s (FPW.WarpCylinder.coeff L s u)) < R",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeSize",
+   "FPW.WarpCylinder.decay",
+   "FPW.shapeSize",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 349,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.local_cylinder",
+  "type": "∀ {L : ℝ} {s : ℕ} {D : Set ℂ} {a b : ℝ},\n  0 < a →\n    a < b →\n      0 < L →\n        a * Real.exp L = b →\n          ∀ {u : FPW.ModeBanach.Space},\n            4 ≤ s →\n              FPW.WarpCylinder.Small (2 * L) s (FPW.WarpCylinder.coeff L s u) →\n                ∀ {e : ℂ ≃ₜ ℂ},\n                  FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u →\n                    FPW.shapeWall e b = FPW.recoveredWall b (FPW.ModeBanach.ev L L s) u →\n                      ∀ {v w G : FPW.Field},\n                        IsOpen D →\n                          (∀ x ∈ Set.Icc 0 (2 * L), ∀ (t : ℝ), FPW.WarpPullback.pos a (FPW.WarpCylinder.coeff L s u) x t ∈ D) →\n                            FPW.Helmholtz 1 v D →\n                              FPW.Radiator 1 (FPW.shapeDomain e a) w G →\n                                FPW.WallModes.Cylinder L a s u (FPW.WarpPullback.U a (FPW.WarpCylinder.coeff L s u) (v + w))\n                                    (FPW.WarpPullback.Ux a (FPW.WarpCylinder.coeff L s u) (v + w))\n                                    (FPW.WarpPullback.Uxx a (FPW.WarpCylinder.coeff L s u) (v + w))\n                                    (FPW.WarpPullback.Ut a (FPW.WarpCylinder.coeff L s u) (v + w))\n                                    (FPW.WarpPullback.Utt a (FPW.WarpCylinder.coeff L s u) (v + w)) ∧\n                                  ContinuousOn (Function.uncurry (FPW.WarpPullback.Ux a (FPW.WarpCylinder.coeff L s u) (v + w)))\n                                    (Set.Icc L (2 * L) ×ˢ Set.univ)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.Helmholtz.add",
+   "FPW.Helmholtz.mono",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.Radiator.pde",
+   "FPW.Radiator.trace",
+   "FPW.WallModes.Cylinder",
+   "FPW.WarpCylinder.P_mem_exterior",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.Ut",
+   "FPW.WarpPullback.Utt",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.Ux_collar",
+   "FPW.WarpPullback.Uxx",
+   "FPW.WarpPullback.cylinder",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.pos_mem_compl",
+   "FPW.exterior",
+   "FPW.exterior_open",
+   "FPW.recoveredWall",
+   "FPW.second",
+   "FPW.shapeDomain",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 378,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.local_physical",
+  "type": "∀ {L : ℝ} {s : ℕ} {D : Set ℂ} {a b : ℝ},\n  0 < a →\n    a < b →\n      0 < L →\n        a * Real.exp L = b →\n          ∀ {u : FPW.ModeBanach.Space},\n            4 ≤ s →\n              FPW.WarpCylinder.Small (2 * L) s (FPW.WarpCylinder.coeff L s u) →\n                ∀ {e : ℂ ≃ₜ ℂ},\n                  FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u →\n                    FPW.shapeWall e b = FPW.recoveredWall b (FPW.ModeBanach.ev L L s) u →\n                      ∀ {v w G : FPW.Field},\n                        IsOpen D →\n                          (∀ x ∈ Set.Icc 0 (2 * L), ∀ (t : ℝ), FPW.WarpPullback.pos a (FPW.WarpCylinder.coeff L s u) x t ∈ D) →\n                            FPW.Helmholtz 1 v D →\n                              FPW.Radiator 1 (FPW.shapeDomain e a) w G →\n                                (∀ (t : ℝ), (v + w) (FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u t) = 0) →\n                                  FPW.WallSolution.Physical L a s u\n                                    (FPW.WallModes.mode (FPW.WarpPullback.U a (FPW.WarpCylinder.coeff L s u) (v + w)))\n                                    (FPW.WallModes.mode (FPW.WarpPullback.Ux a (FPW.WarpCylinder.coeff L s u) (v + w)))",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Cylinder.physical",
+   "FPW.WallModes.mode",
+   "FPW.WallSolution.Physical",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_inner",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.U.eq_1",
+   "FPW.WarpPullback.Ut",
+   "FPW.WarpPullback.Utt",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.Uxx",
+   "FPW.WarpPullback.local_cylinder",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.pos.eq_1",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 394,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.local_terminal",
+  "type": "∀ {L : ℝ} {s : ℕ} {D : Set ℂ} {a b : ℝ},\n  0 < a →\n    a < b →\n      0 < L →\n        a * Real.exp L = b →\n          ∀ {u : FPW.ModeBanach.Space},\n            4 ≤ s →\n              FPW.WarpCylinder.Small (2 * L) s (FPW.WarpCylinder.coeff L s u) →\n                ∀ {e : ℂ ≃ₜ ℂ},\n                  FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u →\n                    FPW.shapeWall e b = FPW.recoveredWall b (FPW.ModeBanach.ev L L s) u →\n                      ∀ {v w G : FPW.Field},\n                        IsOpen D →\n                          (∀ x ∈ Set.Icc 0 (2 * L), ∀ (t : ℝ), FPW.WarpPullback.pos a (FPW.WarpCylinder.coeff L s u) x t ∈ D) →\n                            FPW.Helmholtz 1 v D →\n                              FPW.Radiator 1 (FPW.shapeDomain e a) w G →\n                                (∀ (t : ℝ), (v + w) (FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u t) = 0) →\n                                  ∀ {z : ↥FPW.StripEndpoint},\n                                    (FPW.StripPacked.endpoint s z = fun n =>\n                                        FPW.WallModes.mode (FPW.WarpPullback.U a (FPW.WarpCylinder.coeff L s u) (v + w)) n (2 * L)) →\n                                      ∀ (K : ℕ),\n                                        FPW.WallSolution.Terminal L a s K u z\n                                          (FPW.WallModes.mode (FPW.WarpPullback.U a (FPW.WarpCylinder.coeff L s u) (v + w)))\n                                          (FPW.WallModes.mode (FPW.WarpPullback.Ux a (FPW.WarpCylinder.coeff L s u) (v + w)))",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.Radiator",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Cylinder.terminal",
+   "FPW.WallModes.mode",
+   "FPW.WallSolution.Terminal",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_inner",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.U.eq_1",
+   "FPW.WarpPullback.Ut",
+   "FPW.WarpPullback.Utt",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.Uxx",
+   "FPW.WarpPullback.local_cylinder",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.pos.eq_1",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 413,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.Ux_add",
+  "type": "∀ {D : Set ℂ} (a : ℝ) (g : ℤ → ℂ) {v w G : FPW.Field} {H : Set ℂ},\n  IsOpen D →\n    FPW.Helmholtz 1 v D →\n      FPW.Radiator 1 H w G →\n        ∀ {x t : ℝ},\n          FPW.WarpPullback.pos a g x t ∈ D →\n            FPW.WarpPullback.pos a g x t ∈ FPW.exterior H →\n              FPW.WarpPullback.Ux a g (v + w) x t = FPW.WarpPullback.Ux a g v x t + FPW.WarpPullback.Ux a g w x t",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Radiator",
+   "FPW.Radiator.pde",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.Ux.eq_1",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.vel",
+   "FPW.exterior",
+   "FPW.exterior_open",
+   "_private.FPW.WarpPullback.0.FPW.WarpPullback.hasD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.Hess._proof_1",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.Hess._proof_2",
+  "type": "SMulCommClass ℝ ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.Hess._proof_3",
+  "type": "ContinuousConstSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.Hess._proof_4",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.U.eq_1",
+  "type": "∀ (a : ℝ) (g : ℤ → ℂ) (F : ℂ → ℂ) (x t : ℝ), FPW.WarpPullback.U a g F x t = F (FPW.WarpPullback.pos a g x t)",
+  "uses": [
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.Ux.eq_1",
+  "type": "∀ (a : ℝ) (g : ℤ → ℂ) (F : ℂ → ℂ) (x t : ℝ),\n  FPW.WarpPullback.Ux a g F x t = (fderiv ℝ F (FPW.WarpPullback.pos a g x t)) (FPW.WarpPullback.vel a g x t)",
+  "uses": [
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.vel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpPullback",
+  "module": "FPW.WarpPullback",
+  "name": "FPW.WarpPullback.pos.eq_1",
+  "type": "∀ (a : ℝ) (g : ℤ → ℂ) (x t : ℝ), FPW.WarpPullback.pos a g x t = FPW.WarpCylinder.P a g (FPW.WarpCylinder.coord x t)",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpPullback.pos"
+  ]
+ }
+]

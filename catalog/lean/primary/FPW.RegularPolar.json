@@ -1,0 +1,340 @@
+[
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.tangent",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.angular",
+  "type": "(ℂ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.tangent"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.angular₂",
+  "type": "(ℂ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.RegularFourier.radial",
+   "FPW.RegularFourier.radial₂",
+   "FPW.RegularFourier.trace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.phase_deriv",
+  "type": "∀ (t : ℝ), HasDerivAt FPW.oscExp (FPW.RegularFourier.tangent t) t",
+  "uses": [
+   "FPW.RegularFourier.tangent",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.tangent_deriv",
+  "type": "∀ (t : ℝ), HasDerivAt FPW.RegularFourier.tangent (-FPW.oscExp t) t",
+  "uses": [
+   "FPW.RegularFourier.phase_deriv",
+   "FPW.RegularFourier.tangent",
+   "FPW.RegularFourier.tangent.eq_1",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.point_angular_deriv",
+  "type": "∀ (r t : ℝ), HasDerivAt (FPW.RegularFourier.point r) (r • FPW.RegularFourier.tangent t) t",
+  "uses": [
+   "FPW.RegularFourier.phase_deriv",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.tangent",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 39,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.weight_deriv",
+  "type": "∀ (n : ℤ) (t : ℝ), HasDerivAt (FPW.RegularFourier.weight n) (-(Complex.I * ↑n) * FPW.RegularFourier.weight n t) t",
+  "uses": [
+   "FPW.RegularFourier.weight",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.weight_endpoints",
+  "type": "∀ (n : ℤ), FPW.RegularFourier.weight n (2 * Real.pi) = FPW.RegularFourier.weight n 0",
+  "uses": [
+   "FPW.RegularFourier.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.mean_deriv",
+  "type": "∀ (n : ℤ) {f g : ℝ → ℂ},\n  (∀ (t : ℝ), HasDerivAt f (g t) t) →\n    Continuous g → f (2 * Real.pi) = f 0 → FPW.RegularFourier.mean n g = Complex.I * ↑n * FPW.RegularFourier.mean n f",
+  "uses": [
+   "FPW.RegularFourier.continuous_weight",
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.mean.eq_1",
+   "FPW.RegularFourier.weight",
+   "FPW.RegularFourier.weight_deriv",
+   "FPW.RegularFourier.weight_endpoints"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 70,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.mean_add",
+  "type": "∀ (n : ℤ) {f g : ℝ → ℂ},\n  Continuous f → Continuous g → (FPW.RegularFourier.mean n fun t => f t + g t) = FPW.RegularFourier.mean n f + FPW.RegularFourier.mean n g",
+  "uses": [
+   "FPW.RegularFourier.continuous_weight",
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 78,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.mean_mul",
+  "type": "∀ (n : ℤ) (c : ℂ) (f : ℝ → ℂ), (FPW.RegularFourier.mean n fun t => c * f t) = c * FPW.RegularFourier.mean n f",
+  "uses": [
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 84,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "_private.FPW.RegularPolar.0.FPW.RegularFourier.oscExp_real",
+  "type": "∀ (t : ℝ), FPW.oscExp t = Real.cos t • 1 + Real.sin t • Complex.I",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 89,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "_private.FPW.RegularPolar.0.FPW.RegularFourier.tangent_real",
+  "type": "∀ (t : ℝ), FPW.RegularFourier.tangent t = -Real.sin t • 1 + Real.cos t • Complex.I",
+  "uses": [
+   "FPW.RegularFourier.tangent",
+   "FPW.RegularFourier.tangent.eq_1",
+   "FPW.oscExp",
+   "_private.FPW.RegularPolar.0.FPW.RegularFourier.oscExp_real"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 96,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.hessian_trace_rotation",
+  "type": "∀ (L : ℂ →L[ℝ] ℂ →L[ℝ] ℂ) (t : ℝ),\n  (L (FPW.oscExp t)) (FPW.oscExp t) + (L (FPW.RegularFourier.tangent t)) (FPW.RegularFourier.tangent t) = (L 1) 1 + (L Complex.I) Complex.I",
+  "uses": [
+   "FPW.RegularFourier.tangent",
+   "FPW.oscExp",
+   "_private.FPW.RegularPolar.0.FPW.RegularFourier.oscExp_real",
+   "_private.FPW.RegularPolar.0.FPW.RegularFourier.tangent_real"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 108,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.second_eq_hess",
+  "type": "∀ {v : ℂ → ℂ} {R : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) → ∀ {X : ℂ}, X ∈ Metric.ball 0 R → ∀ (e : ℂ), FPW.second v e X = ((fderiv ℝ (fderiv ℝ v) X) e) e",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.hasDD",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 115,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.continuous_angular",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → |r| < R → Continuous (FPW.RegularFourier.angular v r)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.angular",
+   "FPW.RegularFourier.contDiffOn_fderiv",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.point_continuousOn",
+   "FPW.RegularFourier.tangent",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 120,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.continuous_angular₂",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → |r| < R → Continuous (FPW.RegularFourier.angular₂ v r)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.angular₂",
+   "FPW.RegularFourier.continuous_radial",
+   "FPW.RegularFourier.continuous_radial₂",
+   "FPW.RegularFourier.continuous_trace",
+   "FPW.RegularFourier.radial",
+   "FPW.RegularFourier.radial₂",
+   "FPW.RegularFourier.trace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 125,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.trace_angular_deriv",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) → |r| < R → ∀ (t : ℝ), HasDerivAt (FPW.RegularFourier.trace v r) (FPW.RegularFourier.angular v r t) t",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.angular",
+   "FPW.RegularFourier.hasD",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.point_angular_deriv",
+   "FPW.RegularFourier.point_mem",
+   "FPW.RegularFourier.tangent",
+   "FPW.RegularFourier.trace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 131,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.angular_deriv",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) → |r| < R → ∀ (t : ℝ), HasDerivAt (FPW.RegularFourier.angular v r) (FPW.RegularFourier.angular₂ v r t) t",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.RegularFourier.angular",
+   "FPW.RegularFourier.angular₂",
+   "FPW.RegularFourier.hasDD",
+   "FPW.RegularFourier.hessian_trace_rotation",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.point_angular_deriv",
+   "FPW.RegularFourier.point_mem",
+   "FPW.RegularFourier.radial",
+   "FPW.RegularFourier.radial₂",
+   "FPW.RegularFourier.radial₂._proof_1",
+   "FPW.RegularFourier.radial₂._proof_2",
+   "FPW.RegularFourier.radial₂._proof_3",
+   "FPW.RegularFourier.radial₂._proof_4",
+   "FPW.RegularFourier.second_eq_hess",
+   "FPW.RegularFourier.tangent",
+   "FPW.RegularFourier.tangent_deriv",
+   "FPW.RegularFourier.trace",
+   "FPW.oscExp",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 144,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.coeff_ode",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ (n : ℤ),\n      |r| < R →\n        ↑r ^ 2 * FPW.RegularFourier.coeffDD v n r + ↑r * FPW.RegularFourier.coeffD v n r + (↑r ^ 2 - ↑n ^ 2) * FPW.RegularFourier.coeff v n r = 0",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.angular",
+   "FPW.RegularFourier.angular_deriv",
+   "FPW.RegularFourier.angular₂",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeffD",
+   "FPW.RegularFourier.coeffDD",
+   "FPW.RegularFourier.continuous_angular",
+   "FPW.RegularFourier.continuous_angular₂",
+   "FPW.RegularFourier.continuous_radial",
+   "FPW.RegularFourier.continuous_radial₂",
+   "FPW.RegularFourier.continuous_trace",
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean_add",
+   "FPW.RegularFourier.mean_deriv",
+   "FPW.RegularFourier.mean_mul",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.radial",
+   "FPW.RegularFourier.radial₂",
+   "FPW.RegularFourier.tangent",
+   "FPW.RegularFourier.trace",
+   "FPW.RegularFourier.trace_angular_deriv",
+   "FPW.oscExp",
+   "FPW.oscExp_add_period"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.tangent.eq_1",
+  "type": "∀ (t : ℝ), FPW.RegularFourier.tangent t = Complex.I * FPW.oscExp t",
+  "uses": [
+   "FPW.RegularFourier.tangent",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularPolar",
+  "module": "FPW.RegularPolar",
+  "name": "FPW.RegularFourier.weight.eq_1",
+  "type": "∀ (n : ℤ) (t : ℝ), FPW.RegularFourier.weight n t = FPW.oscExp (-↑n * t)",
+  "uses": [
+   "FPW.RegularFourier.weight",
+   "FPW.oscExp"
+  ]
+ }
+]

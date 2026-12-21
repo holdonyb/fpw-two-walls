@@ -1,0 +1,1804 @@
+[
+ {
+  "kind": "other",
+  "line": 21,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.Pair",
+  "type": "Type",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 24,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mat",
+  "type": "ℂ → ℂ → ℂ → ℂ → FPW.ModeBlock.Pair →L[ℂ] FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.mat._proof_1",
+   "FPW.ModeBlock.mat._proof_2",
+   "FPW.ModeBlock.mat._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mat_apply",
+  "type": "∀ (a b c d : ℂ) (z : FPW.ModeBlock.Pair), (FPW.ModeBlock.mat a b c d) z = (a * z.1 + b * z.2, c * z.1 + d * z.2)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.mat"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 33,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.invMat",
+  "type": "ℂ → ℂ → ℂ → ℂ → FPW.ModeBlock.Pair →L[ℂ] FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.mat"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.invMat_mat",
+  "type": "∀ {a b c d : ℂ}, a * d - b * c ≠ 0 → ∀ (z : FPW.ModeBlock.Pair), (FPW.ModeBlock.invMat a b c d) ((FPW.ModeBlock.mat a b c d) z) = z",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.invMat",
+   "FPW.ModeBlock.invMat_mat._simp_1_2",
+   "FPW.ModeBlock.mat"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mat_invMat",
+  "type": "∀ {a b c d : ℂ}, a * d - b * c ≠ 0 → ∀ (z : FPW.ModeBlock.Pair), (FPW.ModeBlock.mat a b c d) ((FPW.ModeBlock.invMat a b c d) z) = z",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.invMat",
+   "FPW.ModeBlock.mat",
+   "FPW.ModeBlock.mat_invMat._simp_1_2",
+   "FPW.ModeBlock.mat_invMat._simp_1_3"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 49,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.matEquiv",
+  "type": "{a b c d : ℂ} → a * d - b * c ≠ 0 → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.invMat",
+   "FPW.ModeBlock.invMat_mat",
+   "FPW.ModeBlock.mat",
+   "FPW.ModeBlock.matEquiv._proof_1",
+   "FPW.ModeBlock.matEquiv._proof_2",
+   "FPW.ModeBlock.mat_invMat"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mat_norm_le",
+  "type": "∀ (a b c d : ℂ), ‖FPW.ModeBlock.mat a b c d‖ ≤ ‖a‖ + ‖b‖ + ‖c‖ + ‖d‖",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.mat",
+   "FPW.ModeBlock.mat_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 75,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.invMat_norm_le",
+  "type": "∀ (a b c d : ℂ), ‖FPW.ModeBlock.invMat a b c d‖ ≤ (‖a‖ + ‖b‖ + ‖c‖ + ‖d‖) / ‖a * d - b * c‖",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.invMat",
+   "FPW.ModeBlock.mat",
+   "FPW.ModeBlock.mat_norm_le"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 83,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.Uniform",
+  "type": "(ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair) → Prop",
+  "uses": [
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 88,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.uniform_upper",
+  "type": "∀ {f : ℕ → ℝ} {r : ℝ}, Filter.Tendsto f Filter.atTop (nhds r) → ∃ K, 0 < K ∧ ∀ (n : ℕ), f n ≤ K",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 96,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.uniform_lower",
+  "type": "∀ {f : ℕ → ℝ} {r : ℝ}, (∀ (n : ℕ), 0 < f n) → Filter.Tendsto f Filter.atTop (nhds r) → 0 < r → ∃ δ, 0 < δ ∧ ∀ (n : ℕ), δ ≤ f n",
+  "uses": [
+   "FPW.ModeBlock.uniform_upper"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 104,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.uniform_matrices",
+  "type": "∀ {a b c d : ℕ → ℂ} {f : ℕ → ℝ} {r : ℝ} (hdet : ∀ (n : ℕ), a n * d n - b n * c n ≠ 0),\n  (∀ (n : ℕ), ‖a n‖ + ‖b n‖ + ‖c n‖ + ‖d n‖ ≤ f n) →\n    Filter.Tendsto f Filter.atTop (nhds r) →\n      (∃ δ, 0 < δ ∧ ∀ (n : ℕ), δ ≤ ‖a n * d n - b n * c n‖) → FPW.ModeBlock.Uniform fun n => FPW.ModeBlock.matEquiv ⋯",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.invMat",
+   "FPW.ModeBlock.invMat_norm_le",
+   "FPW.ModeBlock.mat",
+   "FPW.ModeBlock.matEquiv",
+   "FPW.ModeBlock.mat_norm_le",
+   "FPW.ModeBlock.uniform_upper"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 123,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.scale",
+  "type": "ℝ → ℕ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 125,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.scale_pos",
+  "type": "∀ (L : ℝ) (j : ℕ), 0 < FPW.ModeBlock.scale L j",
+  "uses": [
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 127,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.scale_succ",
+  "type": "∀ (L : ℝ) (j : ℕ), FPW.ModeBlock.scale L (j + 1) = Real.exp L * FPW.ModeBlock.scale L j",
+  "uses": [
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 135,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.damp",
+  "type": "ℝ → ℕ → ℝ",
+  "uses": [
+   "FPW.ModeBlock.damp._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 137,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.damp_scale_sq",
+  "type": "∀ (L : ℝ) (n : ℕ), FPW.ModeBlock.damp L n * FPW.ModeBlock.scale L (n + 1) ^ 2 = 1",
+  "uses": [
+   "FPW.ModeBlock.damp",
+   "FPW.ModeBlock.damp._proof_1",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 143,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.damp_lt_one",
+  "type": "∀ {L : ℝ}, 0 < L → ∀ (n : ℕ), FPW.ModeBlock.damp L n < 1",
+  "uses": [
+   "FPW.ModeBlock.damp",
+   "FPW.ModeBlock.damp._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 146,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.damp_limit",
+  "type": "∀ {L : ℝ}, 0 < L → Filter.Tendsto (FPW.ModeBlock.damp L) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.ModeBlock.damp",
+   "FPW.ModeBlock.damp._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 151,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.wall_det_ne",
+  "type": "∀ {L : ℝ}, 0 < L → ∀ (n : ℕ), 1 / 2 * (1 / 2) - ↑(FPW.ModeBlock.damp L n) / 2 * (1 / 2) ≠ 0",
+  "uses": [
+   "FPW.ModeBlock.damp",
+   "FPW.ModeBlock.damp_lt_one"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 165,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.wall",
+  "type": "{L : ℝ} → 0 < L → ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.damp",
+   "FPW.ModeBlock.damp._proof_1",
+   "FPW.ModeBlock.matEquiv",
+   "FPW.ModeBlock.wall_det_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 168,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.wall_apply",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (n : ℕ) (z : FPW.ModeBlock.Pair),\n  (FPW.ModeBlock.wall hL n) z = ((z.1 + ↑(FPW.ModeBlock.damp L n) * z.2) / 2, (z.1 + z.2) / 2)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.damp",
+   "FPW.ModeBlock.damp._proof_1",
+   "FPW.ModeBlock.mat",
+   "FPW.ModeBlock.mat_apply",
+   "FPW.ModeBlock.wall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 174,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.wall_symm_apply",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (n : ℕ) (w : FPW.ModeBlock.Pair),\n  (FPW.ModeBlock.wall hL n).symm w =\n    (2 * (w.1 - ↑(FPW.ModeBlock.damp L n) * w.2) / (1 - ↑(FPW.ModeBlock.damp L n)), 2 * (w.2 - w.1) / (1 - ↑(FPW.ModeBlock.damp L n)))",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.damp",
+   "FPW.ModeBlock.damp_lt_one",
+   "FPW.ModeBlock.wall",
+   "FPW.ModeBlock.wall_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 185,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.wall_uniform",
+  "type": "∀ {L : ℝ} (hL : 0 < L), FPW.ModeBlock.Uniform (FPW.ModeBlock.wall hL)",
+  "uses": [
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.damp",
+   "FPW.ModeBlock.damp_limit",
+   "FPW.ModeBlock.uniform_lower",
+   "FPW.ModeBlock.uniform_matrices",
+   "FPW.ModeBlock.wall",
+   "FPW.ModeBlock.wall_det_ne"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 201,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.StrictRatios",
+  "type": "(ℕ → ℂ) → Prop",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 204,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.ScaledLimit",
+  "type": "ℝ → (ℕ → ℂ) → Prop",
+  "uses": [
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 207,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.scaledLimit_of_complex",
+  "type": "∀ {L : ℝ} {R : ℕ → ℂ}, Filter.Tendsto (fun j => ↑(FPW.ModeBlock.scale L j) * R j) Filter.atTop (nhds 1) → FPW.ModeBlock.ScaledLimit L R",
+  "uses": [
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 214,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.posEntry",
+  "type": "ℝ → ℝ → (ℕ → ℂ) → ℕ → ℂ",
+  "uses": [
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 218,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.negEntry",
+  "type": "ℝ → ℝ → (ℕ → ℂ) → ℕ → ℂ",
+  "uses": [
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 224,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.posEntry_norm",
+  "type": "∀ (L C : ℝ) (R : ℕ → ℂ) (n : ℕ), ‖FPW.ModeBlock.posEntry L C R n‖ = ‖↑C‖ * FPW.ModeBlock.scale L (n + 1) * ‖R (n + 2)‖",
+  "uses": [
+   "FPW.ModeBlock.posEntry",
+   "FPW.ModeBlock.posEntry.eq_1",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 228,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.negEntry_norm",
+  "type": "∀ (L C : ℝ) (R : ℕ → ℂ) (n : ℕ), ‖FPW.ModeBlock.negEntry L C R n‖ = ‖↑C‖ * FPW.ModeBlock.scale L (n + 1) * ‖R n‖",
+  "uses": [
+   "FPW.ModeBlock.negEntry",
+   "FPW.ModeBlock.negEntry.eq_1",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 233,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.posEntry_limit",
+  "type": "∀ {L : ℝ} {R : ℕ → ℂ} (C : ℝ),\n  FPW.ModeBlock.ScaledLimit L R → Filter.Tendsto (fun n => ‖FPW.ModeBlock.posEntry L C R n‖) Filter.atTop (nhds (‖↑C‖ * Real.exp (-L)))",
+  "uses": [
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.posEntry",
+   "FPW.ModeBlock.posEntry_norm",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_succ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 245,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.negEntry_limit",
+  "type": "∀ {L : ℝ} {R : ℕ → ℂ} (C : ℝ),\n  FPW.ModeBlock.ScaledLimit L R → Filter.Tendsto (fun n => ‖FPW.ModeBlock.negEntry L C R n‖) Filter.atTop (nhds (‖↑C‖ * Real.exp L))",
+  "uses": [
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.negEntry",
+   "FPW.ModeBlock.negEntry_norm",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_succ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 256,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.entries_strict",
+  "type": "∀ {C : ℝ} {R : ℕ → ℂ} (L : ℝ),\n  C ≠ 0 → FPW.ModeBlock.StrictRatios R → ∀ (n : ℕ), ‖FPW.ModeBlock.posEntry L C R n‖ < ‖FPW.ModeBlock.negEntry L C R n‖",
+  "uses": [
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.negEntry",
+   "FPW.ModeBlock.negEntry_norm",
+   "FPW.ModeBlock.posEntry",
+   "FPW.ModeBlock.posEntry_norm",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 262,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.entries_separated",
+  "type": "∀ {L C : ℝ} {R : ℕ → ℂ},\n  0 < L →\n    C ≠ 0 →\n      FPW.ModeBlock.StrictRatios R →\n        FPW.ModeBlock.ScaledLimit L R → ∃ δ, 0 < δ ∧ ∀ (n : ℕ), δ ≤ ‖FPW.ModeBlock.negEntry L C R n - FPW.ModeBlock.posEntry L C R n‖",
+  "uses": [
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.entries_strict",
+   "FPW.ModeBlock.negEntry",
+   "FPW.ModeBlock.negEntry_limit",
+   "FPW.ModeBlock.posEntry",
+   "FPW.ModeBlock.posEntry_limit",
+   "FPW.ModeBlock.uniform_lower"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 273,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.shell_det_ne",
+  "type": "∀ {C b : ℝ} {R : ℕ → ℂ} (L : ℝ),\n  b ≠ 0 → C ≠ 0 → FPW.ModeBlock.StrictRatios R → ∀ (n : ℕ), FPW.ModeBlock.posEntry L C R n * ↑b - ↑b * FPW.ModeBlock.negEntry L C R n ≠ 0",
+  "uses": [
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.entries_strict",
+   "FPW.ModeBlock.negEntry",
+   "FPW.ModeBlock.posEntry"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 280,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.shell",
+  "type": "{C b : ℝ} → {R : ℕ → ℂ} → ℝ → b ≠ 0 → C ≠ 0 → FPW.ModeBlock.StrictRatios R → ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.matEquiv",
+   "FPW.ModeBlock.negEntry",
+   "FPW.ModeBlock.posEntry",
+   "FPW.ModeBlock.shell_det_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 284,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.shell_apply",
+  "type": "∀ {C b : ℝ} {R : ℕ → ℂ} (L : ℝ) (hb : b ≠ 0) (hC : C ≠ 0) (hs : FPW.ModeBlock.StrictRatios R) (n : ℕ) (w : FPW.ModeBlock.Pair),\n  (FPW.ModeBlock.shell L hb hC hs n) w = (FPW.ModeBlock.posEntry L C R n * w.1 + ↑b * w.2, FPW.ModeBlock.negEntry L C R n * w.1 + ↑b * w.2)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.negEntry",
+   "FPW.ModeBlock.posEntry",
+   "FPW.ModeBlock.shell"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 290,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.shell_uniform",
+  "type": "∀ {L C b : ℝ} {R : ℕ → ℂ},\n  0 < L →\n    ∀ (hb : b ≠ 0) (hC : C ≠ 0) (hs : FPW.ModeBlock.StrictRatios R),\n      FPW.ModeBlock.ScaledLimit L R → FPW.ModeBlock.Uniform (FPW.ModeBlock.shell L hb hC hs)",
+  "uses": [
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.entries_separated",
+   "FPW.ModeBlock.negEntry",
+   "FPW.ModeBlock.negEntry_limit",
+   "FPW.ModeBlock.posEntry",
+   "FPW.ModeBlock.posEntry_limit",
+   "FPW.ModeBlock.shell",
+   "FPW.ModeBlock.shell_det_ne",
+   "FPW.ModeBlock.uniform_matrices"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 307,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.Uniform.trans",
+  "type": "∀ {E F : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair},\n  FPW.ModeBlock.Uniform E → FPW.ModeBlock.Uniform F → FPW.ModeBlock.Uniform fun n => (E n).trans (F n)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 325,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.paired",
+  "type": "{L C b : ℝ} → {R : ℕ → ℂ} → 0 < L → b ≠ 0 → C ≠ 0 → FPW.ModeBlock.StrictRatios R → ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.paired._proof_1",
+   "FPW.ModeBlock.shell",
+   "FPW.ModeBlock.wall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 329,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.paired_uniform",
+  "type": "∀ {L C b : ℝ} {R : ℕ → ℂ} (hL : 0 < L) (hb : b ≠ 0) (hC : C ≠ 0) (hs : FPW.ModeBlock.StrictRatios R),\n  FPW.ModeBlock.ScaledLimit L R → FPW.ModeBlock.Uniform (FPW.ModeBlock.paired hL hb hC hs)",
+  "uses": [
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.Uniform.trans",
+   "FPW.ModeBlock.paired",
+   "FPW.ModeBlock.shell",
+   "FPW.ModeBlock.shell_uniform",
+   "FPW.ModeBlock.wall",
+   "FPW.ModeBlock.wall_uniform"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 334,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.packInput",
+  "type": "ℝ → FPW.ModeBlock.Pair → FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 337,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.packOutput",
+  "type": "ℝ → FPW.ModeBlock.Pair → FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 341,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.displacements",
+  "type": "ℝ → FPW.ModeBlock.Pair → FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.damp._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 346,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.formulaFive",
+  "type": "ℝ → ℝ → (ℕ → ℂ) → ℕ → FPW.ModeBlock.Pair → FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 350,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.packed_wall",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (n : ℕ) (g : FPW.ModeBlock.Pair),\n  (FPW.ModeBlock.wall hL n) (FPW.ModeBlock.packInput (FPW.ModeBlock.scale L (n + 1)) g) =\n    ((FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) g).1,\n      ↑(FPW.ModeBlock.scale L (n + 1)) * (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) g).2)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.damp",
+   "FPW.ModeBlock.damp._proof_1",
+   "FPW.ModeBlock.damp_scale_sq",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.packInput",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos",
+   "FPW.ModeBlock.wall",
+   "FPW.ModeBlock.wall_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 366,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.paired_formulaFive",
+  "type": "∀ {L C b : ℝ} {R : ℕ → ℂ} (hL : 0 < L) (hb : b ≠ 0) (hC : C ≠ 0) (hs : FPW.ModeBlock.StrictRatios R) (n : ℕ) (g : FPW.ModeBlock.Pair),\n  (FPW.ModeBlock.paired hL hb hC hs n) (FPW.ModeBlock.packInput (FPW.ModeBlock.scale L (n + 1)) g) =\n    FPW.ModeBlock.packOutput (FPW.ModeBlock.scale L (n + 1))\n      (FPW.ModeBlock.formulaFive b C R n (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) g))",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.negEntry",
+   "FPW.ModeBlock.packInput",
+   "FPW.ModeBlock.packOutput",
+   "FPW.ModeBlock.packed_wall",
+   "FPW.ModeBlock.paired",
+   "FPW.ModeBlock.posEntry",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.shell",
+   "FPW.ModeBlock.shell_apply",
+   "FPW.ModeBlock.wall"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 381,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.inputChart",
+  "type": "{S : ℝ} → S ≠ 0 → FPW.ModeBlock.Pair ≃L[ℝ] FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.inputChart._proof_1",
+   "FPW.ModeBlock.inputChart._proof_2",
+   "FPW.ModeBlock.inputChart._proof_3",
+   "FPW.ModeBlock.inputChart._proof_4",
+   "FPW.ModeBlock.inputChart._proof_5",
+   "FPW.ModeBlock.inputChart._proof_6",
+   "FPW.ModeBlock.packInput"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 394,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.outputChart",
+  "type": "{S : ℝ} → S ≠ 0 → FPW.ModeBlock.Pair ≃L[ℝ] FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.outputChart._proof_1",
+   "FPW.ModeBlock.outputChart._proof_2",
+   "FPW.ModeBlock.outputChart._proof_3",
+   "FPW.ModeBlock.outputChart._proof_4",
+   "FPW.ModeBlock.outputChart._proof_5",
+   "FPW.ModeBlock.outputChart._proof_6",
+   "FPW.ModeBlock.packOutput"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 412,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.rawEquiv",
+  "type": "{L C b : ℝ} → {R : ℕ → ℂ} → 0 < L → b ≠ 0 → C ≠ 0 → FPW.ModeBlock.StrictRatios R → ℕ → FPW.ModeBlock.Pair ≃L[ℝ] FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.inputChart",
+   "FPW.ModeBlock.outputChart",
+   "FPW.ModeBlock.paired",
+   "FPW.ModeBlock.rawEquiv._proof_1",
+   "FPW.ModeBlock.rawEquiv._proof_2",
+   "FPW.ModeBlock.rawEquiv._proof_3",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 418,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.rawEquiv_apply",
+  "type": "∀ {L C b : ℝ} {R : ℕ → ℂ} (hL : 0 < L) (hb : b ≠ 0) (hC : C ≠ 0) (hs : FPW.ModeBlock.StrictRatios R) (n : ℕ) (g : FPW.ModeBlock.Pair),\n  (FPW.ModeBlock.rawEquiv hL hb hC hs n) g = FPW.ModeBlock.formulaFive b C R n (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) g)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.outputChart",
+   "FPW.ModeBlock.packInput",
+   "FPW.ModeBlock.paired",
+   "FPW.ModeBlock.paired_formulaFive",
+   "FPW.ModeBlock.rawEquiv",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 434,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.wronskian_ratio",
+  "type": "∀ {a b ja jb ya yb k : ℝ}, k ≠ 0 → a * ja * ya = k → b * jb * yb = k → ↑yb / ↑ya = ↑(a * ja / jb / b)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 446,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.meanCoeff",
+  "type": "ℝ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 451,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.meanCoeff_pos",
+  "type": "∀ {b C : ℝ} {R : ℕ → ℂ}, 0 < b → R 1 = ↑(C / b) → ‖R 1‖ < 1 → 0 < FPW.ModeBlock.meanCoeff b C",
+  "uses": [
+   "FPW.ModeBlock.meanCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 460,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.C_ne_zero",
+  "type": "∀ {b C : ℝ} {R : ℕ → ℂ}, FPW.ModeBlock.StrictRatios R → R 1 = ↑(C / b) → C ≠ 0",
+  "uses": [
+   "FPW.ModeBlock.StrictRatios"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 467,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean",
+  "type": "{b C : ℝ} → {R : ℕ → ℂ} → 0 < b → R 1 = ↑(C / b) → ‖R 1‖ < 1 → ℝ ≃L[ℝ] ℝ",
+  "uses": [
+   "FPW.ModeBlock.mean._proof_1",
+   "FPW.ModeBlock.mean._proof_2",
+   "FPW.ModeBlock.mean._proof_3",
+   "FPW.ModeBlock.mean._proof_4",
+   "FPW.ModeBlock.mean._proof_5",
+   "FPW.ModeBlock.mean._proof_6",
+   "FPW.ModeBlock.meanCoeff"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 482,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.meanRaw",
+  "type": "ℝ → ℝ → (ℕ → ℂ) → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 485,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean_formulaFive",
+  "type": "∀ {b C : ℝ} {R : ℕ → ℂ} (hb : 0 < b) (hid : R 1 = ↑(C / b)) (hr : ‖R 1‖ < 1) (x : ℝ),\n  FPW.ModeBlock.meanRaw b C R x = ↑((FPW.ModeBlock.mean hb hid hr) x)",
+  "uses": [
+   "FPW.ModeBlock.mean",
+   "FPW.ModeBlock.meanCoeff",
+   "FPW.ModeBlock.meanRaw"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 495,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean_range",
+  "type": "∀ {b C : ℝ} {R : ℕ → ℂ}, 0 < b → R 1 = ↑(C / b) → ‖R 1‖ < 1 → Set.range (FPW.ModeBlock.meanRaw b C R) = {z | z.im = 0}",
+  "uses": [
+   "FPW.ModeBlock.mean",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.mean_formulaFive"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 516,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.pair_sq_bounds",
+  "type": "∀ (x : FPW.ModeBlock.Pair), ‖x‖ ^ 2 ≤ ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 ∧ ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 ≤ 2 * ‖x‖ ^ 2",
+  "uses": [
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 525,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.Weighted",
+  "type": "(ℕ → ℝ) → (ℕ → FPW.ModeBlock.Pair) → Prop",
+  "uses": [
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 528,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.weighted_bound",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair} {K : ℝ},\n  (∀ (n : ℕ), ‖↑(E n)‖ ≤ K) →\n    ∀ {w : ℕ → ℝ} {x : ℕ → FPW.ModeBlock.Pair},\n      FPW.ModeBlock.Weighted w x →\n        (FPW.ModeBlock.Weighted w fun n => (E n) (x n)) ∧ ∑' (n : ℕ), (w n * ‖(E n) (x n)‖) ^ 2 ≤ K ^ 2 * ∑' (n : ℕ), (w n * ‖x n‖) ^ 2",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 548,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.Uniform.weighted",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair},\n  FPW.ModeBlock.Uniform E →\n    ∃ K,\n      0 < K ∧\n        ∀ (w : ℕ → ℝ) (x : ℕ → FPW.ModeBlock.Pair),\n          FPW.ModeBlock.Weighted w x →\n            ((FPW.ModeBlock.Weighted w fun n => (E n) (x n)) ∧ ∑' (n : ℕ), (w n * ‖(E n) (x n)‖) ^ 2 ≤ K ^ 2 * ∑' (n : ℕ), (w n * ‖x n‖) ^ 2) ∧\n              (FPW.ModeBlock.Weighted w fun n => (E n).symm (x n)) ∧\n                ∑' (n : ℕ), (w n * ‖(E n).symm (x n)‖) ^ 2 ≤ K ^ 2 * ∑' (n : ℕ), (w n * ‖x n‖) ^ 2",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.weighted_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 559,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.Coeffs",
+  "type": "(ℕ → ℝ) → Type",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 561,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.weightedEquiv",
+  "type": "{E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair} → FPW.ModeBlock.Uniform E → (w : ℕ → ℝ) → FPW.ModeBlock.Coeffs w ≃ FPW.ModeBlock.Coeffs w",
+  "uses": [
+   "FPW.ModeBlock.Coeffs",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.weightedEquiv._proof_1",
+   "FPW.ModeBlock.weightedEquiv._proof_2",
+   "FPW.ModeBlock.weightedEquiv._proof_4",
+   "FPW.ModeBlock.weightedEquiv._proof_6"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 574,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.projected",
+  "type": "{L b C : ℝ} →\n  {R : ℕ → ℂ} →\n    0 < L →\n      0 < b →\n        FPW.ModeBlock.StrictRatios R →\n          FPW.ModeBlock.ScaledLimit L R → R 1 = ↑(C / b) → ‖R 1‖ < 1 → (w : ℕ → ℝ) → ℝ × FPW.ModeBlock.Coeffs w ≃ ℝ × FPW.ModeBlock.Coeffs w",
+  "uses": [
+   "FPW.ModeBlock.C_ne_zero",
+   "FPW.ModeBlock.Coeffs",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.mean",
+   "FPW.ModeBlock.paired",
+   "FPW.ModeBlock.projected._proof_1",
+   "FPW.ModeBlock.projected._proof_2",
+   "FPW.ModeBlock.weightedEquiv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 584,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.packInput_endpoints",
+  "type": "∀ {S : ℝ},\n  0 < S →\n    ∀ (g : FPW.ModeBlock.Pair),\n      (1 + S ^ 4) * ‖g.1‖ ^ 2 + (1 + S⁻¹ ^ 4) * ‖g.2‖ ^ 2 =\n        (1 + S⁻¹ ^ 4) * (‖(FPW.ModeBlock.packInput S g).1‖ ^ 2 + ‖(FPW.ModeBlock.packInput S g).2‖ ^ 2)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packInput"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 591,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.packInput_bounds",
+  "type": "∀ {S : ℝ},\n  1 ≤ S →\n    ∀ (g : FPW.ModeBlock.Pair),\n      ‖FPW.ModeBlock.packInput S g‖ ^ 2 ≤ (1 + S ^ 4) * ‖g.1‖ ^ 2 + (1 + S⁻¹ ^ 4) * ‖g.2‖ ^ 2 ∧\n        (1 + S ^ 4) * ‖g.1‖ ^ 2 + (1 + S⁻¹ ^ 4) * ‖g.2‖ ^ 2 ≤ 4 * ‖FPW.ModeBlock.packInput S g‖ ^ 2",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packInput",
+   "FPW.ModeBlock.packInput_endpoints",
+   "FPW.ModeBlock.pair_sq_bounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 604,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.packOutput_sq",
+  "type": "∀ {S : ℝ},\n  0 ≤ S →\n    ∀ (z : FPW.ModeBlock.Pair), ‖(FPW.ModeBlock.packOutput S z).1‖ ^ 2 + ‖(FPW.ModeBlock.packOutput S z).2‖ ^ 2 = S ^ 2 * (‖z.1‖ ^ 2 + ‖z.2‖ ^ 2)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packOutput"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 612,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.coeffSubmodule",
+  "type": "(ℕ → ℝ) → Submodule ℝ (ℕ → FPW.ModeBlock.Pair)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.coeffSubmodule._proof_1",
+   "FPW.ModeBlock.coeffSubmodule._proof_2",
+   "FPW.ModeBlock.coeffSubmodule._proof_3"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 643,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.projectedLinear",
+  "type": "{L b C : ℝ} →\n  {R : ℕ → ℂ} →\n    0 < L →\n      0 < b →\n        FPW.ModeBlock.StrictRatios R →\n          FPW.ModeBlock.ScaledLimit L R →\n            R 1 = ↑(C / b) → ‖R 1‖ < 1 → (w : ℕ → ℝ) → (ℝ × ↥(FPW.ModeBlock.coeffSubmodule w)) ≃ₗ[ℝ] ℝ × ↥(FPW.ModeBlock.coeffSubmodule w)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.coeffSubmodule",
+   "FPW.ModeBlock.projected",
+   "FPW.ModeBlock.projectedLinear._proof_1",
+   "FPW.ModeBlock.projectedLinear._proof_2",
+   "FPW.ModeBlock.projectedLinear._proof_3",
+   "FPW.ModeBlock.projectedLinear._proof_4"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.ScaledLimit.eq_1",
+  "type": "∀ (L : ℝ) (R : ℕ → ℂ), FPW.ModeBlock.ScaledLimit L R = Filter.Tendsto (fun j => FPW.ModeBlock.scale L j * ‖R j‖) Filter.atTop (nhds 1)",
+  "uses": [
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.Weighted.eq_1",
+  "type": "∀ (w : ℕ → ℝ) (x : ℕ → FPW.ModeBlock.Pair), FPW.ModeBlock.Weighted w x = Summable fun n => (w n * ‖x n‖) ^ 2",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.coeffSubmodule._proof_1",
+  "type": "∀ (w : ℕ → ℝ) {x y : ℕ → FPW.ModeBlock.Pair},\n  x ∈ {x | FPW.ModeBlock.Weighted w x} → y ∈ {x | FPW.ModeBlock.Weighted w x} → x + y ∈ {x | FPW.ModeBlock.Weighted w x}",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.coeffSubmodule._proof_2",
+  "type": "∀ (w : ℕ → ℝ), Summable fun n => (w n * ‖0 n‖) ^ 2",
+  "uses": [
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.coeffSubmodule._proof_3",
+  "type": "∀ (w : ℕ → ℝ) (r : ℝ) {x : ℕ → FPW.ModeBlock.Pair}, x ∈ {x | FPW.ModeBlock.Weighted w x} → r • x ∈ {x | FPW.ModeBlock.Weighted w x}",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.damp._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.formulaFive.eq_1",
+  "type": "∀ (b C : ℝ) (R : ℕ → ℂ) (n : ℕ) (w : FPW.ModeBlock.Pair),\n  FPW.ModeBlock.formulaFive b C R n w = (↑b * w.2 - ↑C * R (n + 2) * w.1, ↑b * (starRingEnd ℂ) w.2 - ↑C * R n * (starRingEnd ℂ) w.1)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.formulaFive"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.inputChart._proof_1",
+  "type": "∀ {S : ℝ} (z w : FPW.ModeBlock.Pair), FPW.ModeBlock.packInput S (z + w) = ((starRingEnd ℂ) z.2 + (starRingEnd ℂ) w.2, ↑S ^ 2 * z.1 + ↑S ^ 2 * w.1)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packInput"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.inputChart._proof_2",
+  "type": "∀ {S : ℝ} (r : ℝ) (z : FPW.ModeBlock.Pair), FPW.ModeBlock.packInput S (r • z) = (RingHom.id ℝ) r • FPW.ModeBlock.packInput S z",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packInput"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.inputChart._proof_3",
+  "type": "∀ {S : ℝ}, S ≠ 0 → ∀ (z : FPW.ModeBlock.Pair), ((FPW.ModeBlock.packInput S z).2 / ↑S ^ 2, (starRingEnd ℂ) (FPW.ModeBlock.packInput S z).1) = z",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packInput"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.inputChart._proof_4",
+  "type": "∀ {S : ℝ}, S ≠ 0 → ∀ (x : FPW.ModeBlock.Pair), FPW.ModeBlock.packInput S (x.2 / ↑S ^ 2, (starRingEnd ℂ) x.1) = x",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packInput"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.inputChart._proof_5",
+  "type": "∀ {S : ℝ}, Continuous (FPW.ModeBlock.packInput S)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packInput"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.inputChart._proof_6",
+  "type": "∀ {S : ℝ}, Continuous fun x => (x.2 / ↑S ^ 2, (starRingEnd ℂ) x.1)",
+  "uses": [
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.invMat.eq_1",
+  "type": "∀ (a b c d : ℂ),\n  FPW.ModeBlock.invMat a b c d = FPW.ModeBlock.mat (d / (a * d - b * c)) (-b / (a * d - b * c)) (-c / (a * d - b * c)) (a / (a * d - b * c))",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.invMat",
+   "FPW.ModeBlock.mat"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.invMat_mat._simp_1_2",
+  "type": "∀ {K : Type u_1} [inst : DivisionSemiring K] (a b c : K), a / c + b / c = (a + b) / c",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mat._proof_1",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mat._proof_2",
+  "type": "SMulCommClass ℂ ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mat._proof_3",
+  "type": "ContinuousConstSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.matEquiv._proof_1",
+  "type": "∀ {a b c d : ℂ}, Continuous ⇑(FPW.ModeBlock.mat a b c d)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.mat"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.matEquiv._proof_2",
+  "type": "∀ {a b c d : ℂ}, Continuous ⇑(FPW.ModeBlock.invMat a b c d)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.invMat"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mat_invMat._simp_1_2",
+  "type": "∀ {G : Type u_1} [inst : DivInvMonoid G] (a b c : G), a * (b / c) = a * b / c",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mat_invMat._simp_1_3",
+  "type": "∀ {K : Type u_1} [inst : DivisionSemiring K] (a b c : K), a / c + b / c = (a + b) / c",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean._proof_1",
+  "type": "∀ {b C : ℝ} (x x_1 : ℝ), FPW.ModeBlock.meanCoeff b C * (x + x_1) = FPW.ModeBlock.meanCoeff b C * x + FPW.ModeBlock.meanCoeff b C * x_1",
+  "uses": [
+   "FPW.ModeBlock.meanCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean._proof_2",
+  "type": "∀ {b C : ℝ} (r x : ℝ), FPW.ModeBlock.meanCoeff b C * r • x = (RingHom.id ℝ) r • (FPW.ModeBlock.meanCoeff b C * x)",
+  "uses": [
+   "FPW.ModeBlock.meanCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean._proof_3",
+  "type": "∀ {b C : ℝ} {R : ℕ → ℂ}, 0 < b → R 1 = ↑(C / b) → ‖R 1‖ < 1 → ∀ (x : ℝ), FPW.ModeBlock.meanCoeff b C * x / FPW.ModeBlock.meanCoeff b C = x",
+  "uses": [
+   "FPW.ModeBlock.meanCoeff",
+   "FPW.ModeBlock.meanCoeff_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean._proof_4",
+  "type": "∀ {b C : ℝ} {R : ℕ → ℂ}, 0 < b → R 1 = ↑(C / b) → ‖R 1‖ < 1 → ∀ (y : ℝ), FPW.ModeBlock.meanCoeff b C * (y / FPW.ModeBlock.meanCoeff b C) = y",
+  "uses": [
+   "FPW.ModeBlock.meanCoeff",
+   "FPW.ModeBlock.meanCoeff_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean._proof_5",
+  "type": "∀ {b C : ℝ}, Continuous fun x => FPW.ModeBlock.meanCoeff b C * x",
+  "uses": [
+   "FPW.ModeBlock.meanCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean._proof_6",
+  "type": "∀ {b C : ℝ}, Continuous fun x => x / FPW.ModeBlock.meanCoeff b C",
+  "uses": [
+   "FPW.ModeBlock.meanCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean_formulaFive._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean_formulaFive._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean_formulaFive._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean_formulaFive._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean_formulaFive._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean_formulaFive._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.mean_formulaFive._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.negEntry.eq_1",
+  "type": "∀ (L C : ℝ) (R : ℕ → ℂ) (n : ℕ), FPW.ModeBlock.negEntry L C R n = -↑C * ↑(FPW.ModeBlock.scale L (n + 1)) * (starRingEnd ℂ) (R n)",
+  "uses": [
+   "FPW.ModeBlock.negEntry",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.outputChart._proof_1",
+  "type": "∀ {S : ℝ} (z w : FPW.ModeBlock.Pair),\n  FPW.ModeBlock.packOutput S (z + w) = (↑S * z.1 + ↑S * w.1, ↑S * (starRingEnd ℂ) z.2 + ↑S * (starRingEnd ℂ) w.2)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packOutput"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.outputChart._proof_2",
+  "type": "∀ {S : ℝ} (r : ℝ) (z : FPW.ModeBlock.Pair), FPW.ModeBlock.packOutput S (r • z) = (RingHom.id ℝ) r • FPW.ModeBlock.packOutput S z",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packOutput"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.outputChart._proof_3",
+  "type": "∀ {S : ℝ},\n  S ≠ 0 → ∀ (z : FPW.ModeBlock.Pair), ((FPW.ModeBlock.packOutput S z).1 / ↑S, (starRingEnd ℂ) ((FPW.ModeBlock.packOutput S z).2 / ↑S)) = z",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packOutput"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.outputChart._proof_4",
+  "type": "∀ {S : ℝ}, S ≠ 0 → ∀ (x : FPW.ModeBlock.Pair), FPW.ModeBlock.packOutput S (x.1 / ↑S, (starRingEnd ℂ) (x.2 / ↑S)) = x",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packOutput"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.outputChart._proof_5",
+  "type": "∀ {S : ℝ}, Continuous (FPW.ModeBlock.packOutput S)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packOutput"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.outputChart._proof_6",
+  "type": "∀ {S : ℝ}, Continuous fun x => (x.1 / ↑S, (starRingEnd ℂ) (x.2 / ↑S))",
+  "uses": [
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.packInput.eq_1",
+  "type": "∀ (S : ℝ) (z : FPW.ModeBlock.Pair), FPW.ModeBlock.packInput S z = ((starRingEnd ℂ) z.2, ↑S ^ 2 * z.1)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packInput"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.packOutput.eq_1",
+  "type": "∀ (S : ℝ) (z : FPW.ModeBlock.Pair), FPW.ModeBlock.packOutput S z = (↑S * z.1, ↑S * (starRingEnd ℂ) z.2)",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.packOutput"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.paired._proof_1",
+  "type": "RingHomCompTriple (RingHom.id ℂ) (RingHom.id ℂ) (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.posEntry.eq_1",
+  "type": "∀ (L C : ℝ) (R : ℕ → ℂ) (n : ℕ), FPW.ModeBlock.posEntry L C R n = -↑C * ↑(FPW.ModeBlock.scale L (n + 1)) * R (n + 2)",
+  "uses": [
+   "FPW.ModeBlock.posEntry",
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.posEntry_limit._simp_1_1",
+  "type": "∀ (x : ℝ), (Real.exp x = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.posEntry_limit._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.posEntry_limit._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.posEntry_limit._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.posEntry_limit._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.posEntry_limit._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.posEntry_limit._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.posEntry_limit._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.projected._proof_1",
+  "type": "∀ {b : ℝ}, 0 < b → b ≠ 0",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.projected._proof_2",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ} (hL : 0 < L) (hb : 0 < b) (hs : FPW.ModeBlock.StrictRatios R),\n  FPW.ModeBlock.ScaledLimit L R → ∀ (hid : R 1 = ↑(C / b)), FPW.ModeBlock.Uniform (FPW.ModeBlock.paired hL ⋯ ⋯ hs)",
+  "uses": [
+   "FPW.ModeBlock.C_ne_zero",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.paired",
+   "FPW.ModeBlock.paired_uniform",
+   "FPW.ModeBlock.projected._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.projectedLinear._proof_1",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ} (hL : 0 < L) (hb : 0 < b) (hs : FPW.ModeBlock.StrictRatios R) (hR : FPW.ModeBlock.ScaledLimit L R)\n  (hid : R 1 = ↑(C / b)) (hr : ‖R 1‖ < 1) (w : ℕ → ℝ) (x y : ℝ × ↥(FPW.ModeBlock.coeffSubmodule w)),\n  (FPW.ModeBlock.projected hL hb hs hR hid hr w).toFun (x + y) =\n    (FPW.ModeBlock.projected hL hb hs hR hid hr w).toFun x + (FPW.ModeBlock.projected hL hb hs hR hid hr w).toFun y",
+  "uses": [
+   "FPW.ModeBlock.C_ne_zero",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.coeffSubmodule",
+   "FPW.ModeBlock.mean",
+   "FPW.ModeBlock.paired",
+   "FPW.ModeBlock.projected"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.projectedLinear._proof_2",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ} (hL : 0 < L) (hb : 0 < b) (hs : FPW.ModeBlock.StrictRatios R) (hR : FPW.ModeBlock.ScaledLimit L R)\n  (hid : R 1 = ↑(C / b)) (hr : ‖R 1‖ < 1) (w : ℕ → ℝ) (r : ℝ) (x : ℝ × ↥(FPW.ModeBlock.coeffSubmodule w)),\n  (FPW.ModeBlock.projected hL hb hs hR hid hr w).toFun (r • x) = (RingHom.id ℝ) r • (FPW.ModeBlock.projected hL hb hs hR hid hr w).toFun x",
+  "uses": [
+   "FPW.ModeBlock.C_ne_zero",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.coeffSubmodule",
+   "FPW.ModeBlock.mean",
+   "FPW.ModeBlock.paired",
+   "FPW.ModeBlock.projected"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.projectedLinear._proof_3",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ} (hL : 0 < L) (hb : 0 < b) (hs : FPW.ModeBlock.StrictRatios R) (hR : FPW.ModeBlock.ScaledLimit L R)\n  (hid : R 1 = ↑(C / b)) (hr : ‖R 1‖ < 1) (w : ℕ → ℝ),\n  Function.LeftInverse (FPW.ModeBlock.projected hL hb hs hR hid hr w).invFun (FPW.ModeBlock.projected hL hb hs hR hid hr w).toFun",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.coeffSubmodule",
+   "FPW.ModeBlock.projected"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.projectedLinear._proof_4",
+  "type": "∀ {L b C : ℝ} {R : ℕ → ℂ} (hL : 0 < L) (hb : 0 < b) (hs : FPW.ModeBlock.StrictRatios R) (hR : FPW.ModeBlock.ScaledLimit L R)\n  (hid : R 1 = ↑(C / b)) (hr : ‖R 1‖ < 1) (w : ℕ → ℝ),\n  Function.RightInverse (FPW.ModeBlock.projected hL hb hs hR hid hr w).invFun (FPW.ModeBlock.projected hL hb hs hR hid hr w).toFun",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.ScaledLimit",
+   "FPW.ModeBlock.StrictRatios",
+   "FPW.ModeBlock.coeffSubmodule",
+   "FPW.ModeBlock.projected"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.rawEquiv._proof_1",
+  "type": "RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.rawEquiv._proof_2",
+  "type": "∀ {L : ℝ} (n : ℕ), FPW.ModeBlock.scale L (n + 1) ≠ 0",
+  "uses": [
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.rawEquiv._proof_3",
+  "type": "LinearMap.CompatibleSMul FPW.ModeBlock.Pair FPW.ModeBlock.Pair ℝ ℂ",
+  "uses": [
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.weightedEquiv._proof_1",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair},\n  FPW.ModeBlock.Uniform E → ∀ (w : ℕ → ℝ) (x : FPW.ModeBlock.Coeffs w), FPW.ModeBlock.Weighted w fun n => (E n) (↑x n)",
+  "uses": [
+   "FPW.ModeBlock.Coeffs",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.Uniform.weighted",
+   "FPW.ModeBlock.Weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.weightedEquiv._proof_2",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair},\n  FPW.ModeBlock.Uniform E → ∀ (w : ℕ → ℝ) (x : FPW.ModeBlock.Coeffs w), FPW.ModeBlock.Weighted w fun n => (E n).symm (↑x n)",
+  "uses": [
+   "FPW.ModeBlock.Coeffs",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.Uniform.weighted",
+   "FPW.ModeBlock.Weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.weightedEquiv._proof_3",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair} (hu : FPW.ModeBlock.Uniform E) (w : ℕ → ℝ) (x : FPW.ModeBlock.Coeffs w),\n  FPW.ModeBlock.Weighted w fun n => (E n).symm (↑⟨fun n => (E n) (↑x n), ⋯⟩ n)",
+  "uses": [
+   "FPW.ModeBlock.Coeffs",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.Uniform.weighted",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.weightedEquiv._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.weightedEquiv._proof_4",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair} (hu : FPW.ModeBlock.Uniform E) (w : ℕ → ℝ) (x : FPW.ModeBlock.Coeffs w),\n  ⟨fun n => (E n).symm (↑⟨fun n => (E n) (↑x n), ⋯⟩ n), ⋯⟩ = x",
+  "uses": [
+   "FPW.ModeBlock.Coeffs",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.Uniform.weighted",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.weightedEquiv._proof_1",
+   "FPW.ModeBlock.weightedEquiv._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.weightedEquiv._proof_5",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair} (hu : FPW.ModeBlock.Uniform E) (w : ℕ → ℝ) (x : FPW.ModeBlock.Coeffs w),\n  FPW.ModeBlock.Weighted w fun n => (E n) (↑⟨fun n => (E n).symm (↑x n), ⋯⟩ n)",
+  "uses": [
+   "FPW.ModeBlock.Coeffs",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.Uniform.weighted",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.weightedEquiv._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ModeBlock",
+  "module": "FPW.ModeBlock",
+  "name": "FPW.ModeBlock.weightedEquiv._proof_6",
+  "type": "∀ {E : ℕ → FPW.ModeBlock.Pair ≃L[ℂ] FPW.ModeBlock.Pair} (hu : FPW.ModeBlock.Uniform E) (w : ℕ → ℝ) (x : FPW.ModeBlock.Coeffs w),\n  ⟨fun n => (E n) (↑⟨fun n => (E n).symm (↑x n), ⋯⟩ n), ⋯⟩ = x",
+  "uses": [
+   "FPW.ModeBlock.Coeffs",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.Uniform",
+   "FPW.ModeBlock.Uniform.weighted",
+   "FPW.ModeBlock.Weighted",
+   "FPW.ModeBlock.weightedEquiv._proof_2",
+   "FPW.ModeBlock.weightedEquiv._proof_5"
+  ]
+ }
+]

@@ -1,0 +1,166 @@
+[
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.RingPhysical",
+  "module": "FPW.RingPhysical",
+  "name": "FPW.focusGamma_cartesian",
+  "type": "FPW.focusGamma = (1 - Complex.I) / ↑√Real.pi",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusGamma._proof_2",
+   "FPW.focusGamma.eq_1",
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.RingPhysical",
+  "module": "FPW.RingPhysical",
+  "name": "FPW.physicalGamma_eq_focusGamma",
+  "type": "FPW.physicalGamma = FPW.focusGamma",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.focusGamma_cartesian",
+   "FPW.physicalGamma",
+   "FPW.physicalGamma_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.RingPhysical",
+  "module": "FPW.RingPhysical",
+  "name": "FPW.physicalH0_ringRemainder",
+  "type": "FPW.RingRadialRemainder FPW.physicalH0 FPW.focusGamma (‖FPW.focusGamma‖ / 8)",
+  "uses": [
+   "FPW.RingRadialRemainder",
+   "FPW.RingRadialRemainder._proof_1",
+   "FPW.RingRadialRemainder._proof_2",
+   "FPW.RingRadialRemainder._proof_3",
+   "FPW.RingRadialRemainder._proof_4",
+   "FPW.focusGamma",
+   "FPW.oscExp",
+   "FPW.physicalGamma",
+   "FPW.physicalGamma_eq_focusGamma",
+   "FPW.physicalH0",
+   "FPW.physicalH0_far"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 48,
+  "lookup": "FPW.RingPhysical",
+  "module": "FPW.RingPhysical",
+  "name": "FPW.physicalRingConstant",
+  "type": "ℝ",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.physicalRingConstant._proof_1",
+   "FPW.physicalRingConstant._proof_2",
+   "FPW.physicalRingConstant._proof_3",
+   "FPW.physicalRingConstant._proof_4",
+   "FPW.physicalRingConstant._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 51,
+  "lookup": "FPW.RingPhysical",
+  "module": "FPW.RingPhysical",
+  "name": "FPW.physicalRingConstant_nonneg",
+  "type": "0 ≤ FPW.physicalRingConstant",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.physicalRingConstant",
+   "FPW.physicalRingConstant._proof_1",
+   "FPW.physicalRingConstant._proof_2",
+   "FPW.physicalRingConstant._proof_3",
+   "FPW.physicalRingConstant._proof_4",
+   "FPW.physicalRingConstant._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 55,
+  "lookup": "FPW.RingPhysical",
+  "module": "FPW.RingPhysical",
+  "name": "FPW.physicalH0_ringNorm",
+  "type": "∀ {N : ℕ} [inst : NeZero N], FPW.ringL2OpNorm (FPW.microRingMatrix N FPW.physicalH0) ≤ FPW.physicalRingConstant * ↑N ^ (1 / 3)",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.microRingMatrix",
+   "FPW.microRing_opNorm_cuberoot",
+   "FPW.physicalH0",
+   "FPW.physicalH0_ringRemainder",
+   "FPW.physicalRingConstant",
+   "FPW.physicalRingConstant._proof_2",
+   "FPW.ringL2OpNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 60,
+  "lookup": "FPW.RingPhysical",
+  "module": "FPW.RingPhysical",
+  "name": "FPW.physicalH0_ringVec",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (x : ZMod N → ℂ),\n  FPW.ringL2 ((FPW.microRingMatrix N FPW.physicalH0).mulVec x) ≤ FPW.physicalRingConstant * ↑N ^ (1 / 3) * FPW.ringL2 x",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.microRingMatrix",
+   "FPW.microRing_mulVec_cuberoot",
+   "FPW.physicalH0",
+   "FPW.physicalH0_ringRemainder",
+   "FPW.physicalRingConstant",
+   "FPW.ringL2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingPhysical",
+  "module": "FPW.RingPhysical",
+  "name": "FPW.physicalRingConstant._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingPhysical",
+  "module": "FPW.RingPhysical",
+  "name": "FPW.physicalRingConstant._proof_2",
+  "type": "(7 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingPhysical",
+  "module": "FPW.RingPhysical",
+  "name": "FPW.physicalRingConstant._proof_3",
+  "type": "(47 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingPhysical",
+  "module": "FPW.RingPhysical",
+  "name": "FPW.physicalRingConstant._proof_4",
+  "type": "(11 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingPhysical",
+  "module": "FPW.RingPhysical",
+  "name": "FPW.physicalRingConstant._proof_5",
+  "type": "(17 + 1).AtLeastTwo",
+  "uses": []
+ }
+]

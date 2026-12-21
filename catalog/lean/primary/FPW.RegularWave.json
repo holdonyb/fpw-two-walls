@@ -1,0 +1,320 @@
+[
+ {
+  "kind": "other",
+  "line": 19,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.angular",
+  "type": "ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.continuous_angular",
+  "type": "∀ (n : ℤ), Continuous (FPW.RegularInput.angular n)",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.angular_zpow",
+  "type": "∀ (n : ℤ) (t : ℝ), FPW.RegularInput.angular n t = FPW.oscExp t ^ n",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.angular_add",
+  "type": "∀ (n : ℤ) (s t : ℝ), FPW.RegularInput.angular n (s + t) = FPW.RegularInput.angular n s * FPW.RegularInput.angular n t",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular.eq_1",
+   "FPW.oscExp",
+   "FPW.oscExp_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.angular_mul",
+  "type": "∀ (n m : ℤ) (t : ℝ), FPW.RegularInput.angular (n + m) t = FPW.RegularInput.angular n t * FPW.RegularInput.angular m t",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular.eq_1",
+   "FPW.oscExp",
+   "FPW.oscExp_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.angular_nat",
+  "type": "∀ (n : ℕ) (t : ℝ), FPW.RegularInput.angular (↑n) t = FPW.oscExp t ^ n",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular_zpow",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.osc_star",
+  "type": "∀ (t : ℝ), star (FPW.oscExp t) = FPW.oscExp (-t)",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.angular_rotate",
+  "type": "∀ (n : ℤ) (α : ℝ) {x : ℂ},\n  x ≠ 0 → FPW.RegularInput.angular n (FPW.oscExp α * x).arg = FPW.RegularInput.angular n α * FPW.RegularInput.angular n x.arg",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular_zpow",
+   "FPW.norm_oscExp",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.mode_rotate",
+  "type": "∀ (R : ℝ) (n : ℤ) (α : ℝ) (x : ℂ), FPW.RegularInput.mode R n (FPW.oscExp α * x) = FPW.RegularInput.angular n α * FPW.RegularInput.mode R n x",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular.eq_1",
+   "FPW.RegularInput.angular_rotate",
+   "FPW.RegularInput.mode",
+   "FPW.besselShape",
+   "FPW.norm_oscExp",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 71,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.phase_angular",
+  "type": "∀ (α : ℝ) (n : ℤ), FPW.RegularInput.phase α n = FPW.oscExp α * FPW.RegularInput.angular n (-α)",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular.eq_1",
+   "FPW.RegularInput.phase",
+   "FPW.RegularInput.phase.eq_1",
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1",
+   "FPW.oscExp_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 78,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.evaluate_rotation",
+  "type": "∀ (R α : ℝ) (v : FPW.RegularInput.V) (x : ℂ),\n  (FPW.RegularInput.evaluate R) ((FPW.RegularInput.rotation α) v) x = FPW.oscExp α * (FPW.RegularInput.evaluate R) v (FPW.oscExp (-α) * x)",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.evaluate_apply",
+   "FPW.RegularInput.mode",
+   "FPW.RegularInput.mode_rotate",
+   "FPW.RegularInput.phase",
+   "FPW.RegularInput.phase_angular",
+   "FPW.RegularInput.rotation",
+   "FPW.RegularInput.rotation_apply",
+   "FPW.norm_oscExp",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 91,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.wave",
+  "type": "ℤ → ℂ → ℂ",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.wave._proof_1",
+   "FPW.waveAngularIntegral"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 94,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.wave_nat",
+  "type": "∀ (n : ℕ) (x : ℂ), FPW.RegularInput.wave (↑n) x = (-Complex.I) ^ n * FPW.besselMode n x",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular_nat",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.wave._proof_1",
+   "FPW.RegularInput.wave.eq_1",
+   "FPW.besselMode",
+   "FPW.besselMode_jacobi",
+   "FPW.oscExp",
+   "FPW.waveAngularIntegral"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 98,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "_private.FPW.RegularWave.0.FPW.RegularInput.wave_reflect",
+  "type": "∀ (n : ℕ) (x : ℂ), FPW.RegularInput.wave (-↑n) x = FPW.RegularInput.wave (↑n) (star x)",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular.eq_1",
+   "FPW.RegularInput.angular_zpow",
+   "FPW.RegularInput.osc_star",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.wave._proof_1",
+   "FPW.oscExp",
+   "FPW.oscExp_add_period",
+   "FPW.planeWave",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 116,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "_private.FPW.RegularWave.0.FPW.RegularInput.osc_star_arg",
+  "type": "∀ (x : ℂ), FPW.oscExp (star x).arg = FPW.oscExp (-x.arg)",
+  "uses": [
+   "FPW.RegularInput.osc_star",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 127,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.wave_eq",
+  "type": "∀ (n : ℤ) (x : ℂ), FPW.RegularInput.wave n x = (-Complex.I) ^ n.natAbs * (↑(FPW.besselJ n.natAbs ‖x‖) * FPW.RegularInput.angular n x.arg)",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular.eq_1",
+   "FPW.RegularInput.angular_nat",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.wave_nat",
+   "FPW.besselJ",
+   "FPW.besselMode",
+   "FPW.besselMode.eq_1",
+   "FPW.oscExp",
+   "_private.FPW.RegularWave.0.FPW.RegularInput.osc_star_arg",
+   "_private.FPW.RegularWave.0.FPW.RegularInput.wave_reflect"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 136,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.wave_norm_le",
+  "type": "∀ (n : ℤ) (x : ℂ), ‖FPW.RegularInput.wave n x‖ ≤ FPW.besselLeading n.natAbs ‖x‖",
+  "uses": [
+   "FPW.RegularFourier.abs_besselJ_le_leading",
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular.eq_1",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.wave_eq",
+   "FPW.besselJ",
+   "FPW.besselLeading",
+   "FPW.norm_oscExp",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 142,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.wave_mode",
+  "type": "∀ {R : ℝ},\n  0 < R → ∀ (n : ℤ) (x : ℂ), FPW.RegularInput.wave n x = (-Complex.I) ^ n.natAbs * ↑(FPW.besselLeading n.natAbs R) * FPW.RegularInput.mode R n x",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular.eq_1",
+   "FPW.RegularInput.mode",
+   "FPW.RegularInput.mode_identity",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.wave_eq",
+   "FPW.besselJ",
+   "FPW.besselLeading",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.angular.eq_1",
+  "type": "∀ (n : ℤ) (t : ℝ), FPW.RegularInput.angular n t = FPW.oscExp (↑n * t)",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.wave._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularWave",
+  "module": "FPW.RegularWave",
+  "name": "FPW.RegularInput.wave.eq_1",
+  "type": "∀ (n : ℤ) (x : ℂ), FPW.RegularInput.wave n x = FPW.waveAngularIntegral (FPW.RegularInput.angular n) x / ↑(2 * Real.pi)",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.wave._proof_1",
+   "FPW.waveAngularIntegral"
+  ]
+ }
+]

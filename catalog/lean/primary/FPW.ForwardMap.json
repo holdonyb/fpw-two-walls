@@ -1,0 +1,173 @@
+[
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.ForwardMap",
+  "module": "FPW.ForwardMap",
+  "name": "FPW.Solution.sameData",
+  "type": "∀ {k : ℝ} {d : ℂ} {D : Set ℂ} {s t F G : FPW.Field}, 0 < k → FPW.Admissible D → FPW.Solution k d D s F → FPW.Solution k d D t G → FPW.SameData F G",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Admissible.protected",
+   "FPW.Field",
+   "FPW.Flow.diff_continuous",
+   "FPW.Flow.diff_far",
+   "FPW.Flow.diff_pde",
+   "FPW.Flow.diff_rad",
+   "FPW.Flow.diff_zero",
+   "FPW.Flow.difference",
+   "FPW.Flow.flux_zero",
+   "FPW.Flow.pair",
+   "FPW.Flow.radial",
+   "FPW.Flow.radial_C1",
+   "FPW.Flow.radial_compact",
+   "FPW.Flow.radial_grad_tsupport",
+   "FPW.Flow.radial_nonneg",
+   "FPW.Flow.zero_pattern_of_radial",
+   "FPW.Helmholtz",
+   "FPW.SameData",
+   "FPW.Solution",
+   "FPW.exterior",
+   "FPW.exterior_open"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.ForwardMap",
+  "module": "FPW.ForwardMap",
+  "name": "FPW.robust_counterexamples",
+  "type": "∀ (k : ℝ),\n  0 < k →\n    ∀ (d : ℂ),\n      ‖d‖ = 1 →\n        ∃ D E s F,\n          FPW.Admissible D ∧\n            FPW.Admissible E ∧\n              D.Nonempty ∧\n                E.Nonempty ∧\n                  D ⊂ E ∧\n                    closure D ⊂ closure E ∧\n                      FPW.SharedGeometry D E ∧\n                        FPW.Solution k d D s F ∧\n                          FPW.Solution k d E s F ∧ ∀ (u v A B : FPW.Field), FPW.Solution k d D u A → FPW.Solution k d E v B → FPW.SameData A B",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Field",
+   "FPW.SameData",
+   "FPW.SharedGeometry",
+   "FPW.Solution",
+   "FPW.Solution.sameData",
+   "FPW.physical_counterexamples"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 47,
+  "lookup": "FPW.ForwardMap",
+  "module": "FPW.ForwardMap",
+  "name": "FPW.Realizable",
+  "type": "ℝ → ℂ → Set ℂ → Prop",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Field",
+   "FPW.Solution"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 50,
+  "lookup": "FPW.ForwardMap",
+  "module": "FPW.ForwardMap",
+  "name": "FPW.Observation",
+  "type": "Type",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 54,
+  "lookup": "FPW.ForwardMap",
+  "module": "FPW.ForwardMap",
+  "name": "FPW.farFieldMap",
+  "type": "(k : ℝ) → (d : ℂ) → { D // FPW.Realizable k d D } → FPW.Observation → ℂ",
+  "uses": [
+   "FPW.Field",
+   "FPW.Observation",
+   "FPW.Realizable",
+   "FPW.Solution",
+   "FPW.farFieldMap._proof_1",
+   "FPW.farFieldMap._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.ForwardMap",
+  "module": "FPW.ForwardMap",
+  "name": "FPW.farFieldMap_eq",
+  "type": "∀ {k : ℝ} {d : ℂ} {s F : FPW.Field},\n  0 < k → ∀ (D : { D // FPW.Realizable k d D }), FPW.Solution k d (↑D) s F → FPW.farFieldMap k d D = fun e => F ↑e",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Field",
+   "FPW.Observation",
+   "FPW.Realizable",
+   "FPW.Solution",
+   "FPW.Solution.sameData",
+   "FPW.farFieldMap"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 67,
+  "lookup": "FPW.ForwardMap",
+  "module": "FPW.ForwardMap",
+  "name": "FPW.farFieldMap_not_injective",
+  "type": "∀ {k : ℝ}, 0 < k → ∀ {d : ℂ}, ‖d‖ = 1 → ¬Function.Injective (FPW.farFieldMap k d)",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Field",
+   "FPW.NestedCollision",
+   "FPW.Observation",
+   "FPW.Realizable",
+   "FPW.SharedGeometry",
+   "FPW.Solution",
+   "FPW.counterexamples",
+   "FPW.farFieldMap",
+   "FPW.farFieldMap_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 79,
+  "lookup": "FPW.ForwardMap",
+  "module": "FPW.ForwardMap",
+  "name": "FPW.no_injective_solver",
+  "type": "∀ {k : ℝ},\n  0 < k →\n    ∀ {d : ℂ},\n      ‖d‖ = 1 →\n        ∀ (predict : Set ℂ → FPW.Observation → ℂ),\n          (∀ (D : Set ℂ) (s F : FPW.Field), FPW.Admissible D → FPW.Solution k d D s F → ∀ (e : FPW.Observation), predict D e = F ↑e) →\n            ∃ D E, FPW.Admissible D ∧ FPW.Admissible E ∧ FPW.SharedGeometry D E ∧ D ⊂ E ∧ closure D ⊂ closure E ∧ predict D = predict E",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Field",
+   "FPW.NestedCollision",
+   "FPW.Observation",
+   "FPW.SharedGeometry",
+   "FPW.SharedGeometry.distinct",
+   "FPW.Solution",
+   "FPW.counterexamples"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ForwardMap",
+  "module": "FPW.ForwardMap",
+  "name": "FPW.farFieldMap._proof_1",
+  "type": "∀ (k : ℝ) (d : ℂ) (D : { D // FPW.Realizable k d D }), ∃ s F, FPW.Solution k d (↑D) s F",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Field",
+   "FPW.Realizable",
+   "FPW.Solution"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ForwardMap",
+  "module": "FPW.ForwardMap",
+  "name": "FPW.farFieldMap._proof_2",
+  "type": "∀ (k : ℝ) (d : ℂ) (D : { D // FPW.Realizable k d D }), ∃ F, FPW.Solution k d ↑D ⋯.choose F",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Field",
+   "FPW.Realizable",
+   "FPW.Solution",
+   "FPW.farFieldMap._proof_1"
+  ]
+ }
+]

@@ -1,0 +1,2255 @@
+[
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.instFactLtRealOfNatHMulPi_fPW",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.LogTheta",
+  "type": "Type",
+  "uses": [
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 24,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleMeasure",
+  "type": "MeasureTheory.Measure FPW.LogTheta",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 25,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.LogCircleL2",
+  "type": "AddSubgroup (FPW.LogTheta →ₘ[FPW.logCircleMeasure] ℂ)",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 28,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleKernel",
+  "type": "FPW.LogTheta → ℂ",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_angular_mode",
+  "type": "∀ (n : ℤ) (x : ℝ), (fourier n) ↑x = Complex.exp (↑n * ↑x * Complex.I)",
+  "uses": [
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 39,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleKernel_coeff",
+  "type": "∀ (n : ℤ), fourierCoeff FPW.logCircleKernel n = FPW.logCircleCoeff n",
+  "uses": [
+   "FPW.LogCircleAux.halfLog._proof_1",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleCoeff",
+   "FPW.logCircleCoeff.eq_1",
+   "FPW.logCircleKernel",
+   "FPW.logCircleKernel.eq_1",
+   "_private.FPW.LogCircle.0.FPW.log_angular_mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 51,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleKernel_integrable",
+  "type": "MeasureTheory.Integrable FPW.logCircleKernel FPW.logCircleMeasure",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleCoeff",
+   "FPW.logCircleCoeff_eq",
+   "FPW.logCircleKernel",
+   "FPW.logCircleKernel_coeff",
+   "FPW.logCircleKernel_integrable._simp_1_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 62,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleConvolution",
+  "type": "(FPW.LogTheta → ℂ) → FPW.LogTheta → ℂ",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleConvolution._proof_1",
+   "FPW.logCircleKernel",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 65,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleConvolution_coeff",
+  "type": "∀ {f : FPW.LogTheta → ℂ},\n  MeasureTheory.Integrable f FPW.logCircleMeasure →\n    ∀ (n : ℤ), fourierCoeff (FPW.logCircleConvolution f) n = FPW.logCircleCoeff n * fourierCoeff f n",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleCoeff",
+   "FPW.logCircleConvolution",
+   "FPW.logCircleConvolution._proof_1",
+   "FPW.logCircleConvolution.eq_1",
+   "FPW.logCircleKernel",
+   "FPW.logCircleKernel_coeff",
+   "FPW.logCircleKernel_integrable",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 84,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_young_sq",
+  "type": "∀ {a g : FPW.LogTheta → ℂ},\n  MeasureTheory.Integrable a FPW.logCircleMeasure →\n    MeasureTheory.Integrable (fun y => a y * g y) FPW.logCircleMeasure →\n      MeasureTheory.Integrable (fun y => ‖a y‖ * ‖g y‖ ^ 2) FPW.logCircleMeasure →\n        ‖∫ (y : FPW.LogTheta), a y * g y ∂FPW.logCircleMeasure‖ ^ 2 ≤\n          (1 + ∫ (y : FPW.LogTheta), ‖a y‖ ∂FPW.logCircleMeasure) ^ 2 * ∫ (y : FPW.LogTheta), ‖a y‖ * ‖g y‖ ^ 2 ∂FPW.logCircleMeasure",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 115,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleConvolution_memLp",
+  "type": "∀ {f : FPW.LogTheta → ℂ}, MeasureTheory.MemLp f 2 FPW.logCircleMeasure → MeasureTheory.MemLp (FPW.logCircleConvolution f) 2 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleConvolution",
+   "FPW.logCircleKernel",
+   "FPW.logCircleKernel_integrable",
+   "FPW.logCircleMeasure",
+   "_private.FPW.LogCircle.0.FPW.log_young_sq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 133,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleOp",
+  "type": "↥FPW.LogCircleL2 → ↥FPW.LogCircleL2",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleConvolution",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleOp._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 136,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleOp_coeff",
+  "type": "∀ (f : ↥FPW.LogCircleL2) (n : ℤ), fourierCoeff (↑↑(FPW.logCircleOp f)) n = FPW.logCircleCoeff n * fourierCoeff (↑↑f) n",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleCoeff",
+   "FPW.logCircleConvolution",
+   "FPW.logCircleConvolution_coeff",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp",
+   "FPW.logCircleOp._proof_2",
+   "FPW.logCircleOp.eq_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 143,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.LogCircleSeq",
+  "type": "AddSubgroup (PreLp fun x => ℂ)",
+  "uses": [
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 146,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleWeighted",
+  "type": "↥FPW.LogCircleL2 → ℤ → ℂ",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 150,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.LogCircleH1Zero",
+  "type": "↥FPW.LogCircleL2 → Prop",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 153,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleGradient",
+  "type": "(g : ↥FPW.LogCircleL2) → FPW.LogCircleH1Zero g → ↥FPW.LogCircleSeq",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleGradient._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 157,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleScaled",
+  "type": "ℂ → ↥FPW.LogCircleL2 → ↥FPW.LogCircleL2",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 159,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleScaled_coeff",
+  "type": "∀ (c : ℂ) (f : ↥FPW.LogCircleL2) (n : ℤ), fourierCoeff (↑↑(FPW.logCircleScaled c f)) n = c * (FPW.logCircleCoeff n * fourierCoeff (↑↑f) n)",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleCoeff",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleOp_coeff",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleScaled.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 164,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleWeighted_scaled",
+  "type": "∀ (c : ℂ) {f : ↥FPW.LogCircleL2}, fourierCoeff (↑↑f) 0 = 0 → FPW.logCircleWeighted (FPW.logCircleScaled c f) = ↑(-(c / 2) • fourierBasis.repr f)",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleCoeff",
+   "FPW.logCircleCoeff_ne_zero",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled_coeff",
+   "FPW.logCircleWeighted",
+   "FPW.logCircleWeighted.eq_1",
+   "FPW.logCircleWeighted_scaled._proof_1_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 176,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleScaled_H1",
+  "type": "∀ (c : ℂ) {f : ↥FPW.LogCircleL2}, fourierCoeff (↑↑f) 0 = 0 → FPW.LogCircleH1Zero (FPW.logCircleScaled c f)",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleCoeff",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled_coeff",
+   "FPW.logCircleWeighted",
+   "FPW.logCircleWeighted_scaled"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 182,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleGradient_scaled",
+  "type": "∀ (c : ℂ) {f : ↥FPW.LogCircleL2} (hf : fourierCoeff (↑↑f) 0 = 0),\n  FPW.logCircleGradient (FPW.logCircleScaled c f) ⋯ = -(c / 2) • fourierBasis.repr f",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleGradient",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled_H1",
+   "FPW.logCircleWeighted_scaled"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 188,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse",
+  "type": "ℂ → (g : ↥FPW.LogCircleL2) → FPW.LogCircleH1Zero g → ↥FPW.LogCircleL2",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleGradient",
+   "FPW.logCircleInverse._proof_1",
+   "FPW.logCircleInverse._proof_2",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 191,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse_coeff",
+  "type": "∀ (c : ℂ) (g : ↥FPW.LogCircleL2) (hg : FPW.LogCircleH1Zero g) (n : ℤ),\n  fourierCoeff (↑↑(FPW.logCircleInverse c g hg)) n = (-(c / 2))⁻¹ * FPW.logCircleWeighted g n",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleGradient",
+   "FPW.logCircleInverse",
+   "FPW.logCircleInverse._proof_1",
+   "FPW.logCircleInverse._proof_2",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleInverse.eq_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 197,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse_zero",
+  "type": "∀ (c : ℂ) (g : ↥FPW.LogCircleL2) (hg : FPW.LogCircleH1Zero g), fourierCoeff (↑↑(FPW.logCircleInverse c g hg)) 0 = 0",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleInverse",
+   "FPW.logCircleInverse_coeff",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleWeighted",
+   "FPW.logCircleWeighted.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 201,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse_left",
+  "type": "∀ (c : ℂ), c ≠ 0 → ∀ {f : ↥FPW.LogCircleL2} (hf : fourierCoeff (↑↑f) 0 = 0), FPW.logCircleInverse c (FPW.logCircleScaled c f) ⋯ = f",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleGradient",
+   "FPW.logCircleGradient_scaled",
+   "FPW.logCircleInverse",
+   "FPW.logCircleInverse._proof_1",
+   "FPW.logCircleInverse._proof_2",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleInverse.eq_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled_H1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 208,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse_right",
+  "type": "∀ (c : ℂ), c ≠ 0 → ∀ (g : ↥FPW.LogCircleL2) (hg : FPW.LogCircleH1Zero g), FPW.logCircleScaled c (FPW.logCircleInverse c g hg) = g",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleCoeff",
+   "FPW.logCircleCoeff_ne_zero",
+   "FPW.logCircleInverse",
+   "FPW.logCircleInverse_coeff",
+   "FPW.logCircleInverse_right._proof_1_2",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled_coeff",
+   "FPW.logCircleWeighted",
+   "FPW.logCircleWeighted.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 222,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleGradient_norm",
+  "type": "∀ (c : ℂ) {f : ↥FPW.LogCircleL2} (hf : fourierCoeff (↑↑f) 0 = 0), ‖FPW.logCircleGradient (FPW.logCircleScaled c f) ⋯‖ = ‖c‖ / 2 * ‖f‖",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleGradient",
+   "FPW.logCircleGradient_scaled",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled_H1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 228,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse_norm",
+  "type": "∀ (c : ℂ) (g : ↥FPW.LogCircleL2) (hg : FPW.LogCircleH1Zero g), ‖FPW.logCircleInverse c g hg‖ = 2 / ‖c‖ * ‖FPW.logCircleGradient g hg‖",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleGradient",
+   "FPW.logCircleInverse",
+   "FPW.logCircleInverse._proof_1",
+   "FPW.logCircleInverse._proof_2",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleInverse.eq_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 241,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_coeff_zero",
+  "type": "∀ (n : ℤ), fourierCoeff (↑↑0) n = 0",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 246,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_coeff_add",
+  "type": "∀ (f g : ↥FPW.LogCircleL2) (n : ℤ), fourierCoeff (↑↑(f + g)) n = fourierCoeff (↑↑f) n + fourierCoeff (↑↑g) n",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 251,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_coeff_smul",
+  "type": "∀ (c : ℂ) (f : ↥FPW.LogCircleL2) (n : ℤ), fourierCoeff (↑↑(c • f)) n = c * fourierCoeff (↑↑f) n",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 256,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleSources",
+  "type": "Submodule ℂ ↥FPW.LogCircleL2",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleSources._proof_2",
+   "FPW.logCircleSources._proof_3",
+   "FPW.logCircleSources._proof_4"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 271,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleTraces",
+  "type": "Submodule ℂ (↥FPW.LogCircleL2 × ↥FPW.LogCircleSeq)",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleTraces._proof_1",
+   "FPW.logCircleTraces._proof_2",
+   "FPW.logCircleTraces._proof_3",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 301,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleSource_zero",
+  "type": "∀ (f : ↥FPW.logCircleSources), fourierCoeff (↑↑↑f) 0 = 0",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 304,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleTrace_data",
+  "type": "∀ (g : ↥FPW.logCircleTraces), fourierCoeff (↑↑(↑g).1) 0 = 0 ∧ ∀ (n : ℤ), ↑(↑g).2 n = FPW.logCircleWeighted (↑g).1 n",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 308,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleTrace_H1",
+  "type": "∀ (g : ↥FPW.logCircleTraces), FPW.LogCircleH1Zero (↑g).1",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTrace_data",
+   "FPW.logCircleTraces",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 313,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleTrace_gradient",
+  "type": "∀ (g : ↥FPW.logCircleTraces), FPW.logCircleGradient (↑g).1 ⋯ = (↑g).2",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleGradient",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTrace_H1",
+   "FPW.logCircleTrace_data",
+   "FPW.logCircleTraces",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 317,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleTrace_ext",
+  "type": "∀ {g h : ↥FPW.logCircleTraces}, (↑g).1 = (↑h).1 → g = h",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTrace_data",
+   "FPW.logCircleTraces",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 322,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleTrace_norm",
+  "type": "∀ (g : ↥FPW.logCircleTraces), ‖g‖ = ‖(↑g).2‖",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTrace_data",
+   "FPW.logCircleTrace_norm._proof_1_1",
+   "FPW.logCircleTraces",
+   "FPW.logCircleWeighted",
+   "FPW.logCircleWeighted.eq_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 335,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleToTraces",
+  "type": "ℂ → ↥FPW.logCircleSources → ↥FPW.logCircleTraces",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleGradient",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleToTraces._proof_1",
+   "FPW.logCircleToTraces._proof_2",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 339,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleFromTraces",
+  "type": "ℂ → ↥FPW.logCircleTraces → ↥FPW.logCircleSources",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleFromTraces._proof_1",
+   "FPW.logCircleInverse",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleTrace_H1",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 343,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleToTraces_norm",
+  "type": "∀ (c : ℂ) (f : ↥FPW.logCircleSources), ‖FPW.logCircleToTraces c f‖ = ‖c‖ / 2 * ‖f‖",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleGradient_norm",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSource_zero",
+   "FPW.logCircleSources",
+   "FPW.logCircleToTraces",
+   "FPW.logCircleTrace_norm",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 348,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleFromTraces_norm",
+  "type": "∀ (c : ℂ) (g : ↥FPW.logCircleTraces), ‖FPW.logCircleFromTraces c g‖ = 2 / ‖c‖ * ‖g‖",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleFromTraces",
+   "FPW.logCircleGradient",
+   "FPW.logCircleInverse",
+   "FPW.logCircleInverse_norm",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTrace_H1",
+   "FPW.logCircleTrace_gradient",
+   "FPW.logCircleTrace_norm",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 354,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleLinearEquiv",
+  "type": "(c : ℂ) → c ≠ 0 → ↥FPW.logCircleSources ≃ₗ[ℂ] ↥FPW.logCircleTraces",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleFromTraces",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleLinearEquiv._proof_1",
+   "FPW.logCircleLinearEquiv._proof_2",
+   "FPW.logCircleLinearEquiv._proof_3",
+   "FPW.logCircleLinearEquiv._proof_4",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleToTraces",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 379,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleEquiv",
+  "type": "(c : ℂ) → c ≠ 0 → ↥FPW.logCircleSources ≃L[ℂ] ↥FPW.logCircleTraces",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleEquiv._proof_1",
+   "FPW.logCircleEquiv._proof_2",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleLinearEquiv",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 383,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleEquiv_ae",
+  "type": "∀ (c : ℂ) (hc : c ≠ 0) (f : ↥FPW.logCircleSources),\n  ↑↑(↑((FPW.logCircleEquiv c hc) f)).1 =ᵐ[FPW.logCircleMeasure] fun x =>\n    c * ∫ (y : FPW.LogTheta), FPW.logCircleKernel y * ↑↑↑f (x - y) ∂FPW.logCircleMeasure",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleConvolution",
+   "FPW.logCircleConvolution_memLp",
+   "FPW.logCircleEquiv",
+   "FPW.logCircleKernel",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 393,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleKernel_sub",
+  "type": "∀ (x y : FPW.LogTheta), FPW.logCircleKernel (x - y) = ↑(Real.log ‖(fourier 1) x - (fourier 1) y‖)",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleKernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 406,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleEquiv_chord_ae",
+  "type": "∀ (c : ℂ) (hc : c ≠ 0) (f : ↥FPW.logCircleSources),\n  ↑↑(↑((FPW.logCircleEquiv c hc) f)).1 =ᵐ[FPW.logCircleMeasure] fun x =>\n    c * ∫ (y : FPW.LogTheta), ↑(Real.log ‖(fourier 1) x - (fourier 1) y‖) * ↑↑↑f y ∂FPW.logCircleMeasure",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleEquiv",
+   "FPW.logCircleEquiv_ae",
+   "FPW.logCircleKernel",
+   "FPW.logCircleKernel_sub",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 416,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleH1Zero_iff",
+  "type": "∀ (g : ↥FPW.LogCircleL2), FPW.LogCircleH1Zero g ↔ fourierCoeff (↑↑g) 0 = 0 ∧ Summable fun n => (1 + ↑n.natAbs ^ 2) * ‖fourierCoeff (↑↑g) n‖ ^ 2",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 430,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleTrace_iff",
+  "type": "∀ (g : ↥FPW.LogCircleL2), FPW.LogCircleH1Zero g ↔ ∃ t, (↑t).1 = g",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleGradient",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleTrace_H1",
+   "FPW.logCircleTraces",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 437,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_coeff_continuous",
+  "type": "∀ (n : ℤ), Continuous fun f => fourierCoeff (↑↑f) n",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "_private.FPW.LogCircle.0.FPW.log_coeff_continuous._simp_1_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 443,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleSources_closed",
+  "type": "IsClosed ↑FPW.logCircleSources",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "_private.FPW.LogCircle.0.FPW.log_coeff_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 446,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleTraces_closed",
+  "type": "IsClosed ↑FPW.logCircleTraces",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleTraces",
+   "FPW.logCircleWeighted",
+   "_private.FPW.LogCircle.0.FPW.log_coeff_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 458,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleSources_complete",
+  "type": "CompleteSpace ↥FPW.logCircleSources",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources_closed"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 461,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleTraces_complete",
+  "type": "CompleteSpace ↥FPW.logCircleTraces",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces",
+   "FPW.logCircleTraces_closed"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 466,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogFactor",
+  "type": "ℂ",
+  "uses": [
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 468,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogFactor_ne",
+  "type": "FPW.hankelLogFactor ≠ 0",
+  "uses": [
+   "FPW.LogTheta._proof_1",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 472,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogFactor_norm",
+  "type": "‖FPW.hankelLogFactor‖ = 2 / Real.pi",
+  "uses": [
+   "FPW.LogTheta._proof_1",
+   "FPW.hankelLogFactor",
+   "FPW.hankelLogFactor.eq_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 477,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv",
+  "type": "↥FPW.logCircleSources ≃L[ℂ] ↥FPW.logCircleTraces",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.hankelLogFactor",
+   "FPW.hankelLogFactor_ne",
+   "FPW.logCircleEquiv",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 480,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_coeff",
+  "type": "∀ (f : ↥FPW.logCircleSources) {n : ℤ},\n  n ≠ 0 → fourierCoeff (↑↑(↑(FPW.hankelLogEquiv f)).1) n = -Complex.I / (↑Real.pi * ↑n.natAbs) * fourierCoeff (↑↑↑f) n",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.hankelLogEquiv",
+   "FPW.hankelLogEquiv_coeff._proof_1_2",
+   "FPW.hankelLogFactor",
+   "FPW.hankelLogFactor.eq_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleCoeff",
+   "FPW.logCircleCoeff_ne_zero",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled_coeff",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 489,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_coeff",
+  "type": "∀ (g : ↥FPW.logCircleTraces) (n : ℤ),\n  fourierCoeff (↑↑↑(FPW.hankelLogEquiv.symm g)) n = Complex.I * ↑Real.pi * ↑n.natAbs * fourierCoeff (↑↑(↑g).1) n",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.hankelLogEquiv",
+   "FPW.hankelLogFactor",
+   "FPW.hankelLogFactor.eq_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleInverse",
+   "FPW.logCircleInverse_coeff",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTrace_H1",
+   "FPW.logCircleTraces",
+   "FPW.logCircleWeighted",
+   "FPW.logCircleWeighted.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 500,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_norm",
+  "type": "∀ (f : ↥FPW.logCircleSources), ‖FPW.hankelLogEquiv f‖ = 1 / Real.pi * ‖f‖",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.hankelLogEquiv",
+   "FPW.hankelLogFactor",
+   "FPW.hankelLogFactor_norm",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleToTraces",
+   "FPW.logCircleToTraces_norm",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 506,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_norm",
+  "type": "∀ (g : ↥FPW.logCircleTraces), ‖FPW.hankelLogEquiv.symm g‖ = Real.pi * ‖g‖",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.hankelLogEquiv",
+   "FPW.hankelLogFactor",
+   "FPW.hankelLogFactor_norm",
+   "FPW.logCircleFromTraces",
+   "FPW.logCircleFromTraces_norm",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 512,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_opNorm_le",
+  "type": "‖↑FPW.hankelLogEquiv.symm‖ ≤ Real.pi",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.hankelLogEquiv",
+   "FPW.hankelLogEquiv_symm_norm",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.LogTheta._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_coeff._proof_1_2",
+  "type": "∀ {n : ℤ}, n ≠ 0 → n.natAbs = 0 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_coeff._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_coeff._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_coeff._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_coeff._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_coeff._simp_1_7",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_coeff._simp_1_8",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_coeff._simp_1_9",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_coeff._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_coeff._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_coeff._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_coeff._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_coeff._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_coeff._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_coeff._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_norm._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_norm._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_norm._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_norm._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_norm._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_norm._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogEquiv_symm_norm._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.hankelLogFactor.eq_1",
+  "type": "FPW.hankelLogFactor = 2 * Complex.I / ↑Real.pi",
+  "uses": [
+   "FPW.LogTheta._proof_1",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleConvolution._proof_1",
+  "type": "(AddSubgroup.zmultiples (2 * Real.pi)).Normal",
+  "uses": [
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleConvolution.eq_1",
+  "type": "∀ (f : FPW.LogTheta → ℂ) (x : FPW.LogTheta),\n  FPW.logCircleConvolution f x = ∫ (y : FPW.LogTheta), FPW.logCircleKernel y * f (x - y) ∂FPW.logCircleMeasure",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleConvolution",
+   "FPW.logCircleConvolution._proof_1",
+   "FPW.logCircleKernel",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleEquiv._proof_1",
+  "type": "∀ (c : ℂ) (f : ↥FPW.logCircleSources), ‖FPW.logCircleToTraces c f‖ ≤ ‖c‖ / 2 * ‖f‖",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleToTraces",
+   "FPW.logCircleToTraces_norm",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleEquiv._proof_2",
+  "type": "∀ (c : ℂ) (g : ↥FPW.logCircleTraces), ‖FPW.logCircleFromTraces c g‖ ≤ 2 / ‖c‖ * ‖g‖",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleFromTraces",
+   "FPW.logCircleFromTraces_norm",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleFromTraces._proof_1",
+  "type": "∀ (c : ℂ) (g : ↥FPW.logCircleTraces), fourierCoeff (↑↑(FPW.logCircleInverse c (↑g).1 ⋯)) 0 = 0",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleInverse",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleInverse_zero",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleTrace_H1",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleGradient._proof_1",
+  "type": "∀ (g : ↥FPW.LogCircleL2), FPW.LogCircleH1Zero g → Memℓp (FPW.logCircleWeighted g) 2",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleGradient.congr_simp",
+  "type": "∀ (g g_1 : ↥FPW.LogCircleL2) (e_g : g = g_1) (hg : FPW.LogCircleH1Zero g), FPW.logCircleGradient g hg = FPW.logCircleGradient g_1 ⋯",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleGradient",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse._proof_1",
+  "type": "RingHomInvPair (RingHom.id ℂ) (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse._proof_2",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse._proof_3",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse.eq_1",
+  "type": "∀ (c : ℂ) (g : ↥FPW.LogCircleL2) (hg : FPW.LogCircleH1Zero g),\n  FPW.logCircleInverse c g hg = fourierBasis.repr.symm ((-(c / 2))⁻¹ • FPW.logCircleGradient g hg)",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleGradient",
+   "FPW.logCircleInverse",
+   "FPW.logCircleInverse._proof_1",
+   "FPW.logCircleInverse._proof_2",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse_right._proof_1_2",
+  "type": "∀ (n : ℤ), ¬n = 0 → n.natAbs = 0 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse_right._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse_right._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse_right._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse_right._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse_right._simp_1_7",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse_right._simp_1_8",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleInverse_right._simp_1_9",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleKernel.eq_1",
+  "type": "∀ (x : FPW.LogTheta), FPW.logCircleKernel x = ↑(Real.log ‖(fourier 1) x - 1‖)",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleKernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleKernel_integrable._simp_1_1",
+  "type": "∀ {T : ℝ} {m n : ℤ} {x : AddCircle T}, (fourier m) x * (fourier n) x = (fourier (m + n)) x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleLinearEquiv._proof_1",
+  "type": "∀ (c : ℂ) (f g : ↥FPW.logCircleSources), FPW.logCircleToTraces c (f + g) = FPW.logCircleToTraces c f + FPW.logCircleToTraces c g",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleCoeff",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleScaled_coeff",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleToTraces",
+   "FPW.logCircleTrace_ext",
+   "FPW.logCircleTraces",
+   "_private.FPW.LogCircle.0.FPW.log_coeff_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleLinearEquiv._proof_2",
+  "type": "∀ (c d : ℂ) (f : ↥FPW.logCircleSources), FPW.logCircleToTraces c (d • f) = (RingHom.id ℂ) d • FPW.logCircleToTraces c f",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleCoeff",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleScaled_coeff",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleToTraces",
+   "FPW.logCircleTrace_ext",
+   "FPW.logCircleTraces",
+   "_private.FPW.LogCircle.0.FPW.log_coeff_smul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleLinearEquiv._proof_3",
+  "type": "∀ (c : ℂ), c ≠ 0 → ∀ (f : ↥FPW.logCircleSources), FPW.logCircleFromTraces c (FPW.logCircleToTraces c f) = f",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleFromTraces",
+   "FPW.logCircleInverse_left",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSource_zero",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleToTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleLinearEquiv._proof_4",
+  "type": "∀ (c : ℂ), c ≠ 0 → ∀ (g : ↥FPW.logCircleTraces), FPW.logCircleToTraces c (FPW.logCircleFromTraces c g) = g",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleFromTraces",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleInverse_right",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleToTraces",
+   "FPW.logCircleTrace_H1",
+   "FPW.logCircleTrace_ext",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleOp._proof_1",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleOp._proof_2",
+  "type": "∀ (f : ↥FPW.LogCircleL2), MeasureTheory.MemLp (FPW.logCircleConvolution ↑↑f) 2 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleConvolution",
+   "FPW.logCircleConvolution_memLp",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleOp.eq_1",
+  "type": "∀ (f : ↥FPW.LogCircleL2), FPW.logCircleOp f = MeasureTheory.MemLp.toLp (FPW.logCircleConvolution ↑↑f) ⋯",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleConvolution",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleOp._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleScaled._proof_1",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleScaled.eq_1",
+  "type": "∀ (c : ℂ) (f : ↥FPW.LogCircleL2), FPW.logCircleScaled c f = c • FPW.logCircleOp f",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleSources._proof_1",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleSources._proof_2",
+  "type": "∀ {f g : ↥FPW.LogCircleL2}, f ∈ {f | fourierCoeff (↑↑f) 0 = 0} → g ∈ {f | fourierCoeff (↑↑f) 0 = 0} → f + g ∈ {f | fourierCoeff (↑↑f) 0 = 0}",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleSources._proof_1",
+   "_private.FPW.LogCircle.0.FPW.log_coeff_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleSources._proof_3",
+  "type": "fourierCoeff (↑↑0) 0 = 0",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "_private.FPW.LogCircle.0.FPW.log_coeff_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleSources._proof_4",
+  "type": "∀ (c : ℂ) {f : ↥FPW.LogCircleL2}, f ∈ {f | fourierCoeff (↑↑f) 0 = 0} → c • f ∈ {f | fourierCoeff (↑↑f) 0 = 0}",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSources._proof_1",
+   "_private.FPW.LogCircle.0.FPW.log_coeff_smul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleToTraces._proof_1",
+  "type": "∀ (c : ℂ) (f : ↥FPW.logCircleSources), FPW.LogCircleH1Zero (FPW.logCircleScaled c ↑f)",
+  "uses": [
+   "FPW.LogCircleH1Zero",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleScaled_H1",
+   "FPW.logCircleSource_zero",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleToTraces._proof_2",
+  "type": "∀ (c : ℂ) (f : ↥FPW.logCircleSources),\n  fourierCoeff (↑↑(FPW.logCircleScaled c ↑f, FPW.logCircleGradient (FPW.logCircleScaled c ↑f) ⋯).1) 0 = 0 ∧\n    ∀ (n : ℤ),\n      ↑(FPW.logCircleScaled c ↑f, FPW.logCircleGradient (FPW.logCircleScaled c ↑f) ⋯).2 n =\n        FPW.logCircleWeighted (FPW.logCircleScaled c ↑f, FPW.logCircleGradient (FPW.logCircleScaled c ↑f) ⋯).1 n",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleGradient",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSources",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleToTraces._proof_1",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleTrace_norm._proof_1_1",
+  "type": "∀ (n : ℤ), ¬n = 0 → ¬1 ≤ n.natAbs → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleTraces._proof_1",
+  "type": "∀ {p q : ↥FPW.LogCircleL2 × ↥FPW.LogCircleSeq},\n  p ∈ {p | fourierCoeff (↑↑p.1) 0 = 0 ∧ ∀ (n : ℤ), ↑p.2 n = FPW.logCircleWeighted p.1 n} →\n    q ∈ {p | fourierCoeff (↑↑p.1) 0 = 0 ∧ ∀ (n : ℤ), ↑p.2 n = FPW.logCircleWeighted p.1 n} →\n      p + q ∈ {p | fourierCoeff (↑↑p.1) 0 = 0 ∧ ∀ (n : ℤ), ↑p.2 n = FPW.logCircleWeighted p.1 n}",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleWeighted",
+   "_private.FPW.LogCircle.0.FPW.log_coeff_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleTraces._proof_2",
+  "type": "fourierCoeff (↑↑0.1) 0 = 0 ∧ ∀ (n : ℤ), ↑0.2 n = FPW.logCircleWeighted 0.1 n",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleWeighted",
+   "FPW.logCircleWeighted.eq_1",
+   "_private.FPW.LogCircle.0.FPW.log_coeff_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleTraces._proof_3",
+  "type": "∀ (c : ℂ) {p : ↥FPW.LogCircleL2 × ↥FPW.LogCircleSeq},\n  p ∈ {p | fourierCoeff (↑↑p.1) 0 = 0 ∧ ∀ (n : ℤ), ↑p.2 n = FPW.logCircleWeighted p.1 n} →\n    c • p ∈ {p | fourierCoeff (↑↑p.1) 0 = 0 ∧ ∀ (n : ℤ), ↑p.2 n = FPW.logCircleWeighted p.1 n}",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleInverse._proof_3",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleScaled._proof_1",
+   "FPW.logCircleSources._proof_1",
+   "FPW.logCircleWeighted",
+   "_private.FPW.LogCircle.0.FPW.log_coeff_smul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleWeighted.eq_1",
+  "type": "∀ (g : ↥FPW.LogCircleL2) (n : ℤ), FPW.logCircleWeighted g n = ↑n.natAbs * fourierCoeff (↑↑g) n",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleOp._proof_1",
+   "FPW.logCircleWeighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleWeighted_scaled._proof_1_2",
+  "type": "∀ (n : ℤ), ¬n = 0 → n.natAbs = 0 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleWeighted_scaled._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleWeighted_scaled._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleWeighted_scaled._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleWeighted_scaled._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleWeighted_scaled._simp_1_7",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleWeighted_scaled._simp_1_8",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "FPW.logCircleWeighted_scaled._simp_1_9",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_angular_mode._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_angular_mode._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_angular_mode._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_angular_mode._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_angular_mode._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_angular_mode._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_angular_mode._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LogCircle",
+  "module": "FPW.LogCircle",
+  "name": "_private.FPW.LogCircle.0.FPW.log_coeff_continuous._simp_1_1",
+  "type": "∀ {T : ℝ} [hT : Fact (0 < T)] (f : ↥(MeasureTheory.Lp ℂ 2 AddCircle.haarAddCircle)) (i : ℤ), fourierCoeff (↑↑f) i = ↑(fourierBasis.repr f) i",
+  "uses": []
+ }
+]

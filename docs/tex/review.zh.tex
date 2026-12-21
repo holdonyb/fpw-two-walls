@@ -1,0 +1,98 @@
+% XeLaTeX. Figures are in ../figures.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont[BoldFont=SimHei]{Microsoft YaHei}}{\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}}
+
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage{geometry}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=25pt}
+\usepackage{xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142E46}
+\definecolor{accent}{HTML}{00685E}
+\definecolor{faint}{HTML}{496176}
+\definecolor{warm}{HTML}{AB4B15}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,pdftitle={从候选反例到可复查的结论},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}二维声软逆散射}
+\fancyhead[R]{\small\sffamily\color{accent}审查与修订}
+\fancyfoot[L]{\footnotesize\sffamily\color{faint}TS-FPW2D-v1\quad / \quad 中文}
+\fancyfoot[R]{\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1.2pt minus 0.5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\baselinestretch}{1.13}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\newsavebox{\expbox}
+\newlength{\availmath}
+\newcommand{\fitformula}[4]{%
+\setlength{\availmath}{\dimexpr\linewidth-#2\relax}%
+\sbox{\expbox}{\(\displaystyle #3\)}%
+\[\ifdim\wd\expbox>\availmath
+\typeout{REDUCE #1 \the\wd\expbox\space to \the\availmath}%
+\resizebox{\availmath}{!}{\usebox{\expbox}}%
+\else\usebox{\expbox}\fi #4\]%
+}
+\begin{document}
+{\sffamily\small\bfseries\color{warm}AUDIT \quad / \quad 审查与修订 \hfill 2026-12-21\par}
+\vspace{2.5pt}
+{\fontsize{20}{26}\selectfont\sffamily\bfseries\color{ink}从候选反例到可复查的结论\par}
+\vspace{3pt}
+本文记录 PI525 的版本、异议、补证与核验边界。阅读顺序是先核对问题，再检查最容易把严格结论削弱成近似结论的步骤。公开主文以第三版为基础，新增标题、背景文献和若干审查旁注，英文版按相同的数学结构整理。公开排印件的字节与原审查稿不同。
+
+\pdfbookmark[1]{1 先检查反例的量词}{b1976}
+\section*{\sffamily\color{accent}1\quad 先检查反例的量词}
+
+允许每个候选分别为闭包两两不交的有限个正则实解析 Jordan 域的并。两次实验之间允许公共分量。选定 \(k,d\) 后才构造几何。第二条中心壁与第一条中心壁正距分离，所有公共盘逐一相同。这给出两个不同开集和严格不同的闭包，二者的外域都连通。
+
+以下改动会让论证失去效力。要求两障碍之间也没有任何公共分量，会删掉整个合成阵列。把局部 \(J_1(r)e^{i\theta}\) 直接当作全局入射，则违反单个单位平面波的条件。只验证有限个远场角或小残差，也推不出逐点相等。主文第 3 节逐项构造真实场，避免了上述改动。
+
+\pdfbookmark[1]{2 两轮书面审查如何安排}{b2323}
+\section*{\sffamily\color{accent}2\quad 两轮书面审查如何安排}
+
+第一轮给定目标、形状参数和圆阵设计，先隔离原稿推导。收到独立推导后，才与第二版逐项比较。它检验了一个给定设计能否推导出来。设计本身已经告知审查者。
+
+第二轮换一个不带前轮推导的上下文，先核对第三版与问题及壳的定义，再看第二版和前轮异议。PI527 保存两轮记录。另有一份提供给项目的对抗审查报告。它对核心估计给出支持并指出措辞问题。该报告不另计为本地隔离轮次。
+
+这两轮属于同一模型体系内的 AI 数学复核。它们可能共享错误，没有替代外部同行评议。历史肯定性路线的正式审查计数仍为零。反例主稿的两轮书面审查、Lean 的程序检查和历史计数是三项不同记录。
+
+\pdfbookmark[1]{3 实质异议和处理结果}{b2692}
+\section*{\sffamily\color{accent}3\quad 实质异议和处理结果}
+
+\textbf{外部无穷模。} 第二版的圆外展开需要在紧环上控制无穷和。第三版补充了出射商和径向导数的估计。公开版进一步明确 \(|H_n^{(1)}(r)/H_n^{(1)}(r_0)|\le1\) 适用于 \(r\ge r_0>0\)。固定 \(r\) 的 \(|H_n^{(1)}(r)|\) 随阶数并没有共同上界。
+
+\textbf{运动坐标。} 二维 \(H^1\) 不具一般乘法代数性质。位移用 \(W^{1,\infty}\) 控制，乘法作用于 \(H^1\)。在两圈分离的 Green 表示中，源变量只需一阶角导数，目标变量保留 \(s\) 阶角导数。这允许与内壁弱法向迹配对。柱体内端的外法向是 \(-\partial_x\)，中心实体指入壳的法向对应 \(+\partial_x\)。
+
+\textbf{临界指数权。} 若只得 \(e^{(L-\varepsilon)|n|}\)，无穷模逆将损失 \(e^{\varepsilon|n|}\)。实柱上 \(d(x)=\min(x,T-x)\) 的斜率模至多一，故高模 Green 核乘权后仍得 \(T/(2|n|)\)。无权唯一性用于识别真实解。这个步骤没有用未知的外壁零迹。
+
+\textbf{矩阵与常模。} 令 \(t=e^{-nL}\)。从形状系数到两处法向位移先乘 \(\frac12\begin{pmatrix}1&t^2\\1&1\end{pmatrix}\)，才得到 (5) 中的成对形导矩阵。两次取逆都要一致有界。常模还可用 Bessel 方程独立核对
+\fitformula{1}{0pt}{\frac{d}{dr}\big((rJ'_1)^2+(r^2-1)J_1^2\big)=2rJ_1^2.}{}
+在 \(a,b\) 之间积分得 \(b^2J'_1(b)^2>a^2J'_1(a)^2\)。这与 Wronskian 合用，排除实常模退化。剩下的虚常模由通量恒等式消除。
+
+\textbf{微盘的角密度。} 从角均测度和核 \(H_0^{(1)}\) 换成弧长和核 \(iH_0^{(1)}/4\)，密度须改成 \(-2i\mu/(\pi\rho)\)。每个有限配置的 \(\rho>0\)。无需对所有盘数统一约束弧长密度。盘间平均模的相互作用先以离散振荡和控制，非平均模仍在精确方程内。角求积的混叠误差很小但通常非零。
+
+\textbf{顺序与反馈。} 固定 \(M\) 而增大 \(N\)，背景中的 \(p/\lambda_N\) 仍在。先选形状邻域，再选 \(M\)，最后选满足全部约束的同一个有限 \(N\)。等价的核查法是在背景球上直接迭代
+\fitformula{2}{0pt}{v\longmapsto \frac{p+K_Np}{\lambda_N}+K_Ns_{\mathcal G(v)}[v].}{}
+局部选壁的有界导数、球内有界输入及返回算子对形状和输入的小范数给出压缩。两种消元顺序都保留盘组和中心的多重散射。
+
+\textbf{谱相位。} 仅在 \(X_1=0\) 取远处极限只能杀掉一个实系数。再选 \(X_1=\pi/2\)，两次沿 \(X_2\to+\infty\) 使用出射修正衰减，才得到两个实相位独立。主文只需说明至少二重，补篇进一步处理恰好二重。
+
+\pdfbookmark[1]{4 证据如何分层}{b4173}
+\section*{\sffamily\color{accent}4\quad 证据如何分层}
+
+\textbf{数学文本。} 主文和证明导读给出否证。数学补篇与七篇笔记有各自的推导。它们没有因为主结论通过而自动获得同一认证。
+
+\textbf{机器检查。} 实坐标命题另行写出。公开工程通过匹配证明给出无额外数学前提的见证。主命题和单独的层势检查均可重放。说明与源码对应见形式化导读，核验方法见命令。
+
+\textbf{诊断。} 程序目录内的计算检查符号、归一化、振荡和及特定区间界。它们无法从有限个盘数推断任意大盘数的渐近命题。上文的存在性结论不依赖图形精度。
+
+\textbf{文本编辑。} Vertex AI 上的 Gemini 协助双语整理。公式在编辑中单独保留，中文原稿和英文稿按命题、式号和边界条件交叉检查。历史表的翻译服务于定位，原文与当时的判断同时保留。公开版本不包含私人会话或本地运行环境的凭据。
+
+
+\end{document}

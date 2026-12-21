@@ -1,0 +1,156 @@
+[
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.WallOrbit",
+  "module": "FPW.WallOrbit",
+  "name": "FPW.WallSolution.instFactLtRealOfNatHMulPi_fPW",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 26,
+  "lookup": "FPW.WallOrbit",
+  "module": "FPW.WallOrbit",
+  "name": "FPW.WallSolution.point",
+  "type": "ℝ → ℝ → ℕ → FPW.ModeBanach.Space → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.WallOrbit",
+  "module": "FPW.WallOrbit",
+  "name": "FPW.WallSolution.point_rotate",
+  "type": "∀ {L : ℝ} {q : ℕ} (a : ℝ),\n  4 ≤ q →\n    ∀ {x : ℝ},\n      x ∈ Set.Icc 0 (2 * L) →\n        ∀ (g : FPW.ModeBanach.Space) (α θ : ℝ),\n          FPW.WallSolution.point L a q (FPW.ModeBanach.rotate α g) x θ = FPW.wallPhase α * FPW.WallSolution.point L a q g x (θ - α)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.ev_shift",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallSolution.point",
+   "FPW.WallSolution.point_rotate._proof_1_1",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_recoveredWall",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_im",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.coord_re",
+   "FPW.recoveredWall",
+   "FPW.recoveredWall.eq_1",
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 43,
+  "lookup": "FPW.WallOrbit",
+  "module": "FPW.WallOrbit",
+  "name": "FPW.WallSolution.Trace",
+  "type": "ℝ → ℝ → ℕ → FPW.ModeBanach.Space → (ℂ → ℂ) → (ℤ → ℝ → ℂ) → ℝ → Prop",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.WallSolution.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.WallSolution.point"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.WallOrbit",
+  "module": "FPW.WallOrbit",
+  "name": "FPW.WallSolution.Trace.zero_iff",
+  "type": "∀ {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space} {F : ℂ → ℂ} {u : ℤ → ℝ → ℂ} {x : ℝ},\n  FPW.WallSolution.Trace L a q g F u x → ((∀ (n : ℤ), u n x = 0) ↔ ∀ (θ : ℝ), F (FPW.WallSolution.point L a q g x θ) = 0)",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.WallSolution.Trace",
+   "FPW.WallSolution.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.WallSolution.point"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 75,
+  "lookup": "FPW.WallOrbit",
+  "module": "FPW.WallOrbit",
+  "name": "FPW.WallSolution.Solved.two_traces",
+  "type": "∀ {L a d : ℝ} {q : ℕ} {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {hL : 0 < L} {v₀ : V} {G : V → FPW.ModeBanach.Space}\n  {r δ : ℝ} {K : NNReal} {U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))} {u du : FPW.ModeBanach.Space × V → ℤ → ℝ → ℂ}\n  {F : FPW.ModeBanach.Space × V → ℂ → ℂ},\n  FPW.WallSolution.Solved hL a d q v₀ U u du G r δ K →\n    ∀ {v : V},\n      v ∈ Metric.ball v₀ δ →\n        FPW.WallSolution.Trace L a q (G v) (F (G v, v)) (u (G v, v)) 0 →\n          FPW.WallSolution.Trace L a q (G v) (F (G v, v)) (u (G v, v)) L →\n            (∀ (θ : ℝ), F (G v, v) (FPW.WallSolution.point L a q (G v) 0 θ) = 0) ∧\n              ∀ (θ : ℝ), F (G v, v) (FPW.WallSolution.point L a q (G v) L θ) = 0",
+  "uses": [
+   "FPW.IsImplicitWall.shape_pos",
+   "FPW.IsImplicitWall.small",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.equation",
+   "FPW.WallProjection.middleValue",
+   "FPW.WallSolution.Matches",
+   "FPW.WallSolution.Matches.physical",
+   "FPW.WallSolution.Physical.inner_zero",
+   "FPW.WallSolution.Solved",
+   "FPW.WallSolution.Solved.branch",
+   "FPW.WallSolution.Solved.comparison",
+   "FPW.WallSolution.Solved.zero",
+   "FPW.WallSolution.Trace",
+   "FPW.WallSolution.Trace.zero_iff",
+   "FPW.WallSolution.point"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 87,
+  "lookup": "FPW.WallOrbit",
+  "module": "FPW.WallOrbit",
+  "name": "FPW.WallSolution.Solved.analytic_of_trace",
+  "type": "∀ {L a d : ℝ} {q : ℕ} {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {hL : 0 < L} {v₀ : V} {G : V → FPW.ModeBanach.Space}\n  {r δ : ℝ} {K : NNReal} {U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))} {u du : FPW.ModeBanach.Space × V → ℤ → ℝ → ℂ}\n  {F : FPW.ModeBanach.Space × V → ℂ → ℂ},\n  FPW.WallSolution.Solved hL a d q v₀ U u du G r δ K →\n    4 ≤ q →\n      ∀ {v : ℝ → V},\n        v 0 ∈ Metric.ball v₀ δ →\n          AnalyticAt ℝ v 0 →\n            (∀ w ∈ Metric.ball v₀ δ, ∀ (g : FPW.ModeBanach.Space), ‖g‖ < r → FPW.WallSolution.Trace L a q g (F (g, w)) (u (g, w)) L) →\n              (∀ᶠ (α : ℝ) in nhds 0,\n                  ∀ (θ : ℝ),\n                    F (FPW.ModeBanach.rotate α (G (v 0)), v α) (FPW.wallPhase α * FPW.WallSolution.point L a q (G (v 0)) L θ) =\n                      FPW.wallPhase α * F (G (v 0), v 0) (FPW.WallSolution.point L a q (G (v 0)) L θ)) →\n                ∀ {x : ℝ}, x ∈ Set.Icc 0 (2 * L) → AnalyticOnNhd ℝ (FPW.WallSolution.point L a q (G (v 0)) x) Set.univ",
+  "uses": [
+   "FPW.IsImplicitWall.shape_pos",
+   "FPW.IsImplicitWall.small",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBanach.rotate_norm",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.equation",
+   "FPW.WallProjection.middleValue",
+   "FPW.WallSolution.Solved",
+   "FPW.WallSolution.Solved.analytic_parametrization",
+   "FPW.WallSolution.Solved.branch",
+   "FPW.WallSolution.Solved.zero",
+   "FPW.WallSolution.Trace",
+   "FPW.WallSolution.Trace.zero_iff",
+   "FPW.WallSolution.point",
+   "FPW.WallSolution.point_rotate",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallOrbit",
+  "module": "FPW.WallOrbit",
+  "name": "FPW.WallSolution.point_rotate._proof_1_1",
+  "type": "∀ {q : ℕ}, 4 ≤ q → ¬3 ≤ q → False",
+  "uses": []
+ }
+]

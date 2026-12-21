@@ -1,0 +1,493 @@
+[
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted",
+  "type": "ℕ → ℝ → (ℤ → ℂ) → ↥FPW.StripEndpoint → ℤ → ℂ",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.shapeCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 17,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted_bound",
+  "type": "∀ (q : ℕ) (T : ℝ) {b : ℤ → ℂ},\n  (∀ (n : ℤ), ‖b n‖ ≤ FPW.stripBracket n) →\n    ∀ (g : ↥FPW.StripEndpoint),\n      FPW.shapeData T q (FPW.RemoteLayer.weighted✝ q T b g) ∧ FPW.shapeSize T q (FPW.RemoteLayer.weighted✝ q T b g) ≤ ‖g‖",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_data",
+   "FPW.StripPacked.shapeCoeff_size",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.shapeWeight",
+   "FPW.stripBracket",
+   "FPW.stripBracket_pos'",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 38,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower",
+  "type": "ℕ → ℝ → {b : ℤ → ℂ} → (∀ (n : ℤ), ‖b n‖ ≤ FPW.stripBracket n) → ↥FPW.StripEndpoint →L[ℂ] ↥FPW.StripEndpoint",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.packShape",
+   "FPW.stripBracket",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_2",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_4",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_6",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_7",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 61,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower_coeff",
+  "type": "∀ (q : ℕ) (T : ℝ) {b : ℤ → ℂ} (hb : ∀ (n : ℤ), ‖b n‖ ≤ FPW.stripBracket n) (g : ↥FPW.StripEndpoint),\n  FPW.StripPacked.shapeCoeff T q ((FPW.RemoteLayer.lower✝ q T hb) g) = FPW.RemoteLayer.weighted✝ q T b g",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_packShape",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.stripBracket",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 65,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.multiplier_one",
+  "type": "∀ (n : ℤ), ‖1‖ ≤ FPW.stripBracket n",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket_one_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 68,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.multiplier_deriv",
+  "type": "∀ (n : ℤ), ‖↑n‖ ≤ FPW.stripBracket n",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket_pos'",
+   "FPW.stripBracket_sq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 76,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "FPW.RemoteLayer.position",
+  "type": "(q : ℕ) → [NeZero q] → ℝ → ℝ → ℝ → ↥FPW.StripEndpoint → ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.shape",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.multiplier_one"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 79,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "FPW.RemoteLayer.velocity",
+  "type": "(q : ℕ) → [NeZero q] → ℝ → ℝ → ℝ → ↥FPW.StripEndpoint → ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.laurentTrace",
+   "FPW.EndpointAlg.mode",
+   "FPW.RemoteLayer.position",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.multiplier_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 83,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "FPW.RemoteLayer.position_zero",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (T x a : ℝ), FPW.RemoteLayer.position q T x a 0 = FPW.EndpointAlg.mode q 1 ↑(a * Real.exp x)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.shape",
+   "FPW.EndpointAlg.shape_zero",
+   "FPW.RemoteLayer.position",
+   "FPW.RemoteLayer.position.eq_1",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.multiplier_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 86,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "FPW.RemoteLayer.velocity_zero",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (T x a : ℝ), FPW.RemoteLayer.velocity q T x a 0 = FPW.EndpointAlg.mode q 1 ↑(a * Real.exp x)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.laurentTrace",
+   "FPW.EndpointAlg.mode",
+   "FPW.RemoteLayer.position",
+   "FPW.RemoteLayer.position_zero",
+   "FPW.RemoteLayer.velocity",
+   "FPW.RemoteLayer.velocity.eq_1",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.multiplier_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 89,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "FPW.RemoteLayer.position_analytic",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (T x a : ℝ) (g : ↥FPW.StripEndpoint), AnalyticAt ℝ (FPW.RemoteLayer.position q T x a) g",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.shape",
+   "FPW.EndpointAlg.shape_analyticAt",
+   "FPW.RemoteLayer.position",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.multiplier_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 93,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "FPW.RemoteLayer.velocity_analytic",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (T x a : ℝ) (g : ↥FPW.StripEndpoint), AnalyticAt ℝ (FPW.RemoteLayer.velocity q T x a) g",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.analyticAt_mul",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instIsScalarTowerRealComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.laurentTrace",
+   "FPW.EndpointAlg.mode",
+   "FPW.RemoteLayer.position",
+   "FPW.RemoteLayer.position_analytic",
+   "FPW.RemoteLayer.velocity",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.multiplier_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 99,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "FPW.RemoteLayer.position_eval",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (T x a : ℝ) (g : ↥FPW.StripEndpoint) (θ : ℝ),\n  x ∈ Set.Icc 0 T →\n    (FPW.EndpointAlg.eval q θ) (FPW.RemoteLayer.position q T x a g) =\n      FPW.WarpCylinder.P a (FPW.StripPacked.shapeCoeff T (q + 1) g) (FPW.WarpCylinder.coord x θ)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.eval_shape",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.shape",
+   "FPW.RemoteLayer.position",
+   "FPW.RemoteLayer.position.eq_1",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.coord",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower_coeff",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.multiplier_one",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 108,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "FPW.RemoteLayer.velocity_eval",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (T x a : ℝ) (g : ↥FPW.StripEndpoint) (θ : ℝ),\n  x ∈ Set.Icc 0 T →\n    (FPW.EndpointAlg.eval q θ) (FPW.RemoteLayer.velocity q T x a g) =\n      FPW.WarpCylinder.P₁ a (FPW.StripPacked.shapeCoeff T (q + 1) g) (FPW.WarpCylinder.coord x θ)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.eval_laurentTrace",
+   "FPW.EndpointAlg.eval_mode",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instCompleteSpaceSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.laurentTrace",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.phase",
+   "FPW.EndpointAlg.phase.eq_1",
+   "FPW.RemoteLayer.position",
+   "FPW.RemoteLayer.position_eval",
+   "FPW.RemoteLayer.velocity",
+   "FPW.RemoteLayer.velocity.eq_1",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P.eq_1",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.P₁.eq_1",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord.eq_1",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.mode",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower_coeff",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.multiplier_deriv",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "FPW.RemoteLayer.position.eq_1",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (T x a : ℝ) (g : ↥FPW.StripEndpoint),\n  FPW.RemoteLayer.position q T x a g = FPW.EndpointAlg.shape q T x a ((FPW.RemoteLayer.lower✝ q T FPW.RemoteLayer.multiplier_one✝) g)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.shape",
+   "FPW.RemoteLayer.position",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.multiplier_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "FPW.RemoteLayer.velocity.eq_1",
+  "type": "∀ (q : ℕ) [inst : NeZero q] (T x a : ℝ) (g : ↥FPW.StripEndpoint),\n  FPW.RemoteLayer.velocity q T x a g =\n    FPW.RemoteLayer.position q T x a g +\n      FPW.EndpointAlg.mode q 1 ↑(a * Real.exp x) *\n        (FPW.EndpointAlg.laurentTrace q T x) ((FPW.RemoteLayer.lower✝ q T FPW.RemoteLayer.multiplier_deriv✝) g)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.laurentTrace",
+   "FPW.EndpointAlg.mode",
+   "FPW.RemoteLayer.position",
+   "FPW.RemoteLayer.velocity",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.multiplier_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_2",
+  "type": "∀ (q : ℕ) (T : ℝ) {b : ℤ → ℂ},\n  (∀ (n : ℤ), ‖b n‖ ≤ FPW.stripBracket n) → ∀ (g : ↥FPW.StripEndpoint), FPW.shapeData T q (FPW.RemoteLayer.weighted✝ q T b g)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.stripBracket",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_3",
+  "type": "∀ (q : ℕ) (T : ℝ) {b : ℤ → ℂ},\n  (∀ (n : ℤ), ‖b n‖ ≤ FPW.stripBracket n) → ∀ (g h : ↥FPW.StripEndpoint), FPW.shapeData T q (FPW.RemoteLayer.weighted✝ q T b (g + h))",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.stripBracket",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_4",
+  "type": "∀ (q : ℕ) (T : ℝ) {b : ℤ → ℂ} (hb : ∀ (n : ℤ), ‖b n‖ ≤ FPW.stripBracket n) (g h : ↥FPW.StripEndpoint),\n  FPW.StripPacked.packShape ⋯ = FPW.StripPacked.packShape ⋯ + FPW.StripPacked.packShape ⋯",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.packShape",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_add",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.shapeWeight",
+   "FPW.stripBracket",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_2",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_3",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted.eq_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_5",
+  "type": "∀ (q : ℕ) (T : ℝ) {b : ℤ → ℂ},\n  (∀ (n : ℤ), ‖b n‖ ≤ FPW.stripBracket n) → ∀ (c : ℂ) (g : ↥FPW.StripEndpoint), FPW.shapeData T q (FPW.RemoteLayer.weighted✝ q T b (c • g))",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.stripBracket",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_6",
+  "type": "∀ (q : ℕ) (T : ℝ) {b : ℤ → ℂ} (hb : ∀ (n : ℤ), ‖b n‖ ≤ FPW.stripBracket n) (c : ℂ) (g : ↥FPW.StripEndpoint),\n  FPW.StripPacked.packShape ⋯ = (RingHom.id ℂ) c • FPW.StripPacked.packShape ⋯",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.packShape",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_smul",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.shapeWeight",
+   "FPW.stripBracket",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_2",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_5",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted.eq_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_7",
+  "type": "∀ (q : ℕ) (T : ℝ) {b : ℤ → ℂ} (hb : ∀ (n : ℤ), ‖b n‖ ≤ FPW.stripBracket n) (g : ↥FPW.StripEndpoint),\n  ‖{ toFun := fun g => FPW.StripPacked.packShape ⋯, map_add' := ⋯, map_smul' := ⋯ } g‖ ≤ 1 * ‖g‖",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.packShape",
+   "FPW.StripPacked.packShape_norm",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.stripBracket",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_1",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_2",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_4",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.lower._proof_6",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RemoteVelocity",
+  "module": "FPW.RemoteVelocity",
+  "name": "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted.eq_1",
+  "type": "∀ (q : ℕ) (T : ℝ) (b : ℤ → ℂ) (g : ↥FPW.StripEndpoint) (n : ℤ),\n  FPW.RemoteLayer.weighted✝ q T b g n = b n * FPW.StripPacked.shapeCoeff T (q + 1) g n",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.shapeCoeff",
+   "_private.FPW.RemoteVelocity.0.FPW.RemoteLayer.weighted"
+  ]
+ }
+]

@@ -1,0 +1,3162 @@
+[
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripEndpoint",
+  "type": "AddSubgroup (PreLp fun x => ℂ)",
+  "uses": [
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 25,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.endpoint",
+  "type": "ℕ → ↥FPW.StripEndpoint → ℤ → ℂ",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.endpoint_add",
+  "type": "∀ (s : ℕ) (z w : ↥FPW.StripEndpoint),\n  FPW.StripPacked.endpoint s (z + w) = fun n => FPW.StripPacked.endpoint s z n + FPW.StripPacked.endpoint s w n",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.endpoint_smul",
+  "type": "∀ (s : ℕ) (c : ℂ) (z : ↥FPW.StripEndpoint), FPW.StripPacked.endpoint s (c • z) = fun n => c * FPW.StripPacked.endpoint s z n",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.endpoint_column",
+  "type": "∀ (s : ℕ) (z : ↥FPW.StripEndpoint) (n : ℤ), FPW.stripBracket n ^ s * ‖FPW.StripPacked.endpoint s z n‖ = ‖↑z n‖",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripBracket_pos'"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 46,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.endpoint_summable",
+  "type": "∀ (s : ℕ) (z : ↥FPW.StripEndpoint), Summable fun n => (FPW.stripBracket n ^ s * ‖FPW.StripPacked.endpoint s z n‖) ^ 2",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_column",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.endpoint_norm",
+  "type": "∀ (s : ℕ) (z : ↥FPW.StripEndpoint), √(∑' (n : ℤ), (FPW.stripBracket n ^ s * ‖FPW.StripPacked.endpoint s z n‖) ^ 2) = ‖z‖",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_column",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 59,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "_private.FPW.StripInverse.0.FPW.StripPacked.lower_bound",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (s : ℕ) (U : ↥(FPW.StripPacked T)),\n      FPW.stripB T s (FPW.StripPacked.raw (s + 1) U) ∧ FPW.stripBNorm T s (FPW.StripPacked.raw (s + 1) U) ≤ ‖U‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_norm",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripB_bound",
+   "FPW.stripBracket",
+   "FPW.stripBracket_one_le",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_nonneg"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 72,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.lowerOrder",
+  "type": "{T : ℝ} → 0 < T → ℕ → ↥(FPW.StripPacked T) →L[ℂ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_10",
+   "FPW.StripPacked.lowerOrder._proof_11",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.lowerOrder._proof_6",
+   "FPW.StripPacked.lowerOrder._proof_8",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 90,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.raw_lowerOrder",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (U : ↥(FPW.StripPacked T)) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T → FPW.StripPacked.raw s ((FPW.StripPacked.lowerOrder hT s) U) n x = FPW.StripPacked.raw (s + 1) U n x",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_pack",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "_private.FPW.StripInverse.0.FPW.StripPacked.lower_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 96,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.green",
+  "type": "{T : ℝ} → 0 < T → ℕ → ℕ → ↥(FPW.StripPacked T) →L[ℂ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.green._proof_1",
+   "FPW.StripPacked.green._proof_2",
+   "FPW.StripPacked.green._proof_4",
+   "FPW.StripPacked.green._proof_6",
+   "FPW.StripPacked.green._proof_7",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripHighGreen"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 123,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.raw_green",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ) (U : ↥(FPW.StripPacked T)) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T → FPW.StripPacked.raw (s + 1) ((FPW.StripPacked.green hT s K) U) n x = FPW.stripHighGreen T K (FPW.StripPacked.raw s U) n x",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.green",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_pack",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_gain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 128,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.green_norm",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ), ‖FPW.StripPacked.green hT s K‖ ≤ T",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.green",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_norm",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_gain"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 136,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.liftOuter",
+  "type": "{T : ℝ} → 0 < T → ℕ → ℕ → ↥FPW.StripEndpoint →L[ℂ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.liftOuter._proof_1",
+   "FPW.StripPacked.liftOuter._proof_2",
+   "FPW.StripPacked.liftOuter._proof_3",
+   "FPW.StripPacked.liftOuter._proof_5",
+   "FPW.StripPacked.liftOuter._proof_7",
+   "FPW.StripPacked.liftOuter._proof_8",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.pack",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripHighLift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 157,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.raw_liftOuter",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ) (z : ↥FPW.StripEndpoint) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T → FPW.StripPacked.raw s ((FPW.StripPacked.liftOuter hT s K) z) n x = FPW.stripHighLift T K (FPW.StripPacked.endpoint s z) n x",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_summable",
+   "FPW.StripPacked.liftOuter",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_pack",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripHighLift",
+   "FPW.stripHighLift_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 162,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.liftOuter_norm",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ), ‖FPW.StripPacked.liftOuter hT s K‖ ≤ 1",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_norm",
+   "FPW.StripPacked.endpoint_summable",
+   "FPW.StripPacked.liftOuter",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripHighLift",
+   "FPW.stripHighLift_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 170,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal",
+  "type": "{T : ℝ} → {s : ℕ} → 0 < T → 1 ≤ s → ↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.mulReal._proof_1",
+   "FPW.StripPacked.mulReal._proof_10",
+   "FPW.StripPacked.mulReal._proof_11",
+   "FPW.StripPacked.mulReal._proof_12",
+   "FPW.StripPacked.mulReal._proof_13",
+   "FPW.StripPacked.mulReal._proof_14",
+   "FPW.StripPacked.mulReal._proof_15",
+   "FPW.StripPacked.mulReal._proof_16",
+   "FPW.StripPacked.mulReal._proof_2",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5",
+   "FPW.StripPacked.mulReal._proof_6",
+   "FPW.StripPacked.mulReal._proof_7",
+   "FPW.StripPacked.mulReal._proof_8",
+   "FPW.StripPacked.mulReal._proof_9",
+   "FPW.StripPacked.productCLM"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 176,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator",
+  "type": "{T : ℝ} → {s : ℕ} → 0 < T → 1 ≤ s → ℕ → ↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.green",
+   "FPW.StripPacked.highOperator._proof_1",
+   "FPW.StripPacked.highOperator._proof_10",
+   "FPW.StripPacked.highOperator._proof_12",
+   "FPW.StripPacked.highOperator._proof_13",
+   "FPW.StripPacked.highOperator._proof_14",
+   "FPW.StripPacked.highOperator._proof_15",
+   "FPW.StripPacked.highOperator._proof_16",
+   "FPW.StripPacked.highOperator._proof_2",
+   "FPW.StripPacked.highOperator._proof_3",
+   "FPW.StripPacked.highOperator._proof_4",
+   "FPW.StripPacked.highOperator._proof_5",
+   "FPW.StripPacked.highOperator._proof_6",
+   "FPW.StripPacked.highOperator._proof_7",
+   "FPW.StripPacked.highOperator._proof_8",
+   "FPW.StripPacked.highOperator._proof_9",
+   "FPW.StripPacked.lowerOrder",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.mulReal",
+   "FPW.StripPacked.mulReal._proof_1",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 182,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator_apply",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) (C U : ↥(FPW.StripPacked T)),\n  ((FPW.StripPacked.highOperator hT hs K) C) U =\n    (FPW.StripPacked.green hT s K) (FPW.StripPacked.product hT hs C ((FPW.StripPacked.lowerOrder hT s) U))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.green",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.lowerOrder",
+   "FPW.StripPacked.product"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 185,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.raw_highOperator",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) (C U : ↥(FPW.StripPacked T)) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T →\n    FPW.StripPacked.raw (s + 1) (((FPW.StripPacked.highOperator hT hs K) C) U) n x =\n      FPW.stripHighGreen T K (FPW.stripAngularProduct (FPW.StripPacked.raw s C) (FPW.StripPacked.raw (s + 1) U)) n x",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.green",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.highOperator_apply",
+   "FPW.StripPacked.lowerOrder",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_green",
+   "FPW.StripPacked.raw_lowerOrder",
+   "FPW.StripPacked.raw_product",
+   "FPW.stripAngularProduct",
+   "FPW.stripFreq",
+   "FPW.stripGreen",
+   "FPW.stripHighGreen",
+   "FPW.stripKernel"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 199,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highSource",
+  "type": "{T : ℝ} → {s : ℕ} → 0 < T → 1 ≤ s → ℕ → ↥(FPW.StripPacked T) → ↥(FPW.StripPacked T) → ↥FPW.StripEndpoint → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.liftOuter",
+   "FPW.StripPacked.liftOuter._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.mulReal._proof_1",
+   "FPW.StripPacked.mulReal._proof_12",
+   "FPW.StripPacked.mulReal._proof_15",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5",
+   "FPW.StripPacked.mulReal._proof_8"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 204,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highSolution",
+  "type": "{T : ℝ} → {s : ℕ} → 0 < T → 1 ≤ s → ℕ → ↥(FPW.StripPacked T) → ↥(FPW.StripPacked T) → ↥FPW.StripEndpoint → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.highSource",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.mulReal._proof_1",
+   "FPW.StripPacked.mulReal._proof_12",
+   "FPW.StripPacked.mulReal._proof_15",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5",
+   "FPW.StripPacked.mulReal._proof_8"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 209,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highSolution_series",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) (C low : ↥(FPW.StripPacked T)) (z : ↥FPW.StripEndpoint),\n  ‖(FPW.StripPacked.highOperator hT hs K) C‖ < 1 →\n    HasSum (fun j => ((FPW.StripPacked.highOperator hT hs K) C ^ j) (FPW.StripPacked.highSource hT hs K C low z))\n      (FPW.StripPacked.highSolution hT hs K C low z)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.highSolution",
+   "FPW.StripPacked.highSource",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.mulReal._proof_1",
+   "FPW.StripPacked.mulReal._proof_12",
+   "FPW.StripPacked.mulReal._proof_15",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5",
+   "FPW.StripPacked.mulReal._proof_8"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 216,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highSolution_eq",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) (C low : ↥(FPW.StripPacked T)) (z : ↥FPW.StripEndpoint),\n  ‖(FPW.StripPacked.highOperator hT hs K) C‖ < 1 →\n    FPW.StripPacked.highSolution hT hs K C low z =\n      (FPW.StripPacked.liftOuter hT (s + 1) K) z + ((FPW.StripPacked.highOperator hT hs K) C) (low + FPW.StripPacked.highSolution hT hs K C low z)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.highSolution",
+   "FPW.StripPacked.highSource",
+   "FPW.StripPacked.liftOuter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 229,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highSolution_unique",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) (C low : ↥(FPW.StripPacked T)) (z : ↥FPW.StripEndpoint),\n  ‖(FPW.StripPacked.highOperator hT hs K) C‖ < 1 →\n    ∃! W, W = (FPW.StripPacked.liftOuter hT (s + 1) K) z + ((FPW.StripPacked.highOperator hT hs K) C) (low + W)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.highSolution",
+   "FPW.StripPacked.highSolution_eq",
+   "FPW.StripPacked.highSource",
+   "FPW.StripPacked.liftOuter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 246,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highSolution_bound",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) (C low : ↥(FPW.StripPacked T)) (z : ↥FPW.StripEndpoint),\n  ‖(FPW.StripPacked.highOperator hT hs K) C‖ < 1 / 2 → ‖FPW.StripPacked.highSolution hT hs K C low z‖ ≤ 2 * ‖z‖ + ‖low‖",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.highSolution",
+   "FPW.StripPacked.highSolution_eq",
+   "FPW.StripPacked.liftOuter",
+   "FPW.StripPacked.liftOuter_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 266,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "_private.FPW.StripInverse.0.FPW.StripPacked.analytic_apply",
+  "type": "∀ {T : ℝ} {P : Type u_1} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] {p : P}\n  {A : P → ↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T)} {u : P → ↥(FPW.StripPacked T)},\n  AnalyticAt ℝ A p → AnalyticAt ℝ u p → AnalyticAt ℝ (fun q => (A q) (u q)) p",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 273,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highSolution_analyticAt",
+  "type": "∀ {T : ℝ} {s : ℕ} {P : Type u_1} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] {p : P} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ)\n  {C low : P → ↥(FPW.StripPacked T)} {z : P → ↥FPW.StripEndpoint},\n  AnalyticAt ℝ C p →\n    AnalyticAt ℝ low p →\n      AnalyticAt ℝ z p →\n        ‖(FPW.StripPacked.highOperator hT hs K) (C p)‖ < 1 → AnalyticAt ℝ (fun q => FPW.StripPacked.highSolution hT hs K (C q) (low q) (z q)) p",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.highSolution",
+   "FPW.StripPacked.highSource",
+   "FPW.StripPacked.liftOuter",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.mulReal._proof_1",
+   "FPW.StripPacked.mulReal._proof_12",
+   "FPW.StripPacked.mulReal._proof_15",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5",
+   "FPW.StripPacked.mulReal._proof_8",
+   "_private.FPW.StripInverse.0.FPW.StripPacked.analytic_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 295,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highSolution_joint_analyticAt",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) (p : ↥(FPW.StripPacked T) × ↥(FPW.StripPacked T) × ↥FPW.StripEndpoint),\n  ‖(FPW.StripPacked.highOperator hT hs K) p.1‖ < 1 → AnalyticAt ℝ (fun q => FPW.StripPacked.highSolution hT hs K q.1 q.2.1 q.2.2) p",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.highSolution",
+   "FPW.StripPacked.highSolution_analyticAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 309,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "_private.FPW.StripInverse.0.FPW.StripPacked.green_congr",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {f g : ℤ → ℝ → ℂ},\n      (∀ (n : ℤ), Set.EqOn (f n) (g n) (Set.Icc 0 T)) → ∀ (n : ℤ) (x : ℝ), FPW.stripHighGreen T K f n x = FPW.stripHighGreen T K g n x",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripGreen",
+   "FPW.stripHighGreen",
+   "FPW.stripKernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 322,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator_radial",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) (C : ↥(FPW.StripPacked T)) {c : ℝ → ℝ} {B : ℝ},\n  ContinuousOn c (Set.Icc 0 T) →\n    (∀ x ∈ Set.Icc 0 T, |c x| ≤ B) →\n      (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, FPW.StripPacked.raw s C n x = if n = 0 then ↑(c x) else 0) →\n        ‖(FPW.StripPacked.highOperator hT hs K) C‖ ≤ T * B / (2 * (↑K + 1))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_highOperator",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_norm",
+   "FPW.StripPacked.raw_pack",
+   "FPW.stripAngularProduct",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_radial",
+   "FPW.stripRadial",
+   "_private.FPW.StripInverse.0.FPW.StripPacked.green_congr"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 349,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.Admissible",
+  "type": "{T : ℝ} → {s : ℕ} → 0 < T → 1 ≤ s → ℕ → ↥(FPW.StripPacked T) → Prop",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 349,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.Admissible.casesOn",
+  "type": "{T : ℝ} →\n  {s : ℕ} →\n    {hT : 0 < T} →\n      {hs : 1 ≤ s} →\n        {K : ℕ} →\n          {C : ↥(FPW.StripPacked T)} →\n            {motive : FPW.StripPacked.Admissible hT hs K C → Sort u} →\n              (t : FPW.StripPacked.Admissible hT hs K C) →\n                ((small : ‖(FPW.StripPacked.highOperator hT hs K) C‖ < 1 / 2) →\n                    (comparison : (∑' (j : ℤ), FPW.stripMajorant T (FPW.StripPacked.raw s C) j) ^ 2 < (↑K + 1) ^ 4) → motive ⋯) →\n                  motive t",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked.Admissible.mk",
+   "FPW.StripPacked.Admissible.rec",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.raw",
+   "FPW.stripMajorant"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 349,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.Admissible.mk",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} {K : ℕ} {C : ↥(FPW.StripPacked T)},\n  ‖(FPW.StripPacked.highOperator hT hs K) C‖ < 1 / 2 →\n    (∑' (j : ℤ), FPW.stripMajorant T (FPW.StripPacked.raw s C) j) ^ 2 < (↑K + 1) ^ 4 → FPW.StripPacked.Admissible hT hs K C",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked.Admissible.mk",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.raw",
+   "FPW.stripMajorant"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 349,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.Admissible.rec",
+  "type": "{T : ℝ} →\n  {s : ℕ} →\n    {hT : 0 < T} →\n      {hs : 1 ≤ s} →\n        {K : ℕ} →\n          {C : ↥(FPW.StripPacked T)} →\n            {motive : FPW.StripPacked.Admissible hT hs K C → Sort u} →\n              ((small : ‖(FPW.StripPacked.highOperator hT hs K) C‖ < 1 / 2) →\n                  (comparison : (∑' (j : ℤ), FPW.stripMajorant T (FPW.StripPacked.raw s C) j) ^ 2 < (↑K + 1) ^ 4) → motive ⋯) →\n                (t : FPW.StripPacked.Admissible hT hs K C) → motive t",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked.Admissible.mk",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.raw",
+   "FPW.stripMajorant"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 349,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.Admissible.recOn",
+  "type": "{T : ℝ} →\n  {s : ℕ} →\n    {hT : 0 < T} →\n      {hs : 1 ≤ s} →\n        {K : ℕ} →\n          {C : ↥(FPW.StripPacked T)} →\n            {motive : FPW.StripPacked.Admissible hT hs K C → Sort u} →\n              (t : FPW.StripPacked.Admissible hT hs K C) →\n                ((small : ‖(FPW.StripPacked.highOperator hT hs K) C‖ < 1 / 2) →\n                    (comparison : (∑' (j : ℤ), FPW.stripMajorant T (FPW.StripPacked.raw s C) j) ^ 2 < (↑K + 1) ^ 4) → motive ⋯) →\n                  motive t",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked.Admissible.mk",
+   "FPW.StripPacked.Admissible.rec",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.raw",
+   "FPW.stripMajorant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 350,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.Admissible.small",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} {K : ℕ} {C : ↥(FPW.StripPacked T)},\n  FPW.StripPacked.Admissible hT hs K C → ‖(FPW.StripPacked.highOperator hT hs K) C‖ < 1 / 2",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 351,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.Admissible.comparison",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} {K : ℕ} {C : ↥(FPW.StripPacked T)},\n  FPW.StripPacked.Admissible hT hs K C → (∑' (j : ℤ), FPW.stripMajorant T (FPW.StripPacked.raw s C) j) ^ 2 < (↑K + 1) ^ 4",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked.raw",
+   "FPW.stripMajorant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 353,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.radial_neighborhood",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (C₀ : ↥(FPW.StripPacked T)) {c : ℝ → ℝ} {B : ℝ},\n  ContinuousOn c (Set.Icc 0 T) →\n    (∀ x ∈ Set.Icc 0 T, |c x| ≤ B) →\n      (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, FPW.StripPacked.raw s C₀ n x = if n = 0 then ↑(c x) else 0) →\n        ∃ K r, 0 < r ∧ ∀ C ∈ Metric.ball C₀ r, FPW.StripPacked.Admissible hT hs K C",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked.Admissible.mk",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.highOperator_radial",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_norm",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripMajorant",
+   "FPW.strip_uniform_cutoff"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 379,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.solution",
+  "type": "{T : ℝ} → {s : ℕ} → 0 < T → 1 ≤ s → ℕ → ↥(FPW.StripPacked T) → ↥(FPW.StripPacked T) → ↥FPW.StripEndpoint → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked.highSolution",
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 383,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.solution_analyticAt",
+  "type": "∀ {T : ℝ} {s : ℕ} {P : Type u_1} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] {p : P} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ)\n  {C low : P → ↥(FPW.StripPacked T)} {z : P → ↥FPW.StripEndpoint},\n  AnalyticAt ℝ C p →\n    AnalyticAt ℝ low p →\n      AnalyticAt ℝ z p → FPW.StripPacked.Admissible hT hs K (C p) → AnalyticAt ℝ (fun q => FPW.StripPacked.solution hT hs K (C q) (low q) (z q)) p",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked.Admissible.small",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.highSolution",
+   "FPW.StripPacked.highSolution_analyticAt",
+   "FPW.StripPacked.solution"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 393,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highSolution_raw",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) (C low : ↥(FPW.StripPacked T)) (z : ↥FPW.StripEndpoint),\n  FPW.StripPacked.Admissible hT hs K C →\n    ∀ {c l : ℤ → ℝ → ℂ} {b : ℤ → ℂ},\n      (∀ (n : ℤ), Set.EqOn (FPW.StripPacked.raw s C n) (c n) (Set.Icc 0 T)) →\n        (∀ (n : ℤ), Set.EqOn (FPW.StripPacked.raw (s + 1) low n) (l n) (Set.Icc 0 T)) →\n          FPW.StripPacked.endpoint (s + 1) z = b →\n            ∀ (n : ℤ),\n              Set.EqOn (FPW.StripPacked.raw (s + 1) (FPW.StripPacked.highSolution hT hs K C low z) n)\n                (FPW.stripHighRHS T K b\n                  (FPW.stripAngularProduct c fun j y => l j y + FPW.StripPacked.raw (s + 1) (FPW.StripPacked.highSolution hT hs K C low z) j y) n)\n                (Set.Icc 0 T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked.Admissible.small",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.highSolution",
+   "FPW.StripPacked.highSolution_eq",
+   "FPW.StripPacked.liftOuter",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_add",
+   "FPW.StripPacked.raw_highOperator",
+   "FPW.StripPacked.raw_liftOuter",
+   "FPW.stripAngularProduct",
+   "FPW.stripHighGreen",
+   "FPW.stripHighLift",
+   "FPW.stripHighRHS",
+   "_private.FPW.StripInverse.0.FPW.StripPacked.green_congr"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 419,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.solution_recover",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) (C low : ↥(FPW.StripPacked T)) (z : ↥FPW.StripEndpoint),\n  FPW.StripPacked.Admissible hT hs K C →\n    ∀ {u du : ℤ → ℝ → ℂ},\n      FPW.stripUniformSq T u →\n        (∀ (n : ℤ), Set.EqOn (FPW.StripPacked.raw (s + 1) low n) (FPW.stripLower K u n) (Set.Icc 0 T)) →\n          (FPW.StripPacked.endpoint (s + 1) z = fun j => u j T) →\n            (∀ (n : ℤ), u n 0 = 0) →\n              (∀ (n : ℤ), K < n.natAbs → ∀ x ∈ Set.Ioo 0 T, HasDerivAt (u n) (du n x) x) →\n                (∀ (n : ℤ),\n                    K < n.natAbs →\n                      ∀ x ∈ Set.Ioo 0 T,\n                        HasDerivAt (du n) (FPW.stripFreq n ^ 2 • u n x - FPW.stripAngularProduct (FPW.StripPacked.raw s C) u n x) x) →\n                  FPW.stripB T (s + 1) u ∧\n                    ∀ (n : ℤ), Set.EqOn (FPW.StripPacked.raw (s + 1) (FPW.StripPacked.solution hT hs K C low z) n) (u n) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked.Admissible.comparison",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.highSolution",
+   "FPW.StripPacked.highSolution_raw",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_add",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.solution",
+   "FPW.StripPacked.solution.eq_1",
+   "FPW.stripAngularProduct",
+   "FPW.stripB",
+   "FPW.stripFreq",
+   "FPW.stripHighRHS",
+   "FPW.stripLower",
+   "FPW.stripUniformSq",
+   "FPW.stripUpper",
+   "FPW.strip_recover_band"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 444,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.shapeCoeff",
+  "type": "ℝ → ℕ → ↥FPW.StripEndpoint → ℤ → ℂ",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.shapeWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 447,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.shapeCoeff_add",
+  "type": "∀ (T : ℝ) (q : ℕ) (g h : ↥FPW.StripEndpoint) (n : ℤ),\n  FPW.StripPacked.shapeCoeff T q (g + h) n = FPW.StripPacked.shapeCoeff T q g n + FPW.StripPacked.shapeCoeff T q h n",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.shapeWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 451,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.shapeCoeff_smul",
+  "type": "∀ (T : ℝ) (q : ℕ) (r : ℂ) (g : ↥FPW.StripEndpoint) (n : ℤ), FPW.StripPacked.shapeCoeff T q (r • g) n = r * FPW.StripPacked.shapeCoeff T q g n",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.shapeWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 455,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.shapeCoeff_zero",
+  "type": "∀ (T : ℝ) (q : ℕ), FPW.StripPacked.shapeCoeff T q 0 = 0",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.shapeWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 459,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.shapeCoeff_column",
+  "type": "∀ (T : ℝ) (q : ℕ) (g : ↥FPW.StripEndpoint) (n : ℤ), FPW.shapeWeight T q n * ‖FPW.StripPacked.shapeCoeff T q g n‖ = ‖↑g n‖",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.shapeWeight",
+   "FPW.stripBracket",
+   "FPW.stripBracket_pos'"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 468,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.shapeCoeff_data",
+  "type": "∀ (T : ℝ) (q : ℕ) (g : ↥FPW.StripEndpoint), FPW.shapeData T q (FPW.StripPacked.shapeCoeff T q g)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_column",
+   "FPW.StripPacked.endpoint_summable",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_column",
+   "FPW.shapeData",
+   "FPW.shapeWeight",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 474,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.shapeCoeff_size",
+  "type": "∀ (T : ℝ) (q : ℕ) (g : ↥FPW.StripEndpoint), FPW.shapeSize T q (FPW.StripPacked.shapeCoeff T q g) = ‖g‖",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_column",
+   "FPW.StripPacked.endpoint_norm",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_column",
+   "FPW.shapeSize",
+   "FPW.shapeWeight",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 480,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.laurent",
+  "type": "{T : ℝ} → 0 < T → ℕ → ℝ → ↥FPW.StripEndpoint →L[ℂ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.laurent._proof_1",
+   "FPW.StripPacked.laurent._proof_2",
+   "FPW.StripPacked.laurent._proof_4",
+   "FPW.StripPacked.laurent._proof_6",
+   "FPW.StripPacked.laurent._proof_7",
+   "FPW.StripPacked.liftOuter._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.shapeSize",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripLaurentD"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 502,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.derivativeBase",
+  "type": "{T : ℝ} → 0 < T → ℕ → ℝ → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked.derivativeBase._proof_1",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.stripPprime"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 505,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.derivativeColumn",
+  "type": "{T : ℝ} → 0 < T → ℕ → ℝ → ↥FPW.StripEndpoint → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.derivativeBase",
+   "FPW.StripPacked.laurent",
+   "FPW.StripPacked.liftOuter._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 508,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.raw_derivativeColumn",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (a : ℝ) (g : ↥FPW.StripEndpoint) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T →\n    FPW.StripPacked.raw s (FPW.StripPacked.derivativeColumn hT s a g) n x = FPW.stripPprime a (FPW.StripPacked.shapeCoeff T (s + 1) g) n x",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.derivativeBase",
+   "FPW.StripPacked.derivativeBase._proof_1",
+   "FPW.StripPacked.derivativeBase.eq_1",
+   "FPW.StripPacked.derivativeColumn",
+   "FPW.StripPacked.derivativeColumn.eq_1",
+   "FPW.StripPacked.laurent",
+   "FPW.StripPacked.liftOuter._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_add",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_data",
+   "FPW.StripPacked.shapeCoeff_zero",
+   "FPW.shapeSize",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripLaurentD",
+   "FPW.stripLaurentD_bound",
+   "FPW.stripPprime",
+   "FPW.stripPprime_sub"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 518,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.raw_real_smul",
+  "type": "∀ {T : ℝ} (s : ℕ) (r : ℝ) (U : ↥(FPW.StripPacked T)) (n : ℤ) (x : ℝ), FPW.StripPacked.raw s (r • U) n x = r • FPW.StripPacked.raw s U n x",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_1",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_at",
+   "FPW.StripPacked.weight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 526,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.conjugateColumn",
+  "type": "{T : ℝ} → 0 < T → ℕ → ↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.conjugateColumn._proof_1",
+   "FPW.StripPacked.conjugateColumn._proof_2",
+   "FPW.StripPacked.conjugateColumn._proof_4",
+   "FPW.StripPacked.conjugateColumn._proof_6",
+   "FPW.StripPacked.conjugateColumn._proof_7",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripConjugate"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 546,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.raw_conjugateColumn",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (U : ↥(FPW.StripPacked T)) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T → FPW.StripPacked.raw s ((FPW.StripPacked.conjugateColumn hT s) U) n x = (starRingEnd ℂ) (FPW.StripPacked.raw s U (-n) x)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.conjugateColumn",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_pack",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripConjugate",
+   "FPW.stripConjugate_isometry"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 552,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.potential",
+  "type": "{T : ℝ} → {s : ℕ} → 0 < T → 1 ≤ s → ℝ → ↥FPW.StripEndpoint → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.conjugateColumn",
+   "FPW.StripPacked.derivativeColumn",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.mulReal",
+   "FPW.StripPacked.mulReal._proof_1",
+   "FPW.StripPacked.mulReal._proof_12",
+   "FPW.StripPacked.mulReal._proof_15",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5",
+   "FPW.StripPacked.mulReal._proof_8"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 556,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.raw_potential",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (a : ℝ) (g : ↥FPW.StripEndpoint) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T →\n    FPW.StripPacked.raw s (FPW.StripPacked.potential hT hs a g) n x = FPW.stripPotential a (FPW.StripPacked.shapeCoeff T (s + 1) g) n x",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.conjugateColumn",
+   "FPW.StripPacked.derivativeColumn",
+   "FPW.StripPacked.potential",
+   "FPW.StripPacked.product",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_conjugateColumn",
+   "FPW.StripPacked.raw_derivativeColumn",
+   "FPW.StripPacked.raw_product",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.stripPotential",
+   "FPW.stripPprime"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 566,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.potential_analyticAt",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (a : ℝ) (g : ↥FPW.StripEndpoint), AnalyticAt ℝ (FPW.StripPacked.potential hT hs a) g",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.conjugateColumn",
+   "FPW.StripPacked.derivativeBase",
+   "FPW.StripPacked.derivativeColumn",
+   "FPW.StripPacked.laurent",
+   "FPW.StripPacked.liftOuter._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.mulReal",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5",
+   "FPW.StripPacked.potential"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 573,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.raw_potential_zero",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (a : ℝ) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T → FPW.StripPacked.raw s (FPW.StripPacked.potential hT hs a 0) n x = if n = 0 then ↑(a ^ 2 * Real.exp (2 * x)) else 0",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.potential",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_potential",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_zero",
+   "FPW.stripConjugate",
+   "FPW.stripPotential",
+   "FPW.stripPotential.eq_1",
+   "FPW.stripPprime",
+   "FPW.stripProduct",
+   "FPW.stripProduct.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 597,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.potential_neighborhood",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (a : ℝ),\n  ∃ K r, 0 < r ∧ ∀ (g : ↥FPW.StripEndpoint), ‖g‖ < r → FPW.StripPacked.Admissible hT hs K (FPW.StripPacked.potential hT hs a g)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.potential",
+   "FPW.StripPacked.potential_analyticAt",
+   "FPW.StripPacked.radial_neighborhood",
+   "FPW.StripPacked.raw_potential_zero"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 618,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.shapeSolution",
+  "type": "{T : ℝ} → {s : ℕ} → 0 < T → 1 ≤ s → ℕ → ℝ → ↥FPW.StripEndpoint → ↥(FPW.StripPacked T) → ↥FPW.StripEndpoint → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.potential",
+   "FPW.StripPacked.solution"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 622,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.shapeSolution_analyticAt",
+  "type": "∀ {T : ℝ} {s : ℕ} {P : Type u_1} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] {p : P} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) (a : ℝ)\n  {g z : P → ↥FPW.StripEndpoint} {low : P → ↥(FPW.StripPacked T)},\n  AnalyticAt ℝ g p →\n    AnalyticAt ℝ low p →\n      AnalyticAt ℝ z p →\n        FPW.StripPacked.Admissible hT hs K (FPW.StripPacked.potential hT hs a (g p)) →\n          AnalyticAt ℝ (fun q => FPW.StripPacked.shapeSolution hT hs K a (g q) (low q) (z q)) p",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.potential",
+   "FPW.StripPacked.potential_analyticAt",
+   "FPW.StripPacked.shapeSolution",
+   "FPW.StripPacked.solution_analyticAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 630,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.shapeSolution_recover",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) (a : ℝ) (g : ↥FPW.StripEndpoint) (low : ↥(FPW.StripPacked T)) (z : ↥FPW.StripEndpoint),\n  FPW.StripPacked.Admissible hT hs K (FPW.StripPacked.potential hT hs a g) →\n    ∀ {u du : ℤ → ℝ → ℂ},\n      FPW.stripUniformSq T u →\n        (∀ (n : ℤ), Set.EqOn (FPW.StripPacked.raw (s + 1) low n) (FPW.stripLower K u n) (Set.Icc 0 T)) →\n          (FPW.StripPacked.endpoint (s + 1) z = fun j => u j T) →\n            (∀ (n : ℤ), u n 0 = 0) →\n              (∀ (n : ℤ), K < n.natAbs → ∀ x ∈ Set.Ioo 0 T, HasDerivAt (u n) (du n x) x) →\n                (∀ (n : ℤ),\n                    K < n.natAbs →\n                      ∀ x ∈ Set.Ioo 0 T,\n                        HasDerivAt (du n)\n                          (FPW.stripFreq n ^ 2 • u n x -\n                            FPW.stripAngularProduct (FPW.stripPotential a (FPW.StripPacked.shapeCoeff T (s + 1) g)) u n x)\n                          x) →\n                  FPW.stripB T (s + 1) u ∧\n                    ∀ (n : ℤ), Set.EqOn (FPW.StripPacked.raw (s + 1) (FPW.StripPacked.shapeSolution hT hs K a g low z) n) (u n) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.potential",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_potential",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeSolution",
+   "FPW.StripPacked.solution_recover",
+   "FPW.stripAngularProduct",
+   "FPW.stripB",
+   "FPW.stripFreq",
+   "FPW.stripLower",
+   "FPW.stripPotential",
+   "FPW.stripUniformSq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 650,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.packLow",
+  "type": "{T : ℝ} → 0 < T → ℕ → ℕ → {u : ℤ → ℝ → ℂ} → (∀ (n : ℤ), ContinuousOn (u n) (Set.Icc 0 T)) → ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.pack",
+   "FPW.stripLower",
+   "FPW.stripLower_mem"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 654,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.raw_packLow",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q K : ℕ) {u : ℤ → ℝ → ℂ} (hu : ∀ (n : ℤ), ContinuousOn (u n) (Set.Icc 0 T)) (n : ℤ),\n  Set.EqOn (FPW.StripPacked.raw q (FPW.StripPacked.packLow hT q K hu) n) (FPW.stripLower K u n) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.StripPacked.packLow",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_pack",
+   "FPW.stripLower",
+   "FPW.stripLower_mem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 659,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.packEnd",
+  "type": "(q : ℕ) → {z : ℤ → ℂ} → (Summable fun n => (FPW.stripBracket n ^ q * ‖z n‖) ^ 2) → ↥FPW.StripEndpoint",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.packEnd._proof_1",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 666,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.endpoint_packEnd",
+  "type": "∀ (q : ℕ) {z : ℤ → ℂ} (hz : Summable fun n => (FPW.stripBracket n ^ q * ‖z n‖) ^ 2), FPW.StripPacked.endpoint q (FPW.StripPacked.packEnd q hz) = z",
+  "uses": [
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.packEnd",
+   "FPW.stripBracket",
+   "FPW.stripBracket_pos'"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 672,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.packShape",
+  "type": "{T : ℝ} → {s : ℕ} → {g : ℤ → ℂ} → FPW.shapeData T s g → ↥FPW.StripEndpoint",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.packShape._proof_1",
+   "FPW.shapeData",
+   "FPW.shapeWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 680,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.shapeCoeff_packShape",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (hg : FPW.shapeData T s g), FPW.StripPacked.shapeCoeff T s (FPW.StripPacked.packShape hg) = g",
+  "uses": [
+   "FPW.StripPacked.packShape",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.shapeData",
+   "FPW.shapeWeight",
+   "FPW.stripBracket",
+   "FPW.stripBracket_pos'"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 689,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.packShape_norm",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (hg : FPW.shapeData T s g), ‖FPW.StripPacked.packShape hg‖ = FPW.shapeSize T s g",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.packShape",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_packShape",
+   "FPW.StripPacked.shapeCoeff_size",
+   "FPW.shapeData",
+   "FPW.shapeSize"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 696,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.shapeSolution_joint",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (a : ℝ),\n  ∃ K r,\n    0 < r ∧\n      (∀ (g : ↥FPW.StripEndpoint), ‖g‖ < r → FPW.StripPacked.Admissible hT hs K (FPW.StripPacked.potential hT hs a g)) ∧\n        AnalyticOnNhd ℝ (fun p => FPW.StripPacked.shapeSolution hT hs K a p.1 p.2.1 p.2.2) {p | ‖p.1‖ < r}",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.potential",
+   "FPW.StripPacked.potential_neighborhood",
+   "FPW.StripPacked.shapeSolution",
+   "FPW.StripPacked.shapeSolution_analyticAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 713,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.physical_strip_recovery",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (a : ℝ),\n  ∃ K r,\n    0 < r ∧\n      ∀ {g : ℤ → ℂ} (hg : FPW.shapeData T (s + 1) g),\n        FPW.shapeSize T (s + 1) g < r →\n          ∀ {u du : ℤ → ℝ → ℂ} (hc : ∀ (n : ℤ), ContinuousOn (u n) (Set.Icc 0 T))\n            (hz : Summable fun n => (FPW.stripBracket n ^ (s + 1) * ‖u n T‖) ^ 2),\n            (∀ (n : ℤ), IntervalIntegrable (du n) MeasureTheory.volume 0 T) →\n              (∀ (n : ℤ), IntervalIntegrable (fun t => ‖du n t‖ ^ 2) MeasureTheory.volume 0 T) →\n                (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, u n x = ∫ (t : ℝ) in 0..x, du n t) →\n                  (Summable fun n => FPW.stripMass T (du n)) →\n                    (∀ (n : ℤ), K < n.natAbs → ∀ x ∈ Set.Ioo 0 T, HasDerivAt (u n) (du n x) x) →\n                      (∀ (n : ℤ),\n                          K < n.natAbs →\n                            ∀ x ∈ Set.Ioo 0 T,\n                              HasDerivAt (du n) (FPW.stripFreq n ^ 2 • u n x - FPW.stripAngularProduct (FPW.stripPotential a g) u n x) x) →\n                        FPW.stripB T (s + 1) u ∧\n                          ∀ (n : ℤ),\n                            Set.EqOn\n                              (FPW.StripPacked.raw (s + 1)\n                                (FPW.StripPacked.shapeSolution hT hs K a (FPW.StripPacked.packShape hg) (FPW.StripPacked.packLow hT (s + 1) K hc)\n                                  (FPW.StripPacked.packEnd (s + 1) hz))\n                                n)\n                              (u n) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked.endpoint_packEnd",
+   "FPW.StripPacked.packEnd",
+   "FPW.StripPacked.packLow",
+   "FPW.StripPacked.packShape",
+   "FPW.StripPacked.packShape_norm",
+   "FPW.StripPacked.potential",
+   "FPW.StripPacked.potential_neighborhood",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_packLow",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_packShape",
+   "FPW.StripPacked.shapeSolution",
+   "FPW.StripPacked.shapeSolution_recover",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.stripAngularProduct",
+   "FPW.stripB",
+   "FPW.stripBracket",
+   "FPW.stripFreq",
+   "FPW.stripMass",
+   "FPW.stripPotential",
+   "FPW.stripUniformSq",
+   "FPW.stripUniformSq_of_primitive"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 752,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.extend_mode_derivative",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ {v f : ℝ → ℂ},\n      ContinuousOn f (Set.Icc 0 T) → (∀ x ∈ Set.Ioo 0 T, HasDerivAt v (f x) x) → ∃ w, ContinuousOn w (Set.Icc 0 T) ∧ Set.EqOn w v (Set.Ioo 0 T)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 784,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.bounded_angular_source",
+  "type": "∀ {T : ℝ} {s : ℕ},\n  0 < T →\n    1 ≤ s →\n      ∀ {c u : ℤ → ℝ → ℂ} {M : ℝ},\n        FPW.stripB T s c →\n          (∀ (n : ℤ), ContinuousOn (u n) (Set.Icc 0 T)) →\n            (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, ‖u n x‖ ≤ M) →\n              (∀ (n : ℤ), ContinuousOn (FPW.stripAngularProduct c u n) (Set.Icc 0 T)) ∧\n                ∃ B, 0 ≤ B ∧ ∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, ‖FPW.stripAngularProduct c u n x‖ ≤ B",
+  "uses": [
+   "FPW.stripAngularProduct",
+   "FPW.stripB",
+   "FPW.stripB_majorant",
+   "FPW.stripColumn",
+   "FPW.stripMajorant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 806,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.unweighted_green_le",
+  "type": "∀ {T m x B : ℝ}, 0 < T → 0 < m → x ∈ Set.Icc 0 T → ∀ {f : ℝ → ℂ}, (∀ y ∈ Set.Icc 0 T, ‖f y‖ ≤ B) → ‖FPW.stripGreen T m f x‖ ≤ T * B / 2 / m",
+  "uses": [
+   "FPW.stripGreen",
+   "FPW.stripKernel",
+   "FPW.stripKernel_exp_le",
+   "FPW.stripKernel_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 822,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "_private.FPW.StripInverse.0.FPW.StripPacked.sq_sum_pair",
+  "type": "∀ {a b : ℤ → ℝ}, (Summable fun n => a n ^ 2) → (Summable fun n => b n ^ 2) → Summable fun n => (a n + b n) ^ 2",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 828,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "_private.FPW.StripInverse.0.FPW.StripPacked.finite_low_bound",
+  "type": "∀ (K : ℕ) (M : ℝ), Summable fun n => (if K < n.natAbs then 0 else M) ^ 2",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 840,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "_private.FPW.StripInverse.0.FPW.StripPacked.frequency_decay_bound",
+  "type": "∀ (D : ℝ), Summable fun n => (D / FPW.stripFreq n) ^ 2",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 850,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.bounded_to_uniformSq",
+  "type": "∀ {T : ℝ} {s : ℕ},\n  0 < T →\n    1 ≤ s →\n      ∀ (K q : ℕ) {c u du : ℤ → ℝ → ℂ} {M : ℝ},\n        FPW.stripB T s c →\n          (∀ (n : ℤ), ContinuousOn (u n) (Set.Icc 0 T)) →\n            (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, ‖u n x‖ ≤ M) →\n              (Summable fun n => (FPW.stripBracket n ^ q * ‖u n T‖) ^ 2) →\n                (∀ (n : ℤ), u n 0 = 0) →\n                  (∀ (n : ℤ), K < n.natAbs → ∀ x ∈ Set.Ioo 0 T, HasDerivAt (u n) (du n x) x) →\n                    (∀ (n : ℤ),\n                        K < n.natAbs → ∀ x ∈ Set.Ioo 0 T, HasDerivAt (du n) (FPW.stripFreq n ^ 2 • u n x - FPW.stripAngularProduct c u n x) x) →\n                      FPW.stripUniformSq T u",
+  "uses": [
+   "FPW.StripPacked.bounded_angular_source",
+   "FPW.StripPacked.unweighted_green_le",
+   "FPW.stripAngularProduct",
+   "FPW.stripB",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripBracket_one_le",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq",
+   "FPW.stripGreen",
+   "FPW.stripLift",
+   "FPW.stripLift_data_weighted_le",
+   "FPW.stripUniformSq",
+   "FPW.stripWeight",
+   "FPW.stripWeight_ge_one_of_nonneg",
+   "FPW.strip_high_pos",
+   "FPW.strip_mode_eq_lift_add_Green",
+   "_private.FPW.StripInverse.0.FPW.StripPacked.finite_low_bound",
+   "_private.FPW.StripInverse.0.FPW.StripPacked.frequency_decay_bound",
+   "_private.FPW.StripInverse.0.FPW.StripPacked.sq_sum_pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 894,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.bounded_strip_recovery",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (a : ℝ),\n  ∃ K r,\n    0 < r ∧\n      ∀ {g : ℤ → ℂ} (hg : FPW.shapeData T (s + 1) g),\n        FPW.shapeSize T (s + 1) g < r →\n          ∀ {u du : ℤ → ℝ → ℂ} (hc : ∀ (n : ℤ), ContinuousOn (u n) (Set.Icc 0 T))\n            (hz : Summable fun n => (FPW.stripBracket n ^ (s + 1) * ‖u n T‖) ^ 2),\n            (∃ M, ∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, ‖u n x‖ ≤ M) →\n              (∀ (n : ℤ), u n 0 = 0) →\n                (∀ (n : ℤ), K < n.natAbs → ∀ x ∈ Set.Ioo 0 T, HasDerivAt (u n) (du n x) x) →\n                  (∀ (n : ℤ),\n                      K < n.natAbs →\n                        ∀ x ∈ Set.Ioo 0 T,\n                          HasDerivAt (du n) (FPW.stripFreq n ^ 2 • u n x - FPW.stripAngularProduct (FPW.stripPotential a g) u n x) x) →\n                    FPW.stripB T (s + 1) u ∧\n                      ∀ (n : ℤ),\n                        Set.EqOn\n                          (FPW.StripPacked.raw (s + 1)\n                            (FPW.StripPacked.shapeSolution hT hs K a (FPW.StripPacked.packShape hg) (FPW.StripPacked.packLow hT (s + 1) K hc)\n                              (FPW.StripPacked.packEnd (s + 1) hz))\n                            n)\n                          (u n) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked.bounded_to_uniformSq",
+   "FPW.StripPacked.endpoint_packEnd",
+   "FPW.StripPacked.factor",
+   "FPW.StripPacked.packEnd",
+   "FPW.StripPacked.packLow",
+   "FPW.StripPacked.packShape",
+   "FPW.StripPacked.packShape_norm",
+   "FPW.StripPacked.potential",
+   "FPW.StripPacked.potential_neighborhood",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_packLow",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_packShape",
+   "FPW.StripPacked.shapeSolution",
+   "FPW.StripPacked.shapeSolution_recover",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.stripAngularProduct",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripFreq",
+   "FPW.stripPotential",
+   "FPW.stripPotential_bound",
+   "FPW.stripPprime",
+   "FPW.stripUniformSq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripEndpoint._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.Admissible.mk._flat_ctor",
+  "type": "∀ {T : ℝ} {s : ℕ} {hT : 0 < T} {hs : 1 ≤ s} {K : ℕ} {C : ↥(FPW.StripPacked T)},\n  ‖(FPW.StripPacked.highOperator hT hs K) C‖ < 1 / 2 →\n    (∑' (j : ℤ), FPW.stripMajorant T (FPW.StripPacked.raw s C) j) ^ 2 < (↑K + 1) ^ 4 → FPW.StripPacked.Admissible hT hs K C",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.Admissible",
+   "FPW.StripPacked.Admissible.mk",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator",
+   "FPW.StripPacked.raw",
+   "FPW.stripMajorant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.conjugateColumn._proof_1",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (s : ℕ) (U : ↥(FPW.StripPacked T)),\n      FPW.stripB T s (FPW.stripConjugate (FPW.StripPacked.raw s U)) ∧\n        FPW.stripBNorm T s (FPW.stripConjugate (FPW.StripPacked.raw s U)) = FPW.stripBNorm T s (FPW.StripPacked.raw s U)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripConjugate",
+   "FPW.stripConjugate_isometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.conjugateColumn._proof_2",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s : ℕ) (U : ↥(FPW.StripPacked T)), FPW.stripB T s (FPW.stripConjugate (FPW.StripPacked.raw s U))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripConjugate",
+   "FPW.stripConjugate_isometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.conjugateColumn._proof_3",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s : ℕ) (U V : ↥(FPW.StripPacked T)), FPW.stripB T s (FPW.stripConjugate (FPW.StripPacked.raw s (U + V)))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripConjugate",
+   "FPW.stripConjugate_isometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.conjugateColumn._proof_4",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (U V : ↥(FPW.StripPacked T)), FPW.StripPacked.pack hT ⋯ = FPW.StripPacked.pack hT ⋯ + FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.conjugateColumn._proof_2",
+   "FPW.StripPacked.conjugateColumn._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_add",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_pack",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripConjugate",
+   "FPW.stripConjugate_isometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.conjugateColumn._proof_5",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s : ℕ) (r : ℝ) (U : ↥(FPW.StripPacked T)), FPW.stripB T s (FPW.stripConjugate (FPW.StripPacked.raw s (r • U)))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripConjugate",
+   "FPW.stripConjugate_isometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.conjugateColumn._proof_6",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (r : ℝ) (U : ↥(FPW.StripPacked T)), FPW.StripPacked.pack hT ⋯ = (RingHom.id ℝ) r • FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.conjugateColumn._proof_2",
+   "FPW.StripPacked.conjugateColumn._proof_5",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.raw_real_smul",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripConjugate",
+   "FPW.stripConjugate_isometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.conjugateColumn._proof_7",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (U : ↥(FPW.StripPacked T)),\n  ‖{ toFun := fun U => FPW.StripPacked.pack hT ⋯, map_add' := ⋯, map_smul' := ⋯ } U‖ ≤ 1 * ‖U‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.conjugateColumn._proof_1",
+   "FPW.StripPacked.conjugateColumn._proof_2",
+   "FPW.StripPacked.conjugateColumn._proof_4",
+   "FPW.StripPacked.conjugateColumn._proof_6",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_norm",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripConjugate"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.conjugateColumn.congr_simp",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s s_1 : ℕ), s = s_1 → FPW.StripPacked.conjugateColumn hT s = FPW.StripPacked.conjugateColumn hT s_1",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.conjugateColumn"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.derivativeBase._proof_1",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s : ℕ) (a : ℝ), FPW.stripB T s (FPW.stripPprime a (FPW.StripPacked.shapeCoeff T (s + 1) 0))",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_data",
+   "FPW.shapeSize",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripPprime",
+   "FPW.stripPprime_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.derivativeBase.eq_1",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (a : ℝ), FPW.StripPacked.derivativeBase hT s a = FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked.derivativeBase",
+   "FPW.StripPacked.derivativeBase._proof_1",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.stripPprime"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.derivativeColumn.congr_simp",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s s_1 : ℕ),\n  s = s_1 →\n    ∀ (a a_1 : ℝ),\n      a = a_1 →\n        ∀ (g g_1 : ↥FPW.StripEndpoint), g = g_1 → FPW.StripPacked.derivativeColumn hT s a g = FPW.StripPacked.derivativeColumn hT s_1 a_1 g_1",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked.derivativeColumn"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.derivativeColumn.eq_1",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (a : ℝ) (g : ↥FPW.StripEndpoint),\n  FPW.StripPacked.derivativeColumn hT s a g = FPW.StripPacked.derivativeBase hT s a + (FPW.StripPacked.laurent hT s a) g",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.derivativeBase",
+   "FPW.StripPacked.derivativeColumn",
+   "FPW.StripPacked.laurent",
+   "FPW.StripPacked.liftOuter._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.green._proof_1",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (s K : ℕ) (U : ↥(FPW.StripPacked T)),\n      FPW.stripB T (s + 1) (FPW.stripHighGreen T K (FPW.StripPacked.raw s U)) ∧\n        FPW.stripBNorm T (s + 1) (FPW.stripHighGreen T K (FPW.StripPacked.raw s U)) ≤ T * FPW.stripBNorm T s (FPW.StripPacked.raw s U)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_gain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.green._proof_2",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s K : ℕ) (U : ↥(FPW.StripPacked T)), FPW.stripB T (s + 1) (FPW.stripHighGreen T K (FPW.StripPacked.raw s U))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_gain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.green._proof_3",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s K : ℕ) (U V : ↥(FPW.StripPacked T)), FPW.stripB T (s + 1) (FPW.stripHighGreen T K (FPW.StripPacked.raw s (U + V)))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_gain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.green._proof_4",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ) (U V : ↥(FPW.StripPacked T)), FPW.StripPacked.pack hT ⋯ = FPW.StripPacked.pack hT ⋯ + FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.green._proof_2",
+   "FPW.StripPacked.green._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_add",
+   "FPW.StripPacked.raw_continuous",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_pack",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_add",
+   "FPW.stripHighGreen_gain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.green._proof_5",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s K : ℕ) (c : ℂ) (U : ↥(FPW.StripPacked T)), FPW.stripB T (s + 1) (FPW.stripHighGreen T K (FPW.StripPacked.raw s (c • U)))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_gain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.green._proof_6",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ) (c : ℂ) (U : ↥(FPW.StripPacked T)), FPW.StripPacked.pack hT ⋯ = (RingHom.id ℂ) c • FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.green._proof_2",
+   "FPW.StripPacked.green._proof_5",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.raw_smul",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_gain",
+   "FPW.stripHighGreen_smul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.green._proof_7",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ) (U : ↥(FPW.StripPacked T)),\n  ‖{ toFun := fun U => FPW.StripPacked.pack hT ⋯, map_add' := ⋯, map_smul' := ⋯ } U‖ ≤ T * ‖U‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.green._proof_1",
+   "FPW.StripPacked.green._proof_2",
+   "FPW.StripPacked.green._proof_4",
+   "FPW.StripPacked.green._proof_6",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_norm",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripHighGreen"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_1",
+  "type": "∀ {T : ℝ}, ContinuousAdd ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_10",
+  "type": "RingHomIsometric (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_11",
+  "type": "∀ {T : ℝ} (i : ℤ), IsBoundedSMul ℝ C(↑(Set.Icc 0 T), ℂ)",
+  "uses": [
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_12",
+  "type": "∀ {T : ℝ}, SMulCommClass ℝ ℝ ↥(lp (fun x => C(↑(Set.Icc 0 T), ℂ)) 2)",
+  "uses": [
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator._proof_11",
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_13",
+  "type": "∀ {T : ℝ}, IsTopologicalAddGroup (↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator._proof_10",
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_14",
+  "type": "∀ {T : ℝ}, ContinuousAdd (↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator._proof_10",
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_15",
+  "type": "∀ {T : ℝ}, SMulCommClass ℝ ℝ (↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator._proof_10",
+   "FPW.StripPacked.highOperator._proof_12",
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_16",
+  "type": "∀ {T : ℝ}, ContinuousConstSMul ℝ (↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator._proof_10",
+   "FPW.StripPacked.highOperator._proof_12",
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_2",
+  "type": "∀ {T : ℝ}, SMulCommClass ℝ ℝ ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_3",
+  "type": "∀ {T : ℝ}, ContinuousConstSMul ℝ ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_4",
+  "type": "∀ {T : ℝ}, IsTopologicalAddGroup (↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.mulReal._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_5",
+  "type": "∀ {T : ℝ}, ContinuousAdd (↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.mulReal._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_6",
+  "type": "∀ {T : ℝ}, SMulCommClass ℝ ℝ (↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator._proof_2",
+   "FPW.StripPacked.highOperator._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_7",
+  "type": "∀ {T : ℝ}, ContinuousConstSMul ℝ (↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator._proof_2",
+   "FPW.StripPacked.highOperator._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.mulReal._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_8",
+  "type": "RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator._proof_9",
+  "type": "∀ {T : ℝ}, LinearMap.CompatibleSMul ↥(FPW.StripPacked T) ↥(FPW.StripPacked T) ℝ ℂ",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.highOperator.congr_simp",
+  "type": "∀ {T : ℝ} {s s_1 : ℕ} (e_s : s = s_1) (hT : 0 < T) (hs : 1 ≤ s) (K K_1 : ℕ),\n  K = K_1 → FPW.StripPacked.highOperator hT hs K = FPW.StripPacked.highOperator hT ⋯ K_1",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.highOperator"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.laurent._proof_1",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (s : ℕ) (a : ℝ) (g : ↥FPW.StripEndpoint),\n      FPW.stripB T s (FPW.stripLaurentD a (FPW.StripPacked.shapeCoeff T (s + 1) g)) ∧\n        FPW.stripBNorm T s (FPW.stripLaurentD a (FPW.StripPacked.shapeCoeff T (s + 1) g)) ≤\n          |a| * 2 ^ (s + 1) * Real.exp T * FPW.shapeSize T (s + 1) (FPW.StripPacked.shapeCoeff T (s + 1) g)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_data",
+   "FPW.shapeSize",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripLaurentD",
+   "FPW.stripLaurentD_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.laurent._proof_2",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s : ℕ) (a : ℝ) (g : ↥FPW.StripEndpoint), FPW.stripB T s (FPW.stripLaurentD a (FPW.StripPacked.shapeCoeff T (s + 1) g))",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_data",
+   "FPW.shapeSize",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripLaurentD",
+   "FPW.stripLaurentD_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.laurent._proof_3",
+  "type": "∀ {T : ℝ},\n  0 < T → ∀ (s : ℕ) (a : ℝ) (g h : ↥FPW.StripEndpoint), FPW.stripB T s (FPW.stripLaurentD a (FPW.StripPacked.shapeCoeff T (s + 1) (g + h)))",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_data",
+   "FPW.shapeSize",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripLaurentD",
+   "FPW.stripLaurentD_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.laurent._proof_4",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (a : ℝ) (g h : ↥FPW.StripEndpoint),\n  FPW.StripPacked.pack hT ⋯ = FPW.StripPacked.pack hT ⋯ + FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked.laurent._proof_2",
+   "FPW.StripPacked.laurent._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_add",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_add",
+   "FPW.StripPacked.shapeCoeff_data",
+   "FPW.shapeSize",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripLaurentD",
+   "FPW.stripLaurentD_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.laurent._proof_5",
+  "type": "∀ {T : ℝ},\n  0 < T → ∀ (s : ℕ) (a : ℝ) (r : ℂ) (g : ↥FPW.StripEndpoint), FPW.stripB T s (FPW.stripLaurentD a (FPW.StripPacked.shapeCoeff T (s + 1) (r • g)))",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.liftOuter._proof_2",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_data",
+   "FPW.shapeSize",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripLaurentD",
+   "FPW.stripLaurentD_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.laurent._proof_6",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (a : ℝ) (r : ℂ) (g : ↥FPW.StripEndpoint), FPW.StripPacked.pack hT ⋯ = (RingHom.id ℂ) r • FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.laurent._proof_2",
+   "FPW.StripPacked.laurent._proof_5",
+   "FPW.StripPacked.liftOuter._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.raw_smul",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_data",
+   "FPW.StripPacked.shapeCoeff_smul",
+   "FPW.shapeSize",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripLaurentD",
+   "FPW.stripLaurentD_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.laurent._proof_7",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (a : ℝ) (g : ↥FPW.StripEndpoint),\n  ‖{ toFun := fun g => FPW.StripPacked.pack hT ⋯, map_add' := ⋯, map_smul' := ⋯ } g‖ ≤ |a| * 2 ^ (s + 1) * Real.exp T * ‖g‖",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.laurent._proof_1",
+   "FPW.StripPacked.laurent._proof_2",
+   "FPW.StripPacked.laurent._proof_4",
+   "FPW.StripPacked.laurent._proof_6",
+   "FPW.StripPacked.liftOuter._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.StripPacked.shapeCoeff_size",
+   "FPW.shapeSize",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripLaurentD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.liftOuter._proof_1",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (s K : ℕ) (z : ↥FPW.StripEndpoint),\n      FPW.stripB T s (FPW.stripHighLift T K (FPW.StripPacked.endpoint s z)) ∧\n        FPW.stripBNorm T s (FPW.stripHighLift T K (FPW.StripPacked.endpoint s z)) ≤\n          √(∑' (n : ℤ), (FPW.stripBracket n ^ s * ‖FPW.StripPacked.endpoint s z n‖) ^ 2)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_summable",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripHighLift",
+   "FPW.stripHighLift_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.liftOuter._proof_2",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.liftOuter._proof_3",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s K : ℕ) (z : ↥FPW.StripEndpoint), FPW.stripB T s (FPW.stripHighLift T K (FPW.StripPacked.endpoint s z))",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_summable",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripHighLift",
+   "FPW.stripHighLift_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.liftOuter._proof_4",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s K : ℕ) (z w : ↥FPW.StripEndpoint), FPW.stripB T s (FPW.stripHighLift T K (FPW.StripPacked.endpoint s (z + w)))",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_summable",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripHighLift",
+   "FPW.stripHighLift_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.liftOuter._proof_5",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ) (z w : ↥FPW.StripEndpoint), FPW.StripPacked.pack hT ⋯ = FPW.StripPacked.pack hT ⋯ + FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_add",
+   "FPW.StripPacked.endpoint_summable",
+   "FPW.StripPacked.liftOuter._proof_3",
+   "FPW.StripPacked.liftOuter._proof_4",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_add",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_pack",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripHighLift",
+   "FPW.stripHighLift_add",
+   "FPW.stripHighLift_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.liftOuter._proof_6",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s K : ℕ) (c : ℂ) (z : ↥FPW.StripEndpoint), FPW.stripB T s (FPW.stripHighLift T K (FPW.StripPacked.endpoint s (c • z)))",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_summable",
+   "FPW.StripPacked.liftOuter._proof_2",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripHighLift",
+   "FPW.stripHighLift_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.liftOuter._proof_7",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ) (c : ℂ) (z : ↥FPW.StripEndpoint), FPW.StripPacked.pack hT ⋯ = (RingHom.id ℂ) c • FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_smul",
+   "FPW.StripPacked.endpoint_summable",
+   "FPW.StripPacked.liftOuter._proof_2",
+   "FPW.StripPacked.liftOuter._proof_3",
+   "FPW.StripPacked.liftOuter._proof_6",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.raw_smul",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripHighLift",
+   "FPW.stripHighLift_bound",
+   "FPW.stripHighLift_smul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.liftOuter._proof_8",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ) (z : ↥FPW.StripEndpoint),\n  ‖{ toFun := fun z => FPW.StripPacked.pack hT ⋯, map_add' := ⋯, map_smul' := ⋯ } z‖ ≤ 1 * ‖z‖",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_norm",
+   "FPW.StripPacked.liftOuter._proof_1",
+   "FPW.StripPacked.liftOuter._proof_2",
+   "FPW.StripPacked.liftOuter._proof_3",
+   "FPW.StripPacked.liftOuter._proof_5",
+   "FPW.StripPacked.liftOuter._proof_7",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripHighLift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.lowerOrder._proof_1",
+  "type": "∀ {T : ℝ}, CompactSpace ↑(Set.Icc 0 T)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.lowerOrder._proof_10",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (c : ℂ) (U : ↥(FPW.StripPacked T)), FPW.StripPacked.pack hT ⋯ = (RingHom.id ℂ) c • FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.lowerOrder._proof_6",
+   "FPW.StripPacked.lowerOrder._proof_9",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.raw_smul",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "_private.FPW.StripInverse.0.FPW.StripPacked.lower_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.lowerOrder._proof_11",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (U : ↥(FPW.StripPacked T)),\n  ‖{ toFun := fun U => FPW.StripPacked.pack hT ⋯, map_add' := ⋯, map_smul' := ⋯ } U‖ ≤ 1 * ‖U‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_10",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.lowerOrder._proof_6",
+   "FPW.StripPacked.lowerOrder._proof_8",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.StripPacked.raw",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "_private.FPW.StripInverse.0.FPW.StripPacked.lower_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.lowerOrder._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.lowerOrder._proof_3",
+  "type": "ContinuousConstSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.lowerOrder._proof_4",
+  "type": "ContinuousConstSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.lowerOrder._proof_5",
+  "type": "∀ {T : ℝ} (i : ℤ), IsBoundedSMul ℂ C(↑(Set.Icc 0 T), ℂ)",
+  "uses": [
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_4"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.lowerOrder._proof_6",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s : ℕ) (U : ↥(FPW.StripPacked T)), FPW.stripB T s (FPW.StripPacked.raw (s + 1) U)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.raw",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "_private.FPW.StripInverse.0.FPW.StripPacked.lower_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.lowerOrder._proof_7",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s : ℕ) (U V : ↥(FPW.StripPacked T)), FPW.stripB T s (FPW.StripPacked.raw (s + 1) (U + V))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.raw",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "_private.FPW.StripInverse.0.FPW.StripPacked.lower_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.lowerOrder._proof_8",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s : ℕ) (U V : ↥(FPW.StripPacked T)), FPW.StripPacked.pack hT ⋯ = FPW.StripPacked.pack hT ⋯ + FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_6",
+   "FPW.StripPacked.lowerOrder._proof_7",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_add",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_pack",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "_private.FPW.StripInverse.0.FPW.StripPacked.lower_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.lowerOrder._proof_9",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s : ℕ) (c : ℂ) (U : ↥(FPW.StripPacked T)), FPW.stripB T s (FPW.StripPacked.raw (s + 1) (c • U))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.raw",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "_private.FPW.StripInverse.0.FPW.StripPacked.lower_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.lowerOrder.congr_simp",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s s_1 : ℕ), s = s_1 → FPW.StripPacked.lowerOrder hT s = FPW.StripPacked.lowerOrder hT s_1",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_1",
+  "type": "∀ {T : ℝ}, IsTopologicalAddGroup ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_10",
+  "type": "∀ {T : ℝ}, ContinuousSMul ℂ ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_11",
+  "type": "∀ {T : ℝ}, IsScalarTower ℝ ℂ ↥(lp (fun x => C(↑(Set.Icc 0 T), ℂ)) 2)",
+  "uses": [
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_12",
+  "type": "∀ {T : ℝ}, ContinuousAdd ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_13",
+  "type": "∀ {T : ℝ}, SMulCommClass ℂ ℂ ↥(lp (fun x => C(↑(Set.Icc 0 T), ℂ)) 2)",
+  "uses": [
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_14",
+  "type": "∀ {T : ℝ}, ContinuousConstSMul ℂ ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_15",
+  "type": "∀ {T : ℝ}, ContinuousConstSMul ℝ ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_16",
+  "type": "∀ {T : ℝ}, LinearMap.CompatibleSMul (↥(FPW.StripPacked T)) (↥(FPW.StripPacked T) →L[ℂ] ↥(FPW.StripPacked T)) ℝ ℂ",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.mulReal._proof_12",
+   "FPW.StripPacked.mulReal._proof_13",
+   "FPW.StripPacked.mulReal._proof_14",
+   "FPW.StripPacked.mulReal._proof_15",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5",
+   "FPW.StripPacked.mulReal._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_2",
+  "type": "∀ {T : ℝ}, ContinuousAdd ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_3",
+  "type": "ContinuousConstSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_4",
+  "type": "ContinuousConstSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_5",
+  "type": "∀ {T : ℝ} (i : ℤ), IsBoundedSMul ℝ C(↑(Set.Icc 0 T), ℂ)",
+  "uses": [
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.mulReal._proof_4"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_6",
+  "type": "∀ {T : ℝ}, SMulCommClass ℂ ℝ ↥(lp (fun x => C(↑(Set.Icc 0 T), ℂ)) 2)",
+  "uses": [
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_3",
+   "FPW.StripPacked.lowerOrder._proof_5",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_7",
+  "type": "∀ {T : ℝ}, ContinuousConstSMul ℝ ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_8",
+  "type": "∀ {T : ℝ}, SMulCommClass ℝ ℝ ↥(lp (fun x => C(↑(Set.Icc 0 T), ℂ)) 2)",
+  "uses": [
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.lowerOrder._proof_2",
+   "FPW.StripPacked.mulReal._proof_3",
+   "FPW.StripPacked.mulReal._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.mulReal._proof_9",
+  "type": "RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.packEnd._proof_1",
+  "type": "∀ (q : ℕ) {z : ℤ → ℂ}, (Summable fun n => (FPW.stripBracket n ^ q * ‖z n‖) ^ 2) → Memℓp (fun n => FPW.stripBracket n ^ q • z n) 2",
+  "uses": [
+   "FPW.StripEndpoint._proof_1",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.packShape._proof_1",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ}, FPW.shapeData T s g → Memℓp (fun n => FPW.shapeWeight T s n • g n) 2",
+  "uses": [
+   "FPW.StripEndpoint._proof_1",
+   "FPW.shapeData",
+   "FPW.shapeWeight",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.potential.congr_simp",
+  "type": "∀ {T : ℝ} {s s_1 : ℕ} (e_s : s = s_1) (hT : 0 < T) (hs : 1 ≤ s) (a a_1 : ℝ),\n  a = a_1 → ∀ (g g_1 : ↥FPW.StripEndpoint), g = g_1 → FPW.StripPacked.potential hT hs a g = FPW.StripPacked.potential hT ⋯ a_1 g_1",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked.potential"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.shapeCoeff.eq_1",
+  "type": "∀ (T : ℝ) (q : ℕ) (g : ↥FPW.StripEndpoint) (n : ℤ), FPW.StripPacked.shapeCoeff T q g n = (FPW.shapeWeight T q n)⁻¹ • ↑g n",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.shapeWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.StripPacked.solution.eq_1",
+  "type": "∀ {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) (C low : ↥(FPW.StripPacked T)) (z : ↥FPW.StripEndpoint),\n  FPW.StripPacked.solution hT hs K C low z = low + FPW.StripPacked.highSolution hT hs K C low z",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked",
+   "FPW.StripPacked.highSolution",
+   "FPW.StripPacked.lowerOrder._proof_1",
+   "FPW.StripPacked.solution"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.shapeData.eq_1",
+  "type": "∀ (T : ℝ) (s : ℕ) (u : ℤ → ℂ), FPW.shapeData T s u = Summable fun n => (FPW.shapeWeight T s n * ‖u n‖) ^ 2",
+  "uses": [
+   "FPW.shapeData",
+   "FPW.shapeWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.shapeSize.eq_1",
+  "type": "∀ (T : ℝ) (s : ℕ) (u : ℤ → ℂ), FPW.shapeSize T s u = √(∑' (n : ℤ), (FPW.shapeWeight T s n * ‖u n‖) ^ 2)",
+  "uses": [
+   "FPW.shapeSize",
+   "FPW.shapeWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripInverse",
+  "module": "FPW.StripInverse",
+  "name": "FPW.stripPotential.eq_1",
+  "type": "∀ (a : ℝ) (g : ℤ → ℂ), FPW.stripPotential a g = FPW.stripProduct (FPW.stripPprime a g) (FPW.stripConjugate (FPW.stripPprime a g))",
+  "uses": [
+   "FPW.stripConjugate",
+   "FPW.stripPotential",
+   "FPW.stripPprime",
+   "FPW.stripProduct"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.StripInverse",
+  "name": "FPW.stripProduct.eq_1",
+  "type": "∀ (f g : ℤ → ℝ → ℂ) (n : ℤ) (x : ℝ), FPW.stripProduct f g n x = ∑' (k : ℤ), f k x * g (n - k) x",
+  "uses": [
+   "FPW.stripProduct"
+  ]
+ }
+]

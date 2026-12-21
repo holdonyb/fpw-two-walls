@@ -1,0 +1,898 @@
+[
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_osc_neg",
+  "type": "∀ (t : ℝ), FPW.oscExp (-t) = (starRingEnd ℂ) (FPW.oscExp t)",
+  "uses": [
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_sum_neg",
+  "type": "∀ (φ : ℕ → ℝ) (m n : ℕ), ‖∑ i ∈ Finset.Ico m n, FPW.oscExp (-φ i)‖ = ‖∑ i ∈ Finset.Ico m n, FPW.oscExp (φ i)‖",
+  "uses": [
+   "FPW.oscExp",
+   "_private.FPW.FocusSums.0.FPW.focus_osc_neg",
+   "_private.FPW.FocusSums.0.FPW.focus_sum_neg._simp_1_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 33,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_monotone_cut",
+  "type": "∀ (u : ℕ → ℝ) (t : ℝ) {m n : ℕ},\n  m ≤ n →\n    (∀ (i : ℕ), m ≤ i → i + 1 < n → u i ≤ u (i + 1)) →\n      ∃ c, m ≤ c ∧ c ≤ n ∧ (∀ (i : ℕ), m ≤ i → i < c → u i ≤ t) ∧ ∀ (i : ℕ), c ≤ i → i < n → t ≤ u i",
+  "uses": [
+   "FPW.osc_cut"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_short_arc",
+  "type": "∀ (φ u : ℕ → ℝ) {N : ℝ} {m n : ℕ},\n  1 ≤ N →\n    m ≤ n →\n      (∀ (i : ℕ), m ≤ i → i < n → -(Real.pi / (2 * √N)) ≤ u i ∧ u i ≤ Real.pi / (2 * √N)) →\n        (∀ (i : ℕ), m ≤ i → i + 1 < n → 2 * Real.pi / N ≤ u i - u (i + 1)) → ‖∑ i ∈ Finset.Ico m n, FPW.oscExp (φ i)‖ ≤ 2 * √N",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.osc_bad_count",
+   "FPW.osc_length_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_modulation_bounds",
+  "type": "∀ {N c t : ℝ},\n  1 ≤ N →\n    4 / 5 ≤ c →\n      c ≤ 4 * Real.pi / 5 → Real.pi / (2 * √N) ≤ t → t ≤ Real.pi / 2 → 1 / (2 * √N) ≤ c * Real.sin t ∧ c * Real.sin t ≤ 2 * Real.pi - 1 / (2 * √N)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 78,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_quarter_up",
+  "type": "∀ (φ u : ℕ → ℝ) {N c : ℝ} {m n : ℕ},\n  1 ≤ N →\n    4 / 5 ≤ c →\n      c ≤ 4 * Real.pi / 5 →\n        m ≤ n →\n          (∀ (i : ℕ), m ≤ i → i < n → 0 ≤ u i ∧ u i ≤ Real.pi / 2) →\n            (∀ (i : ℕ), 2 * Real.pi / N ≤ u (i + 1) - u i) →\n              (∀ (i : ℕ), φ (i + 1) - φ i = -(c * Real.sin (u i))) → ‖∑ i ∈ Finset.Ico m n, FPW.oscExp (φ i)‖ ≤ (6 * Real.pi + 2) * √N",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp_add",
+   "FPW.oscExp_add_period",
+   "FPW.osc_first_difference_lift",
+   "_private.FPW.FocusSums.0.FPW.focus_modulation_bounds",
+   "_private.FPW.FocusSums.0.FPW.focus_monotone_cut",
+   "_private.FPW.FocusSums.0.FPW.focus_quarter_up._proof_1_1",
+   "_private.FPW.FocusSums.0.FPW.focus_quarter_up._proof_1_2",
+   "_private.FPW.FocusSums.0.FPW.focus_quarter_up._proof_1_3",
+   "_private.FPW.FocusSums.0.FPW.focus_quarter_up._proof_1_4",
+   "_private.FPW.FocusSums.0.FPW.focus_short_arc"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 115,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_quarter_down",
+  "type": "∀ (φ u : ℕ → ℝ) {N c : ℝ} {m n : ℕ},\n  1 ≤ N →\n    4 / 5 ≤ c →\n      c ≤ 4 * Real.pi / 5 →\n        m ≤ n →\n          (∀ (i : ℕ), m ≤ i → i < n → 0 ≤ u i ∧ u i ≤ Real.pi / 2) →\n            (∀ (i : ℕ), 2 * Real.pi / N ≤ u i - u (i + 1)) →\n              (∀ (i : ℕ), φ (i + 1) - φ i = c * Real.sin (u i)) → ‖∑ i ∈ Finset.Ico m n, FPW.oscExp (φ i)‖ ≤ (6 * Real.pi + 2) * √N",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.osc_cut",
+   "FPW.osc_first_difference",
+   "_private.FPW.FocusSums.0.FPW.focus_modulation_bounds",
+   "_private.FPW.FocusSums.0.FPW.focus_quarter_down._proof_1_1",
+   "_private.FPW.FocusSums.0.FPW.focus_quarter_down._proof_1_2",
+   "_private.FPW.FocusSums.0.FPW.focus_quarter_down._proof_1_3",
+   "_private.FPW.FocusSums.0.FPW.focus_quarter_down._proof_1_4",
+   "_private.FPW.FocusSums.0.FPW.focus_quarter_down._proof_1_5",
+   "_private.FPW.FocusSums.0.FPW.focus_short_arc"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 145,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_four_arcs",
+  "type": "∀ (φ u : ℕ → ℝ) {N c : ℝ} {n : ℕ},\n  1 ≤ N →\n    4 / 5 ≤ c →\n      c ≤ 4 * Real.pi / 5 →\n        (∀ i < n, 0 ≤ u i ∧ u i ≤ 2 * Real.pi) →\n          (∀ (i : ℕ), 2 * Real.pi / N ≤ u (i + 1) - u i) →\n            (∀ (i : ℕ), φ (i + 1) - φ i = -(c * Real.sin (u i))) → ‖∑ i ∈ Finset.range n, FPW.oscExp (φ i)‖ ≤ 4 * (6 * Real.pi + 2) * √N",
+  "uses": [
+   "FPW.oscExp",
+   "_private.FPW.FocusSums.0.FPW.focus_four_arcs._proof_1_1",
+   "_private.FPW.FocusSums.0.FPW.focus_four_arcs._proof_1_2",
+   "_private.FPW.FocusSums.0.FPW.focus_four_arcs._proof_1_3",
+   "_private.FPW.FocusSums.0.FPW.focus_monotone_cut",
+   "_private.FPW.FocusSums.0.FPW.focus_quarter_down",
+   "_private.FPW.FocusSums.0.FPW.focus_quarter_up",
+   "_private.FPW.FocusSums.0.FPW.focus_sum_neg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 199,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focus_cos_prefix",
+  "type": "∀ {N q : ℝ} {n : ℕ},\n  2 ≤ N → 1 ≤ q → q ≤ 2 → ↑n ≤ N → ‖∑ i ∈ Finset.range n, FPW.oscExp (q * (N / 5 * Real.cos (2 * Real.pi * ↑i / N)))‖ ≤ 4 * (6 * Real.pi + 2) * √N",
+  "uses": [
+   "FPW.oscExp",
+   "_private.FPW.FocusSums.0.FPW.focus_four_arcs"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 240,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusAmplitude",
+  "type": "ℝ → ℂ → ℝ → ℂ",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 243,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.norm_focusAmplitude",
+  "type": "∀ (a : ℝ) (X : ℂ) (t : ℝ), ‖FPW.focusAmplitude a X t‖ = 1",
+  "uses": [
+   "FPW.focusAmplitude",
+   "FPW.norm_oscExp",
+   "FPW.norm_planeWave",
+   "FPW.oscExp",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 247,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focus_osc_lipschitz",
+  "type": "∀ (t u : ℝ), ‖FPW.oscExp t - FPW.oscExp u‖ ≤ |t - u|",
+  "uses": [
+   "FPW.norm_oscExp",
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1",
+   "FPW.oscExp_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 257,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focus_plane_lipschitz",
+  "type": "∀ (t u : ℝ) (X : ℂ), ‖FPW.planeWave 1 (-FPW.oscExp t) X - FPW.planeWave 1 (-FPW.oscExp u) X‖ ≤ |t - u| * ‖X‖",
+  "uses": [
+   "FPW.focus_osc_lipschitz",
+   "FPW.oscExp",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 269,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusAmplitude_lipschitz",
+  "type": "∀ {R a : ℝ} {X : ℂ}, |a| ≤ 1 → ‖X‖ ≤ R → ∀ (t u : ℝ), ‖FPW.focusAmplitude a X t - FPW.focusAmplitude a X u‖ ≤ (1 + R) * |t - u|",
+  "uses": [
+   "FPW.focusAmplitude",
+   "FPW.focus_osc_lipschitz",
+   "FPW.focus_plane_lipschitz",
+   "FPW.norm_oscExp",
+   "FPW.norm_planeWave",
+   "FPW.oscExp",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 289,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focus_amplitude_sum",
+  "type": "∀ (a f : ℕ → ℂ) {n : ℕ} {L B : ℝ},\n  0 ≤ L →\n    ‖a n‖ = 1 →\n      (∀ i < n, ‖a (i + 1) - a i‖ ≤ L) → (∀ j ≤ n, ‖∑ i ∈ Finset.range j, f i‖ ≤ B) → ‖∑ i ∈ Finset.range n, a i * f i‖ ≤ (1 + ↑n * L) * B",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 320,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusAngularConstant",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.focusAngularConstant._proof_1",
+   "FPW.focusAngularConstant._proof_2",
+   "FPW.focusAngularConstant._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 323,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusAngularConstant_nonneg",
+  "type": "∀ {R : ℝ}, 0 ≤ R → 0 ≤ FPW.focusAngularConstant R",
+  "uses": [
+   "FPW.focusAngularConstant",
+   "FPW.focusAngularConstant._proof_1",
+   "FPW.focusAngularConstant._proof_2",
+   "FPW.focusAngularConstant._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 328,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focusRate_sqrt",
+  "type": "∀ (N : ℕ), FPW.focusAngularRate N = (√↑N)⁻¹",
+  "uses": [
+   "FPW.focusAngularRate",
+   "FPW.focusAngularRate.eq_1",
+   "FPW.focusGamma._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 331,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_grid_step",
+  "type": "∀ (N i : ℕ), 2 * Real.pi * ↑(i + 1) / ↑N - 2 * Real.pi * ↑i / ↑N = 2 * Real.pi / ↑N",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 337,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focus_fast_grid_bound",
+  "type": "∀ {N : ℕ} {R q a : ℝ} {X : ℂ},\n  2 ≤ N →\n    ‖X‖ ≤ R →\n      1 ≤ q →\n        q ≤ 2 →\n          |a| ≤ 1 →\n            ‖(↑N)⁻¹ * ∑ j, FPW.focusAmplitude a X (FPW.ringAngle j) * FPW.oscExp (q * FPW.ringPhase j)‖ ≤\n              FPW.focusAngularConstant R * FPW.focusAngularRate N",
+  "uses": [
+   "FPW.focusAmplitude",
+   "FPW.focusAmplitude_lipschitz",
+   "FPW.focusAngularConstant",
+   "FPW.focusAngularConstant._proof_1",
+   "FPW.focusAngularConstant._proof_2",
+   "FPW.focusAngularConstant._proof_3",
+   "FPW.focusAngularRate",
+   "FPW.focus_amplitude_sum",
+   "FPW.focus_cos_prefix",
+   "FPW.norm_focusAmplitude",
+   "FPW.oscExp",
+   "FPW.ringAngle",
+   "FPW.ringPhase",
+   "_private.FPW.FocusSums.0.FPW.focusRate_sqrt",
+   "_private.FPW.FocusSums.0.FPW.focus_grid_step"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 368,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusFastOne_bound",
+  "type": "∀ {N : ℕ} {R : ℝ} {X : ℂ}, 2 ≤ N → ‖X‖ ≤ R → ‖FPW.focusFastOne fun j => FPW.focusKernel j X‖ ≤ FPW.focusAngularConstant R * FPW.focusAngularRate N",
+  "uses": [
+   "FPW.focusAmplitude",
+   "FPW.focusAngularConstant",
+   "FPW.focusAngularRate",
+   "FPW.focusFastOne",
+   "FPW.focusKernel",
+   "FPW.focus_fast_grid_bound",
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.ringAngle",
+   "FPW.ringPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 376,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusFastTwo_bound",
+  "type": "∀ {N : ℕ} {R : ℝ} {X : ℂ}, 2 ≤ N → ‖X‖ ≤ R → ‖FPW.focusFastTwo fun j => FPW.focusKernel j X‖ ≤ FPW.focusAngularConstant R * FPW.focusAngularRate N",
+  "uses": [
+   "FPW.focusAmplitude",
+   "FPW.focusAmplitude.eq_1",
+   "FPW.focusAngularConstant",
+   "FPW.focusAngularRate",
+   "FPW.focusFastTwo",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusKernel",
+   "FPW.focusKernel.eq_1",
+   "FPW.focusMean",
+   "FPW.focus_fast_grid_bound",
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.ringAngle",
+   "FPW.ringPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 388,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_cell_error",
+  "type": "∀ (f : ℝ → ℂ) {L : ℝ},\n  Continuous f →\n    0 ≤ L → (∀ (t u : ℝ), ‖f t - f u‖ ≤ L * |t - u|) → ∀ {a b : ℝ}, a ≤ b → ‖↑(b - a) * f a - ∫ (t : ℝ) in a..b, f t‖ ≤ L * (b - a) * (b - a)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 405,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focus_grid_integral_bound",
+  "type": "∀ (f : ℝ → ℂ) {L : ℝ} {N : ℕ},\n  0 < N →\n    Continuous f →\n      0 ≤ L →\n        (∀ (t u : ℝ), ‖f t - f u‖ ≤ L * |t - u|) →\n          ‖(↑N)⁻¹ * ∑ j, f (FPW.ringAngle j) - (∫ (t : ℝ) in 0..2 * Real.pi, f t) / ↑(2 * Real.pi)‖ ≤ 2 * Real.pi * L / ↑N",
+  "uses": [
+   "FPW.ringAngle",
+   "_private.FPW.FocusSums.0.FPW.focus_cell_error",
+   "_private.FPW.FocusSums.0.FPW.focus_grid_step"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 444,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusSlow_integral_sharp",
+  "type": "∀ {N : ℕ} {R : ℝ} {X : ℂ},\n  0 < N →\n    ‖X‖ ≤ R →\n      ‖(FPW.focusSlow fun j => FPW.focusKernel j X) -\n            (∫ (t : ℝ) in 0..2 * Real.pi, FPW.oscExp t * FPW.planeWave 1 (-FPW.oscExp t) X) / ↑(2 * Real.pi)‖ ≤\n        2 * Real.pi * (1 + R) / ↑N",
+  "uses": [
+   "FPW.focusAmplitude",
+   "FPW.focusAmplitude_lipschitz",
+   "FPW.focusKernel",
+   "FPW.focusSlow",
+   "FPW.focus_grid_integral_bound",
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.ringAngle"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 456,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusSlow_integral_bound",
+  "type": "∀ {N : ℕ} {R : ℝ} {X : ℂ},\n  0 < N →\n    ‖X‖ ≤ R →\n      ‖(FPW.focusSlow fun j => FPW.focusKernel j X) -\n            (∫ (t : ℝ) in 0..2 * Real.pi, FPW.oscExp t * FPW.planeWave 1 (-FPW.oscExp t) X) / ↑(2 * Real.pi)‖ ≤\n        FPW.focusAngularConstant R * FPW.focusAngularRate N",
+  "uses": [
+   "FPW.focusAngularConstant",
+   "FPW.focusAngularConstant._proof_1",
+   "FPW.focusAngularConstant._proof_2",
+   "FPW.focusAngularConstant._proof_3",
+   "FPW.focusAngularConstant_nonneg",
+   "FPW.focusAngularRate",
+   "FPW.focusKernel",
+   "FPW.focusSlow",
+   "FPW.focusSlow_integral_sharp",
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "_private.FPW.FocusSums.0.FPW.focusRate_sqrt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 474,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusSlow_bound",
+  "type": "∀ {N : ℕ} {R : ℝ} {X : ℂ},\n  0 < N →\n    ‖X‖ ≤ R → ‖(FPW.focusSlow fun j => FPW.focusKernel j X) - -Complex.I • FPW.besselV0 X‖ ≤ FPW.focusAngularConstant R * FPW.focusAngularRate N",
+  "uses": [
+   "FPW.besselV0",
+   "FPW.besselV0_jacobi",
+   "FPW.focusAngularConstant",
+   "FPW.focusAngularRate",
+   "FPW.focusKernel",
+   "FPW.focusSlow",
+   "FPW.focusSlow_integral_bound",
+   "FPW.oscExp",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 482,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusBounds_of_scattering",
+  "type": "∀ {M C R : ℝ} {N : ℕ} {X k : ℂ},\n  2 ≤ N →\n    ‖X‖ ≤ R →\n      ‖k - FPW.focusLead M fun j => FPW.focusKernel j X‖ ≤ C * FPW.focusRate N →\n        FPW.FocusBounds M (FPW.focusAngularConstant R) C (fun j => FPW.focusKernel j X) k (FPW.besselV0 X)",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.FocusBounds.mk",
+   "FPW.besselV0",
+   "FPW.focusAngularConstant",
+   "FPW.focusAngularConstant_nonneg",
+   "FPW.focusBounds_of_scattering._proof_1_1",
+   "FPW.focusFastOne_bound",
+   "FPW.focusFastTwo_bound",
+   "FPW.focusKernel",
+   "FPW.focusLead",
+   "FPW.focusRate",
+   "FPW.focusSlow_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 495,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusFree_pointwise",
+  "type": "∀ {M C R : ℝ} {N : ℕ} {X k : ℂ},\n  0 < M →\n    2 ≤ N →\n      ‖X‖ ≤ R →\n        ‖k - FPW.focusLead M fun j => FPW.focusKernel j X‖ ≤ C * FPW.focusRate N →\n          dist (FPW.focusFree M N (FPW.planeWave 1 1 X) k) (FPW.besselV0 X) ≤\n            2 / √(2 / Real.pi) / M + FPW.focusTail M (FPW.focusAngularConstant R) C N",
+  "uses": [
+   "FPW.FocusBounds.free_dist_le",
+   "FPW.besselV0",
+   "FPW.focusAngularConstant",
+   "FPW.focusBounds_of_scattering",
+   "FPW.focusFree",
+   "FPW.focusFree_pointwise._proof_1_1",
+   "FPW.focusGamma._proof_1",
+   "FPW.focusIncidentConstant",
+   "FPW.focusKernel",
+   "FPW.focusLead",
+   "FPW.focusRate",
+   "FPW.focusTail",
+   "FPW.norm_planeWave",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 509,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusBallMeasure",
+  "type": "ℝ → MeasureTheory.Measure ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 512,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusL2Bound",
+  "type": "ℝ → ℝ → ENNReal",
+  "uses": [
+   "FPW.focusAngularConstant._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 515,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusBall_eLpNorm",
+  "type": "∀ {R B : ℝ} {f : ℂ → ℂ}, (∀ (X : ℂ), ‖X‖ ≤ R → ‖f X‖ ≤ B) → MeasureTheory.eLpNorm f 2 (FPW.focusBallMeasure R) ≤ FPW.focusL2Bound R B",
+  "uses": [
+   "FPW.focusAngularConstant._proof_3",
+   "FPW.focusBallMeasure",
+   "FPW.focusL2Bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 530,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusL2Bound_ne_top",
+  "type": "∀ (R B : ℝ), FPW.focusL2Bound R B ≠ ⊤",
+  "uses": [
+   "FPW.focusAngularConstant._proof_3",
+   "FPW.focusL2Bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 536,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusBall_norm_toLp",
+  "type": "∀ {R B : ℝ} {f : ℂ → ℂ},\n  0 ≤ B →\n    ∀ (hf : MeasureTheory.MemLp f 2 (FPW.focusBallMeasure R)),\n      (∀ (X : ℂ), ‖X‖ ≤ R → ‖f X‖ ≤ B) → ‖MeasureTheory.MemLp.toLp f hf‖ ≤ B * √(MeasureTheory.volume (Metric.ball 0 R)).toReal",
+  "uses": [
+   "FPW.focusAngularConstant._proof_3",
+   "FPW.focusBallMeasure",
+   "FPW.focusBall_eLpNorm",
+   "FPW.focusL2Bound",
+   "FPW.focusL2Bound.eq_1",
+   "FPW.focusL2Bound_ne_top"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 545,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusAngular_L2",
+  "type": "∀ {N : ℕ},\n  2 ≤ N →\n    ∀ (R : ℝ),\n      have B := FPW.focusL2Bound R (FPW.focusAngularConstant R * FPW.focusAngularRate N);\n      MeasureTheory.eLpNorm (fun X => FPW.focusFastOne fun j => FPW.focusKernel j X) 2 (FPW.focusBallMeasure R) ≤ B ∧\n        MeasureTheory.eLpNorm (fun X => (FPW.focusSlow fun j => FPW.focusKernel j X) - -Complex.I • FPW.besselV0 X) 2 (FPW.focusBallMeasure R) ≤\n            B ∧\n          MeasureTheory.eLpNorm (fun X => FPW.focusFastTwo fun j => FPW.focusKernel j X) 2 (FPW.focusBallMeasure R) ≤ B",
+  "uses": [
+   "FPW.besselV0",
+   "FPW.focusAngularConstant",
+   "FPW.focusAngularRate",
+   "FPW.focusAngular_L2._proof_1_1",
+   "FPW.focusBallMeasure",
+   "FPW.focusBall_eLpNorm",
+   "FPW.focusFastOne",
+   "FPW.focusFastOne_bound",
+   "FPW.focusFastTwo",
+   "FPW.focusFastTwo_bound",
+   "FPW.focusKernel",
+   "FPW.focusL2Bound",
+   "FPW.focusSlow",
+   "FPW.focusSlow_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 557,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusFree_L2",
+  "type": "∀ {M C R : ℝ} {N : ℕ} {k : ℂ → ℂ},\n  0 < M →\n    2 ≤ N →\n      (∀ (X : ℂ), ‖X‖ ≤ R → ‖k X - FPW.focusLead M fun j => FPW.focusKernel j X‖ ≤ C * FPW.focusRate N) →\n        MeasureTheory.eLpNorm (fun X => FPW.focusFree M N (FPW.planeWave 1 1 X) (k X) - FPW.besselV0 X) 2 (FPW.focusBallMeasure R) ≤\n          FPW.focusL2Bound R (2 / √(2 / Real.pi) / M + FPW.focusTail M (FPW.focusAngularConstant R) C N)",
+  "uses": [
+   "FPW.besselV0",
+   "FPW.focusAngularConstant",
+   "FPW.focusBallMeasure",
+   "FPW.focusBall_eLpNorm",
+   "FPW.focusFree",
+   "FPW.focusFree_pointwise",
+   "FPW.focusKernel",
+   "FPW.focusL2Bound",
+   "FPW.focusLead",
+   "FPW.focusRate",
+   "FPW.focusTail",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 572,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.eventually_focusFree_L2_lt",
+  "type": "∀ {R ε : ℝ},\n  0 ≤ R →\n    0 < ε →\n      ∀ {C : ℕ → ℝ} {k : ℕ → ℕ → ℂ → ℂ},\n        (∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop,\n            ∀ (X : ℂ), ‖X‖ ≤ R → ‖k M N X - FPW.focusLead ↑M fun j => FPW.focusKernel j X‖ ≤ C M * FPW.focusRate N) →\n          ∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop,\n            MeasureTheory.eLpNorm (fun X => FPW.focusFree (↑M) N (FPW.planeWave 1 1 X) (k M N X) - FPW.besselV0 X) 2 (FPW.focusBallMeasure R) <\n              ENNReal.ofReal ε",
+  "uses": [
+   "FPW.besselV0",
+   "FPW.focusAngularConstant",
+   "FPW.focusAngularConstant._proof_3",
+   "FPW.focusBallMeasure",
+   "FPW.focusFree",
+   "FPW.focusFree_L2",
+   "FPW.focusFree_pointwise",
+   "FPW.focusKernel",
+   "FPW.focusL2Bound",
+   "FPW.focusL2Bound.eq_1",
+   "FPW.focusL2Bound_ne_top",
+   "FPW.focusLead",
+   "FPW.focusRate",
+   "FPW.focusTail",
+   "FPW.focusTail_tendsto_zero",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusAmplitude.eq_1",
+  "type": "∀ (a : ℝ) (X : ℂ) (t : ℝ), FPW.focusAmplitude a X t = FPW.oscExp (a * t) * FPW.planeWave 1 (-FPW.oscExp t) X",
+  "uses": [
+   "FPW.focusAmplitude",
+   "FPW.oscExp",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusAngularConstant._proof_1",
+  "type": "(3 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusAngularConstant._proof_2",
+  "type": "(5 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusAngularConstant._proof_3",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusAngularRate.eq_1",
+  "type": "∀ (N : ℕ), FPW.focusAngularRate N = ↑N ^ (-(1 / 2))",
+  "uses": [
+   "FPW.focusAngularRate",
+   "FPW.focusGamma._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusAngular_L2._proof_1_1",
+  "type": "∀ {N : ℕ}, 2 ≤ N → ¬0 < N → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusBounds_of_scattering._proof_1_1",
+  "type": "∀ {N : ℕ}, 2 ≤ N → ¬0 < N → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusFastOne.eq_1",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {N : ℕ} (E : Fin N → V),\n  FPW.focusFastOne E = FPW.focusMean (fun j => FPW.oscExp (FPW.ringPhase j)) E",
+  "uses": [
+   "FPW.focusFastOne",
+   "FPW.focusMean",
+   "FPW.oscExp",
+   "FPW.ringPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusFree_pointwise._proof_1_1",
+  "type": "∀ {N : ℕ}, 2 ≤ N → ¬0 < N → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusL2Bound.eq_1",
+  "type": "∀ (R B : ℝ), FPW.focusL2Bound R B = ENNReal.ofReal B * MeasureTheory.volume (Metric.ball 0 R) ^ (1 / 2)",
+  "uses": [
+   "FPW.focusAngularConstant._proof_3",
+   "FPW.focusL2Bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusMean.eq_1",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {N : ℕ} (w : Fin N → ℂ) (E : Fin N → V),\n  FPW.focusMean w E = (↑N)⁻¹ • ∑ j, w j • E j",
+  "uses": [
+   "FPW.focusMean"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focusSlow.eq_1",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {N : ℕ} (E : Fin N → V),\n  FPW.focusSlow E = FPW.focusMean (fun j => FPW.oscExp (FPW.ringAngle j)) E",
+  "uses": [
+   "FPW.focusMean",
+   "FPW.focusSlow",
+   "FPW.oscExp",
+   "FPW.ringAngle"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focus_grid_integral_bound._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focus_grid_integral_bound._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focus_grid_integral_bound._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focus_grid_integral_bound._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focus_grid_integral_bound._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focus_grid_integral_bound._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "FPW.focus_grid_integral_bound._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_four_arcs._proof_1_1",
+  "type": "∀ {n : ℕ} (a b : ℕ), a ≤ b → b ≤ n → ∀ (d i : ℕ), i < a → ¬i < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_four_arcs._proof_1_2",
+  "type": "∀ {n : ℕ} (a b : ℕ), b ≤ n → ∀ (d i : ℕ), i < b → ¬i < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_four_arcs._proof_1_3",
+  "type": "∀ {n : ℕ} (a b d : ℕ), d ≤ n → ∀ i < d, ¬i < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_quarter_down._proof_1_1",
+  "type": "∀ {m : ℕ} {n : ℕ} (a : ℕ), m ≤ a → ∀ (i : ℕ), a ≤ i → ¬m ≤ i → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_quarter_down._proof_1_2",
+  "type": "∀ {m : ℕ} {n : ℕ}, ∀ a ≤ n, ∀ i < a, ¬i < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_quarter_down._proof_1_3",
+  "type": "∀ {m : ℕ} {n : ℕ} (a i : ℕ), m ≤ i → ¬m ≤ i + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_quarter_down._proof_1_4",
+  "type": "∀ {m : ℕ} {n : ℕ}, ∀ a ≤ n, ∀ (i : ℕ), i + 1 < a → ¬i + 1 < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_quarter_down._proof_1_5",
+  "type": "∀ {m : ℕ} {n : ℕ}, ∀ a ≤ n, ∀ (i : ℕ), i + 1 < a → ¬i < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_quarter_up._proof_1_1",
+  "type": "∀ {m : ℕ} {n : ℕ}, ∀ a ≤ n, ∀ i < a, ¬i < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_quarter_up._proof_1_2",
+  "type": "∀ {m : ℕ} {n : ℕ} (a : ℕ), m ≤ a → ∀ (i : ℕ), a ≤ i → ¬m ≤ i → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_quarter_up._proof_1_3",
+  "type": "∀ {m : ℕ} {n : ℕ} (a i : ℕ), i + 1 < n → ¬i < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_quarter_up._proof_1_4",
+  "type": "∀ {m : ℕ} {n : ℕ} (a : ℕ), m ≤ a → ∀ (i : ℕ), a ≤ i → ¬m ≤ i + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusSums",
+  "module": "FPW.FocusSums",
+  "name": "_private.FPW.FocusSums.0.FPW.focus_sum_neg._simp_1_1",
+  "type": "∀ {ι : Type u_1} {M : Type u_3} {N : Type u_4} [inst : AddCommMonoid M] [inst_1 : AddCommMonoid N] {G : Type u_7} [inst_2 : FunLike G M N]\n  [AddMonoidHomClass G M N] (g : G) (f : ι → M) (s : Finset ι), ∑ x ∈ s, g (f x) = g (∑ x ∈ s, f x)",
+  "uses": []
+ }
+]

@@ -1,0 +1,791 @@
+[
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.instFactLtRealOfNatHMulPi_fPW",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 24,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.shift",
+  "type": "ℝ → ↥FPW.LogCircleL2 → ↥FPW.LogCircleL2",
+  "uses": [
+   "FPW.CenterRotation.shift._proof_1",
+   "FPW.CenterRotation.shift._proof_2",
+   "FPW.CenterRotation.shift._proof_3",
+   "FPW.CenterRotation.shift._proof_4",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.shift_ae",
+  "type": "∀ (α : ℝ) (f : ↥FPW.LogCircleL2), ↑↑(FPW.CenterRotation.shift α f) =ᵐ[FPW.logCircleMeasure] fun t => FPW.wallPhase α * ↑↑f (t - ↑α)",
+  "uses": [
+   "FPW.CenterRotation.shift",
+   "FPW.CenterRotation.shift._proof_1",
+   "FPW.CenterRotation.shift._proof_2",
+   "FPW.CenterRotation.shift._proof_3",
+   "FPW.CenterRotation.shift._proof_4",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.shift_norm",
+  "type": "∀ (α : ℝ) (f : ↥FPW.LogCircleL2), ‖FPW.CenterRotation.shift α f‖ = ‖f‖",
+  "uses": [
+   "FPW.CenterRotation.shift",
+   "FPW.CenterRotation.shift._proof_1",
+   "FPW.CenterRotation.shift._proof_2",
+   "FPW.CenterRotation.shift._proof_3",
+   "FPW.CenterRotation.shift._proof_4",
+   "FPW.CenterRotation.shift.eq_1",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.shift_coeff",
+  "type": "∀ (α : ℝ) (f : ↥FPW.LogCircleL2) (n : ℤ),\n  fourierCoeff (↑↑(FPW.CenterRotation.shift α f)) n = FPW.wallPhase α * (fourier (-n)) ↑α * fourierCoeff (↑↑f) n",
+  "uses": [
+   "FPW.CenterRotation.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CenterRotation.shift",
+   "FPW.CenterRotation.shift_ae",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 56,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "_private.FPW.CenterRotation.0.FPW.CenterRotation.lp_ext",
+  "type": "∀ {f g : ↥FPW.LogCircleL2}, (∀ (n : ℤ), fourierCoeff (↑↑f) n = fourierCoeff (↑↑g) n) → f = g",
+  "uses": [
+   "FPW.CenterRotation.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 63,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.shift_inner",
+  "type": "∀ (α : ℝ) (f : ↥FPW.LogCircleL2), FPW.WallDiagonal.inner (FPW.CenterRotation.shift α f) = FPW.CenterRotation.shift α (FPW.WallDiagonal.inner f)",
+  "uses": [
+   "FPW.CenterRotation.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CenterRotation.shift",
+   "FPW.CenterRotation.shift_coeff",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallDiagonal.inner",
+   "FPW.WallDiagonal.inner_coeff",
+   "FPW.WallDiagonal.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.wallPhase",
+   "_private.FPW.CenterRotation.0.FPW.CenterRotation.lp_ext"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 70,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.shift_outer",
+  "type": "∀ (α : ℝ) (f : ↥FPW.LogCircleL2), FPW.WallDiagonal.outer (FPW.CenterRotation.shift α f) = FPW.CenterRotation.shift α (FPW.WallDiagonal.outer f)",
+  "uses": [
+   "FPW.CenterRotation.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.CenterRotation.shift",
+   "FPW.CenterRotation.shift_coeff",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallDiagonal.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.WallDiagonal.outer",
+   "FPW.WallDiagonal.outer_coeff",
+   "FPW.logCircleMeasure",
+   "FPW.wallPhase",
+   "_private.FPW.CenterRotation.0.FPW.CenterRotation.lp_ext"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 77,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.phase_add",
+  "type": "∀ (α θ : ℝ), FPW.wallPhase (θ + α) = FPW.wallPhase α * FPW.wallPhase θ",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp_add",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 81,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.wall_rotate",
+  "type": "∀ {x L : ℝ} {s : ℕ} (a : ℝ),\n  x ∈ Set.Icc 0 (2 * L) →\n    3 ≤ s →\n      ∀ (α θ : ℝ) (u : FPW.ModeBanach.Space),\n        FPW.recoveredWall a (FPW.ModeBanach.ev L x s) (FPW.ModeBanach.rotate α u) (θ + α) =\n          FPW.wallPhase α * FPW.recoveredWall a (FPW.ModeBanach.ev L x s) u θ",
+  "uses": [
+   "FPW.CenterRotation.phase_add",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.ev_shift",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "FPW.recoveredWall",
+   "FPW.recoveredWall.eq_1",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 88,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.source_rotate",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (α : ℝ) (u : FPW.ModeBanach.Space) (t : FPW.LogTheta),\n  FPW.IncidentWallBasis.y a hL hs (FPW.ModeBanach.rotate α u) (t + ↑α) = FPW.wallPhase α * FPW.IncidentWallBasis.y a hL hs u t",
+  "uses": [
+   "FPW.CenterRotation.source_rotate._proof_1_1",
+   "FPW.CenterRotation.wall_rotate",
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_inner",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.IncidentWallBasis.y",
+   "FPW.IncidentWallBasis.y_real",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "FPW.recoveredWall",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 98,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.disk_rotate",
+  "type": "∀ (r α : ℝ) (t : FPW.LogTheta), FPW.diskSource 0 r (t + ↑α) = FPW.wallPhase α * FPW.diskSource 0 r t",
+  "uses": [
+   "FPW.CenterRotation.phase_add",
+   "FPW.IncidentWallBasis.phase_fourier_one",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.diskSource.eq_1",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 108,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.layer_rotate",
+  "type": "∀ {y y' : FPW.LogTheta → ℂ} (H : ℝ → ℂ) (α : ℝ),\n  (∀ (t : FPW.LogTheta), y' (t + ↑α) = FPW.wallPhase α * y t) →\n    ∀ (f : ↥FPW.LogCircleL2) (x : ℂ),\n      FPW.layerField FPW.logCircleMeasure y' (↑↑(FPW.CenterRotation.shift α f)) H (FPW.wallPhase α * x) =\n        FPW.wallPhase α * FPW.layerField FPW.logCircleMeasure y (↑↑f) H x",
+  "uses": [
+   "FPW.CenterRotation.shift",
+   "FPW.CenterRotation.shift_ae",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 128,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.two_layers_rotate",
+  "type": "∀ {L : ℝ} {s : ℕ} (a r : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (α : ℝ) (u : FPW.ModeBanach.Space) (f : ↥FPW.LogCircleL2) (x : ℂ),\n  FPW.centerTwoLayers (FPW.IncidentWallBasis.y a hL hs (FPW.ModeBanach.rotate α u)) (FPW.diskSource 0 r)\n      (FPW.WallDiagonal.outer (FPW.CenterRotation.shift α f)) (FPW.WallDiagonal.inner (FPW.CenterRotation.shift α f)) (FPW.wallPhase α * x) =\n    FPW.wallPhase α *\n      FPW.centerTwoLayers (FPW.IncidentWallBasis.y a hL hs u) (FPW.diskSource 0 r) (FPW.WallDiagonal.outer f) (FPW.WallDiagonal.inner f) x",
+  "uses": [
+   "FPW.CenterRotation.disk_rotate",
+   "FPW.CenterRotation.layer_rotate",
+   "FPW.CenterRotation.shift",
+   "FPW.CenterRotation.shift_inner",
+   "FPW.CenterRotation.shift_outer",
+   "FPW.CenterRotation.source_rotate",
+   "FPW.Field",
+   "FPW.IncidentWallBasis.y",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.rotate",
+   "FPW.WallDiagonal.inner",
+   "FPW.WallDiagonal.outer",
+   "FPW.centerTwoLayers",
+   "FPW.centerTwoLayers.eq_1",
+   "FPW.diskSource",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.physicalH0",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 137,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.evaluate_rotate",
+  "type": "∀ (R α : ℝ) (v : FPW.RegularInput.V) (x : ℂ),\n  (FPW.RegularInput.evaluate R) ((FPW.RegularInput.rotation α) v) (FPW.wallPhase α * x) = FPW.wallPhase α * (FPW.RegularInput.evaluate R) v x",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.evaluate_rotation",
+   "FPW.RegularInput.rotation",
+   "FPW.oscExp",
+   "FPW.oscExp_add",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 148,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.scatter",
+  "type": "{L : ℝ} → {s : ℕ} → 0 ≤ L → 4 ≤ s → FPW.ModeBanach.Space → ↥FPW.LogCircleL2 → FPW.Field",
+  "uses": [
+   "FPW.CenterRotation.scatter._proof_1",
+   "FPW.CenterRotation.scatter._proof_2",
+   "FPW.CenterRotation.shift._proof_1",
+   "FPW.CenterRotation.shift._proof_2",
+   "FPW.Field",
+   "FPW.IncidentWallBasis.y",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.WallDiagonal.inner",
+   "FPW.WallDiagonal.outer",
+   "FPW.besselJ1First",
+   "FPW.centerTwoLayers",
+   "FPW.diskSource",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 152,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.scatter_rotate",
+  "type": "∀ {L : ℝ} {s : ℕ} (hL : 0 ≤ L) (hs : 4 ≤ s) (α : ℝ) (u : FPW.ModeBanach.Space) (f : ↥FPW.LogCircleL2) (x : ℂ),\n  FPW.CenterRotation.scatter hL hs (FPW.ModeBanach.rotate α u) (FPW.CenterRotation.shift α f) (FPW.wallPhase α * x) =\n    FPW.wallPhase α * FPW.CenterRotation.scatter hL hs u f x",
+  "uses": [
+   "FPW.CenterRotation.scatter",
+   "FPW.CenterRotation.scatter._proof_1",
+   "FPW.CenterRotation.shift",
+   "FPW.CenterRotation.two_layers_rotate",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.rotate",
+   "FPW.besselJ1First",
+   "FPW.logCircleMeasure",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 159,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.field",
+  "type": "{L : ℝ} → {s : ℕ} → 0 ≤ L → 4 ≤ s → ℝ → FPW.ModeBanach.Space → FPW.RegularInput.V → ↥FPW.LogCircleL2 → FPW.Field",
+  "uses": [
+   "FPW.CenterRotation.field._proof_1",
+   "FPW.CenterRotation.field._proof_2",
+   "FPW.CenterRotation.field._proof_3",
+   "FPW.CenterRotation.scatter",
+   "FPW.CenterRotation.shift._proof_1",
+   "FPW.Field",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 163,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.field_rotate",
+  "type": "∀ {L : ℝ} {s : ℕ} (hL : 0 ≤ L) (hs : 4 ≤ s) (R α : ℝ) (u : FPW.ModeBanach.Space) (v : FPW.RegularInput.V) (f : ↥FPW.LogCircleL2) (x : ℂ),\n  FPW.CenterRotation.field hL hs R (FPW.ModeBanach.rotate α u) ((FPW.RegularInput.rotation α) v) (FPW.CenterRotation.shift α f)\n      (FPW.wallPhase α * x) =\n    FPW.wallPhase α * FPW.CenterRotation.field hL hs R u v f x",
+  "uses": [
+   "FPW.CenterRotation.evaluate_rotate",
+   "FPW.CenterRotation.field",
+   "FPW.CenterRotation.field._proof_1",
+   "FPW.CenterRotation.field._proof_2",
+   "FPW.CenterRotation.field._proof_3",
+   "FPW.CenterRotation.field.eq_1",
+   "FPW.CenterRotation.scatter",
+   "FPW.CenterRotation.scatter_rotate",
+   "FPW.CenterRotation.shift",
+   "FPW.Field",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.rotate",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.rotation",
+   "FPW.logCircleMeasure",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 169,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.field_rotate_wall",
+  "type": "∀ {L : ℝ} {s : ℕ} (hL : 0 ≤ L) (hs : 4 ≤ s) (R α a : ℝ) {x : ℝ},\n  x ∈ Set.Icc 0 (2 * L) →\n    ∀ (u : FPW.ModeBanach.Space) (v : FPW.RegularInput.V) (f : ↥FPW.LogCircleL2) (t : ℝ),\n      FPW.CenterRotation.field hL hs R (FPW.ModeBanach.rotate α u) ((FPW.RegularInput.rotation α) v) (FPW.CenterRotation.shift α f)\n          (FPW.recoveredWall a (FPW.ModeBanach.ev L x s) (FPW.ModeBanach.rotate α u) t) =\n        FPW.wallPhase α * FPW.CenterRotation.field hL hs R u v f (FPW.recoveredWall a (FPW.ModeBanach.ev L x s) u (t - α))",
+  "uses": [
+   "FPW.CenterRotation.field",
+   "FPW.CenterRotation.field_rotate",
+   "FPW.CenterRotation.field_rotate_wall._proof_1_1",
+   "FPW.CenterRotation.shift",
+   "FPW.CenterRotation.wall_rotate",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.rotation",
+   "FPW.logCircleMeasure",
+   "FPW.recoveredWall",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 180,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.InnerZero",
+  "type": "{L : ℝ} → {s : ℕ} → 0 ≤ L → 4 ≤ s → ℝ → FPW.ModeBanach.Space → FPW.RegularInput.V → ↥FPW.LogCircleL2 → Prop",
+  "uses": [
+   "FPW.CenterRotation.field",
+   "FPW.CenterRotation.shift._proof_1",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.RegularInput.V",
+   "FPW.besselJ1First",
+   "FPW.logCircleMeasure",
+   "FPW.recoveredWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 184,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.InnerZero.rotate",
+  "type": "∀ {L : ℝ} {s : ℕ} {hL : 0 ≤ L} {hs : 4 ≤ s} {R : ℝ} {u : FPW.ModeBanach.Space} {v : FPW.RegularInput.V} {f : ↥FPW.LogCircleL2},\n  FPW.CenterRotation.InnerZero hL hs R u v f →\n    ∀ (α : ℝ), FPW.CenterRotation.InnerZero hL hs R (FPW.ModeBanach.rotate α u) ((FPW.RegularInput.rotation α) v) (FPW.CenterRotation.shift α f)",
+  "uses": [
+   "FPW.CenterRotation.InnerZero",
+   "FPW.CenterRotation.field",
+   "FPW.CenterRotation.field_rotate_wall",
+   "FPW.CenterRotation.shift",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.rotation",
+   "FPW.besselJ1First",
+   "FPW.logCircleMeasure",
+   "FPW.recoveredWall",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 190,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.eventually_forall_rotate",
+  "type": "∀ {P : FPW.ModeBanach.Space → Prop},\n  (∀ᶠ (u : FPW.ModeBanach.Space) in nhds 0, P u) → ∀ᶠ (u : FPW.ModeBanach.Space) in nhds 0, ∀ (α : ℝ), P (FPW.ModeBanach.rotate α u)",
+  "uses": [
+   "FPW.CenterRotation.eventually_forall_rotate._simp_1_1",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBanach.rotate_norm",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 198,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.outer_rotate",
+  "type": "∀ (w : FPW.WallProblem FPW.RegularInput.V),\n  0 ≤ w.L → 3 ≤ w.s → ∀ (α t : ℝ) (u : FPW.ModeBanach.Space), w.outer (FPW.ModeBanach.rotate α u) t = FPW.wallPhase α * w.outer u (t - α)",
+  "uses": [
+   "FPW.CenterRotation.wall_rotate",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBlock.Pair",
+   "FPW.RegularInput.V",
+   "FPW.WallProblem",
+   "FPW.WallProblem.L",
+   "FPW.WallProblem.b",
+   "FPW.WallProblem.outer",
+   "FPW.WallProblem.s",
+   "FPW.recoveredWall",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 207,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.rotation_norm",
+  "type": "∀ (α : ℝ) (v : FPW.RegularInput.V), ‖(FPW.RegularInput.rotation α) v‖ = ‖v‖",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.phase",
+   "FPW.RegularInput.phase_norm",
+   "FPW.RegularInput.rotation",
+   "FPW.RegularInput.rotation_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 221,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.rotation_base",
+  "type": "∀ (α : ℝ) (c : ℂ), (FPW.RegularInput.rotation α) (c • FPW.RegularInput.basis 1) = c • FPW.RegularInput.basis 1",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.basis",
+   "FPW.RegularInput.phase",
+   "FPW.RegularInput.rotation",
+   "FPW.RegularInput.rotation_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 231,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.rotation_fix",
+  "type": "∀ (R α : ℝ), (FPW.RegularInput.rotation α) (FPW.RegularInput.base R) = FPW.RegularInput.base R",
+  "uses": [
+   "FPW.CenterRotation.rotation_base",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.base",
+   "FPW.RegularInput.rotation",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 235,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.rotation_dist",
+  "type": "∀ (α : ℝ) (v w : FPW.RegularInput.V), dist ((FPW.RegularInput.rotation α) v) ((FPW.RegularInput.rotation α) w) = dist v w",
+  "uses": [
+   "FPW.CenterRotation.rotation_norm",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.rotation"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 239,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.rotation_dist_base",
+  "type": "∀ (R α : ℝ) (v : FPW.RegularInput.V), dist ((FPW.RegularInput.rotation α) v) (FPW.RegularInput.base R) = dist v (FPW.RegularInput.base R)",
+  "uses": [
+   "FPW.CenterRotation.rotation_dist",
+   "FPW.CenterRotation.rotation_fix",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.base",
+   "FPW.RegularInput.rotation"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 243,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.rotation_mem_ball",
+  "type": "∀ {R δ : ℝ} {v : FPW.RegularInput.V},\n  v ∈ Metric.ball (FPW.RegularInput.base R) δ → ∀ (α : ℝ), (FPW.RegularInput.rotation α) v ∈ Metric.ball (FPW.RegularInput.base R) δ",
+  "uses": [
+   "FPW.CenterRotation.rotation_dist_base",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.base",
+   "FPW.RegularInput.rotation"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.eventually_forall_rotate._simp_1_1",
+  "type": "∀ {α : Type u} [inst : PseudoMetricSpace α] {x y : α} {ε : ℝ}, (y ∈ Metric.ball x ε) = (dist y x < ε)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.field._proof_1",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.field._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.field._proof_3",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.field.eq_1",
+  "type": "∀ {L : ℝ} {s : ℕ} (hL : 0 ≤ L) (hs : 4 ≤ s) (R : ℝ) (u : FPW.ModeBanach.Space) (v : FPW.RegularInput.V) (f : ↥FPW.LogCircleL2),\n  FPW.CenterRotation.field hL hs R u v f = (FPW.RegularInput.evaluate R) v + FPW.CenterRotation.scatter hL hs u f",
+  "uses": [
+   "FPW.CenterRotation.field",
+   "FPW.CenterRotation.field._proof_1",
+   "FPW.CenterRotation.field._proof_2",
+   "FPW.CenterRotation.field._proof_3",
+   "FPW.CenterRotation.scatter",
+   "FPW.CenterRotation.shift._proof_1",
+   "FPW.Field",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.field_rotate_wall._proof_1_1",
+  "type": "∀ {s : ℕ}, 4 ≤ s → ¬3 ≤ s → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.scatter._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.scatter._proof_2",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.shift._proof_1",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.shift._proof_2",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.shift._proof_3",
+  "type": "(AddSubgroup.zmultiples (2 * Real.pi)).Normal",
+  "uses": [
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.shift._proof_4",
+  "type": "∀ (α : ℝ), MeasureTheory.MeasurePreserving (fun x => x - ↑α) FPW.logCircleMeasure FPW.logCircleMeasure",
+  "uses": [
+   "FPW.CenterRotation.shift._proof_3",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.shift.eq_1",
+  "type": "∀ (α : ℝ) (f : ↥FPW.LogCircleL2), FPW.CenterRotation.shift α f = FPW.wallPhase α • (MeasureTheory.Lp.compMeasurePreserving (fun x => x - ↑α) ⋯) f",
+  "uses": [
+   "FPW.CenterRotation.shift",
+   "FPW.CenterRotation.shift._proof_1",
+   "FPW.CenterRotation.shift._proof_2",
+   "FPW.CenterRotation.shift._proof_3",
+   "FPW.CenterRotation.shift._proof_4",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.CenterRotation.source_rotate._proof_1_1",
+  "type": "∀ {s : ℕ}, 4 ≤ s → ¬3 ≤ s → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterRotation",
+  "module": "FPW.CenterRotation",
+  "name": "FPW.centerTwoLayers.eq_1",
+  "type": "∀ (y b : FPW.LogTheta → ℂ) (p q : ↥FPW.LogCircleL2),\n  FPW.centerTwoLayers y b p q =\n    FPW.layerField FPW.logCircleMeasure y (↑↑p) FPW.physicalH0 + FPW.layerField FPW.logCircleMeasure b (↑↑q) FPW.physicalH0",
+  "uses": [
+   "FPW.Field",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.centerTwoLayers",
+   "FPW.centerTwoLayers._proof_1",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.physicalH0"
+  ]
+ }
+]

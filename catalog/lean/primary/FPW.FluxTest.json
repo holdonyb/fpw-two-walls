@@ -1,0 +1,378 @@
+[
+ {
+  "kind": "other",
+  "line": 16,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.cost",
+  "type": "FPW.Field → ℂ → ℝ",
+  "uses": [
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 19,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.pair",
+  "type": "FPW.Field → (ℂ → ℝ) → ℂ → ℂ",
+  "uses": [
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.cost_nonneg",
+  "type": "∀ (u : FPW.Field) (x : ℂ), 0 ≤ FPW.Flow.cost u x",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 26,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.test",
+  "type": "FPW.Field → (ℂ → ℝ) → ℕ → ℂ → ℂ",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 29,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.extra",
+  "type": "FPW.Field → (ℂ → ℝ) → ℕ → ℂ → ℂ",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cut",
+   "FPW.Flow.pair",
+   "FPW.Flow.test"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.test_dot",
+  "type": "∀ (u : FPW.Field) (φ : ℂ → ℝ) (n : ℕ) (x : ℂ),\n  (fderiv ℝ (FPW.Flow.test u φ n) x) 1 * (fderiv ℝ u x) 1 + (fderiv ℝ (FPW.Flow.test u φ n) x) Complex.I * (fderiv ℝ u x) Complex.I =\n    ↑(φ x) * ↑(FPW.Flow.cut n (‖u x‖ ^ 2)) * ↑(FPW.Flow.cost u x) + ↑(FPW.Flow.cut n (‖u x‖ ^ 2)) * FPW.Flow.pair u φ x + FPW.Flow.extra u φ n x",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cut",
+   "FPW.Flow.extra",
+   "FPW.Flow.pair",
+   "FPW.Flow.test",
+   "FPW.Flow.test_dot._abel_1_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 45,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.test_zero_near",
+  "type": "∀ {u : FPW.Field}, Continuous u → ∀ {x : ℂ}, u x = 0 → ∀ (φ : ℂ → ℝ) (n : ℕ), FPW.Flow.test u φ n =ᶠ[nhds x] 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.cut_zero",
+   "FPW.Flow.test"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.test_tsupport",
+  "type": "∀ {Ω : Set ℂ} {u : FPW.Field}, Continuous u → (∀ x ∉ Ω, u x = 0) → ∀ (φ : ℂ → ℝ) (n : ℕ), tsupport (FPW.Flow.test u φ n) ⊆ Ω",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.test",
+   "FPW.Flow.test_zero_near"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.test_compact",
+  "type": "∀ {φ : ℂ → ℝ} (u : FPW.Field), HasCompactSupport φ → ∀ (n : ℕ), HasCompactSupport (FPW.Flow.test u φ n)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.test"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 64,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.test_C1",
+  "type": "∀ {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω → Continuous u → (∀ x ∉ Ω, u x = 0) → ContDiffOn ℝ 2 u Ω → ContDiff ℝ 1 φ → ∀ (n : ℕ), ContDiff ℝ 1 (FPW.Flow.test u φ n)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.cut_C1",
+   "FPW.Flow.test",
+   "FPW.Flow.test_zero_near"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 77,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "_private.FPW.FluxTest.0.FPW.Flow.inner_eq",
+  "type": "∀ (z w : ℂ), inner ℝ z w = (star z * w).re",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 81,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "_private.FPW.FluxTest.0.FPW.Flow.dtest",
+  "type": "∀ {u : FPW.Field} {φ : ℂ → ℝ} {x : ℂ},\n  DifferentiableAt ℝ u x →\n    DifferentiableAt ℝ φ x →\n      ∀ (n : ℕ) (e : ℂ),\n        (fderiv ℝ (FPW.Flow.test u φ n) x) e =\n          ↑(φ x) * ↑(FPW.Flow.cut n (‖u x‖ ^ 2)) * star ((fderiv ℝ u x) e) +\n            star (u x) *\n              (↑(φ x) * ↑(FPW.Flow.cutD n (‖u x‖ ^ 2) * (2 * (star (u x) * (fderiv ℝ u x) e).re)) +\n                ↑(FPW.Flow.cut n (‖u x‖ ^ 2)) * ↑((fderiv ℝ φ x) e))",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.cutD",
+   "FPW.Flow.cut_hasDerivAt",
+   "FPW.Flow.test",
+   "_private.FPW.FluxTest.0.FPW.Flow.dtest._simp_1_1",
+   "_private.FPW.FluxTest.0.FPW.Flow.inner_eq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 100,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "_private.FPW.FluxTest.0.FPW.Flow.direction",
+  "type": "ℝ → ℂ → ℂ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 103,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "_private.FPW.FluxTest.0.FPW.Flow.direction_re",
+  "type": "∀ {t : ℝ}, 0 ≤ t → ∀ (z w : ℂ), 0 ≤ (FPW.Flow.direction✝ t z w).re",
+  "uses": [
+   "_private.FPW.FluxTest.0.FPW.Flow.direction"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 110,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "_private.FPW.FluxTest.0.FPW.Flow.direction_bound",
+  "type": "∀ {t : ℝ}, 0 ≤ t → ∀ (z w : ℂ), ‖FPW.Flow.direction✝ t z w‖ ≤ t * ‖z‖ ^ 2 * ‖w‖ ^ 2",
+  "uses": [
+   "_private.FPW.FluxTest.0.FPW.Flow.direction",
+   "_private.FPW.FluxTest.0.FPW.Flow.direction.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 120,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "_private.FPW.FluxTest.0.FPW.Flow.extra_eq",
+  "type": "∀ {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        ContDiffOn ℝ 2 u Ω →\n          ContDiff ℝ 1 φ →\n            ∀ (n : ℕ) (x : ℂ),\n              FPW.Flow.extra u φ n x =\n                FPW.Flow.direction✝ (2 * φ x * FPW.Flow.cutD n (‖u x‖ ^ 2)) (u x) ((fderiv ℝ u x) 1) +\n                  FPW.Flow.direction✝ (2 * φ x * FPW.Flow.cutD n (‖u x‖ ^ 2)) (u x) ((fderiv ℝ u x) Complex.I)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cost.eq_1",
+   "FPW.Flow.cut",
+   "FPW.Flow.cutD",
+   "FPW.Flow.cut_zero",
+   "FPW.Flow.extra",
+   "FPW.Flow.extra.eq_1",
+   "FPW.Flow.pair",
+   "FPW.Flow.pair.eq_1",
+   "FPW.Flow.test",
+   "FPW.Flow.test_zero_near",
+   "_private.FPW.FluxTest.0.FPW.Flow.direction",
+   "_private.FPW.FluxTest.0.FPW.Flow.direction.eq_1",
+   "_private.FPW.FluxTest.0.FPW.Flow.dtest",
+   "_private.FPW.FluxTest.0.FPW.Flow.extra_eq._simp_1_5",
+   "_private.FPW.FluxTest.0.FPW.Flow.extra_eq._simp_1_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 140,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.extra_re_nonneg",
+  "type": "∀ {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u → (∀ x ∉ Ω, u x = 0) → ContDiffOn ℝ 2 u Ω → ContDiff ℝ 1 φ → ∀ (n : ℕ) (x : ℂ), 0 ≤ φ x → 0 ≤ (FPW.Flow.extra u φ n x).re",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cutD",
+   "FPW.Flow.cutD_nonneg",
+   "FPW.Flow.extra",
+   "_private.FPW.FluxTest.0.FPW.Flow.direction",
+   "_private.FPW.FluxTest.0.FPW.Flow.direction_re",
+   "_private.FPW.FluxTest.0.FPW.Flow.extra_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 148,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.extra_bound",
+  "type": "∀ {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        ContDiffOn ℝ 2 u Ω → ContDiff ℝ 1 φ → ∀ (n : ℕ) (x : ℂ), 0 ≤ φ x → ‖FPW.Flow.extra u φ n x‖ ≤ 8 * φ x * FPW.Flow.cost u x",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cost_nonneg",
+   "FPW.Flow.cutD",
+   "FPW.Flow.cutD_bound",
+   "FPW.Flow.cutD_nonneg",
+   "FPW.Flow.extra",
+   "_private.FPW.FluxTest.0.FPW.Flow.direction",
+   "_private.FPW.FluxTest.0.FPW.Flow.direction_bound",
+   "_private.FPW.FluxTest.0.FPW.Flow.extra_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 163,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.extra_zero",
+  "type": "∀ {Ω : Set ℂ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        ContDiffOn ℝ 2 u Ω → ContDiff ℝ 1 φ → ∀ (n : ℕ) (x : ℂ), ‖u x‖ ^ 2 * FPW.Flow.cutD n (‖u x‖ ^ 2) = 0 → FPW.Flow.extra u φ n x = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cutD",
+   "FPW.Flow.extra",
+   "_private.FPW.FluxTest.0.FPW.Flow.direction",
+   "_private.FPW.FluxTest.0.FPW.Flow.extra_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.cost.eq_1",
+  "type": "∀ (u : FPW.Field) (x : ℂ), FPW.Flow.cost u x = ‖(fderiv ℝ u x) 1‖ ^ 2 + ‖(fderiv ℝ u x) Complex.I‖ ^ 2",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.extra.eq_1",
+  "type": "∀ (u : FPW.Field) (φ : ℂ → ℝ) (n : ℕ) (x : ℂ),\n  FPW.Flow.extra u φ n x =\n    (fderiv ℝ (FPW.Flow.test u φ n) x) 1 * (fderiv ℝ u x) 1 + (fderiv ℝ (FPW.Flow.test u φ n) x) Complex.I * (fderiv ℝ u x) Complex.I -\n        ↑(φ x) * ↑(FPW.Flow.cut n (‖u x‖ ^ 2)) * ↑(FPW.Flow.cost u x) -\n      ↑(FPW.Flow.cut n (‖u x‖ ^ 2)) * FPW.Flow.pair u φ x",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cut",
+   "FPW.Flow.extra",
+   "FPW.Flow.pair",
+   "FPW.Flow.test"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.pair.eq_1",
+  "type": "∀ (u : FPW.Field) (φ : ℂ → ℝ) (x : ℂ),\n  FPW.Flow.pair u φ x = star (u x) * (↑((fderiv ℝ φ x) 1) * (fderiv ℝ u x) 1 + ↑((fderiv ℝ φ x) Complex.I) * (fderiv ℝ u x) Complex.I)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.test.eq_1",
+  "type": "∀ (u : FPW.Field) (φ : ℂ → ℝ) (n : ℕ) (x : ℂ), FPW.Flow.test u φ n x = ↑(φ x) * ↑(FPW.Flow.cut n (‖u x‖ ^ 2)) * star (u x)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.test"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "FPW.Flow.test_dot._abel_1_1",
+  "type": "∀ (u : FPW.Field) (φ : ℂ → ℝ) (n : ℕ) (x : ℂ),\n  (fderiv ℝ (FPW.Flow.test u φ n) x) 1 * (fderiv ℝ u x) 1 + (fderiv ℝ (FPW.Flow.test u φ n) x) Complex.I * (fderiv ℝ u x) Complex.I =\n    ↑(φ x) * ↑(FPW.Flow.cut n (‖u x‖ ^ 2)) * ↑(FPW.Flow.cost u x) + ↑(FPW.Flow.cut n (‖u x‖ ^ 2)) * FPW.Flow.pair u φ x +\n      ((fderiv ℝ (FPW.Flow.test u φ n) x) 1 * (fderiv ℝ u x) 1 + (fderiv ℝ (FPW.Flow.test u φ n) x) Complex.I * (fderiv ℝ u x) Complex.I -\n          ↑(φ x) * ↑(FPW.Flow.cut n (‖u x‖ ^ 2)) * ↑(FPW.Flow.cost u x) -\n        ↑(FPW.Flow.cut n (‖u x‖ ^ 2)) * FPW.Flow.pair u φ x)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cut",
+   "FPW.Flow.pair",
+   "FPW.Flow.test"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "_private.FPW.FluxTest.0.FPW.Flow.direction.eq_1",
+  "type": "∀ (t : ℝ) (z w : ℂ), FPW.Flow.direction✝ t z w = ↑t * ↑(star z * w).re * (star z * w)",
+  "uses": [
+   "_private.FPW.FluxTest.0.FPW.Flow.direction"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "_private.FPW.FluxTest.0.FPW.Flow.dtest._simp_1_1",
+  "type": "∀ {α : Type u} [inst : NonAssocSemiring α] (n : α), n + n = 2 * n",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "_private.FPW.FluxTest.0.FPW.Flow.extra_eq._simp_1_5",
+  "type": "∀ (z : ℂ), ‖z‖ ^ 2 = Complex.normSq z",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxTest",
+  "module": "FPW.FluxTest",
+  "name": "_private.FPW.FluxTest.0.FPW.Flow.extra_eq._simp_1_6",
+  "type": "∀ (z : ℂ), ↑(Complex.normSq z) = z * (starRingEnd ℂ) z",
+  "uses": []
+ }
+]

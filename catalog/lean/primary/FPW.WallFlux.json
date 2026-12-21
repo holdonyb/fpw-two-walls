@@ -1,0 +1,207 @@
+[
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.WallFlux",
+  "module": "FPW.WallFlux",
+  "name": "FPW.WallFlux.potential_real",
+  "type": "∀ (a : ℝ) (g : ℤ → ℂ) (n : ℤ) (x : ℝ), FPW.stripPotential a g (-n) x = (starRingEnd ℂ) (FPW.stripPotential a g n x)",
+  "uses": [
+   "FPW.WallFlux.potential_real._proof_1_1",
+   "FPW.WallFlux.potential_real._proof_1_2",
+   "FPW.stripConjugate",
+   "FPW.stripPotential",
+   "FPW.stripPprime",
+   "FPW.stripProduct"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.WallFlux",
+  "module": "FPW.WallFlux",
+  "name": "FPW.WallFlux.convolution_im_zero",
+  "type": "∀ (u b : ℤ → ℂ) {M : ℝ},\n  (Summable fun n => ‖u n‖) →\n    (∀ (n : ℤ), ‖b n‖ ≤ M) →\n      (∀ (n : ℤ), b (-n) = (starRingEnd ℂ) (b n)) → HasSum (fun n => -((starRingEnd ℂ) (u n) * ∑' (k : ℤ), b k * u (n - k)).im) 0",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 71,
+  "lookup": "FPW.WallFlux",
+  "module": "FPW.WallFlux",
+  "name": "_private.FPW.WallFlux.0.FPW.WallFlux.source_continuous",
+  "type": "∀ {T : ℝ} {u w : ℝ → ℂ},\n  ContinuousOn u (Set.Icc 0 T) → ContinuousOn w (Set.Icc 0 T) → ContinuousOn (fun x => -((starRingEnd ℂ) (u x) * w x).im) (Set.Icc 0 T)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 77,
+  "lookup": "FPW.WallFlux",
+  "module": "FPW.WallFlux",
+  "name": "_private.FPW.WallFlux.0.FPW.WallFlux.current_derivative",
+  "type": "∀ {u v : ℝ → ℂ} {w : ℂ} {x m : ℝ},\n  HasDerivAt u (v x) x →\n    HasDerivAt v (m ^ 2 • u x - w) x → HasDerivAt (fun t => ((starRingEnd ℂ) (u t) * v t).im) (-((starRingEnd ℂ) (u x) * w).im) x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 95,
+  "lookup": "FPW.WallFlux",
+  "module": "FPW.WallFlux",
+  "name": "FPW.WallFlux.mode_integral",
+  "type": "∀ {T L : ℝ},\n  0 < L →\n    L < T →\n      ∀ {u v w : ℝ → ℂ} (m : ℝ),\n        ContinuousOn u (Set.Icc 0 T) →\n          ContinuousOn w (Set.Icc 0 T) →\n            u 0 = 0 →\n              (∀ x ∈ Set.Ioo 0 T, HasDerivAt u (v x) x) →\n                (∀ x ∈ Set.Ioo 0 T, HasDerivAt v (m ^ 2 • u x - w x) x) →\n                  ∫ (x : ℝ) in 0..L, -((starRingEnd ℂ) (u x) * w x).im = ((starRingEnd ℂ) (u L) * v L).im",
+  "uses": [
+   "FPW.StripPacked.extend_mode_derivative",
+   "_private.FPW.WallFlux.0.FPW.WallFlux.current_derivative",
+   "_private.FPW.WallFlux.0.FPW.WallFlux.source_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 117,
+  "lookup": "FPW.WallFlux",
+  "module": "FPW.WallFlux",
+  "name": "_private.FPW.WallFlux.0.FPW.WallFlux.mode_bound",
+  "type": "∀ {T : ℝ} {s : ℕ},\n  0 < T → 1 ≤ s → ∀ {u : ℤ → ℝ → ℂ}, FPW.stripB T s u → ∀ (n : ℤ) {x : ℝ}, x ∈ Set.Icc 0 T → ‖u n x‖ ≤ ∑' (j : ℤ), FPW.stripAbs T u j",
+  "uses": [
+   "FPW.stripAbs",
+   "FPW.stripAbs_point",
+   "FPW.stripAbs_summable",
+   "FPW.stripB",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 123,
+  "lookup": "FPW.WallFlux",
+  "module": "FPW.WallFlux",
+  "name": "_private.FPW.WallFlux.0.FPW.WallFlux.order_lower",
+  "type": "∀ {T : ℝ} {s : ℕ}, 0 < T → ∀ {u : ℤ → ℝ → ℂ}, FPW.stripB T (s + 1) u → FPW.stripB T s u",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripB_bound",
+   "FPW.stripBracket",
+   "FPW.stripBracket_one_le",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 136,
+  "lookup": "FPW.WallFlux",
+  "module": "FPW.WallFlux",
+  "name": "FPW.WallFlux.flux_zero",
+  "type": "∀ {T L : ℝ} {s : ℕ},\n  0 < L →\n    L < T →\n      1 ≤ s →\n        ∀ {c u du : ℤ → ℝ → ℂ},\n          FPW.stripB T s c →\n            (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, c (-n) x = (starRingEnd ℂ) (c n x)) →\n              FPW.stripB T (s + 1) u →\n                (∀ (n : ℤ), u n 0 = 0) →\n                  (∀ (n : ℤ), ∀ x ∈ Set.Ioo 0 T, HasDerivAt (u n) (du n x) x) →\n                    (∀ (n : ℤ), ∀ x ∈ Set.Ioo 0 T, HasDerivAt (du n) (FPW.stripFreq n ^ 2 • u n x - FPW.stripAngularProduct c u n x) x) →\n                      HasSum (fun n => ((starRingEnd ℂ) (u n L) * du n L).im) 0",
+  "uses": [
+   "FPW.WallFlux.convolution_im_zero",
+   "FPW.WallFlux.mode_integral",
+   "FPW.stripAbs",
+   "FPW.stripAbs_point",
+   "FPW.stripAbs_summable",
+   "FPW.stripAngularProduct",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup_nonneg",
+   "FPW.stripProduct",
+   "FPW.stripProduct_bound",
+   "_private.FPW.WallFlux.0.FPW.WallFlux.mode_bound",
+   "_private.FPW.WallFlux.0.FPW.WallFlux.order_lower",
+   "_private.FPW.WallFlux.0.FPW.WallFlux.source_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 183,
+  "lookup": "FPW.WallFlux",
+  "module": "FPW.WallFlux",
+  "name": "FPW.WallFlux.shape_flux_zero",
+  "type": "∀ {T L : ℝ} {s : ℕ},\n  0 < L →\n    L < T →\n      1 ≤ s →\n        ∀ (a : ℝ) {g : ℤ → ℂ},\n          FPW.shapeData T (s + 1) g →\n            ∀ {u du : ℤ → ℝ → ℂ},\n              FPW.stripB T (s + 1) u →\n                (∀ (n : ℤ), u n 0 = 0) →\n                  (∀ (n : ℤ), ∀ x ∈ Set.Ioo 0 T, HasDerivAt (u n) (du n x) x) →\n                    (∀ (n : ℤ),\n                        ∀ x ∈ Set.Ioo 0 T,\n                          HasDerivAt (du n) (FPW.stripFreq n ^ 2 • u n x - FPW.stripAngularProduct (FPW.stripPotential a g) u n x) x) →\n                      HasSum (fun n => ((starRingEnd ℂ) (u n L) * du n L).im) 0",
+  "uses": [
+   "FPW.StripPacked.factor",
+   "FPW.WallFlux.flux_zero",
+   "FPW.WallFlux.potential_real",
+   "FPW.shapeData",
+   "FPW.stripAngularProduct",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripFreq",
+   "FPW.stripPotential",
+   "FPW.stripPotential_bound",
+   "FPW.stripPprime"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 195,
+  "lookup": "FPW.WallFlux",
+  "module": "FPW.WallFlux",
+  "name": "FPW.WallFlux.projected_zero",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) {d : ℝ},\n  d ≠ 0 →\n    ∀ (U : ↥(FPW.StripPacked (2 * L))) {u du : ℤ → ℝ → ℂ},\n      (∀ (n : ℤ), FPW.StripPacked.raw s U n L = u n L) →\n        (FPW.WallProjection.traceMap hL s d) U = 0 →\n          (du 1 L).re ≠ 0 →\n            HasSum (fun n => ((starRingEnd ℂ) (u n L) * du n L).im) 0 →\n              (∀ (j : ℤ), u j L = 0) ∧ (∀ (j : ℤ), FPW.StripPacked.raw s U j L = 0) ∧ ∀ (θ : ℝ), FPW.WallProjection.middleValue L s U θ = 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.middleValue",
+   "FPW.WallProjection.middleValue_one_mode",
+   "FPW.WallProjection.traceMap",
+   "FPW.WallProjection.traceMap_kernel",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 219,
+  "lookup": "FPW.WallFlux",
+  "module": "FPW.WallFlux",
+  "name": "FPW.WallFlux.recover_zero",
+  "type": "∀ {L : ℝ} {s : ℕ} (hL : 0 < L),\n  1 ≤ s →\n    ∀ {d : ℝ},\n      d ≠ 0 →\n        ∀ (a : ℝ) {g : ℤ → ℂ},\n          FPW.shapeData (2 * L) (s + 1) g →\n            ∀ (U : ↥(FPW.StripPacked (2 * L))) {u du : ℤ → ℝ → ℂ},\n              FPW.stripB (2 * L) (s + 1) u →\n                (∀ (n : ℤ), u n 0 = 0) →\n                  (∀ (n : ℤ), ∀ x ∈ Set.Ioo 0 (2 * L), HasDerivAt (u n) (du n x) x) →\n                    (∀ (n : ℤ),\n                        ∀ x ∈ Set.Ioo 0 (2 * L),\n                          HasDerivAt (du n) (FPW.stripFreq n ^ 2 • u n x - FPW.stripAngularProduct (FPW.stripPotential a g) u n x) x) →\n                      (∀ (n : ℤ), Set.EqOn (FPW.StripPacked.raw (s + 1) U n) (u n) (Set.Icc 0 (2 * L))) →\n                        (FPW.WallProjection.traceMap hL (s + 1) d) U = 0 →\n                          (du 1 L).re ≠ 0 →\n                            (∀ (j : ℤ), u j L = 0) ∧\n                              (∀ (j : ℤ), FPW.StripPacked.raw (s + 1) U j L = 0) ∧ ∀ (θ : ℝ), FPW.WallProjection.middleValue L (s + 1) U θ = 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.WallFlux.projected_zero",
+   "FPW.WallFlux.shape_flux_zero",
+   "FPW.WallProjection.middleValue",
+   "FPW.WallProjection.traceMap",
+   "FPW.shapeData",
+   "FPW.stripAngularProduct",
+   "FPW.stripB",
+   "FPW.stripFreq",
+   "FPW.stripPotential"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallFlux",
+  "module": "FPW.WallFlux",
+  "name": "FPW.WallFlux.potential_real._proof_1_1",
+  "type": "∀ (n k : ℤ), ¬-(-n - k) = k + n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallFlux",
+  "module": "FPW.WallFlux",
+  "name": "FPW.WallFlux.potential_real._proof_1_2",
+  "type": "∀ (n k : ℤ), ¬-(n - (k + n)) = k → False",
+  "uses": []
+ }
+]

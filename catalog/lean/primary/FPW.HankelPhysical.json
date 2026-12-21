@@ -1,0 +1,403 @@
+[
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.hankel0",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 19,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0D",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.hankel0D",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0DD",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.hankel0DD",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 21,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalGamma",
+  "type": "ℂ",
+  "uses": [
+   "FPW.hankelGamma",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalScale_eq",
+  "type": "FPW.hankelLogFactor / FPW.Hankel.beta = (1 - Complex.I) / ↑Real.pi",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_eq",
+   "FPW.Hankel.beta_ne",
+   "FPW.LogTheta._proof_1",
+   "FPW.hankelLogFactor",
+   "FPW.hankelLogFactor.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0_eq_raw",
+  "type": "∀ (r : ℝ), FPW.physicalH0 r = (1 - Complex.I) / ↑Real.pi * FPW.Hankel.raw r",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw",
+   "FPW.hankel0",
+   "FPW.hankel0.eq_1",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0",
+   "FPW.physicalH0.eq_1",
+   "FPW.physicalScale_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalGamma_eq",
+  "type": "FPW.physicalGamma = (1 - Complex.I) / ↑√Real.pi",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.hankelGamma",
+   "FPW.hankelLogFactor",
+   "FPW.physicalGamma",
+   "FPW.physicalScale_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalGamma_ne",
+  "type": "FPW.physicalGamma ≠ 0",
+  "uses": [
+   "FPW.hankelGamma",
+   "FPW.hankelGamma_ne",
+   "FPW.hankelLogFactor",
+   "FPW.hankelLogFactor_ne",
+   "FPW.physicalGamma"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 46,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.hasDerivAt_physicalH0",
+  "type": "∀ {r : ℝ}, 0 < r → HasDerivAt FPW.physicalH0 (FPW.physicalH0D r) r",
+  "uses": [
+   "FPW.hankel0",
+   "FPW.hankel0D",
+   "FPW.hankelLogFactor",
+   "FPW.hasDerivAt_hankel0",
+   "FPW.physicalH0",
+   "FPW.physicalH0D"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 50,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.hasDerivAt_physicalH0D",
+  "type": "∀ {r : ℝ}, 0 < r → HasDerivAt FPW.physicalH0D (FPW.physicalH0DD r) r",
+  "uses": [
+   "FPW.hankel0D",
+   "FPW.hankel0DD",
+   "FPW.hankelLogFactor",
+   "FPW.hasDerivAt_hankel0D",
+   "FPW.physicalH0D",
+   "FPW.physicalH0DD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0_ode",
+  "type": "∀ {r : ℝ}, 0 < r → ↑r * FPW.physicalH0DD r + FPW.physicalH0D r + ↑r * FPW.physicalH0 r = 0",
+  "uses": [
+   "FPW.hankel0",
+   "FPW.hankel0D",
+   "FPW.hankel0DD",
+   "FPW.hankel0_ode",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0",
+   "FPW.physicalH0D",
+   "FPW.physicalH0DD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 62,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0_wronskian",
+  "type": "∀ {r : ℝ}, 0 < r → ↑r * (↑(FPW.besselJ0 r) * FPW.physicalH0D r + ↑(FPW.besselJ1 r) * FPW.physicalH0 r) = FPW.hankelLogFactor",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.hankel0",
+   "FPW.hankel0D",
+   "FPW.hankel0_wronskian",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0",
+   "FPW.physicalH0D"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 70,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0_bound",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.physicalH0 r‖ ≤ ‖FPW.physicalGamma‖ / √r",
+  "uses": [
+   "FPW.hankel0",
+   "FPW.hankel0_bound",
+   "FPW.hankelGamma",
+   "FPW.hankelLogFactor",
+   "FPW.physicalGamma",
+   "FPW.physicalGamma.eq_1",
+   "FPW.physicalH0",
+   "FPW.physicalH0.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 75,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0_far",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.physicalH0 r - FPW.physicalGamma * Complex.exp (↑r * Complex.I) / ↑√r‖ ≤ ‖FPW.physicalGamma‖ / (8 * r * √r)",
+  "uses": [
+   "FPW.hankel0",
+   "FPW.hankel0_far",
+   "FPW.hankelGamma",
+   "FPW.hankelLogFactor",
+   "FPW.physicalGamma",
+   "FPW.physicalGamma.eq_1",
+   "FPW.physicalH0",
+   "FPW.physicalH0.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 82,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0_radiation",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.physicalH0D r - Complex.I * FPW.physicalH0 r‖ ≤ ‖FPW.physicalGamma‖ / (2 * r * √r)",
+  "uses": [
+   "FPW.hankel0",
+   "FPW.hankel0D",
+   "FPW.hankel0_radiation",
+   "FPW.hankelGamma",
+   "FPW.hankelLogFactor",
+   "FPW.physicalGamma",
+   "FPW.physicalGamma.eq_1",
+   "FPW.physicalH0",
+   "FPW.physicalH0.eq_1",
+   "FPW.physicalH0D",
+   "FPW.physicalH0D.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 88,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0D_far",
+  "type": "∀ {r : ℝ},\n  0 < r → ‖FPW.physicalH0D r - Complex.I * (FPW.physicalGamma * Complex.exp (↑r * Complex.I) / ↑√r)‖ ≤ 5 * ‖FPW.physicalGamma‖ / (8 * r * √r)",
+  "uses": [
+   "FPW.physicalGamma",
+   "FPW.physicalH0",
+   "FPW.physicalH0D",
+   "FPW.physicalH0_far",
+   "FPW.physicalH0_radiation"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 97,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0_flux_limit",
+  "type": "Filter.Tendsto (fun r => ↑r * FPW.physicalH0D r) (nhdsWithin 0 (Set.Ioi 0)) (nhds FPW.hankelLogFactor)",
+  "uses": [
+   "FPW.hankel0D",
+   "FPW.hankel0_flux_limit",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0D"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 103,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0_near",
+  "type": "∀ {r : ℝ},\n  0 < r →\n    r ≤ 1 →\n      ‖FPW.physicalH0 r - FPW.hankelLogFactor * (↑(Real.log r) + FPW.hankelConstant)‖ ≤\n        ‖FPW.hankelLogFactor‖ * FPW.hankelLogBound * (r ^ 2 * (1 + |Real.log r|))",
+  "uses": [
+   "FPW.hankel0",
+   "FPW.hankel0_near",
+   "FPW.hankelConstant",
+   "FPW.hankelLogBound",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0",
+   "FPW.physicalH0.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 109,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0D_near",
+  "type": "∀ {r : ℝ}, 0 < r → r ≤ 1 → ‖FPW.physicalH0D r - FPW.hankelLogFactor / ↑r‖ ≤ ‖FPW.hankelLogFactor‖ * FPW.hankelLogBound * (r * (1 + |Real.log r|))",
+  "uses": [
+   "FPW.hankel0D",
+   "FPW.hankel0D_near",
+   "FPW.hankelLogBound",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0D",
+   "FPW.physicalH0D.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalGamma.eq_1",
+  "type": "FPW.physicalGamma = FPW.hankelLogFactor * FPW.hankelGamma",
+  "uses": [
+   "FPW.hankelGamma",
+   "FPW.hankelLogFactor",
+   "FPW.physicalGamma"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalGamma_eq._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalGamma_eq._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalGamma_eq._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalGamma_eq._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalGamma_eq._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalGamma_eq._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalGamma_eq._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0.eq_1",
+  "type": "∀ (r : ℝ), FPW.physicalH0 r = FPW.hankelLogFactor * FPW.hankel0 r",
+  "uses": [
+   "FPW.hankel0",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelPhysical",
+  "module": "FPW.HankelPhysical",
+  "name": "FPW.physicalH0D.eq_1",
+  "type": "∀ (r : ℝ), FPW.physicalH0D r = FPW.hankelLogFactor * FPW.hankel0D r",
+  "uses": [
+   "FPW.hankel0D",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0D"
+  ]
+ }
+]

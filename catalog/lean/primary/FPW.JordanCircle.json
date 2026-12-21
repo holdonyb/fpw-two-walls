@@ -1,0 +1,34 @@
+[
+ {
+  "kind": "other",
+  "line": 12,
+  "lookup": "FPW.JordanCircle",
+  "module": "FPW.JordanCircle",
+  "name": "FPW.Jordan",
+  "type": "Set ℂ → Prop",
+  "uses": [
+   "FPW.Jordan._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.JordanCircle",
+  "module": "FPW.JordanCircle",
+  "name": "FPW.jordan_ball",
+  "type": "∀ (x : ℂ) {r : ℝ}, 0 < r → FPW.Jordan (Metric.ball x r)",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.Jordan._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.JordanCircle",
+  "module": "FPW.JordanCircle",
+  "name": "FPW.Jordan._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ }
+]

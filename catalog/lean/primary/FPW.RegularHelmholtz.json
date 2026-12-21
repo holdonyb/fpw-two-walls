@@ -1,0 +1,131 @@
+[
+ {
+  "kind": "other",
+  "line": 16,
+  "lookup": "FPW.RegularHelmholtz",
+  "module": "FPW.RegularHelmholtz",
+  "name": "FPW.RegularInput.waveCoeffs",
+  "type": "ℝ → FPW.RegularInput.V → ℤ → ℂ",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.RegularHelmholtz",
+  "module": "FPW.RegularHelmholtz",
+  "name": "FPW.RegularInput.leading_pos",
+  "type": "∀ {R : ℝ}, 0 < R → ∀ (n : ℕ), 0 < FPW.besselLeading n R",
+  "uses": [
+   "FPW.besselLeading",
+   "FPW.besselMoment._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.RegularHelmholtz",
+  "module": "FPW.RegularHelmholtz",
+  "name": "FPW.RegularInput.waveCoeffs_converge",
+  "type": "∀ {R : ℝ}, 0 < R → ∀ (v : FPW.RegularInput.V), FPW.RegularInput.Converges R (FPW.RegularInput.waveCoeffs R v) 0",
+  "uses": [
+   "FPW.RegularFourier.leading_nonneg",
+   "FPW.RegularFourier.leading_scale",
+   "FPW.RegularInput.Converges",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.leading_pos",
+   "FPW.RegularInput.summable_bilateral",
+   "FPW.RegularInput.waveCoeffs",
+   "FPW.RegularInput.waveCoeffs.eq_1",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.RegularHelmholtz",
+  "module": "FPW.RegularHelmholtz",
+  "name": "FPW.RegularInput.waveSeries_evaluate",
+  "type": "∀ {R : ℝ},\n  0 < R →\n    ∀ (v : FPW.RegularInput.V),\n      Set.EqOn (FPW.RegularInput.waveSeries (FPW.RegularInput.waveCoeffs R v) 0) ((FPW.RegularInput.evaluate R) v) (Metric.ball 0 R)",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.evaluate_apply",
+   "FPW.RegularInput.leading_pos",
+   "FPW.RegularInput.mode",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.waveCoeffs",
+   "FPW.RegularInput.waveCoeffs.eq_1",
+   "FPW.RegularInput.waveSeries",
+   "FPW.RegularInput.waveSeries.eq_1",
+   "FPW.RegularInput.wave_mode",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 48,
+  "lookup": "FPW.RegularHelmholtz",
+  "module": "FPW.RegularHelmholtz",
+  "name": "FPW.RegularInput.evaluate_helmholtz",
+  "type": "∀ (R : ℝ) (v : FPW.RegularInput.V), FPW.Helmholtz 1 ((FPW.RegularInput.evaluate R) v) (Metric.ball 0 R)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.Helmholtz.congr",
+   "FPW.RegularInput.Converges.helmholtz",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.waveCoeffs",
+   "FPW.RegularInput.waveCoeffs_converge",
+   "FPW.RegularInput.waveSeries",
+   "FPW.RegularInput.waveSeries_evaluate",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.RegularHelmholtz",
+  "module": "FPW.RegularHelmholtz",
+  "name": "FPW.RegularInput.evaluate_base_eqOn",
+  "type": "∀ (R : ℝ), Set.EqOn ((FPW.RegularInput.evaluate R) (FPW.RegularInput.base R)) FPW.besselV0 (Metric.ball 0 R)",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.base",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.evaluate_base",
+   "FPW.besselV0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularHelmholtz",
+  "module": "FPW.RegularHelmholtz",
+  "name": "FPW.RegularInput.waveCoeffs.eq_1",
+  "type": "∀ (R : ℝ) (v : FPW.RegularInput.V) (n : ℤ), FPW.RegularInput.waveCoeffs R v n = v n / ((-Complex.I) ^ n.natAbs * ↑(FPW.besselLeading n.natAbs R))",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.waveCoeffs",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularHelmholtz",
+  "module": "FPW.RegularHelmholtz",
+  "name": "FPW.RegularInput.waveSeries.eq_1",
+  "type": "∀ (u : ℤ → ℂ) (k : ℤ) (x : ℂ), FPW.RegularInput.waveSeries u k x = ∑' (n : ℤ), u n * FPW.RegularInput.wave (n + k) x",
+  "uses": [
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.waveSeries"
+  ]
+ }
+]

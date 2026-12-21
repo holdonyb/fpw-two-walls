@@ -1,0 +1,328 @@
+[
+ {
+  "kind": "other",
+  "line": 7,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.radiativeDiff",
+  "type": "ℝ → FPW.Field → ℝ → ℂ → ℂ",
+  "uses": [
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 10,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.farTrace_add",
+  "type": "∀ (k : ℝ) (s t : FPW.Field) (r : ℝ) (e : ℂ), FPW.farTrace k (s + t) r e = FPW.farTrace k s r e + FPW.farTrace k t r e",
+  "uses": [
+   "FPW.Field",
+   "FPW.farTrace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 14,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.farTrace_smul",
+  "type": "∀ (k : ℝ) (s : FPW.Field) (r : ℝ) (e z : ℂ), FPW.farTrace k (z • s) r e = z * FPW.farTrace k s r e",
+  "uses": [
+   "FPW.Field",
+   "FPW.farTrace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.FarExpansion.add",
+  "type": "∀ {k : ℝ} {s t F G : FPW.Field}, FPW.FarExpansion k s F → FPW.FarExpansion k t G → FPW.FarExpansion k (s + t) (F + G)",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.farTrace",
+   "FPW.farTrace_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.FarExpansion.smul",
+  "type": "∀ {k : ℝ} {s F : FPW.Field}, FPW.FarExpansion k s F → ∀ (z : ℂ), FPW.FarExpansion k (z • s) (z • F)",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.farTrace",
+   "FPW.farTrace_smul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Sommerfeld.smul",
+  "type": "∀ {k : ℝ} {s : FPW.Field}, FPW.Sommerfeld k s → ∀ (z : ℂ), FPW.Sommerfeld k (z • s)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Sommerfeld",
+   "FPW.radiativeDiff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Sommerfeld.add",
+  "type": "∀ {k : ℝ} {s t : FPW.Field},\n  FPW.Sommerfeld k s → FPW.Sommerfeld k t → (∃ R, ∀ (x : ℂ), R ≤ ‖x‖ → DifferentiableAt ℝ s x ∧ DifferentiableAt ℝ t x) → FPW.Sommerfeld k (s + t)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Sommerfeld",
+   "FPW.radiativeDiff"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 79,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Radiator",
+  "type": "ℝ → Set ℂ → FPW.Field → FPW.Field → Prop",
+  "uses": [
+   "FPW.Field",
+   "FPW.Radiator.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 79,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Radiator.casesOn",
+  "type": "{k : ℝ} →\n  {D : Set ℂ} →\n    {s F : FPW.Field} →\n      {motive : FPW.Radiator k D s F → Sort u} →\n        (t : FPW.Radiator k D s F) →\n          ((pde : FPW.Helmholtz k s (FPW.exterior D)) →\n              (trace : ContinuousOn s Dᶜ) → (rad : FPW.Sommerfeld k s) → (far : FPW.FarExpansion k s F) → motive ⋯) →\n            motive t",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Radiator",
+   "FPW.Radiator.mk",
+   "FPW.Radiator.rec",
+   "FPW.Sommerfeld",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 79,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Radiator.mk",
+  "type": "∀ {k : ℝ} {D : Set ℂ} {s F : FPW.Field},\n  FPW.Helmholtz k s (FPW.exterior D) → ContinuousOn s Dᶜ → FPW.Sommerfeld k s → FPW.FarExpansion k s F → FPW.Radiator k D s F",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Radiator",
+   "FPW.Radiator.mk",
+   "FPW.Sommerfeld",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 79,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Radiator.rec",
+  "type": "{k : ℝ} →\n  {D : Set ℂ} →\n    {s F : FPW.Field} →\n      {motive : FPW.Radiator k D s F → Sort u} →\n        ((pde : FPW.Helmholtz k s (FPW.exterior D)) →\n            (trace : ContinuousOn s Dᶜ) → (rad : FPW.Sommerfeld k s) → (far : FPW.FarExpansion k s F) → motive ⋯) →\n          (t : FPW.Radiator k D s F) → motive t",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Radiator",
+   "FPW.Radiator.mk",
+   "FPW.Sommerfeld",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 79,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Radiator.recOn",
+  "type": "{k : ℝ} →\n  {D : Set ℂ} →\n    {s F : FPW.Field} →\n      {motive : FPW.Radiator k D s F → Sort u} →\n        (t : FPW.Radiator k D s F) →\n          ((pde : FPW.Helmholtz k s (FPW.exterior D)) →\n              (trace : ContinuousOn s Dᶜ) → (rad : FPW.Sommerfeld k s) → (far : FPW.FarExpansion k s F) → motive ⋯) →\n            motive t",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Radiator",
+   "FPW.Radiator.mk",
+   "FPW.Radiator.rec",
+   "FPW.Sommerfeld",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Radiator.pde",
+  "type": "∀ {k : ℝ} {D : Set ℂ} {s F : FPW.Field}, FPW.Radiator k D s F → FPW.Helmholtz k s (FPW.exterior D)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Radiator",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 81,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Radiator.trace",
+  "type": "∀ {k : ℝ} {D : Set ℂ} {s F : FPW.Field}, FPW.Radiator k D s F → ContinuousOn s Dᶜ",
+  "uses": [
+   "FPW.Field",
+   "FPW.Radiator"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 82,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Radiator.rad",
+  "type": "∀ {k : ℝ} {D : Set ℂ} {s F : FPW.Field}, FPW.Radiator k D s F → FPW.Sommerfeld k s",
+  "uses": [
+   "FPW.Field",
+   "FPW.Radiator",
+   "FPW.Sommerfeld"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 83,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Radiator.far",
+  "type": "∀ {k : ℝ} {D : Set ℂ} {s F : FPW.Field}, FPW.Radiator k D s F → FPW.FarExpansion k s F",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Radiator"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 87,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Radiator.smul",
+  "type": "∀ {k : ℝ} {s F : FPW.Field} {D : Set ℂ}, FPW.Radiator k D s F → ∀ (z : ℂ), FPW.Radiator k D (z • s) (z • F)",
+  "uses": [
+   "FPW.FarExpansion.smul",
+   "FPW.Field",
+   "FPW.Helmholtz.smul",
+   "FPW.Radiator",
+   "FPW.Radiator.far",
+   "FPW.Radiator.mk",
+   "FPW.Radiator.pde",
+   "FPW.Radiator.rad",
+   "FPW.Radiator.trace",
+   "FPW.Sommerfeld.smul",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 90,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Radiator.add",
+  "type": "∀ {k : ℝ} {s t F G : FPW.Field} {D E : Set ℂ},\n  FPW.Radiator k D s F → FPW.Radiator k E t G → Bornology.IsBounded D → Bornology.IsBounded E → FPW.Radiator k (D ∪ E) (s + t) (F + G)",
+  "uses": [
+   "FPW.FarExpansion.add",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.Helmholtz.add",
+   "FPW.Helmholtz.mono",
+   "FPW.Radiator",
+   "FPW.Radiator.far",
+   "FPW.Radiator.mk",
+   "FPW.Radiator.pde",
+   "FPW.Radiator.rad",
+   "FPW.Radiator.trace",
+   "FPW.Sommerfeld.add",
+   "FPW.exterior",
+   "FPW.exterior_anti",
+   "FPW.exterior_open",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 106,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Radiator.solution",
+  "type": "∀ {k : ℝ} {s F : FPW.Field} {D : Set ℂ},\n  FPW.Radiator k D s F → ∀ {d : ℂ}, ‖d‖ = 1 → (∀ x ∈ frontier D, FPW.total k d s x = 0) → FPW.Solution k d D s F",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz._proof_1",
+   "FPW.Helmholtz.add",
+   "FPW.Radiator",
+   "FPW.Radiator.far",
+   "FPW.Radiator.pde",
+   "FPW.Radiator.rad",
+   "FPW.Radiator.trace",
+   "FPW.Solution",
+   "FPW.Solution.mk",
+   "FPW.exterior",
+   "FPW.exterior_open",
+   "FPW.planeWave",
+   "FPW.planeWave_helmholtz",
+   "FPW.second",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.Radiator.mk._flat_ctor",
+  "type": "∀ {k : ℝ} {D : Set ℂ} {s F : FPW.Field},\n  FPW.Helmholtz k s (FPW.exterior D) → ContinuousOn s Dᶜ → FPW.Sommerfeld k s → FPW.FarExpansion k s F → FPW.Radiator k D s F",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Radiator",
+   "FPW.Radiator.mk",
+   "FPW.Sommerfeld",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Radiation",
+  "module": "FPW.Radiation",
+  "name": "FPW.farTrace.eq_1",
+  "type": "∀ (k : ℝ) (s : FPW.Field) (r : ℝ) (e : ℂ), FPW.farTrace k s r e = ↑√r * Complex.exp (-Complex.I * ↑k * ↑r) * s (↑r * e)",
+  "uses": [
+   "FPW.Field",
+   "FPW.farTrace"
+  ]
+ }
+]

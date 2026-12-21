@@ -1,0 +1,1239 @@
+[
+ {
+  "kind": "other",
+  "line": 12,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.layerPhase",
+  "type": "ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.radialKernel",
+  "type": "(ℝ → ℂ) → FPW.Field",
+  "uses": [
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 17,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.RadialData",
+  "type": "(ℝ → ℂ) → ℂ → Prop",
+  "uses": [
+   "FPW.RadialData.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 17,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.RadialData.casesOn",
+  "type": "{H : ℝ → ℂ} →\n  {γ : ℂ} →\n    {motive : FPW.RadialData H γ → Sort u} →\n      (t : FPW.RadialData H γ) →\n        ((smooth : ContDiffOn ℝ 2 H (Set.Ioi 0)) →\n            (ode : ∀ (t : ℝ), 0 < t → deriv (deriv H) t + deriv H t / ↑t + H t = 0) →\n              (far :\n                  ∃ C R,\n                    0 < C ∧ 0 < R ∧ ∀ t ≥ R, ‖H t - γ * FPW.layerPhase t / ↑√t‖ ≤ C / (t * √t) ∧ ‖deriv H t - Complex.I * H t‖ ≤ C / (t * √t)) →\n                motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.RadialData",
+   "FPW.RadialData.mk",
+   "FPW.RadialData.rec",
+   "FPW.layerPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 17,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.RadialData.mk",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ},\n  ContDiffOn ℝ 2 H (Set.Ioi 0) →\n    (∀ (t : ℝ), 0 < t → deriv (deriv H) t + deriv H t / ↑t + H t = 0) →\n      (∃ C R, 0 < C ∧ 0 < R ∧ ∀ t ≥ R, ‖H t - γ * FPW.layerPhase t / ↑√t‖ ≤ C / (t * √t) ∧ ‖deriv H t - Complex.I * H t‖ ≤ C / (t * √t)) →\n        FPW.RadialData H γ",
+  "uses": [
+   "FPW.RadialData",
+   "FPW.RadialData.mk",
+   "FPW.layerPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 17,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.RadialData.rec",
+  "type": "{H : ℝ → ℂ} →\n  {γ : ℂ} →\n    {motive : FPW.RadialData H γ → Sort u} →\n      ((smooth : ContDiffOn ℝ 2 H (Set.Ioi 0)) →\n          (ode : ∀ (t : ℝ), 0 < t → deriv (deriv H) t + deriv H t / ↑t + H t = 0) →\n            (far :\n                ∃ C R,\n                  0 < C ∧ 0 < R ∧ ∀ t ≥ R, ‖H t - γ * FPW.layerPhase t / ↑√t‖ ≤ C / (t * √t) ∧ ‖deriv H t - Complex.I * H t‖ ≤ C / (t * √t)) →\n              motive ⋯) →\n        (t : FPW.RadialData H γ) → motive t",
+  "uses": [
+   "FPW.RadialData",
+   "FPW.RadialData.mk",
+   "FPW.layerPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 17,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.RadialData.recOn",
+  "type": "{H : ℝ → ℂ} →\n  {γ : ℂ} →\n    {motive : FPW.RadialData H γ → Sort u} →\n      (t : FPW.RadialData H γ) →\n        ((smooth : ContDiffOn ℝ 2 H (Set.Ioi 0)) →\n            (ode : ∀ (t : ℝ), 0 < t → deriv (deriv H) t + deriv H t / ↑t + H t = 0) →\n              (far :\n                  ∃ C R,\n                    0 < C ∧ 0 < R ∧ ∀ t ≥ R, ‖H t - γ * FPW.layerPhase t / ↑√t‖ ≤ C / (t * √t) ∧ ‖deriv H t - Complex.I * H t‖ ≤ C / (t * √t)) →\n                motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.RadialData",
+   "FPW.RadialData.mk",
+   "FPW.RadialData.rec",
+   "FPW.layerPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 18,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.RadialData.smooth",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ}, FPW.RadialData H γ → ContDiffOn ℝ 2 H (Set.Ioi 0)",
+  "uses": [
+   "FPW.RadialData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.RadialData.ode",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ}, FPW.RadialData H γ → ∀ (t : ℝ), 0 < t → deriv (deriv H) t + deriv H t / ↑t + H t = 0",
+  "uses": [
+   "FPW.RadialData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.RadialData.far",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ},\n  FPW.RadialData H γ →\n    ∃ C R, 0 < C ∧ 0 < R ∧ ∀ t ≥ R, ‖H t - γ * FPW.layerPhase t / ↑√t‖ ≤ C / (t * √t) ∧ ‖deriv H t - Complex.I * H t‖ ≤ C / (t * √t)",
+  "uses": [
+   "FPW.RadialData",
+   "FPW.layerPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 27,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource",
+  "type": "{α : Type u_1} → [inst : MeasurableSpace α] → MeasureTheory.Measure α → (α → ℂ) → (α → ℂ) → Prop",
+  "uses": [
+   "FPW.LayerSource.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 27,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.casesOn",
+  "type": "{α : Type u_1} →\n  [inst : MeasurableSpace α] →\n    {μ : MeasureTheory.Measure α} →\n      {y ρ : α → ℂ} →\n        {motive : FPW.LayerSource μ y ρ → Sort u} →\n          (t : FPW.LayerSource μ y ρ) →\n            ((measurable : Measurable y) →\n                (bounded : Bornology.IsBounded (Set.range y)) → (integrable : MeasureTheory.Integrable ρ μ) → motive ⋯) →\n              motive t",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.mk",
+   "FPW.LayerSource.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 27,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.mk",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ},\n  Measurable y → Bornology.IsBounded (Set.range y) → MeasureTheory.Integrable ρ μ → FPW.LayerSource μ y ρ",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 27,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.rec",
+  "type": "{α : Type u_1} →\n  [inst : MeasurableSpace α] →\n    {μ : MeasureTheory.Measure α} →\n      {y ρ : α → ℂ} →\n        {motive : FPW.LayerSource μ y ρ → Sort u} →\n          ((measurable : Measurable y) → (bounded : Bornology.IsBounded (Set.range y)) → (integrable : MeasureTheory.Integrable ρ μ) → motive ⋯) →\n            (t : FPW.LayerSource μ y ρ) → motive t",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 27,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.recOn",
+  "type": "{α : Type u_1} →\n  [inst : MeasurableSpace α] →\n    {μ : MeasureTheory.Measure α} →\n      {y ρ : α → ℂ} →\n        {motive : FPW.LayerSource μ y ρ → Sort u} →\n          (t : FPW.LayerSource μ y ρ) →\n            ((measurable : Measurable y) →\n                (bounded : Bornology.IsBounded (Set.range y)) → (integrable : MeasureTheory.Integrable ρ μ) → motive ⋯) →\n              motive t",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.mk",
+   "FPW.LayerSource.rec"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.measurable",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ}, FPW.LayerSource μ y ρ → Measurable y",
+  "uses": [
+   "FPW.LayerSource"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.bounded",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ}, FPW.LayerSource μ y ρ → Bornology.IsBounded (Set.range y)",
+  "uses": [
+   "FPW.LayerSource"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 30,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.integrable",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ}, FPW.LayerSource μ y ρ → MeasureTheory.Integrable ρ μ",
+  "uses": [
+   "FPW.LayerSource"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 32,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.layerField",
+  "type": "{α : Type u_1} → [inst : MeasurableSpace α] → MeasureTheory.Measure α → (α → ℂ) → (α → ℂ) → (ℝ → ℂ) → FPW.Field",
+  "uses": [
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 36,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.layerFar",
+  "type": "{α : Type u_1} → [inst : MeasurableSpace α] → MeasureTheory.Measure α → (α → ℂ) → (α → ℂ) → ℂ → FPW.Field",
+  "uses": [
+   "FPW.Field",
+   "FPW.layerPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.radial_norm_deriv",
+  "type": "∀ {x : ℂ}, x ≠ 0 → ∀ (e : ℂ), (fderiv ℝ norm x) e = inner ℝ e x / ‖x‖",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 50,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.radial_fderiv",
+  "type": "∀ {g : ℝ → ℂ} {x : ℂ}, x ≠ 0 → DifferentiableAt ℝ g ‖x‖ → ∀ (e : ℂ), (fderiv ℝ (FPW.radialKernel g) x) e = deriv g ‖x‖ / ↑‖x‖ * ↑(inner ℝ e x)",
+  "uses": [
+   "FPW.radialKernel",
+   "_private.FPW.LayerRadiation.0.FPW.radial_norm_deriv"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 60,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.radialFactor",
+  "type": "(ℝ → ℂ) → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 62,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.radial_factor_deriv",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ}, FPW.RadialData H γ → ∀ {t : ℝ}, 0 < t → HasDerivAt (FPW.radialFactor✝ H) ((deriv (deriv H) t * ↑t - deriv H t) / ↑t ^ 2) t",
+  "uses": [
+   "FPW.RadialData",
+   "FPW.RadialData.smooth",
+   "_private.FPW.LayerRadiation.0.FPW.radialFactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 71,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.RadialData.kernel_smooth",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ}, FPW.RadialData H γ → ContDiffOn ℝ 2 (FPW.radialKernel H) {0}ᶜ",
+  "uses": [
+   "FPW.RadialData",
+   "FPW.RadialData.smooth",
+   "FPW.radialKernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 78,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RadialData.kernel_deriv",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ},\n  FPW.RadialData H γ → ∀ {x : ℂ}, x ≠ 0 → ∀ (e : ℂ), (fderiv ℝ (FPW.radialKernel H) x) e = FPW.radialFactor✝ H ‖x‖ * ↑(inner ℝ e x)",
+  "uses": [
+   "FPW.RadialData",
+   "FPW.RadialData.smooth",
+   "FPW.radialKernel",
+   "_private.FPW.LayerRadiation.0.FPW.radialFactor",
+   "_private.FPW.LayerRadiation.0.FPW.radial_fderiv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 83,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.RadialData.kernel_fderiv",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ}, FPW.RadialData H γ → ∀ {x : ℂ}, x ≠ 0 → ∀ (e : ℂ), (fderiv ℝ (FPW.radialKernel H) x) e = deriv H ‖x‖ * ↑(inner ℝ e x / ‖x‖)",
+  "uses": [
+   "FPW.RadialData",
+   "FPW.radialKernel",
+   "_private.FPW.LayerRadiation.0.FPW.RadialData.kernel_deriv",
+   "_private.FPW.LayerRadiation.0.FPW.radialFactor",
+   "_private.FPW.LayerRadiation.0.FPW.radialFactor.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 89,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.radial_second",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ},\n  FPW.RadialData H γ →\n    ∀ {x : ℂ},\n      x ≠ 0 →\n        ∀ (e : ℂ),\n          FPW.second (FPW.radialKernel H) e x =\n            FPW.radialFactor✝ H ‖x‖ * ↑(inner ℝ e e) + deriv (FPW.radialFactor✝ H) ‖x‖ / ↑‖x‖ * ↑(inner ℝ e x) ^ 2",
+  "uses": [
+   "FPW.RadialData",
+   "FPW.radialKernel",
+   "FPW.second",
+   "_private.FPW.LayerRadiation.0.FPW.RadialData.kernel_deriv",
+   "_private.FPW.LayerRadiation.0.FPW.radialFactor",
+   "_private.FPW.LayerRadiation.0.FPW.radial_factor_deriv",
+   "_private.FPW.LayerRadiation.0.FPW.radial_fderiv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 108,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.RadialData.kernel_helmholtz",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ}, FPW.RadialData H γ → FPW.Helmholtz 1 (FPW.radialKernel H) {0}ᶜ",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.RadialData",
+   "FPW.RadialData.kernel_smooth",
+   "FPW.RadialData.ode",
+   "FPW.radialKernel",
+   "FPW.second",
+   "_private.FPW.LayerRadiation.0.FPW.radialFactor",
+   "_private.FPW.LayerRadiation.0.FPW.radial_factor_deriv",
+   "_private.FPW.LayerRadiation.0.FPW.radial_second"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 136,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+  "type": "Set ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 138,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.away_open",
+  "type": "IsOpen FPW.LayerSource.away✝",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 141,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.sub_away",
+  "type": "∀ {α : Type u_1} {y : α → ℂ} {x : ℂ}, x ∈ FPW.exterior (Set.range y) → ∀ {w : ℂ}, w ∈ closure (Set.range y) → x - w ∈ FPW.LayerSource.away✝",
+  "uses": [
+   "FPW.exterior",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 146,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.sub_far",
+  "type": "∀ {α : Type u_1} {y : α → ℂ} {x : ℂ}, x ∈ FPW.exterior (Set.range y) → ∀ (a : α), x - y a ∈ FPW.LayerSource.away✝",
+  "uses": [
+   "FPW.exterior",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.sub_away"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 153,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential",
+  "type": "{α : Type u_1} →\n  [inst : MeasurableSpace α] →\n    {E : Type u_2} → [inst_1 : NormedAddCommGroup E] → [NormedSpace ℂ E] → MeasureTheory.Measure α → (α → ℂ) → (α → ℂ) → (ℂ → E) → ℂ → E",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 156,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_meas",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {E : Type u_2} [inst_1 : NormedAddCommGroup E]\n  [inst_2 : NormedSpace ℂ E],\n  FPW.LayerSource μ y ρ →\n    ∀ {f : ℂ → E},\n      ContinuousOn f FPW.LayerSource.away✝ →\n        ∀ {x : ℂ}, x ∈ FPW.exterior (Set.range y) → MeasureTheory.AEStronglyMeasurable (fun a => ρ a • f (x - y a)) μ",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.integrable",
+   "FPW.LayerSource.measurable",
+   "FPW.exterior",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.sub_far"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 164,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_bound",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {E : Type u_2} [inst_1 : NormedAddCommGroup E]\n  [inst_2 : NormedSpace ℂ E],\n  FPW.LayerSource μ y ρ →\n    ∀ {f : ℂ → E},\n      ContinuousOn f FPW.LayerSource.away✝ →\n        ∀ {x : ℂ},\n          x ∈ FPW.exterior (Set.range y) →\n            ∃ δ C,\n              0 < δ ∧ Metric.closedBall x δ ⊆ FPW.exterior (Set.range y) ∧ ∀ (a : α), ∀ z ∈ Metric.closedBall x δ, ‖ρ a • f (z - y a)‖ ≤ ‖ρ a‖ * C",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.bounded",
+   "FPW.exterior",
+   "FPW.exterior_open",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.sub_away"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 181,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_int",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {E : Type u_2} [inst_1 : NormedAddCommGroup E]\n  [inst_2 : NormedSpace ℂ E],\n  FPW.LayerSource μ y ρ →\n    ∀ {f : ℂ → E},\n      ContinuousOn f FPW.LayerSource.away✝ → ∀ {x : ℂ}, x ∈ FPW.exterior (Set.range y) → MeasureTheory.Integrable (fun a => ρ a • f (x - y a)) μ",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.integrable",
+   "FPW.exterior",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_bound",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_meas"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 188,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_continuous",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {E : Type u_2} [inst_1 : NormedAddCommGroup E]\n  [inst_2 : NormedSpace ℂ E],\n  FPW.LayerSource μ y ρ →\n    ∀ {f : ℂ → E}, ContinuousOn f FPW.LayerSource.away✝ → ContinuousOn (FPW.LayerSource.potential✝ μ y ρ f) (FPW.exterior (Set.range y))",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.integrable",
+   "FPW.exterior",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away_open",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_bound",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_meas",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.sub_far"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 203,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_deriv",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {E : Type u_2} [inst_1 : NormedAddCommGroup E]\n  [inst_2 : NormedSpace ℂ E],\n  FPW.LayerSource μ y ρ →\n    ∀ {f : ℂ → E},\n      ContDiffOn ℝ 1 f FPW.LayerSource.away✝ →\n        ∀ {x : ℂ},\n          x ∈ FPW.exterior (Set.range y) → HasFDerivAt (FPW.LayerSource.potential✝ μ y ρ f) (FPW.LayerSource.potential✝ μ y ρ (fderiv ℝ f) x) x",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.integrable",
+   "FPW.exterior",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away_open",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_bound",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_int",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_meas",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.sub_far"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 223,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_C1",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {E : Type u_2} [inst_1 : NormedAddCommGroup E]\n  [inst_2 : NormedSpace ℂ E],\n  FPW.LayerSource μ y ρ →\n    ∀ {f : ℂ → E}, ContDiffOn ℝ 1 f FPW.LayerSource.away✝ → ContDiffOn ℝ 1 (FPW.LayerSource.potential✝ μ y ρ f) (FPW.exterior (Set.range y))",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.exterior",
+   "FPW.exterior_open",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away_open",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_continuous",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 232,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_C2",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {E : Type u_2} [inst_1 : NormedAddCommGroup E]\n  [inst_2 : NormedSpace ℂ E],\n  FPW.LayerSource μ y ρ →\n    ∀ {f : ℂ → E}, ContDiffOn ℝ 2 f FPW.LayerSource.away✝ → ContDiffOn ℝ 2 (FPW.LayerSource.potential✝ μ y ρ f) (FPW.exterior (Set.range y))",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.exterior",
+   "FPW.exterior_open",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away_open",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_C1",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 244,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_first",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ},\n  FPW.LayerSource μ y ρ →\n    ∀ {f : FPW.Field},\n      ContDiffOn ℝ 1 f FPW.LayerSource.away✝ →\n        ∀ {x : ℂ},\n          x ∈ FPW.exterior (Set.range y) →\n            ∀ (e : ℂ), (fderiv ℝ (FPW.LayerSource.potential✝ μ y ρ f) x) e = FPW.LayerSource.potential✝ μ y ρ (fun z => (fderiv ℝ f z) e) x",
+  "uses": [
+   "FPW.Field",
+   "FPW.LayerSource",
+   "FPW.exterior",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away_open",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_int",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 254,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.first_C1",
+  "type": "∀ {f : FPW.Field}, ContDiffOn ℝ 2 f FPW.LayerSource.away✝ → ∀ (e : ℂ), ContDiffOn ℝ 1 (fun z => (fderiv ℝ f z) e) FPW.LayerSource.away✝",
+  "uses": [
+   "FPW.Field",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away_open"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 258,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.second_cont",
+  "type": "∀ {f : FPW.Field}, ContDiffOn ℝ 2 f FPW.LayerSource.away✝ → ∀ (e : ℂ), ContinuousOn (FPW.second f e) FPW.LayerSource.away✝",
+  "uses": [
+   "FPW.Field",
+   "FPW.second",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away_open",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.first_C1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 263,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_second",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ},\n  FPW.LayerSource μ y ρ →\n    ∀ {f : FPW.Field},\n      ContDiffOn ℝ 2 f FPW.LayerSource.away✝ →\n        ∀ {x : ℂ},\n          x ∈ FPW.exterior (Set.range y) →\n            ∀ (e : ℂ), FPW.second (FPW.LayerSource.potential✝ μ y ρ f) e x = FPW.LayerSource.potential✝ μ y ρ (FPW.second f e) x",
+  "uses": [
+   "FPW.Field",
+   "FPW.LayerSource",
+   "FPW.exterior",
+   "FPW.exterior_open",
+   "FPW.second",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.first_C1",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_first"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 274,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_helmholtz",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ},\n  FPW.LayerSource μ y ρ →\n    ∀ {f : FPW.Field}, FPW.Helmholtz 1 f FPW.LayerSource.away✝ → FPW.Helmholtz 1 (FPW.LayerSource.potential✝ μ y ρ f) (FPW.exterior (Set.range y))",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.LayerSource",
+   "FPW.exterior",
+   "FPW.second",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_int",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_C2",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_second",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.second_cont",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.sub_far"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 295,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.helmholtz",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {H : ℝ → ℂ} {γ : ℂ},\n  FPW.LayerSource μ y ρ → FPW.RadialData H γ → FPW.Helmholtz 1 (FPW.layerField μ y ρ H) (FPW.exterior (Set.range y))",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.LayerSource",
+   "FPW.RadialData",
+   "FPW.RadialData.kernel_helmholtz",
+   "FPW.exterior",
+   "FPW.layerField",
+   "FPW.radialKernel",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 299,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.fderiv_apply",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {H : ℝ → ℂ} {γ : ℂ},\n  FPW.LayerSource μ y ρ →\n    FPW.RadialData H γ →\n      ∀ {x : ℂ},\n        x ∈ FPW.exterior (Set.range y) →\n          ∀ (e : ℂ), (fderiv ℝ (FPW.layerField μ y ρ H) x) e = ∫ (a : α), ρ a * (fderiv ℝ (FPW.radialKernel H) (x - y a)) e ∂μ",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.RadialData",
+   "FPW.RadialData.kernel_smooth",
+   "FPW.exterior",
+   "FPW.layerField",
+   "FPW.radialKernel",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.potential_first"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 307,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.layer_inner",
+  "type": "∀ (e w : ℂ), inner ℝ e w = (star e * w).re",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 311,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.layer_radial_norm",
+  "type": "∀ {r : ℝ} {e : ℂ}, 0 < r → ‖e‖ = 1 → ‖↑r * e‖ = r",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 314,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.layer_projection",
+  "type": "∀ {r : ℝ} {e : ℂ}, ‖e‖ = 1 → ∀ (w : ℂ), inner ℝ e (↑r * e - w) = r - inner ℝ e w",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 319,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+  "type": "ℝ → ℝ → ℝ → ℝ → ℝ → Prop",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 319,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.casesOn",
+  "type": "{B R r t p : ℝ} →\n  {motive : FPW.RayBounds✝ B R r t p → Sort u} →\n    (t_1 : FPW.RayBounds✝ B R r t p) →\n      ((rpos : 0 < r) →\n          (tpos : 0 < t) →\n            (large : R ≤ t) →\n              (rmin : 1 ≤ r) →\n                (scale : r ≤ 2 * t) →\n                  (phase : |t - r + p| ≤ B ^ 2 / r) →\n                    (factor : √r / √t ≤ 2) →\n                      (amplitude : |√r / √t - 1| ≤ 2 * B / r) →\n                        (projection : |(r - p) / t| ≤ 1) → (loss : |(r - p) / t - 1| ≤ 4 * B / r) → motive ⋯) →\n        motive t_1",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.mk",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 319,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.mk",
+  "type": "∀ {B R r t p : ℝ},\n  0 < r →\n    0 < t →\n      R ≤ t →\n        1 ≤ r →\n          r ≤ 2 * t →\n            |t - r + p| ≤ B ^ 2 / r →\n              √r / √t ≤ 2 → |√r / √t - 1| ≤ 2 * B / r → |(r - p) / t| ≤ 1 → |(r - p) / t - 1| ≤ 4 * B / r → FPW.RayBounds✝ B R r t p",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 319,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.rec",
+  "type": "{B R r t p : ℝ} →\n  {motive : FPW.RayBounds✝ B R r t p → Sort u} →\n    ((rpos : 0 < r) →\n        (tpos : 0 < t) →\n          (large : R ≤ t) →\n            (rmin : 1 ≤ r) →\n              (scale : r ≤ 2 * t) →\n                (phase : |t - r + p| ≤ B ^ 2 / r) →\n                  (factor : √r / √t ≤ 2) →\n                    (amplitude : |√r / √t - 1| ≤ 2 * B / r) →\n                      (projection : |(r - p) / t| ≤ 1) → (loss : |(r - p) / t - 1| ≤ 4 * B / r) → motive ⋯) →\n      (t : FPW.RayBounds✝ B R r t p) → motive t",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 319,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.recOn",
+  "type": "{B R r t p : ℝ} →\n  {motive : FPW.RayBounds✝ B R r t p → Sort u} →\n    (t_1 : FPW.RayBounds✝ B R r t p) →\n      ((rpos : 0 < r) →\n          (tpos : 0 < t) →\n            (large : R ≤ t) →\n              (rmin : 1 ≤ r) →\n                (scale : r ≤ 2 * t) →\n                  (phase : |t - r + p| ≤ B ^ 2 / r) →\n                    (factor : √r / √t ≤ 2) →\n                      (amplitude : |√r / √t - 1| ≤ 2 * B / r) →\n                        (projection : |(r - p) / t| ≤ 1) → (loss : |(r - p) / t - 1| ≤ 4 * B / r) → motive ⋯) →\n        motive t_1",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.mk",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.rec"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 320,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.rpos",
+  "type": "∀ {B R r t p : ℝ}, FPW.RayBounds✝ B R r t p → 0 < r",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 321,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.tpos",
+  "type": "∀ {B R r t p : ℝ}, FPW.RayBounds✝ B R r t p → 0 < t",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 322,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.large",
+  "type": "∀ {B R r t p : ℝ}, FPW.RayBounds✝ B R r t p → R ≤ t",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 323,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.rmin",
+  "type": "∀ {B R r t p : ℝ}, FPW.RayBounds✝ B R r t p → 1 ≤ r",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 324,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.scale",
+  "type": "∀ {B R r t p : ℝ}, FPW.RayBounds✝ B R r t p → r ≤ 2 * t",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 325,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.phase",
+  "type": "∀ {B R r t p : ℝ}, FPW.RayBounds✝ B R r t p → |t - r + p| ≤ B ^ 2 / r",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 326,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.factor",
+  "type": "∀ {B R r t p : ℝ}, FPW.RayBounds✝ B R r t p → √r / √t ≤ 2",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 327,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.amplitude",
+  "type": "∀ {B R r t p : ℝ}, FPW.RayBounds✝ B R r t p → |√r / √t - 1| ≤ 2 * B / r",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 328,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.projection",
+  "type": "∀ {B R r t p : ℝ}, FPW.RayBounds✝ B R r t p → |(r - p) / t| ≤ 1",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 329,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.loss",
+  "type": "∀ {B R r t p : ℝ}, FPW.RayBounds✝ B R r t p → |(r - p) / t - 1| ≤ 4 * B / r",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 331,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.ray_estimate",
+  "type": "∀ {B R r : ℝ}, 0 < B → 0 < R → 2 * (B + R + 1) ≤ r → ∀ {e w : ℂ}, ‖e‖ = 1 → ‖w‖ ≤ B → FPW.RayBounds✝ B R r ‖↑r * e - w‖ (inner ℝ e w)",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.mk",
+   "_private.FPW.LayerRadiation.0.FPW.layer_projection",
+   "_private.FPW.LayerRadiation.0.FPW.layer_radial_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 393,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.norm_layerPhase",
+  "type": "∀ (t : ℝ), ‖FPW.layerPhase t‖ = 1",
+  "uses": [
+   "FPW.layerPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 396,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.layerPhase_add",
+  "type": "∀ (a b : ℝ), FPW.layerPhase (a + b) = FPW.layerPhase a * FPW.layerPhase b",
+  "uses": [
+   "FPW.layerPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 400,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.layerPhase_lip",
+  "type": "∀ (a b : ℝ), ‖FPW.layerPhase a - FPW.layerPhase b‖ ≤ |a - b|",
+  "uses": [
+   "FPW.layerPhase",
+   "FPW.norm_layerPhase",
+   "_private.FPW.LayerRadiation.0.FPW.layerPhase_add"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 408,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.rem",
+  "type": "∀ {B R C r t p : ℝ}, FPW.RayBounds✝ B R r t p → 0 < C → ∀ {z : ℂ}, ‖z‖ ≤ C / (t * √t) → √r * ‖z‖ ≤ 4 * C / r",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.factor",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.rpos",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.scale",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.tpos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 424,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.amplitude_bound",
+  "type": "∀ {B R C r t p : ℝ}, FPW.RayBounds✝ B R r t p → 0 < C → ∀ {z γ : ℂ}, ‖z - γ * FPW.layerPhase t / ↑√t‖ ≤ C / (t * √t) → √r * ‖z‖ ≤ 4 * C + 2 * ‖γ‖",
+  "uses": [
+   "FPW.layerPhase",
+   "FPW.norm_layerPhase",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.factor",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.rem",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.rmin"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 440,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.far",
+  "type": "∀ {B R C r t p : ℝ},\n  FPW.RayBounds✝ B R r t p →\n    0 < C →\n      ∀ {z γ : ℂ},\n        ‖z - γ * FPW.layerPhase t / ↑√t‖ ≤ C / (t * √t) →\n          ‖↑√r * FPW.layerPhase (-r) * z - γ * FPW.layerPhase (-p)‖ ≤ (4 * C + ‖γ‖ * (2 * B + B ^ 2)) / r",
+  "uses": [
+   "FPW.layerPhase",
+   "FPW.norm_layerPhase",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.amplitude",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.phase",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.rem",
+   "_private.FPW.LayerRadiation.0.FPW.layerPhase_add",
+   "_private.FPW.LayerRadiation.0.FPW.layerPhase_lip"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 472,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.layer_point_far",
+  "type": "∀ {B R C r : ℝ},\n  0 < B →\n    0 < R →\n      0 < C →\n        2 * (B + R + 1) ≤ r →\n          ∀ {e w : ℂ},\n            ‖e‖ = 1 →\n              ‖w‖ ≤ B →\n                ∀ {H : ℝ → ℂ} {γ : ℂ},\n                  (∀ (t : ℝ), R ≤ t → ‖H t - γ * FPW.layerPhase t / ↑√t‖ ≤ C / (t * √t)) →\n                    ‖↑√r * FPW.layerPhase (-r) * H ‖↑r * e - w‖ - γ * FPW.layerPhase (-(star e * w).re)‖ ≤ (4 * C + ‖γ‖ * (2 * B + B ^ 2)) / r",
+  "uses": [
+   "FPW.layerPhase",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.far",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.large",
+   "_private.FPW.LayerRadiation.0.FPW.layer_inner",
+   "_private.FPW.LayerRadiation.0.FPW.ray_estimate"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 483,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.outgoing",
+  "type": "∀ {B R C r t p : ℝ},\n  FPW.RayBounds✝ B R r t p →\n    0 < C →\n      ∀ {z z' γ : ℂ},\n        ‖z - γ * FPW.layerPhase t / ↑√t‖ ≤ C / (t * √t) →\n          ‖z' - Complex.I * z‖ ≤ C / (t * √t) → √r * ‖↑((r - p) / t) * z' - Complex.I * z‖ ≤ (4 * C + 4 * B * (4 * C + 2 * ‖γ‖)) / r",
+  "uses": [
+   "FPW.layerPhase",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.amplitude_bound",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.loss",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.projection",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.rem"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 516,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.bound",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ},\n  FPW.LayerSource μ y ρ → ∃ B, 0 < B ∧ ∀ x ∈ closure (Set.range y), ‖x‖ < B",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.bounded"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 523,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.phase_integrable",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ},\n  FPW.LayerSource μ y ρ → ∀ (e : ℂ), MeasureTheory.Integrable (fun a => ρ a * FPW.layerPhase (-(star e * y a).re)) μ",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.integrable",
+   "FPW.LayerSource.measurable",
+   "FPW.layerPhase",
+   "FPW.norm_layerPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 533,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.integral_bound",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ},\n  FPW.LayerSource μ y ρ →\n    ∀ {f g : α → ℂ} {c d : ℂ} {A r : ℝ},\n      MeasureTheory.Integrable (fun a => ρ a * f a) μ →\n        MeasureTheory.Integrable (fun a => ρ a * g a) μ →\n          (∀ (a : α), ‖c * f a - d * g a‖ ≤ A / r) → ‖c * ∫ (a : α), ρ a * f a ∂μ - d * ∫ (a : α), ρ a * g a ∂μ‖ ≤ (∫ (a : α), ‖ρ a‖ ∂μ) * A / r",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.integrable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 547,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.wave_integrable",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {H : ℝ → ℂ} {γ : ℂ},\n  FPW.LayerSource μ y ρ → FPW.RadialData H γ → ∀ {x : ℂ}, x ∈ FPW.exterior (Set.range y) → MeasureTheory.Integrable (fun a => ρ a * H ‖x - y a‖) μ",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.RadialData",
+   "FPW.RadialData.kernel_smooth",
+   "FPW.exterior",
+   "FPW.radialKernel",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_int"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 552,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.derivative_integrable",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {H : ℝ → ℂ} {γ : ℂ},\n  FPW.LayerSource μ y ρ →\n    FPW.RadialData H γ →\n      ∀ {x : ℂ},\n        x ∈ FPW.exterior (Set.range y) → ∀ (e : ℂ), MeasureTheory.Integrable (fun a => ρ a * (fderiv ℝ (FPW.radialKernel H) (x - y a)) e) μ",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.RadialData",
+   "FPW.RadialData.kernel_smooth",
+   "FPW.exterior",
+   "FPW.radialKernel",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.away",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.density_int",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.first_C1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 559,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.LayerSource.ray_mem",
+  "type": "∀ {α : Type u_1} {y : α → ℂ} {B R r : ℝ},\n  0 < B → 0 < R → (∀ x ∈ closure (Set.range y), ‖x‖ < B) → 2 * (B + R + 1) ≤ r → ∀ {e : ℂ}, ‖e‖ = 1 → ↑r * e ∈ FPW.exterior (Set.range y)",
+  "uses": [
+   "FPW.exterior",
+   "_private.FPW.LayerRadiation.0.FPW.layer_radial_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 567,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.farExpansion",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {H : ℝ → ℂ} {γ : ℂ},\n  FPW.LayerSource μ y ρ → FPW.RadialData H γ → FPW.FarExpansion 1 (FPW.layerField μ y ρ H) (FPW.layerFar μ y ρ γ)",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.LayerSource",
+   "FPW.LayerSource.wave_integrable",
+   "FPW.RadialData",
+   "FPW.RadialData.far",
+   "FPW.exterior",
+   "FPW.farTrace",
+   "FPW.layerFar",
+   "FPW.layerField",
+   "FPW.layerPhase",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.bound",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.integral_bound",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.phase_integrable",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.ray_mem",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.far",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.large",
+   "_private.FPW.LayerRadiation.0.FPW.layer_inner",
+   "_private.FPW.LayerRadiation.0.FPW.ray_estimate"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 590,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.sommerfeld",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {H : ℝ → ℂ} {γ : ℂ},\n  FPW.LayerSource μ y ρ → FPW.RadialData H γ → FPW.Sommerfeld 1 (FPW.layerField μ y ρ H)",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.derivative_integrable",
+   "FPW.LayerSource.fderiv_apply",
+   "FPW.LayerSource.wave_integrable",
+   "FPW.RadialData",
+   "FPW.RadialData.far",
+   "FPW.Sommerfeld",
+   "FPW.exterior",
+   "FPW.layerField",
+   "FPW.layerPhase",
+   "FPW.radialKernel",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.bound",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.integral_bound",
+   "_private.FPW.LayerRadiation.0.FPW.LayerSource.ray_mem",
+   "_private.FPW.LayerRadiation.0.FPW.RadialData.kernel_deriv",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.large",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.outgoing",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.tpos",
+   "_private.FPW.LayerRadiation.0.FPW.layer_projection",
+   "_private.FPW.LayerRadiation.0.FPW.radialFactor",
+   "_private.FPW.LayerRadiation.0.FPW.ray_estimate"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 632,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.radiator",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {H : ℝ → ℂ} {γ : ℂ} {D : Set ℂ},\n  FPW.LayerSource μ y ρ → FPW.RadialData H γ → closure (Set.range y) ⊆ D → FPW.Radiator 1 D (FPW.layerField μ y ρ H) (FPW.layerFar μ y ρ γ)",
+  "uses": [
+   "FPW.Helmholtz._proof_1",
+   "FPW.Helmholtz.mono",
+   "FPW.LayerSource",
+   "FPW.LayerSource.farExpansion",
+   "FPW.LayerSource.helmholtz",
+   "FPW.LayerSource.sommerfeld",
+   "FPW.RadialData",
+   "FPW.Radiator",
+   "FPW.Radiator.mk",
+   "FPW.exterior",
+   "FPW.exterior_anti",
+   "FPW.layerFar",
+   "FPW.layerField",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 642,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.radiator_of_continuousOn",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ} {H : ℝ → ℂ} {γ : ℂ} {D : Set ℂ},\n  FPW.LayerSource μ y ρ →\n    FPW.RadialData H γ →\n      Set.range y ⊆ closure D → ContinuousOn (FPW.layerField μ y ρ H) Dᶜ → FPW.Radiator 1 D (FPW.layerField μ y ρ H) (FPW.layerFar μ y ρ γ)",
+  "uses": [
+   "FPW.Helmholtz.mono",
+   "FPW.LayerSource",
+   "FPW.LayerSource.farExpansion",
+   "FPW.LayerSource.helmholtz",
+   "FPW.LayerSource.sommerfeld",
+   "FPW.RadialData",
+   "FPW.Radiator",
+   "FPW.Radiator.mk",
+   "FPW.exterior",
+   "FPW.layerFar",
+   "FPW.layerField"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.LayerSource.mk._flat_ctor",
+  "type": "∀ {α : Type u_1} [inst : MeasurableSpace α] {μ : MeasureTheory.Measure α} {y ρ : α → ℂ},\n  Measurable y → Bornology.IsBounded (Set.range y) → MeasureTheory.Integrable ρ μ → FPW.LayerSource μ y ρ",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.RadialData.mk._flat_ctor",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ},\n  ContDiffOn ℝ 2 H (Set.Ioi 0) →\n    (∀ (t : ℝ), 0 < t → deriv (deriv H) t + deriv H t / ↑t + H t = 0) →\n      (∃ C R, 0 < C ∧ 0 < R ∧ ∀ t ≥ R, ‖H t - γ * FPW.layerPhase t / ↑√t‖ ≤ C / (t * √t) ∧ ‖deriv H t - Complex.I * H t‖ ≤ C / (t * √t)) →\n        FPW.RadialData H γ",
+  "uses": [
+   "FPW.RadialData",
+   "FPW.RadialData.mk",
+   "FPW.layerPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "FPW.layerPhase.eq_1",
+  "type": "∀ (t : ℝ), FPW.layerPhase t = Complex.exp (Complex.I * ↑t)",
+  "uses": [
+   "FPW.layerPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.RayBounds.mk._flat_ctor",
+  "type": "∀ {B R r t p : ℝ},\n  0 < r →\n    0 < t →\n      R ≤ t →\n        1 ≤ r →\n          r ≤ 2 * t →\n            |t - r + p| ≤ B ^ 2 / r →\n              √r / √t ≤ 2 → |√r / √t - 1| ≤ 2 * B / r → |(r - p) / t| ≤ 1 → |(r - p) / t - 1| ≤ 4 * B / r → FPW.RayBounds✝ B R r t p",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds",
+   "_private.FPW.LayerRadiation.0.FPW.RayBounds.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.LayerRadiation",
+  "module": "FPW.LayerRadiation",
+  "name": "_private.FPW.LayerRadiation.0.FPW.radialFactor.eq_1",
+  "type": "∀ (H : ℝ → ℂ) (t : ℝ), FPW.radialFactor✝ H t = deriv H t / ↑t",
+  "uses": [
+   "_private.FPW.LayerRadiation.0.FPW.radialFactor"
+  ]
+ }
+]

@@ -1,0 +1,282 @@
+[
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.instFactLtRealOfNatHMulPi",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 24,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.summable_circle",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)), Summable fun n => FPW.EndpointAlg.coeff U n • fourier n",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.instFactLtRealOfNatHMulPi",
+   "FPW.EndpointAlg.summable_coeff",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 30,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.circle",
+  "type": "{q : ℕ} → [NeZero q] → ↥(FPW.EndpointAlg q) → C(FPW.LogTheta, ℂ)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.circle._proof_1",
+   "FPW.EndpointAlg.circle._proof_2",
+   "FPW.EndpointAlg.coeff",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.circle_apply",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)) (θ : ℝ), (FPW.EndpointAlg.circle U) ↑θ = (FPW.EndpointAlg.eval q θ) U",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.circle",
+   "FPW.EndpointAlg.circle._proof_1",
+   "FPW.EndpointAlg.circle._proof_2",
+   "FPW.EndpointAlg.circle.eq_1",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.eval_apply",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.phase",
+   "FPW.EndpointAlg.summable_circle",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.RegularFourier.fourier_osc",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.fourierCoeff_circle",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)) (n : ℤ), fourierCoeff (⇑(FPW.EndpointAlg.circle U)) n = FPW.EndpointAlg.coeff U n",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.circle",
+   "FPW.EndpointAlg.circle._proof_1",
+   "FPW.EndpointAlg.circle._proof_2",
+   "FPW.EndpointAlg.circle.eq_1",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.instFactLtRealOfNatHMulPi",
+   "FPW.EndpointAlg.summable_circle",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallVariation.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.WallVariation.read",
+   "FPW.WallVariation.read_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 51,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.mean_eval",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)) (n : ℤ),\n  (FPW.RegularFourier.mean n fun θ => (FPW.EndpointAlg.eval q θ) U) = FPW.EndpointAlg.coeff U n",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.circle",
+   "FPW.EndpointAlg.circle_apply",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.fourierCoeff_circle",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instFactLtRealOfNatHMulPi",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.RegularFourier.mean",
+   "FPW.WallModes.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.WallModes.mean_eq_fourierCoeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 55,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.ext_eval",
+  "type": "∀ {q : ℕ} [inst : NeZero q] {U V : ↥(FPW.EndpointAlg q)}, (∀ (θ : ℝ), (FPW.EndpointAlg.eval q θ) U = (FPW.EndpointAlg.eval q θ) V) → U = V",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.ext",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mean_eval",
+   "FPW.RegularFourier.mean"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 60,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.endpoint_mode",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)) {F : FPW.WallModes.Function2} {x : ℝ},\n  (∀ (θ : ℝ), (FPW.EndpointAlg.eval q θ) U = F x θ) →\n    FPW.StripPacked.endpoint q ((FPW.EndpointAlg.toEndpoint q) U) = fun n => FPW.WallModes.mode F n x",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.coeff",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.mean_eval",
+   "FPW.EndpointAlg.toEndpoint",
+   "FPW.RegularFourier.mean",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 67,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.continuous_eval",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)), Continuous fun θ => (FPW.EndpointAlg.eval q θ) U",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.circle",
+   "FPW.EndpointAlg.circle_apply",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 73,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.eval_shapeMap",
+  "type": "∀ {L : ℝ} (hL : 0 ≤ L) (q : ℕ) [inst : NeZero q] (x a : ℝ) (g : FPW.ModeBanach.Space) (θ : ℝ),\n  x ∈ Set.Icc 0 (2 * L) →\n    (FPW.EndpointAlg.eval q θ) (FPW.EndpointAlg.shape q (2 * L) x a ((FPW.WallSolution.shapeMap hL q) g)) = FPW.WallSolution.point L a q g x θ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.eval_shape",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.shape",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.shapeCoeff",
+   "FPW.WallSolution.point",
+   "FPW.WallSolution.point.eq_1",
+   "FPW.WallSolution.shapeMap",
+   "FPW.WallSolution.shapeMap_coeff",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.terminal_of_eval",
+  "type": "∀ {q : ℕ} [inst : NeZero q] {L a : ℝ} {K : ℕ} {g : FPW.ModeBanach.Space} {F : FPW.WallModes.Function2} {du : ℤ → ℝ → ℂ}\n  (U : ↥(FPW.EndpointAlg q)),\n  FPW.WallSolution.Physical L a q g (FPW.WallModes.mode F) du →\n    (∀ (θ : ℝ), (FPW.EndpointAlg.eval q θ) U = F (2 * L) θ) →\n      (∀ (n : ℤ), n.natAbs ≤ K → ContinuousWithinAt (du n) (Set.Ioc 0 (2 * L)) (2 * L)) →\n        FPW.WallSolution.Terminal L a q K g ((FPW.EndpointAlg.toEndpoint q) U) (FPW.WallModes.mode F) du",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.endpoint_mode",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.toEndpoint",
+   "FPW.ModeBanach.Space",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.mode",
+   "FPW.WallSolution.Physical",
+   "FPW.WallSolution.Terminal",
+   "FPW.WallSolution.Terminal.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.circle._proof_1",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.circle._proof_2",
+  "type": "ContinuousConstSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.EndpointAlg.circle.eq_1",
+  "type": "∀ {q : ℕ} [inst : NeZero q] (U : ↥(FPW.EndpointAlg q)), FPW.EndpointAlg.circle U = ∑' (n : ℤ), FPW.EndpointAlg.coeff U n • fourier n",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.circle",
+   "FPW.EndpointAlg.circle._proof_1",
+   "FPW.EndpointAlg.circle._proof_2",
+   "FPW.EndpointAlg.coeff",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.WallEndpointTrace",
+  "name": "FPW.WallSolution.point.eq_1",
+  "type": "∀ (L a : ℝ) (q : ℕ) (g : FPW.ModeBanach.Space) (x θ : ℝ),\n  FPW.WallSolution.point L a q g x θ = FPW.WarpCylinder.P a (FPW.WarpCylinder.coeff L q g) (FPW.WarpCylinder.coord x θ)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallSolution.point",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ }
+]

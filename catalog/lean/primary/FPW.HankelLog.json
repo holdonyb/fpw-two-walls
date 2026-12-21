@@ -1,0 +1,395 @@
+[
+ {
+  "kind": "other",
+  "line": 17,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.part",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.rawD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.part_hasDerivAt",
+  "type": "∀ {r : ℝ}, 0 < r → HasDerivAt FPW.Hankel.part (FPW.Hankel.partD r) r",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.part",
+   "FPW.Hankel.partD",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.raw_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_estimate",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.Hankel.partD r‖ ≤ r ^ 2 * ‖FPW.Hankel.rawD r‖ + r * ‖FPW.Hankel.raw r‖",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.flux",
+   "FPW.Hankel.flux.eq_1",
+   "FPW.Hankel.partD",
+   "FPW.Hankel.partD.eq_1",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.regularWr",
+   "FPW.Hankel.regularWr.eq_1",
+   "FPW.Hankel.regularWr_eq",
+   "FPW.abs_besselJ0_sub_one_le",
+   "FPW.abs_besselJ1_le",
+   "FPW.besselJ0",
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_coarse",
+  "type": "∀ {r : ℝ}, 0 < r → r ≤ 1 → ‖FPW.Hankel.partD r‖ ≤ 3 * √Real.pi",
+  "uses": [
+   "FPW.Hankel.partD",
+   "FPW.Hankel.partD_estimate",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.rawD_norm",
+   "FPW.Hankel.raw_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 65,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "_private.FPW.HankelLog.0.FPW.Hankel.part_mvt",
+  "type": "∀ {r C : ℝ},\n  (∀ (t : ℝ), 0 < t → t ≤ r → ‖FPW.Hankel.partD t‖ ≤ C) →\n    ∀ {x y : ℝ}, 0 < x → x ≤ r → 0 < y → y ≤ r → ‖FPW.Hankel.part x - FPW.Hankel.part y‖ ≤ C * |x - y|",
+  "uses": [
+   "FPW.Hankel.part",
+   "FPW.Hankel.partD",
+   "FPW.Hankel.part_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 76,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.part_limit_exists",
+  "type": "∃ b, Filter.Tendsto FPW.Hankel.part (nhdsWithin 0 (Set.Ioi 0)) (nhds b)",
+  "uses": [
+   "FPW.Hankel.part",
+   "FPW.Hankel.partD_coarse",
+   "_private.FPW.HankelLog.0.FPW.Hankel.part_mvt"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 96,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.constant",
+  "type": "ℂ",
+  "uses": [
+   "FPW.Hankel.part",
+   "FPW.Hankel.part_limit_exists"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 98,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.part_limit",
+  "type": "Filter.Tendsto FPW.Hankel.part (nhdsWithin 0 (Set.Ioi 0)) (nhds FPW.Hankel.constant)",
+  "uses": [
+   "FPW.Hankel.constant",
+   "FPW.Hankel.part",
+   "FPW.Hankel.part_limit_exists"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 101,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.part_norm",
+  "type": "∀ {r : ℝ}, 0 < r → r ≤ 1 → ‖FPW.Hankel.part r‖ ≤ 4 * √Real.pi",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.part",
+   "FPW.Hankel.partD_coarse",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw_norm",
+   "_private.FPW.HankelLog.0.FPW.Hankel.part_mvt"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 110,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.logBound",
+  "type": "ℝ",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.logBound._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 112,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.logBound_pos",
+  "type": "0 < FPW.Hankel.logBound",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.logBound",
+   "FPW.Hankel.logBound._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 114,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.raw_near_bound",
+  "type": "∀ {r : ℝ}, 0 < r → r ≤ 1 → ‖FPW.Hankel.raw r‖ ≤ 4 * √Real.pi + ‖FPW.Hankel.beta‖ * |Real.log r|",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.part_norm",
+   "FPW.Hankel.raw"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 120,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_sharp",
+  "type": "∀ {r : ℝ}, 0 < r → r ≤ 1 → ‖FPW.Hankel.partD r‖ ≤ FPW.Hankel.logBound * (r * (1 + |Real.log r|))",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.logBound",
+   "FPW.Hankel.logBound._proof_1",
+   "FPW.Hankel.partD",
+   "FPW.Hankel.partD_coarse",
+   "FPW.Hankel.partD_estimate",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.raw_near_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 136,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "_private.FPW.HankelLog.0.FPW.Hankel.log_mono",
+  "type": "∀ {x r : ℝ}, 0 < x → x ≤ r → r ≤ 1 → x * (1 + |Real.log x|) ≤ r * (1 + |Real.log r|)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 148,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.part_sharp",
+  "type": "∀ {r : ℝ}, 0 < r → r ≤ 1 → ‖FPW.Hankel.part r - FPW.Hankel.constant‖ ≤ FPW.Hankel.logBound * (r ^ 2 * (1 + |Real.log r|))",
+  "uses": [
+   "FPW.Hankel.constant",
+   "FPW.Hankel.logBound",
+   "FPW.Hankel.logBound_pos",
+   "FPW.Hankel.part",
+   "FPW.Hankel.partD",
+   "FPW.Hankel.partD_sharp",
+   "FPW.Hankel.part_limit",
+   "_private.FPW.HankelLog.0.FPW.Hankel.log_mono",
+   "_private.FPW.HankelLog.0.FPW.Hankel.part_mvt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.logBound._proof_1",
+  "type": "(6 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.part.eq_1",
+  "type": "∀ (r : ℝ), FPW.Hankel.part r = FPW.Hankel.raw r - FPW.Hankel.beta * ↑(Real.log r)",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.part",
+   "FPW.Hankel.raw"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD.eq_1",
+  "type": "∀ (r : ℝ), FPW.Hankel.partD r = FPW.Hankel.rawD r - FPW.Hankel.beta / ↑r",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.partD",
+   "FPW.Hankel.rawD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_estimate._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_estimate._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_estimate._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_estimate._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_estimate._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_estimate._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_estimate._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_sharp._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_sharp._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_sharp._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_sharp._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_sharp._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_sharp._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelLog",
+  "module": "FPW.HankelLog",
+  "name": "FPW.Hankel.partD_sharp._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

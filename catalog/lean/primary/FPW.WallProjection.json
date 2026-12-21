@@ -1,0 +1,1622 @@
+[
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.Full",
+  "type": "AddSubgroup (PreLp fun x => ℂ)",
+  "uses": [
+   "FPW.WallProjection.Full._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.full_iff",
+  "type": "∀ {z : ℤ → ℂ}, Memℓp z 2 ↔ Summable fun n => ‖z n‖ ^ 2",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 30,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.full_sq",
+  "type": "∀ (z : ↥FPW.WallProjection.Full), ‖z‖ ^ 2 = ∑' (n : ℤ), ‖↑z n‖ ^ 2",
+  "uses": [
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 34,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.freq",
+  "type": "ℕ → ℤ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.freq_ne",
+  "type": "∀ (n : ℕ), FPW.WallProjection.freq n ≠ 0",
+  "uses": [
+   "FPW.WallProjection.freq",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.freq_ne._proof_1_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 38,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.freq_inj",
+  "type": "Function.Injective FPW.WallProjection.freq",
+  "uses": [
+   "FPW.WallProjection.freq",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.freq_inj._proof_1_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.neg_freq_inj",
+  "type": "Function.Injective fun n => -FPW.WallProjection.freq n",
+  "uses": [
+   "FPW.WallProjection.freq",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.freq_inj"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 46,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.paired",
+  "type": "↥FPW.WallProjection.Full → ℕ → FPW.ModeBlock.Pair",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.freq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 48,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.paired_bound",
+  "type": "∀ (z : ↥FPW.WallProjection.Full),\n  (Summable fun n => ‖FPW.WallProjection.paired z n‖ ^ 2) ∧ ∑' (n : ℕ), ‖FPW.WallProjection.paired z n‖ ^ 2 ≤ 2 * ‖z‖ ^ 2",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.pair_sq_bounds",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.freq",
+   "FPW.WallProjection.paired",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.freq_inj",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.full_iff",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.full_sq",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.neg_freq_inj"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 63,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap",
+  "type": "↥FPW.WallProjection.Full →L[ℝ] ↥FPW.ModeBanach.Tail",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.paired",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_1",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_2",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_3",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_5",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_7",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_8"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 86,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.project",
+  "type": "↥FPW.WallProjection.Full →L[ℝ] FPW.ModeBanach.Space",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.project._proof_1",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_1",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 89,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.project_mean",
+  "type": "∀ (z : ↥FPW.WallProjection.Full), (FPW.WallProjection.project z).1 = (↑z 0).re",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.project"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 91,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.project_pair",
+  "type": "∀ (z : ↥FPW.WallProjection.Full) (n : ℕ),\n  ↑(FPW.WallProjection.project z).2 n =\n    (↑z (FPW.WallProjection.freq n), (starRingEnd ((fun x => ℂ) (-FPW.WallProjection.freq n))) (↑z (-FPW.WallProjection.freq n)))",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.freq",
+   "FPW.WallProjection.project"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 95,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.project_eq_zero_iff",
+  "type": "∀ (z : ↥FPW.WallProjection.Full), FPW.WallProjection.project z = 0 ↔ ∃ c, ∀ (j : ℤ), ↑z j = if j = 0 then ↑c * Complex.I else 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.freq",
+   "FPW.WallProjection.project",
+   "FPW.WallProjection.project_eq_zero_iff._simp_1_2",
+   "FPW.WallProjection.project_mean",
+   "FPW.WallProjection.project_pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 128,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.mid_mem",
+  "type": "∀ {L : ℝ}, 0 < L → L ∈ Set.Icc 0 (2 * L)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 131,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.middle",
+  "type": "{L : ℝ} → 0 < L → ℕ → ℤ → ↥(FPW.StripPacked (2 * L)) →L[ℝ] ℂ",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.weight",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_2",
+   "FPW.WallProjection.middle._proof_3",
+   "FPW.WallProjection.middle._proof_5",
+   "FPW.WallProjection.middle._proof_6",
+   "FPW.WallProjection.middle._proof_7",
+   "FPW.WallProjection.middle._proof_8",
+   "FPW.WallProjection.project._proof_1",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.mid_mem"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 136,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.middle_apply",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (j : ℤ) (U : ↥(FPW.StripPacked (2 * L))), (FPW.WallProjection.middle hL s j) U = FPW.StripPacked.raw s U j L",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_at",
+   "FPW.StripPacked.weight",
+   "FPW.WallProjection.middle",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.mid_mem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 141,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.residual",
+  "type": "{L : ℝ} → 0 < L → ℕ → ℝ → ℤ → ↥(FPW.StripPacked (2 * L)) →L[ℝ] ℂ",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_6",
+   "FPW.WallProjection.middle._proof_7",
+   "FPW.WallProjection.middle._proof_8",
+   "FPW.WallProjection.residual._proof_1",
+   "FPW.WallProjection.residual._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 144,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.residual_apply",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d : ℝ) (j : ℤ) (U : ↥(FPW.StripPacked (2 * L))),\n  (FPW.WallProjection.residual hL s d j) U = FPW.StripPacked.raw s U (j + 1) L / ↑d",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.middle",
+   "FPW.WallProjection.middle_apply",
+   "FPW.WallProjection.residual"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 149,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.shift_weight",
+  "type": "∀ {L : ℝ}, 0 < L → ∀ (s : ℕ) (j : ℤ), FPW.StripPacked.weight (2 * L) s j L ≤ 2 ^ s * Real.exp L * FPW.StripPacked.weight (2 * L) s (j + 1) L",
+  "uses": [
+   "FPW.StripPacked.weight",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripBracket_sq",
+   "FPW.stripDepth",
+   "FPW.stripDepth_middle",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 171,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.weighted",
+  "type": "{L : ℝ} → 0 < L → ℕ → ℝ → ℤ → ↥(FPW.StripPacked (2 * L)) →L[ℝ] ℂ",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.weight",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_6",
+   "FPW.WallProjection.middle._proof_7",
+   "FPW.WallProjection.middle._proof_8",
+   "FPW.WallProjection.residual",
+   "FPW.WallProjection.residual._proof_1",
+   "FPW.WallProjection.residual._proof_3"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 175,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.shiftBound",
+  "type": "ℝ → ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.WallProjection.Full._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 177,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.weighted_le",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d : ℝ) (U : ↥(FPW.StripPacked (2 * L))) (j : ℤ),\n  ‖(FPW.WallProjection.weighted✝ hL s d j) U‖ ≤ FPW.WallProjection.shiftBound L s d * ‖↑U (j + 1)‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_column",
+   "FPW.StripPacked.raw_continuous",
+   "FPW.StripPacked.weight",
+   "FPW.StripPacked.weight_pos",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle",
+   "FPW.WallProjection.middle_apply",
+   "FPW.WallProjection.shiftBound",
+   "FPW.le_stripModeSup",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripWeight",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.mid_mem",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.shift_weight",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 196,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.weighted_bound",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d : ℝ) (U : ↥(FPW.StripPacked (2 * L))),\n  (Summable fun j => ‖(FPW.WallProjection.weighted✝ hL s d j) U‖ ^ 2) ∧\n    √(∑' (j : ℤ), ‖(FPW.WallProjection.weighted✝ hL s d j) U‖ ^ 2) ≤ FPW.WallProjection.shiftBound L s d * ‖U‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.norm_eq",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_column",
+   "FPW.StripPacked.raw_mem",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.shiftBound",
+   "FPW.stripColumn",
+   "FPW.strip_l2_bound",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted_le"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 217,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.shift",
+  "type": "{L : ℝ} → 0 < L → ℕ → ℝ → ↥(FPW.StripPacked (2 * L)) →L[ℝ] ↥FPW.WallProjection.Full",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_8",
+   "FPW.WallProjection.residual._proof_1",
+   "FPW.WallProjection.residual._proof_3",
+   "FPW.WallProjection.shift._proof_1",
+   "FPW.WallProjection.shift._proof_3",
+   "FPW.WallProjection.shift._proof_5",
+   "FPW.WallProjection.shift._proof_6",
+   "FPW.WallProjection.shiftBound",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_1",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 229,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.shift_apply",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d : ℝ) (U : ↥(FPW.StripPacked (2 * L))) (j : ℤ),\n  ↑((FPW.WallProjection.shift hL s d) U) j = FPW.StripPacked.weight (2 * L) s j L • (FPW.WallProjection.residual hL s d j) U",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.weight",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.residual",
+   "FPW.WallProjection.shift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 232,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.shift_le",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d : ℝ) (U : ↥(FPW.StripPacked (2 * L))),\n  ‖(FPW.WallProjection.shift hL s d) U‖ ≤ FPW.WallProjection.shiftBound L s d * ‖U‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.shift",
+   "FPW.WallProjection.shiftBound",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.full_sq",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 238,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.traceMap",
+  "type": "{L : ℝ} → 0 < L → ℕ → ℝ → ↥(FPW.StripPacked (2 * L)) →L[ℝ] FPW.ModeBanach.Space",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_8",
+   "FPW.WallProjection.project",
+   "FPW.WallProjection.residual._proof_1",
+   "FPW.WallProjection.residual._proof_3",
+   "FPW.WallProjection.shift",
+   "FPW.WallProjection.traceMap._proof_1",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_1",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 241,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.weight_zero",
+  "type": "∀ (L : ℝ) (s : ℕ), FPW.StripPacked.weight (2 * L) s 0 L = 1",
+  "uses": [
+   "FPW.StripPacked.weight",
+   "FPW.stripBracket",
+   "FPW.stripDepth",
+   "FPW.stripDepth_middle",
+   "FPW.stripFreq",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 244,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.weight_pos_freq",
+  "type": "∀ (L : ℝ) (s n : ℕ), FPW.StripPacked.weight (2 * L) s (FPW.WallProjection.freq n) L = FPW.ModeBanach.weight s n * FPW.ModeBlock.scale L (n + 1)",
+  "uses": [
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.scale",
+   "FPW.StripPacked.weight",
+   "FPW.WallProjection.freq",
+   "FPW.stripBracket",
+   "FPW.stripDepth",
+   "FPW.stripDepth_middle",
+   "FPW.stripFreq",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 250,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.weight_neg_freq",
+  "type": "∀ (L : ℝ) (s n : ℕ), FPW.StripPacked.weight (2 * L) s (-FPW.WallProjection.freq n) L = FPW.ModeBanach.weight s n * FPW.ModeBlock.scale L (n + 1)",
+  "uses": [
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.scale",
+   "FPW.StripPacked.weight",
+   "FPW.WallProjection.freq",
+   "FPW.stripBracket",
+   "FPW.stripFreq",
+   "FPW.stripWeight",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weight_pos_freq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 255,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.traceMap_mean",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d : ℝ) (U : ↥(FPW.StripPacked (2 * L))),\n  ((FPW.WallProjection.traceMap hL s d) U).1 = (FPW.StripPacked.raw s U 1 L / ↑d).re",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.weight",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.residual",
+   "FPW.WallProjection.residual_apply",
+   "FPW.WallProjection.shift",
+   "FPW.WallProjection.shift_apply",
+   "FPW.WallProjection.traceMap",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weight_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 261,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.traceMap_output",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d : ℝ) (U : ↥(FPW.StripPacked (2 * L))) (n : ℕ),\n  (FPW.ModeBanach.output L (FPW.ModeBanach.weight s) n) ((FPW.WallProjection.traceMap hL s d) U) =\n    (FPW.StripPacked.raw s U (↑n + 2) L / ↑d, FPW.StripPacked.raw s U (-↑n) L / ↑d)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.output",
+   "FPW.ModeBanach.output_apply",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBanach.weight_pos",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.outputChart",
+   "FPW.ModeBlock.packOutput",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.weight",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.freq",
+   "FPW.WallProjection.residual",
+   "FPW.WallProjection.residual_apply",
+   "FPW.WallProjection.shift",
+   "FPW.WallProjection.shift_apply",
+   "FPW.WallProjection.traceMap",
+   "FPW.WallProjection.traceMap_output._proof_1_2",
+   "FPW.WallProjection.traceMap_output._proof_1_3",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weight_neg_freq",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weight_pos_freq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 281,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.traceMap_zero_iff",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d : ℝ) (U : ↥(FPW.StripPacked (2 * L))),\n  (FPW.WallProjection.traceMap hL s d) U = 0 ↔ ∃ c, ∀ (j : ℤ), (FPW.WallProjection.residual hL s d j) U = if j = 0 then ↑c * Complex.I else 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.weight",
+   "FPW.StripPacked.weight_pos",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.project",
+   "FPW.WallProjection.project_eq_zero_iff",
+   "FPW.WallProjection.residual",
+   "FPW.WallProjection.shift",
+   "FPW.WallProjection.shift_apply",
+   "FPW.WallProjection.traceMap",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weight_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 297,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.traceMap_kernel",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) {d : ℝ},\n  d ≠ 0 →\n    ∀ (U : ↥(FPW.StripPacked (2 * L))),\n      (FPW.WallProjection.traceMap hL s d) U = 0 ↔ ∃ c, ∀ (j : ℤ), FPW.StripPacked.raw s U j L = if j = 1 then ↑d * ↑c * Complex.I else 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.residual",
+   "FPW.WallProjection.residual_apply",
+   "FPW.WallProjection.traceMap",
+   "FPW.WallProjection.traceMap_kernel._proof_1_1",
+   "FPW.WallProjection.traceMap_kernel._proof_1_2",
+   "FPW.WallProjection.traceMap_zero_iff"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 322,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.middleValue",
+  "type": "(L : ℝ) → ℕ → ↥(FPW.StripPacked (2 * L)) → ℝ → ℂ",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 325,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.middleValue_summable",
+  "type": "∀ {L : ℝ},\n  0 < L → ∀ {s : ℕ}, 1 ≤ s → ∀ (U : ↥(FPW.StripPacked (2 * L))) (θ : ℝ), Summable fun j => ‖FPW.StripPacked.raw s U j L * FPW.wallPhase θ ^ j‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.summable_raw",
+   "FPW.wallPhase",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.mid_mem"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 332,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.middleValue_one_mode",
+  "type": "∀ {L : ℝ} (s : ℕ) (U : ↥(FPW.StripPacked (2 * L))) {z : ℂ},\n  (∀ (j : ℤ), FPW.StripPacked.raw s U j L = if j = 1 then z else 0) → ∀ (θ : ℝ), FPW.WallProjection.middleValue L s U θ = z * FPW.wallPhase θ",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middleValue",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 343,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.traceMap_flux",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) {d : ℝ},\n  d ≠ 0 →\n    ∀ (U : ↥(FPW.StripPacked (2 * L))) (μ : MeasureTheory.Measure ℝ) (q : ℝ → ℂ),\n      (FPW.WallProjection.traceMap hL s d) U = 0 →\n        (∫ (θ : ℝ), (starRingEnd ℂ) (FPW.wallPhase θ) * q θ ∂μ).re ≠ 0 →\n          (∫ (θ : ℝ), (starRingEnd ℂ) (FPW.WallProjection.middleValue L s U θ) * q θ ∂μ).im = 0 →\n            (∀ (j : ℤ), FPW.StripPacked.raw s U j L = 0) ∧ ∀ (θ : ℝ), FPW.WallProjection.middleValue L s U θ = 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.middleValue",
+   "FPW.WallProjection.middleValue_one_mode",
+   "FPW.WallProjection.traceMap",
+   "FPW.WallProjection.traceMap_kernel",
+   "FPW.wallPhase",
+   "FPW.wallResidual_zero"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 365,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.equation",
+  "type": "{L : ℝ} →\n  {V : Type u_1} → 0 < L → ℕ → ℝ → (FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))) → FPW.ModeBanach.Space × V → FPW.ModeBanach.Space",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_8",
+   "FPW.WallProjection.residual._proof_1",
+   "FPW.WallProjection.residual._proof_3",
+   "FPW.WallProjection.traceMap",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 368,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.equation_analyticAt",
+  "type": "∀ {L : ℝ} {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] (hL : 0 < L) (s : ℕ) (d : ℝ)\n  {U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))} {p : FPW.ModeBanach.Space × V},\n  AnalyticAt ℝ U p → AnalyticAt ℝ (FPW.WallProjection.equation hL s d U) p",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.equation",
+   "FPW.WallProjection.traceMap"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 373,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.equation_zero",
+  "type": "∀ {L : ℝ} {V : Type u_1} (hL : 0 < L) (s : ℕ) (d : ℝ) {U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))} {p : FPW.ModeBanach.Space × V},\n  (∀ (j : ℤ), FPW.StripPacked.raw s (U p) j L = 0) → FPW.WallProjection.equation hL s d U p = 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.equation",
+   "FPW.WallProjection.residual",
+   "FPW.WallProjection.residual_apply",
+   "FPW.WallProjection.traceMap",
+   "FPW.WallProjection.traceMap_zero_iff"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 384,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.MiddleDirections",
+  "type": "{V : Type u_1} → (L : ℝ) → ℝ → ℝ → ℝ → (ℕ → ℂ) → ℕ → (FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))) → V → Prop",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.StripPacked",
+   "FPW.WallProjection.MiddleDirections.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 384,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.MiddleDirections.casesOn",
+  "type": "{V : Type u_1} →\n  {L b C d : ℝ} →\n    {R : ℕ → ℂ} →\n      {s : ℕ} →\n        {U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))} →\n          {v₀ : V} →\n            {motive : FPW.WallProjection.MiddleDirections L b C d R s U v₀ → Sort u} →\n              (t : FPW.WallProjection.MiddleDirections L b C d R s U v₀) →\n                ((mean :\n                      ∀ (x : FPW.ModeBanach.Space),\n                        HasDerivAt (fun t => FPW.StripPacked.raw s (U (t • x, v₀)) 1 L / ↑d) (FPW.ModeBlock.meanRaw b C R x.1) 0) →\n                    (modes :\n                        ∀ (x : FPW.ModeBanach.Space) (n : ℕ),\n                          HasDerivAt\n                            (fun t => (FPW.StripPacked.raw s (U (t • x, v₀)) (↑n + 2) L / ↑d, FPW.StripPacked.raw s (U (t • x, v₀)) (-↑n) L / ↑d))\n                            (FPW.ModeBlock.formulaFive b C R n\n                              (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1))\n                                ((FPW.ModeBanach.input L (FPW.ModeBanach.weight s) n) x)))\n                            0) →\n                      motive ⋯) →\n                  motive t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.scale",
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.MiddleDirections",
+   "FPW.WallProjection.MiddleDirections.mk",
+   "FPW.WallProjection.MiddleDirections.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 384,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.MiddleDirections.mk",
+  "type": "∀ {V : Type u_1} {L b C d : ℝ} {R : ℕ → ℂ} {s : ℕ} {U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))} {v₀ : V},\n  (∀ (x : FPW.ModeBanach.Space), HasDerivAt (fun t => FPW.StripPacked.raw s (U (t • x, v₀)) 1 L / ↑d) (FPW.ModeBlock.meanRaw b C R x.1) 0) →\n    (∀ (x : FPW.ModeBanach.Space) (n : ℕ),\n        HasDerivAt (fun t => (FPW.StripPacked.raw s (U (t • x, v₀)) (↑n + 2) L / ↑d, FPW.StripPacked.raw s (U (t • x, v₀)) (-↑n) L / ↑d))\n          (FPW.ModeBlock.formulaFive b C R n\n            (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) ((FPW.ModeBanach.input L (FPW.ModeBanach.weight s) n) x)))\n          0) →\n      FPW.WallProjection.MiddleDirections L b C d R s U v₀",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.scale",
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.MiddleDirections",
+   "FPW.WallProjection.MiddleDirections.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 384,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.MiddleDirections.rec",
+  "type": "{V : Type u_1} →\n  {L b C d : ℝ} →\n    {R : ℕ → ℂ} →\n      {s : ℕ} →\n        {U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))} →\n          {v₀ : V} →\n            {motive : FPW.WallProjection.MiddleDirections L b C d R s U v₀ → Sort u} →\n              ((mean :\n                    ∀ (x : FPW.ModeBanach.Space),\n                      HasDerivAt (fun t => FPW.StripPacked.raw s (U (t • x, v₀)) 1 L / ↑d) (FPW.ModeBlock.meanRaw b C R x.1) 0) →\n                  (modes :\n                      ∀ (x : FPW.ModeBanach.Space) (n : ℕ),\n                        HasDerivAt\n                          (fun t => (FPW.StripPacked.raw s (U (t • x, v₀)) (↑n + 2) L / ↑d, FPW.StripPacked.raw s (U (t • x, v₀)) (-↑n) L / ↑d))\n                          (FPW.ModeBlock.formulaFive b C R n\n                            (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1))\n                              ((FPW.ModeBanach.input L (FPW.ModeBanach.weight s) n) x)))\n                          0) →\n                    motive ⋯) →\n                (t : FPW.WallProjection.MiddleDirections L b C d R s U v₀) → motive t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.scale",
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.MiddleDirections",
+   "FPW.WallProjection.MiddleDirections.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 384,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.MiddleDirections.recOn",
+  "type": "{V : Type u_1} →\n  {L b C d : ℝ} →\n    {R : ℕ → ℂ} →\n      {s : ℕ} →\n        {U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))} →\n          {v₀ : V} →\n            {motive : FPW.WallProjection.MiddleDirections L b C d R s U v₀ → Sort u} →\n              (t : FPW.WallProjection.MiddleDirections L b C d R s U v₀) →\n                ((mean :\n                      ∀ (x : FPW.ModeBanach.Space),\n                        HasDerivAt (fun t => FPW.StripPacked.raw s (U (t • x, v₀)) 1 L / ↑d) (FPW.ModeBlock.meanRaw b C R x.1) 0) →\n                    (modes :\n                        ∀ (x : FPW.ModeBanach.Space) (n : ℕ),\n                          HasDerivAt\n                            (fun t => (FPW.StripPacked.raw s (U (t • x, v₀)) (↑n + 2) L / ↑d, FPW.StripPacked.raw s (U (t • x, v₀)) (-↑n) L / ↑d))\n                            (FPW.ModeBlock.formulaFive b C R n\n                              (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1))\n                                ((FPW.ModeBanach.input L (FPW.ModeBanach.weight s) n) x)))\n                            0) →\n                      motive ⋯) →\n                  motive t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.scale",
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.MiddleDirections",
+   "FPW.WallProjection.MiddleDirections.mk",
+   "FPW.WallProjection.MiddleDirections.rec"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 386,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.MiddleDirections.mean",
+  "type": "∀ {V : Type u_1} {L b C d : ℝ} {R : ℕ → ℂ} {s : ℕ} {U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))} {v₀ : V},\n  FPW.WallProjection.MiddleDirections L b C d R s U v₀ →\n    ∀ (x : FPW.ModeBanach.Space), HasDerivAt (fun t => FPW.StripPacked.raw s (U (t • x, v₀)) 1 L / ↑d) (FPW.ModeBlock.meanRaw b C R x.1) 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.MiddleDirections"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 389,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.MiddleDirections.modes",
+  "type": "∀ {V : Type u_1} {L b C d : ℝ} {R : ℕ → ℂ} {s : ℕ} {U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))} {v₀ : V},\n  FPW.WallProjection.MiddleDirections L b C d R s U v₀ →\n    ∀ (x : FPW.ModeBanach.Space) (n : ℕ),\n      HasDerivAt (fun t => (FPW.StripPacked.raw s (U (t • x, v₀)) (↑n + 2) L / ↑d, FPW.StripPacked.raw s (U (t • x, v₀)) (-↑n) L / ↑d))\n        (FPW.ModeBlock.formulaFive b C R n\n          (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) ((FPW.ModeBanach.input L (FPW.ModeBanach.weight s) n) x)))\n        0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.scale",
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.MiddleDirections"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 395,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.equation_directions",
+  "type": "∀ {L : ℝ} {V : Type u_1} {b C d : ℝ} {R : ℕ → ℂ} {s : ℕ} {U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))} {v₀ : V}\n  (h : FPW.ModeBanach.Transfer L b C R),\n  FPW.WallProjection.MiddleDirections L b C d R s U v₀ →\n    FPW.ModeBanach.DirectionalFormula L b C R (FPW.ModeBanach.weight s) (FPW.WallProjection.equation ⋯ s d U) v₀",
+  "uses": [
+   "FPW.ModeBanach.DirectionalFormula",
+   "FPW.ModeBanach.DirectionalFormula.mk",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.gap",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.output",
+   "FPW.ModeBanach.shape",
+   "FPW.ModeBanach.shape_mean",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.scale",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.MiddleDirections",
+   "FPW.WallProjection.MiddleDirections.mean",
+   "FPW.WallProjection.MiddleDirections.modes",
+   "FPW.WallProjection.equation",
+   "FPW.WallProjection.traceMap",
+   "FPW.WallProjection.traceMap_mean",
+   "FPW.WallProjection.traceMap_output"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 414,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.implicit_of_middle",
+  "type": "∀ {L : ℝ} {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] [CompleteSpace V] {b C d : ℝ} {R : ℕ → ℂ} {s : ℕ}\n  {U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))} {v₀ : V} (h : FPW.ModeBanach.Transfer L b C R),\n  d ≠ 0 →\n    AnalyticAt ℝ U (0, v₀) →\n      (∀ (j : ℤ), FPW.StripPacked.raw s (U (0, v₀)) j L = 0) →\n        FPW.WallProjection.MiddleDirections L b C d R s U v₀ →\n          ∃ G r δ K,\n            FPW.IsImplicitWall (FPW.WallProjection.equation ⋯ s d U) v₀ G r δ K ∧\n              ∀ v ∈ Metric.ball v₀ δ,\n                ∀ (μ : MeasureTheory.Measure ℝ) (q : ℝ → ℂ),\n                  (∫ (θ : ℝ), (starRingEnd ℂ) (FPW.wallPhase θ) * q θ ∂μ).re ≠ 0 →\n                    (∫ (θ : ℝ), (starRingEnd ℂ) (FPW.WallProjection.middleValue L s (U (G v, v)) θ) * q θ ∂μ).im = 0 →\n                      (∀ (j : ℤ), FPW.StripPacked.raw s (U (G v, v)) j L = 0) ∧ ∀ (θ : ℝ), FPW.WallProjection.middleValue L s (U (G v, v)) θ = 0",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.IsImplicitWall.projected_zero",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.Transfer.gap",
+   "FPW.ModeBanach.implicitWall_of_modes",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBanach.weight_pos",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.MiddleDirections",
+   "FPW.WallProjection.equation",
+   "FPW.WallProjection.equation_analyticAt",
+   "FPW.WallProjection.equation_directions",
+   "FPW.WallProjection.equation_zero",
+   "FPW.WallProjection.middleValue",
+   "FPW.WallProjection.traceMap_flux",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.ModeBanach.shape.congr_simp",
+  "type": "∀ {L L_1 : ℝ} (e_L : L = L_1) {b b_1 : ℝ} (e_b : b = b_1) {C C_1 : ℝ} (e_C : C = C_1) {R R_1 : ℕ → ℂ} (e_R : R = R_1)\n  (h : FPW.ModeBanach.Transfer L b C R), FPW.ModeBanach.shape h = FPW.ModeBanach.shape ⋯",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.Transfer",
+   "FPW.ModeBanach.shape",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WallProjection",
+  "name": "FPW.ModeBanach.weight.eq_1",
+  "type": "∀ (s n : ℕ), FPW.ModeBanach.weight s n = √(1 + ↑(n + 1) ^ 2) ^ s",
+  "uses": [
+   "FPW.ModeBanach.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WallProjection",
+  "name": "FPW.ModeBlock.scale.eq_1",
+  "type": "∀ (L : ℝ) (j : ℕ), FPW.ModeBlock.scale L j = Real.exp (↑j * L)",
+  "uses": [
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.Full._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.MiddleDirections.mk._flat_ctor",
+  "type": "∀ {V : Type u_1} {L b C d : ℝ} {R : ℕ → ℂ} {s : ℕ} {U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))} {v₀ : V},\n  (∀ (x : FPW.ModeBanach.Space), HasDerivAt (fun t => FPW.StripPacked.raw s (U (t • x, v₀)) 1 L / ↑d) (FPW.ModeBlock.meanRaw b C R x.1) 0) →\n    (∀ (x : FPW.ModeBanach.Space) (n : ℕ),\n        HasDerivAt (fun t => (FPW.StripPacked.raw s (U (t • x, v₀)) (↑n + 2) L / ↑d, FPW.StripPacked.raw s (U (t • x, v₀)) (-↑n) L / ↑d))\n          (FPW.ModeBlock.formulaFive b C R n\n            (FPW.ModeBlock.displacements (FPW.ModeBlock.scale L (n + 1)) ((FPW.ModeBanach.input L (FPW.ModeBanach.weight s) n) x)))\n          0) →\n      FPW.WallProjection.MiddleDirections L b C d R s U v₀",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.displacements",
+   "FPW.ModeBlock.formulaFive",
+   "FPW.ModeBlock.meanRaw",
+   "FPW.ModeBlock.scale",
+   "FPW.StripPacked",
+   "FPW.StripPacked.raw",
+   "FPW.WallProjection.MiddleDirections",
+   "FPW.WallProjection.MiddleDirections.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.equation.eq_1",
+  "type": "∀ {L : ℝ} {V : Type u_1} (hL : 0 < L) (s : ℕ) (d : ℝ) (U : FPW.ModeBanach.Space × V → ↥(FPW.StripPacked (2 * L))),\n  FPW.WallProjection.equation hL s d U = ⇑(FPW.WallProjection.traceMap hL s d) ∘ U",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.equation",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_8",
+   "FPW.WallProjection.residual._proof_1",
+   "FPW.WallProjection.residual._proof_3",
+   "FPW.WallProjection.traceMap",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.freq.eq_1",
+  "type": "∀ (n : ℕ), FPW.WallProjection.freq n = ↑n + 1",
+  "uses": [
+   "FPW.WallProjection.freq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.middle._proof_1",
+  "type": "∀ {L : ℝ}, CompactSpace ↑(Set.Icc 0 (2 * L))",
+  "uses": [
+   "FPW.WallProjection.Full._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.middle._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.middle._proof_3",
+  "type": "ContinuousConstSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.middle._proof_4",
+  "type": "ContinuousConstSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.middle._proof_5",
+  "type": "∀ {L : ℝ} (i : ℤ), IsBoundedSMul ℝ C(↑(Set.Icc 0 (2 * L)), ℂ)",
+  "uses": [
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_4"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.middle._proof_6",
+  "type": "SMulCommClass ℝ ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.middle._proof_7",
+  "type": "ContinuousConstSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.middle._proof_8",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.paired.eq_1",
+  "type": "∀ (z : ↥FPW.WallProjection.Full) (n : ℕ),\n  FPW.WallProjection.paired z n = (↑z (FPW.WallProjection.freq n), (starRingEnd ℂ) (↑z (-FPW.WallProjection.freq n)))",
+  "uses": [
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.freq",
+   "FPW.WallProjection.paired"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.project._proof_1",
+  "type": "RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.project_eq_zero_iff._simp_1_2",
+  "type": "∀ (n : ℕ), (FPW.WallProjection.freq n = 0) = False",
+  "uses": [
+   "FPW.WallProjection.freq",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.freq_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.residual._proof_1",
+  "type": "ContinuousConstSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.residual._proof_2",
+  "type": "ContinuousConstSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.residual._proof_3",
+  "type": "∀ {L : ℝ} (i : ℤ), IsBoundedSMul ℝ C(↑(Set.Icc 0 (2 * L)), ℂ)",
+  "uses": [
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.residual._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.residual.congr_simp",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s s_1 : ℕ),\n  s = s_1 → ∀ (d d_1 : ℝ), d = d_1 → ∀ (j j_1 : ℤ), j = j_1 → FPW.WallProjection.residual hL s d j = FPW.WallProjection.residual hL s_1 d_1 j_1",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.residual"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.shift._proof_1",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d : ℝ) (U : ↥(FPW.StripPacked (2 * L))), Memℓp (fun j => (FPW.WallProjection.weighted✝ hL s d j) U) 2",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_8",
+   "FPW.WallProjection.residual._proof_1",
+   "FPW.WallProjection.residual._proof_3",
+   "FPW.WallProjection.shiftBound",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.full_iff",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.shift._proof_2",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d : ℝ) (U W : ↥(FPW.StripPacked (2 * L))), Memℓp (fun j => (FPW.WallProjection.weighted✝ hL s d j) (U + W)) 2",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_8",
+   "FPW.WallProjection.residual._proof_1",
+   "FPW.WallProjection.residual._proof_3",
+   "FPW.WallProjection.shiftBound",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.full_iff",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.shift._proof_3",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d : ℝ) (U W : ↥(FPW.StripPacked (2 * L))),\n  ⟨fun j => (FPW.WallProjection.weighted✝ hL s d j) (U + W), ⋯⟩ =\n    ⟨fun j => (FPW.WallProjection.weighted✝ hL s d j) U, ⋯⟩ + ⟨fun j => (FPW.WallProjection.weighted✝ hL s d j) W, ⋯⟩",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_8",
+   "FPW.WallProjection.residual._proof_1",
+   "FPW.WallProjection.residual._proof_3",
+   "FPW.WallProjection.shift._proof_1",
+   "FPW.WallProjection.shift._proof_2",
+   "FPW.WallProjection.shiftBound",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.full_iff",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.shift._proof_4",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d c : ℝ) (U : ↥(FPW.StripPacked (2 * L))), Memℓp (fun j => (FPW.WallProjection.weighted✝ hL s d j) (c • U)) 2",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_8",
+   "FPW.WallProjection.residual._proof_1",
+   "FPW.WallProjection.residual._proof_3",
+   "FPW.WallProjection.shiftBound",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.full_iff",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.shift._proof_5",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d c : ℝ) (U : ↥(FPW.StripPacked (2 * L))),\n  ⟨fun j => (FPW.WallProjection.weighted✝ hL s d j) (c • U), ⋯⟩ = (RingHom.id ℝ) c • ⟨fun j => (FPW.WallProjection.weighted✝ hL s d j) U, ⋯⟩",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_8",
+   "FPW.WallProjection.residual._proof_1",
+   "FPW.WallProjection.residual._proof_3",
+   "FPW.WallProjection.shift._proof_1",
+   "FPW.WallProjection.shift._proof_4",
+   "FPW.WallProjection.shiftBound",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.full_iff",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_1",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.shift._proof_6",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s : ℕ) (d : ℝ) (U : ↥(FPW.StripPacked (2 * L))),\n  ‖{ toFun := fun U => ⟨fun j => (FPW.WallProjection.weighted✝ hL s d j) U, ⋯⟩, map_add' := ⋯, map_smul' := ⋯ } U‖ ≤\n    FPW.WallProjection.shiftBound L s d * ‖U‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.middle._proof_1",
+   "FPW.WallProjection.middle._proof_8",
+   "FPW.WallProjection.residual._proof_1",
+   "FPW.WallProjection.residual._proof_3",
+   "FPW.WallProjection.shift._proof_1",
+   "FPW.WallProjection.shift._proof_3",
+   "FPW.WallProjection.shift._proof_5",
+   "FPW.WallProjection.shiftBound",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.full_sq",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_1",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.weighted_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.traceMap._proof_1",
+  "type": "RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.traceMap.congr_simp",
+  "type": "∀ {L : ℝ} (hL : 0 < L) (s s_1 : ℕ), s = s_1 → ∀ (d d_1 : ℝ), d = d_1 → FPW.WallProjection.traceMap hL s d = FPW.WallProjection.traceMap hL s_1 d_1",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.WallProjection.traceMap"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.traceMap_kernel._proof_1_1",
+  "type": "∀ (j : ℤ), j = 0 → ¬j + 1 = 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.traceMap_kernel._proof_1_2",
+  "type": "∀ (j : ℤ), ¬j = 0 → j + 1 = 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.traceMap_output._proof_1_2",
+  "type": "∀ (n : ℕ), ¬↑n + 1 + 1 = ↑n + 2 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "FPW.WallProjection.traceMap_output._proof_1_3",
+  "type": "∀ (n : ℕ), ¬-(↑n + 1) + 1 = -↑n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.freq_inj._proof_1_1",
+  "type": "∀ ⦃n m : ℕ⦄, ↑n + 1 = ↑m + 1 → ¬n = m → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.freq_ne._proof_1_1",
+  "type": "∀ (n : ℕ), ↑n + 1 = 0 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_1",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_2",
+  "type": "∀ (i : ℕ), IsBoundedSMul ℝ (ℂ × ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_3",
+  "type": "∀ (z : ↥FPW.WallProjection.Full), Memℓp (FPW.WallProjection.paired z) 2",
+  "uses": [
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.paired",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.paired_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_4",
+  "type": "∀ (z w : ↥FPW.WallProjection.Full), Memℓp (FPW.WallProjection.paired (z + w)) 2",
+  "uses": [
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.paired",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.paired_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_5",
+  "type": "∀ (z w : ↥FPW.WallProjection.Full), ⟨FPW.WallProjection.paired (z + w), ⋯⟩ = ⟨FPW.WallProjection.paired z, ⋯⟩ + ⟨FPW.WallProjection.paired w, ⋯⟩",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.freq",
+   "FPW.WallProjection.paired",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.paired_bound",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_3",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_4"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_6",
+  "type": "∀ (c : ℝ) (z : ↥FPW.WallProjection.Full), Memℓp (FPW.WallProjection.paired (c • z)) 2",
+  "uses": [
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.paired",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.paired_bound",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_7",
+  "type": "∀ (c : ℝ) (z : ↥FPW.WallProjection.Full), ⟨FPW.WallProjection.paired (c • z), ⋯⟩ = (RingHom.id ℝ) c • ⟨FPW.WallProjection.paired z, ⋯⟩",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.freq",
+   "FPW.WallProjection.paired",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.paired_bound",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_1",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_2",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_3",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallProjection",
+  "module": "FPW.WallProjection",
+  "name": "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_8",
+  "type": "∀ (z : ↥FPW.WallProjection.Full),\n  ‖{ toFun := fun z => ⟨FPW.WallProjection.paired z, ⋯⟩, map_add' := FPW.WallProjection.tailMap._proof_5✝,\n          map_smul' := FPW.WallProjection.tailMap._proof_7✝ }\n        z‖ ≤\n    2 * ‖z‖",
+  "uses": [
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tail_norm_sq",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallProjection.Full",
+   "FPW.WallProjection.Full._proof_1",
+   "FPW.WallProjection.paired",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.paired_bound",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_1",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_2",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_3",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_5",
+   "_private.FPW.WallProjection.0.FPW.WallProjection.tailMap._proof_7"
+  ]
+ }
+]

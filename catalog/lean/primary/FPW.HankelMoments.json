@@ -1,0 +1,211 @@
+[
+ {
+  "kind": "theorem",
+  "line": 16,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "FPW.Hankel.gauss_zero_integral",
+  "type": "∀ {r : ℝ}, 0 < r → ∫ (t : ℝ), FPW.Hankel.gauss 0 r t = √Real.pi / √r",
+  "uses": [
+   "FPW.Hankel.gauss"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "FPW.Hankel.gauss_one_integral",
+  "type": "∀ {r : ℝ}, 0 < r → ∫ (t : ℝ), FPW.Hankel.gauss 1 r t = √Real.pi / √r / (2 * r)",
+  "uses": [
+   "FPW.Hankel.gauss",
+   "FPW.Hankel.gauss_integrable",
+   "FPW.Hankel.gauss_zero_integral"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "FPW.Hankel.moment_norm_le",
+  "type": "∀ (n : ℕ) {r : ℝ}, 0 < r → ‖FPW.Hankel.moment n r‖ ≤ ∫ (t : ℝ), FPW.Hankel.gauss n r t",
+  "uses": [
+   "FPW.Hankel.gauss",
+   "FPW.Hankel.gauss_integrable",
+   "FPW.Hankel.kernel",
+   "FPW.Hankel.kernel_norm",
+   "FPW.Hankel.moment"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "FPW.Hankel.moment_zero_le",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.Hankel.moment 0 r‖ ≤ √Real.pi / √r",
+  "uses": [
+   "FPW.Hankel.gauss",
+   "FPW.Hankel.gauss_zero_integral",
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment_norm_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 45,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "FPW.Hankel.moment_one_le",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.Hankel.moment 1 r‖ ≤ √Real.pi / √r / (2 * r)",
+  "uses": [
+   "FPW.Hankel.gauss",
+   "FPW.Hankel.gauss_one_integral",
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment_norm_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "FPW.Hankel.moment_zero_error",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.Hankel.moment 0 r - ↑(√Real.pi / √r)‖ ≤ √Real.pi / √r / (8 * r)",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.amp_sub_one",
+   "FPW.Hankel.gauss",
+   "FPW.Hankel.gauss_integrable",
+   "FPW.Hankel.gauss_nonneg",
+   "FPW.Hankel.gauss_one_integral",
+   "FPW.Hankel.gauss_zero_integral",
+   "FPW.Hankel.kernel",
+   "FPW.Hankel.kernel_integrable",
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment.eq_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 71,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "_private.FPW.HankelMoments.0.FPW.Hankel.poly",
+  "type": "ℕ → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.amp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 74,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "_private.FPW.HankelMoments.0.FPW.Hankel.poly_integrable",
+  "type": "∀ (n : ℕ) {r : ℝ}, 0 < r → MeasureTheory.Integrable (FPW.Hankel.poly✝ n r) MeasureTheory.volume",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.amp_norm",
+   "FPW.Hankel.continuous_amp",
+   "_private.FPW.HankelMoments.0.FPW.Hankel.poly",
+   "_private.FPW.HankelMoments.0.FPW.Hankel.poly.eq_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 88,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "_private.FPW.HankelMoments.0.FPW.Hankel.primitive",
+  "type": "ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.z"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 91,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "_private.FPW.HankelMoments.0.FPW.Hankel.primitive_integrable",
+  "type": "∀ {r : ℝ}, 0 < r → MeasureTheory.Integrable (FPW.Hankel.primitive✝ r) MeasureTheory.volume",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.z",
+   "FPW.Hankel.z._proof_1",
+   "_private.FPW.HankelMoments.0.FPW.Hankel.poly",
+   "_private.FPW.HankelMoments.0.FPW.Hankel.poly_integrable",
+   "_private.FPW.HankelMoments.0.FPW.Hankel.primitive"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 100,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "_private.FPW.HankelMoments.0.FPW.Hankel.primitive_deriv",
+  "type": "∀ (r t : ℝ),\n  HasDerivAt (FPW.Hankel.primitive✝ r)\n    (FPW.Hankel.kernel 0 r t + (Complex.I - 2 * ↑r) * FPW.Hankel.kernel 1 r t + -Complex.I * ↑r * FPW.Hankel.kernel 2 r t) t",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.kernel",
+   "FPW.Hankel.z",
+   "FPW.Hankel.z._proof_1",
+   "FPW.Hankel.z_amp_hasDerivAt",
+   "_private.FPW.HankelMoments.0.FPW.Hankel.primitive"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 113,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "FPW.Hankel.moment_identity",
+  "type": "∀ {r : ℝ}, 0 < r → FPW.Hankel.moment 0 r + (Complex.I - 2 * ↑r) * FPW.Hankel.moment 1 r + -Complex.I * ↑r * FPW.Hankel.moment 2 r = 0",
+  "uses": [
+   "FPW.Hankel.kernel",
+   "FPW.Hankel.kernel_integrable",
+   "FPW.Hankel.moment",
+   "_private.FPW.HankelMoments.0.FPW.Hankel.primitive",
+   "_private.FPW.HankelMoments.0.FPW.Hankel.primitive_deriv",
+   "_private.FPW.HankelMoments.0.FPW.Hankel.primitive_integrable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "FPW.Hankel.gauss.eq_1",
+  "type": "∀ (n : ℕ) (r t : ℝ), FPW.Hankel.gauss n r t = (t ^ 2) ^ n * Real.exp (-r * t ^ 2)",
+  "uses": [
+   "FPW.Hankel.gauss"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "FPW.Hankel.moment.eq_1",
+  "type": "∀ (n : ℕ) (r : ℝ), FPW.Hankel.moment n r = ∫ (t : ℝ), FPW.Hankel.kernel n r t",
+  "uses": [
+   "FPW.Hankel.kernel",
+   "FPW.Hankel.moment"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelMoments",
+  "module": "FPW.HankelMoments",
+  "name": "_private.FPW.HankelMoments.0.FPW.Hankel.poly.eq_1",
+  "type": "∀ (n : ℕ) (r t : ℝ), FPW.Hankel.poly✝ n r t = ↑(t ^ n * Real.exp (-r * t ^ 2)) * FPW.Hankel.amp (t ^ 2)",
+  "uses": [
+   "FPW.Hankel.amp",
+   "_private.FPW.HankelMoments.0.FPW.Hankel.poly"
+  ]
+ }
+]

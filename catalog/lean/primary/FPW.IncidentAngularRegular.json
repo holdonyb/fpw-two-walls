@@ -1,0 +1,163 @@
+[
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.IncidentAngularRegular",
+  "module": "FPW.IncidentAngularRegular",
+  "name": "FPW.IncidentAngular.field_mem",
+  "type": "∀ {L x a R : ℝ} {q : ℕ} (hx : x ∈ Set.Icc 0 (2 * L)) (hq : 4 ≤ q) {g : FPW.ModeBanach.Space},\n  ‖FPW.IncidentWallBasis.X a hx hq g‖ < R → ∀ (t : ℝ), FPW.WallSolution.point L a q g x t ∈ Metric.ball 0 R",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_apply",
+   "FPW.ModeBanach.Space",
+   "FPW.WallSolution.point",
+   "FPW.WallSolution.point.eq_1",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.IncidentAngularRegular",
+  "module": "FPW.IncidentAngularRegular",
+  "name": "FPW.IncidentAngular.field_eventually_in_ball",
+  "type": "∀ {a R : ℝ} {q : ℕ} (L : ℝ),\n  4 ≤ q →\n    |a| * Real.exp (2 * L) < R →\n      ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0, ∀ y ∈ Set.Icc 0 (2 * L), ∀ (t : ℝ), FPW.WallSolution.point L a q g y t ∈ Metric.ball 0 R",
+  "uses": [
+   "FPW.IncidentAngular.X_eventually_all_lt",
+   "FPW.IncidentAngular.field_mem",
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallSolution.point"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.IncidentAngularRegular",
+  "module": "FPW.IncidentAngularRegular",
+  "name": "FPW.IncidentAngular.field_differentiable",
+  "type": "∀ {L x a R : ℝ} {q : ℕ},\n  x ∈ Set.Icc 0 (2 * L) →\n    4 ≤ q →\n      |a| * Real.exp x < R →\n        ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0,\n          ∀ (v : FPW.RegularInput.V) (θ : ℝ), DifferentiableAt ℝ ((FPW.RegularInput.evaluate R) v) (FPW.WallSolution.point L a q g x θ)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz._proof_1",
+   "FPW.IncidentAngular.X_eventually_lt",
+   "FPW.IncidentAngular.field_mem",
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.evaluate_helmholtz",
+   "FPW.WallSolution.point",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.IncidentAngularRegular",
+  "module": "FPW.IncidentAngularRegular",
+  "name": "FPW.IncidentAngular.field_continuous",
+  "type": "∀ {L x a R : ℝ} {q : ℕ},\n  x ∈ Set.Icc 0 (2 * L) →\n    4 ≤ q →\n      |a| * Real.exp x < R →\n        ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0,\n          ∀ (v : FPW.RegularInput.V), Continuous fun θ => (FPW.RegularInput.evaluate R) v (FPW.WallSolution.point L a q g x θ)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz._proof_1",
+   "FPW.IncidentAngular.X_eventually_lt",
+   "FPW.IncidentAngular.field_mem",
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_apply",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.evaluate_helmholtz",
+   "FPW.WallSolution.point",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.IncidentAngularRegular",
+  "module": "FPW.IncidentAngularRegular",
+  "name": "FPW.IncidentAngular.field_radial_continuous",
+  "type": "∀ {L x a R : ℝ} {q : ℕ},\n  x ∈ Set.Icc 0 (2 * L) →\n    4 ≤ q →\n      |a| * Real.exp x < R →\n        ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0,\n          ∀ (v : FPW.RegularInput.V),\n            Continuous fun θ =>\n              (fderiv ℝ ((FPW.RegularInput.evaluate R) v) (FPW.WallSolution.point L a q g x θ))\n                (FPW.WarpCylinder.P₁ a (FPW.WarpCylinder.coeff L q g) (FPW.WarpCylinder.coord x θ))",
+  "uses": [
+   "FPW.Field",
+   "FPW.IncidentAngular.X_eventually_lt",
+   "FPW.IncidentAngular.field_mem",
+   "FPW.IncidentAngular.radial",
+   "FPW.IncidentAngular.radial_val",
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_apply",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.RegularFourier.contDiffOn_fderiv",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.evaluate_helmholtz",
+   "FPW.WallSolution.point",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 61,
+  "lookup": "FPW.IncidentAngularRegular",
+  "module": "FPW.IncidentAngularRegular",
+  "name": "FPW.IncidentAngular.field_tangent",
+  "type": "∀ {L x a R : ℝ} {q : ℕ} (hx : x ∈ Set.Icc 0 (2 * L)) (hq : 4 ≤ q),\n  |a| * Real.exp x < R →\n    ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0,\n      ∀ (v : FPW.RegularInput.V) (t : ℝ),\n        HasDerivAt (fun θ => (FPW.RegularInput.evaluate R) v (FPW.WallSolution.point L a q g x θ))\n          ((fderiv ℝ ((FPW.RegularInput.evaluate R) v) (FPW.WallSolution.point L a q g x t)) ((FPW.IncidentWallBasis.X' a hx hq g) t)) t",
+  "uses": [
+   "FPW.Field",
+   "FPW.IncidentAngular.field_differentiable",
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X'",
+   "FPW.IncidentWallBasis.X_apply",
+   "FPW.IncidentWallBasis.X_hasDerivAt",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "FPW.WallSolution.point",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallEndpointTrace",
+  "module": "FPW.IncidentAngularRegular",
+  "name": "FPW.WallSolution.point.eq_1",
+  "type": "∀ (L a : ℝ) (q : ℕ) (g : FPW.ModeBanach.Space) (x θ : ℝ),\n  FPW.WallSolution.point L a q g x θ = FPW.WarpCylinder.P a (FPW.WarpCylinder.coeff L q g) (FPW.WarpCylinder.coord x θ)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallSolution.point",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ }
+]

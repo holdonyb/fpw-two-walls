@@ -1,0 +1,377 @@
+[
+ {
+  "kind": "other",
+  "line": 19,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.J",
+  "type": "ℕ → ℝ → ℂ",
+  "uses": [
+   "FPW.besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.J_continuous",
+  "type": "∀ (m : ℕ), Continuous (FPW.RegularFourier.J m)",
+  "uses": [
+   "FPW.RegularFourier.J",
+   "FPW.besselJ",
+   "FPW.continuous_besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 24,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.J_hasDerivAt",
+  "type": "∀ (m : ℕ) {r : ℝ}, 0 < r → HasDerivAt (FPW.RegularFourier.J m) (↑m / ↑r * FPW.RegularFourier.J m r - FPW.RegularFourier.J (m + 1) r) r",
+  "uses": [
+   "FPW.RegularFourier.J",
+   "FPW.besselJ",
+   "FPW.hasDerivAt_besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.J_succ_hasDerivAt",
+  "type": "∀ (m : ℕ) {r : ℝ}, 0 < r → HasDerivAt (FPW.RegularFourier.J (m + 1)) (FPW.RegularFourier.J m r - (↑m + 1) / ↑r * FPW.RegularFourier.J (m + 1) r) r",
+  "uses": [
+   "FPW.RegularFourier.J",
+   "FPW.besselJ",
+   "FPW.hasDerivAt_besselJ_succ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 38,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.J_pair_nonzero",
+  "type": "∀ (m : ℕ) {r : ℝ}, 0 < r → FPW.RegularFourier.J m r + Complex.I * FPW.RegularFourier.J (m + 1) r ≠ 0",
+  "uses": [
+   "FPW.RegularFourier.J",
+   "FPW.besselJ",
+   "FPW.besselJ0",
+   "FPW.besselJ0_ne_of_besselJ1_zero",
+   "FPW.besselJ1",
+   "FPW.besselJ_one_eq",
+   "FPW.besselJ_rec",
+   "FPW.besselJ_zero_eq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 56,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.wr",
+  "type": "(ℂ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.RegularFourier.J",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeffD"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 60,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.partner",
+  "type": "(ℂ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeffD"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 63,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.amplitude",
+  "type": "(ℂ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.RegularFourier.J",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.partner"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 69,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "_private.FPW.RegularFourier.0.FPW.RegularFourier.coeff_ode_abs",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ (n : ℤ),\n      r ∈ Set.Ioo 0 R →\n        ↑r ^ 2 * FPW.RegularFourier.coeffDD v n r + ↑r * FPW.RegularFourier.coeffD v n r +\n            (↑r ^ 2 - ↑n.natAbs ^ 2) * FPW.RegularFourier.coeff v n r =\n          0",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeffD",
+   "FPW.RegularFourier.coeffDD",
+   "FPW.RegularFourier.coeff_ode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 79,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "_private.FPW.RegularFourier.0.FPW.RegularFourier.wr_algebra",
+  "type": "∀ {z : ℂ},\n  z ≠ 0 →\n    ∀ (a f d dd j k : ℂ),\n      z ^ 2 * dd + z * d + (z ^ 2 - a ^ 2) * f = 0 →\n        d * j + f * k + z * (dd * j + d * (a / z * j - k) + (d * k + f * (j - (a + 1) / z * k))) - a * (d * j + f * (a / z * j - k)) = 0",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 86,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.wr_hasDerivAt",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → ∀ (n : ℤ), r ∈ Set.Ioo 0 R → HasDerivAt (FPW.RegularFourier.wr v n) 0 r",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.J",
+   "FPW.RegularFourier.J_hasDerivAt",
+   "FPW.RegularFourier.J_succ_hasDerivAt",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeffD",
+   "FPW.RegularFourier.coeffDD",
+   "FPW.RegularFourier.coeffD_hasDerivAt",
+   "FPW.RegularFourier.coeff_hasDerivAt",
+   "FPW.RegularFourier.wr",
+   "_private.FPW.RegularFourier.0.FPW.RegularFourier.coeff_ode_abs",
+   "_private.FPW.RegularFourier.0.FPW.RegularFourier.wr_algebra"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 98,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.wr_zero",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → ∀ (n : ℤ), r ∈ Set.Ioo 0 R → FPW.RegularFourier.wr v n r = 0",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.J",
+   "FPW.RegularFourier.J_continuous",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeffD",
+   "FPW.RegularFourier.coeffDD",
+   "FPW.RegularFourier.coeffD_hasDerivAt",
+   "FPW.RegularFourier.coeff_hasDerivAt",
+   "FPW.RegularFourier.wr",
+   "FPW.RegularFourier.wr_hasDerivAt",
+   "FPW.besselJ",
+   "FPW.besselLeading",
+   "FPW.besselMoment._proof_1",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 120,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.partner_identity",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ (n : ℤ),\n      r ∈ Set.Ioo 0 R →\n        FPW.RegularFourier.coeff v n r * FPW.RegularFourier.J (n.natAbs + 1) r -\n            FPW.RegularFourier.partner v n r * FPW.RegularFourier.J n.natAbs r =\n          0",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.J",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeffD",
+   "FPW.RegularFourier.partner",
+   "FPW.RegularFourier.wr",
+   "FPW.RegularFourier.wr_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 128,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.partner_hasDerivAt",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ (n : ℤ),\n      r ∈ Set.Ioo 0 R →\n        HasDerivAt (FPW.RegularFourier.partner v n) (FPW.RegularFourier.coeff v n r - (↑n.natAbs + 1) / ↑r * FPW.RegularFourier.partner v n r) r",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeffD",
+   "FPW.RegularFourier.coeffDD",
+   "FPW.RegularFourier.coeffD_hasDerivAt",
+   "FPW.RegularFourier.coeff_hasDerivAt",
+   "FPW.RegularFourier.partner",
+   "_private.FPW.RegularFourier.0.FPW.RegularFourier.coeff_ode_abs"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 139,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "_private.FPW.RegularFourier.0.FPW.RegularFourier.amplitude_algebra",
+  "type": "∀ (a b f g j k : ℂ),\n  f * k - g * j = 0 →\n    ((a * f - g + Complex.I * (f - b * g)) * (j + Complex.I * k) - (f + Complex.I * g) * (a * j - k + Complex.I * (j - b * k))) /\n        (j + Complex.I * k) ^ 2 =\n      0",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 147,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.amplitude_hasDerivAt",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → ∀ (n : ℤ), r ∈ Set.Ioo 0 R → HasDerivAt (FPW.RegularFourier.amplitude v n) 0 r",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.J",
+   "FPW.RegularFourier.J_hasDerivAt",
+   "FPW.RegularFourier.J_pair_nonzero",
+   "FPW.RegularFourier.J_succ_hasDerivAt",
+   "FPW.RegularFourier.amplitude",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeffD",
+   "FPW.RegularFourier.coeff_hasDerivAt",
+   "FPW.RegularFourier.partner",
+   "FPW.RegularFourier.partner_hasDerivAt",
+   "FPW.RegularFourier.partner_identity",
+   "_private.FPW.RegularFourier.0.FPW.RegularFourier.amplitude_algebra"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 162,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.amplitude_mul",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ (n : ℤ), r ∈ Set.Ioo 0 R → FPW.RegularFourier.coeff v n r = FPW.RegularFourier.amplitude v n r * FPW.RegularFourier.J n.natAbs r",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.J",
+   "FPW.RegularFourier.J_pair_nonzero",
+   "FPW.RegularFourier.amplitude",
+   "FPW.RegularFourier.amplitude.eq_1",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.partner",
+   "FPW.RegularFourier.partner_identity"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 167,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.scalar",
+  "type": "(ℂ → ℂ) → ℝ → ℤ → ℂ",
+  "uses": [
+   "FPW.RegularFourier.amplitude",
+   "FPW.RegularFourier.scalar._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 169,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.coeff_eq_besselJ",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ (n : ℤ), r ∈ Set.Ioo 0 R → FPW.RegularFourier.coeff v n r = FPW.RegularFourier.scalar v R n * ↑(FPW.besselJ n.natAbs r)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.J",
+   "FPW.RegularFourier.amplitude",
+   "FPW.RegularFourier.amplitude_hasDerivAt",
+   "FPW.RegularFourier.amplitude_mul",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularFourier.scalar._proof_1",
+   "FPW.besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 179,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.exists_coeff_besselJ",
+  "type": "∀ {v : ℂ → ℂ} {R : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) → 0 < R → ∀ (n : ℤ), ∃ c, ∀ r ∈ Set.Ioo 0 R, FPW.RegularFourier.coeff v n r = c * ↑(FPW.besselJ n.natAbs r)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeff_eq_besselJ",
+   "FPW.RegularFourier.scalar",
+   "FPW.besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 183,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.coeff_eq_besselJ_nonneg",
+  "type": "∀ {v : ℂ → ℂ} {R r : ℝ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ (n : ℤ), r ∈ Set.Ico 0 R → FPW.RegularFourier.coeff v n r = FPW.RegularFourier.scalar v R n * ↑(FPW.besselJ n.natAbs r)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.J",
+   "FPW.RegularFourier.J_continuous",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeffD",
+   "FPW.RegularFourier.coeff_eq_besselJ",
+   "FPW.RegularFourier.coeff_hasDerivAt",
+   "FPW.RegularFourier.scalar",
+   "FPW.besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.J.eq_1",
+  "type": "∀ (m : ℕ) (r : ℝ), FPW.RegularFourier.J m r = ↑(FPW.besselJ m r)",
+  "uses": [
+   "FPW.RegularFourier.J",
+   "FPW.besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.amplitude.eq_1",
+  "type": "∀ (v : ℂ → ℂ) (n : ℤ) (r : ℝ),\n  FPW.RegularFourier.amplitude v n r =\n    (FPW.RegularFourier.coeff v n r + Complex.I * FPW.RegularFourier.partner v n r) /\n      (FPW.RegularFourier.J n.natAbs r + Complex.I * FPW.RegularFourier.J (n.natAbs + 1) r)",
+  "uses": [
+   "FPW.RegularFourier.J",
+   "FPW.RegularFourier.amplitude",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.partner"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.scalar._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularFourier",
+  "module": "FPW.RegularFourier",
+  "name": "FPW.RegularFourier.wr.eq_1",
+  "type": "∀ (v : ℂ → ℂ) (n : ℤ) (r : ℝ),\n  FPW.RegularFourier.wr v n r =\n    ↑r *\n        (FPW.RegularFourier.coeffD v n r * FPW.RegularFourier.J n.natAbs r +\n          FPW.RegularFourier.coeff v n r * FPW.RegularFourier.J (n.natAbs + 1) r) -\n      ↑n.natAbs * (FPW.RegularFourier.coeff v n r * FPW.RegularFourier.J n.natAbs r)",
+  "uses": [
+   "FPW.RegularFourier.J",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeffD",
+   "FPW.RegularFourier.wr"
+  ]
+ }
+]

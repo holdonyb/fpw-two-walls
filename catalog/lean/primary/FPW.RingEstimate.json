@@ -1,0 +1,388 @@
+[
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.RingRadialRemainder",
+  "type": "(ℝ → ℂ) → ℂ → ℝ → Prop",
+  "uses": [
+   "FPW.RingRadialRemainder._proof_1",
+   "FPW.RingRadialRemainder._proof_2",
+   "FPW.RingRadialRemainder._proof_3",
+   "FPW.RingRadialRemainder._proof_4",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.RingRadialRemainder.nonneg",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ} {C : ℝ}, FPW.RingRadialRemainder H γ C → 0 ≤ C",
+  "uses": [
+   "FPW.RingRadialRemainder",
+   "FPW.RingRadialRemainder._proof_1",
+   "FPW.RingRadialRemainder._proof_2",
+   "FPW.RingRadialRemainder._proof_3",
+   "FPW.RingRadialRemainder._proof_4",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ring_remainder_step",
+  "type": "∀ {x t : ℝ}, 1 ≤ x → 4 * x / 5 ≤ t → 1 / t ^ (3 / 2) ≤ 48 * (1 / √x - 1 / √(x + 1))",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 64,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "_private.FPW.RingEstimate.0.FPW.ring_remainder_point",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ} {C N : ℝ},\n  FPW.RingRadialRemainder H γ C →\n    1 ≤ N →\n      ∀ (β : ℝ) {i : ℕ},\n        1 ≤ i →\n          ↑i ≤ N / 2 →\n            ‖FPW.oscExp (β * ↑i) * H (FPW.oscChord N i) - γ * (↑(1 / √(FPW.oscChord N i)) * FPW.oscExp (FPW.oscChord N i + β * ↑i))‖ ≤\n              C * 48 * (1 / √↑i - 1 / √↑(i + 1))",
+  "uses": [
+   "FPW.RingRadialRemainder",
+   "FPW.RingRadialRemainder._proof_1",
+   "FPW.RingRadialRemainder._proof_2",
+   "FPW.RingRadialRemainder._proof_3",
+   "FPW.RingRadialRemainder._proof_4",
+   "FPW.RingRadialRemainder.nonneg",
+   "FPW.norm_oscExp",
+   "FPW.oscChord",
+   "FPW.oscChord_lower",
+   "FPW.oscExp",
+   "FPW.oscExp_add",
+   "FPW.ring_remainder_step"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 84,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ring_half_remainder",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ} {C N : ℝ},\n  FPW.RingRadialRemainder H γ C →\n    1 ≤ N →\n      ∀ (β : ℝ) {n : ℕ},\n        1 ≤ n →\n          (∀ i < n, ↑i ≤ N / 2) →\n            ‖∑ i ∈ Finset.Ico 1 n, FPW.oscExp (β * ↑i) * H (FPW.oscChord N i) -\n                  γ * ∑ i ∈ Finset.Ico 1 n, ↑(1 / √(FPW.oscChord N i)) * FPW.oscExp (FPW.oscChord N i + β * ↑i)‖ ≤\n              C * 48",
+  "uses": [
+   "FPW.RingRadialRemainder",
+   "FPW.RingRadialRemainder.nonneg",
+   "FPW.oscChord",
+   "FPW.oscExp",
+   "_private.FPW.RingEstimate.0.FPW.ring_remainder_point"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 105,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ring_half_bound",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ} {C N β : ℝ},\n  FPW.RingRadialRemainder H γ C →\n    1 ≤ N →\n      |β| ≤ 2 * Real.pi →\n        ∀ {n : ℕ},\n          1 ≤ n →\n            (∀ i < n, ↑i ≤ N / 2) →\n              ‖∑ i ∈ Finset.Ico 1 n, FPW.oscExp (β * ↑i) * H (FPW.oscChord N i)‖ ≤ (C * 48 + ‖γ‖ * (12 * Real.pi + 18)) * N ^ (1 / 3)",
+  "uses": [
+   "FPW.RingRadialRemainder",
+   "FPW.RingRadialRemainder.nonneg",
+   "FPW.oscChord",
+   "FPW.oscExp",
+   "FPW.osc_ring_half",
+   "FPW.ring_half_remainder"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 124,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.oscChord_reflect",
+  "type": "∀ {N i : ℕ}, 0 < N → i ≤ N → FPW.oscChord (↑N) (N - i) = FPW.oscChord (↑N) i",
+  "uses": [
+   "FPW.oscChord",
+   "FPW.oscChord._proof_1",
+   "FPW.oscChord.eq_1",
+   "FPW.oscCot._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 132,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ring_reflect_sum",
+  "type": "∀ (H : ℝ → ℂ) (β : ℝ) {N b : ℕ},\n  0 < N →\n    b ≤ N + 1 →\n      ∑ i ∈ Finset.Ico (N + 1 - b) N, FPW.oscExp (β * ↑i) * H (FPW.oscChord (↑N) i) =\n        FPW.oscExp (β * ↑N) * ∑ i ∈ Finset.Ico 1 b, FPW.oscExp (-β * ↑i) * H (FPW.oscChord (↑N) i)",
+  "uses": [
+   "FPW.oscChord",
+   "FPW.oscChord_reflect",
+   "FPW.oscExp",
+   "FPW.oscExp_add",
+   "FPW.ring_reflect_sum._proof_1_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 150,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ring_full_bound",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ} {C β : ℝ},\n  FPW.RingRadialRemainder H γ C →\n    ∀ {N : ℕ},\n      0 < N →\n        |β| ≤ 2 * Real.pi →\n          ‖∑ i ∈ Finset.Ico 1 N, FPW.oscExp (β * ↑i) * H (FPW.oscChord (↑N) i)‖ ≤ 2 * (C * 48 + ‖γ‖ * (12 * Real.pi + 18)) * ↑N ^ (1 / 3)",
+  "uses": [
+   "FPW.RingRadialRemainder",
+   "FPW.norm_oscExp",
+   "FPW.oscChord",
+   "FPW.oscExp",
+   "FPW.ring_full_bound._proof_1_1",
+   "FPW.ring_full_bound._proof_1_2",
+   "FPW.ring_full_bound._proof_1_3",
+   "FPW.ring_full_bound._proof_1_4",
+   "FPW.ring_full_bound._proof_1_5",
+   "FPW.ring_full_bound._proof_1_6",
+   "FPW.ring_full_bound._proof_1_7",
+   "FPW.ring_half_bound",
+   "FPW.ring_reflect_sum"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 181,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.microRingFourierSum_eq_Ico",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (H : ℝ → ℂ) (m : ZMod N),\n  FPW.microRingFourierSum H m = ∑ i ∈ Finset.Ico 1 N, FPW.oscExp (-(2 * Real.pi * ↑m.val / ↑N) * ↑i) * H (FPW.oscChord (↑N) i)",
+  "uses": [
+   "FPW.microRingCenter._proof_1",
+   "FPW.microRingFourierSum",
+   "FPW.microRingFourierSum_eq_Ico._proof_1_1",
+   "FPW.microRingKernel._proof_1",
+   "FPW.oscChord",
+   "FPW.oscChord._proof_1",
+   "FPW.oscChord.eq_1",
+   "FPW.oscCot._proof_1",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 208,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.microRingFourierSum_cuberoot",
+  "type": "∀ {N : ℕ} [inst : NeZero N] {H : ℝ → ℂ} {γ : ℂ} {C : ℝ},\n  FPW.RingRadialRemainder H γ C → ∀ (m : ZMod N), ‖FPW.microRingFourierSum H m‖ ≤ 2 * (C * 48 + ‖γ‖ * (12 * Real.pi + 18)) * ↑N ^ (1 / 3)",
+  "uses": [
+   "FPW.RingRadialRemainder",
+   "FPW.microRingFourierSum",
+   "FPW.microRingFourierSum_eq_Ico",
+   "FPW.oscChord",
+   "FPW.oscExp",
+   "FPW.ring_full_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 221,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.microRing_opNorm_cuberoot",
+  "type": "∀ {N : ℕ} [inst : NeZero N] {H : ℝ → ℂ} {γ : ℂ} {C : ℝ},\n  FPW.RingRadialRemainder H γ C → FPW.ringL2OpNorm (FPW.microRingMatrix N H) ≤ 2 * (C * 48 + ‖γ‖ * (12 * Real.pi + 18)) * ↑N ^ (1 / 3)",
+  "uses": [
+   "FPW.RingRadialRemainder",
+   "FPW.microRingFourierSum_cuberoot",
+   "FPW.microRingMatrix",
+   "FPW.microRing_opNorm_le",
+   "FPW.ringL2OpNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 228,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.microRing_mulVec_cuberoot",
+  "type": "∀ {N : ℕ} [inst : NeZero N] {H : ℝ → ℂ} {γ : ℂ} {C : ℝ},\n  FPW.RingRadialRemainder H γ C →\n    ∀ (x : ZMod N → ℂ), FPW.ringL2 ((FPW.microRingMatrix N H).mulVec x) ≤ 2 * (C * 48 + ‖γ‖ * (12 * Real.pi + 18)) * ↑N ^ (1 / 3) * FPW.ringL2 x",
+  "uses": [
+   "FPW.RingRadialRemainder",
+   "FPW.microRingFourierSum_cuberoot",
+   "FPW.microRingMatrix",
+   "FPW.microRing_mulVec_le",
+   "FPW.ringL2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 236,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ringRadialRemainder_of_eventually",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ} {C : ℝ},\n  ContinuousOn H (Set.Ici (4 / 5)) →\n    (∀ᶠ (t : ℝ) in Filter.atTop, ‖H t - γ * FPW.oscExp t / ↑√t‖ ≤ C / t ^ (3 / 2)) → ∃ D, FPW.RingRadialRemainder H γ D",
+  "uses": [
+   "FPW.RingRadialRemainder",
+   "FPW.RingRadialRemainder._proof_1",
+   "FPW.RingRadialRemainder._proof_2",
+   "FPW.RingRadialRemainder._proof_3",
+   "FPW.RingRadialRemainder._proof_4",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 268,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.microRing_interaction_cuberoot",
+  "type": "∀ {N : ℕ} [inst : NeZero N] {H : ℝ → ℂ} {γ : ℂ} {C : ℝ},\n  FPW.RingRadialRemainder H γ C →\n    ∀ {X : Type u_1} {Y : Type u_2} [inst_1 : NormedAddCommGroup X] [inst_2 : NormedSpace ℂ X] [inst_3 : NormedAddCommGroup Y]\n      [inst_4 : NormedSpace ℂ Y] (J : X →L[ℂ] Y) (mean : X → ZMod N → ℂ) (embed : (ZMod N → ℂ) → Y),\n      (∀ (x : X), FPW.ringL2 (mean x) ≤ ‖x‖) →\n        (∀ (y : ZMod N → ℂ), ‖embed y‖ ≤ FPW.ringL2 y) →\n          (∀ (x : X), J x = embed ((FPW.microRingMatrix N H).mulVec (mean x))) → ‖J‖ ≤ 2 * (C * 48 + ‖γ‖ * (12 * Real.pi + 18)) * ↑N ^ (1 / 3)",
+  "uses": [
+   "FPW.RingRadialRemainder",
+   "FPW.RingRadialRemainder.nonneg",
+   "FPW.microRingMatrix",
+   "FPW.microRing_mulVec_cuberoot",
+   "FPW.ringL2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 284,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.microRing_opNorm_div_sqrt",
+  "type": "∀ {N : ℕ} [inst : NeZero N] {H : ℝ → ℂ} {γ : ℂ} {C : ℝ},\n  FPW.RingRadialRemainder H γ C → FPW.ringL2OpNorm (FPW.microRingMatrix N H) / √↑N ≤ 2 * (C * 48 + ‖γ‖ * (12 * Real.pi + 18)) * ↑N ^ (-(1 / 6))",
+  "uses": [
+   "FPW.RingRadialRemainder",
+   "FPW.microRingMatrix",
+   "FPW.microRing_opNorm_cuberoot",
+   "FPW.ringL2OpNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 295,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.microRing_opNorm_eventually_small",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ} {C ε : ℝ},\n  FPW.RingRadialRemainder H γ C → 0 < ε → ∀ᶠ (n : ℕ) in Filter.atTop, ∀ (_hn : NeZero n), FPW.ringL2OpNorm (FPW.microRingMatrix n H) / √↑n < ε",
+  "uses": [
+   "FPW.RingRadialRemainder",
+   "FPW.microRingMatrix",
+   "FPW.microRing_opNorm_div_sqrt",
+   "FPW.ringL2OpNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.RingRadialRemainder._proof_1",
+  "type": "(3 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.RingRadialRemainder._proof_2",
+  "type": "(4 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.RingRadialRemainder._proof_3",
+  "type": "(2 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.RingRadialRemainder._proof_4",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.microRingFourierSum_eq_Ico._proof_1_1",
+  "type": "∀ {N : ℕ} (i : ℕ), 1 ≤ i → (↑i).val = i → i = 0 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ring_full_bound._proof_1_1",
+  "type": "∀ {N : ℕ}, 0 < N → ¬1 ≤ N / 2 + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ring_full_bound._proof_1_2",
+  "type": "∀ {N : ℕ}, 0 < N → 1 ≤ N / 2 + 1 → ¬N / 2 + 1 ≤ N → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ring_full_bound._proof_1_3",
+  "type": "∀ {N : ℕ}, N / 2 + 1 ≤ N → ¬1 ≤ N + 1 - (N / 2 + 1) → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ring_full_bound._proof_1_4",
+  "type": "∀ {N : ℕ}, N / 2 + 1 ≤ N → ¬N + 1 - (N / 2 + 1) ≤ N / 2 + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ring_full_bound._proof_1_5",
+  "type": "∀ {N : ℕ}, N / 2 + 1 ≤ N → 1 ≤ N + 1 - (N / 2 + 1) → N + 1 - (N / 2 + 1) ≤ N / 2 + 1 → ¬N / 2 + 1 = N + 1 - (N + 1 - (N / 2 + 1)) → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ring_full_bound._proof_1_6",
+  "type": "∀ {N : ℕ}, N / 2 + 1 = N + 1 - (N + 1 - (N / 2 + 1)) → ∀ i < N / 2 + 1, ¬2 * i ≤ N → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ring_full_bound._proof_1_7",
+  "type": "∀ {N : ℕ}, N / 2 + 1 ≤ N → N + 1 - (N / 2 + 1) ≤ N / 2 + 1 → N / 2 + 1 = N + 1 - (N + 1 - (N / 2 + 1)) → ¬N + 1 - (N / 2 + 1) ≤ N + 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingEstimate",
+  "module": "FPW.RingEstimate",
+  "name": "FPW.ring_reflect_sum._proof_1_1",
+  "type": "∀ {N b : ℕ}, b ≤ N + 1 → ∀ i < b, ¬i ≤ N → False",
+  "uses": []
+ }
+]

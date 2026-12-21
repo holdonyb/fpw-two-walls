@@ -1,0 +1,744 @@
+[
+ {
+  "kind": "other",
+  "line": 16,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "_private.FPW.FluxCut.0.FPW.Flow.posSq",
+  "type": "ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 18,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "_private.FPW.FluxCut.0.FPW.Flow.posSq_hasDerivAt",
+  "type": "∀ (x : ℝ), HasDerivAt FPW.Flow.posSq✝ (2 * max 0 x) x",
+  "uses": [
+   "_private.FPW.FluxCut.0.FPW.Flow.posSq",
+   "_private.FPW.FluxCut.0.FPW.Flow.posSq.eq_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 41,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.Flow.chi._proof_1",
+   "FPW.Flow.chi._proof_2",
+   "_private.FPW.FluxCut.0.FPW.Flow.posSq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 44,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chiD",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.Flow.chi._proof_2",
+   "FPW.Flow.chiD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 46,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi_zero",
+  "type": "∀ {s : ℝ}, s ≤ 1 → FPW.Flow.chi s = 0",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi._proof_1",
+   "FPW.Flow.chi._proof_2",
+   "_private.FPW.FluxCut.0.FPW.Flow.posSq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 50,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi_one",
+  "type": "∀ {s : ℝ}, 2 ≤ s → FPW.Flow.chi s = 1",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi._proof_1",
+   "FPW.Flow.chi._proof_2",
+   "_private.FPW.FluxCut.0.FPW.Flow.posSq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 55,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi_cubic",
+  "type": "∀ {s : ℝ}, 1 ≤ s → s ≤ 2 → FPW.Flow.chi s = 3 * (s - 1) ^ 2 - 2 * (s - 1) ^ 3",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi._proof_1",
+   "FPW.Flow.chi._proof_2",
+   "_private.FPW.FluxCut.0.FPW.Flow.posSq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 60,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chiD_zero_left",
+  "type": "∀ {s : ℝ}, s ≤ 1 → FPW.Flow.chiD s = 0",
+  "uses": [
+   "FPW.Flow.chi._proof_2",
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 63,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chiD_zero_right",
+  "type": "∀ {s : ℝ}, 2 ≤ s → FPW.Flow.chiD s = 0",
+  "uses": [
+   "FPW.Flow.chi._proof_2",
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 66,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi_hasDerivAt",
+  "type": "∀ (s : ℝ), HasDerivAt FPW.Flow.chi (FPW.Flow.chiD s) s",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi._proof_2",
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD._proof_1",
+   "FPW.Flow.chiD.eq_1",
+   "FPW.Flow.chiD_zero_left",
+   "FPW.Flow.chiD_zero_right",
+   "_private.FPW.FluxCut.0.FPW.Flow.posSq",
+   "_private.FPW.FluxCut.0.FPW.Flow.posSq_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 85,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi_deriv",
+  "type": "∀ (s : ℝ), deriv FPW.Flow.chi s = FPW.Flow.chiD s",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chiD",
+   "FPW.Flow.chi_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 87,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chiD_continuous",
+  "type": "Continuous FPW.Flow.chiD",
+  "uses": [
+   "FPW.Flow.chi._proof_2",
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 89,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi_C1",
+  "type": "ContDiff ℝ 1 FPW.Flow.chi",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_continuous",
+   "FPW.Flow.chi_deriv",
+   "FPW.Flow.chi_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 95,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi_continuous",
+  "type": "Continuous FPW.Flow.chi",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi_C1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 97,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi_pos",
+  "type": "∀ {s : ℝ}, 1 < s → s < 2 → 0 < FPW.Flow.chi s",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi_cubic"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 104,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi_lt_one",
+  "type": "∀ {s : ℝ}, 1 < s → s < 2 → FPW.Flow.chi s < 1",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi_cubic"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 111,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi_nonneg",
+  "type": "∀ (s : ℝ), 0 ≤ FPW.Flow.chi s",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi_one",
+   "FPW.Flow.chi_pos",
+   "FPW.Flow.chi_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 118,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi_le_one",
+  "type": "∀ (s : ℝ), FPW.Flow.chi s ≤ 1",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi_lt_one",
+   "FPW.Flow.chi_one",
+   "FPW.Flow.chi_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 125,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chiD_nonneg",
+  "type": "∀ (s : ℝ), 0 ≤ FPW.Flow.chiD s",
+  "uses": [
+   "FPW.Flow.chi._proof_2",
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 129,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chiD_pos",
+  "type": "∀ {s : ℝ}, 1 < s → s < 2 → 0 < FPW.Flow.chiD s",
+  "uses": [
+   "FPW.Flow.chi._proof_2",
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 134,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chiD_le",
+  "type": "∀ (s : ℝ), FPW.Flow.chiD s ≤ 3 / 2",
+  "uses": [
+   "FPW.Flow.chi._proof_2",
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD._proof_1",
+   "FPW.Flow.chiD.eq_1",
+   "FPW.Flow.chiD_zero_left",
+   "FPW.Flow.chiD_zero_right"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 142,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chiD_bound",
+  "type": "∀ (s : ℝ), s * FPW.Flow.chiD s ≤ 4",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_le",
+   "FPW.Flow.chiD_nonneg",
+   "FPW.Flow.chiD_zero_right"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 150,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cut",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.Flow.chi"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 151,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cutD",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.Flow.chiD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 153,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cut_hasDerivAt",
+  "type": "∀ (n : ℕ) (s : ℝ), HasDerivAt (FPW.Flow.cut n) (FPW.Flow.cutD n s) s",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chiD",
+   "FPW.Flow.chi_hasDerivAt",
+   "FPW.Flow.cut",
+   "FPW.Flow.cutD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 158,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cut_deriv",
+  "type": "∀ (n : ℕ) (s : ℝ), deriv (FPW.Flow.cut n) s = FPW.Flow.cutD n s",
+  "uses": [
+   "FPW.Flow.cut",
+   "FPW.Flow.cutD",
+   "FPW.Flow.cut_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 160,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cut_C1",
+  "type": "∀ (n : ℕ), ContDiff ℝ 1 (FPW.Flow.cut n)",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi_C1",
+   "FPW.Flow.cut"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 163,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cut_continuous",
+  "type": "∀ (n : ℕ), Continuous (FPW.Flow.cut n)",
+  "uses": [
+   "FPW.Flow.cut",
+   "FPW.Flow.cut_C1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 165,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cutD_continuous",
+  "type": "∀ (n : ℕ), Continuous (FPW.Flow.cutD n)",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_continuous",
+   "FPW.Flow.cutD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 169,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cut_zero",
+  "type": "∀ (n : ℕ) {s : ℝ}, s ≤ 1 / (↑n + 1) → FPW.Flow.cut n s = 0",
+  "uses": [
+   "FPW.Flow.chi_zero",
+   "FPW.Flow.cut"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 172,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cut_one",
+  "type": "∀ (n : ℕ) {s : ℝ}, 2 / (↑n + 1) ≤ s → FPW.Flow.cut n s = 1",
+  "uses": [
+   "FPW.Flow.chi_one",
+   "FPW.Flow.cut"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 175,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cutD_zero_left",
+  "type": "∀ (n : ℕ) {s : ℝ}, s ≤ 1 / (↑n + 1) → FPW.Flow.cutD n s = 0",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_zero_left",
+   "FPW.Flow.cutD",
+   "FPW.Flow.cutD.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 178,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cutD_zero_right",
+  "type": "∀ (n : ℕ) {s : ℝ}, 2 / (↑n + 1) ≤ s → FPW.Flow.cutD n s = 0",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_zero_right",
+   "FPW.Flow.cutD",
+   "FPW.Flow.cutD.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 181,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cut_nonneg",
+  "type": "∀ (n : ℕ) (s : ℝ), 0 ≤ FPW.Flow.cut n s",
+  "uses": [
+   "FPW.Flow.chi_nonneg",
+   "FPW.Flow.cut"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 182,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cut_le_one",
+  "type": "∀ (n : ℕ) (s : ℝ), FPW.Flow.cut n s ≤ 1",
+  "uses": [
+   "FPW.Flow.chi_le_one",
+   "FPW.Flow.cut"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 184,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cutD_nonneg",
+  "type": "∀ (n : ℕ) (s : ℝ), 0 ≤ FPW.Flow.cutD n s",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_nonneg",
+   "FPW.Flow.cutD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 187,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cut_pos",
+  "type": "∀ (n : ℕ) {s : ℝ}, 1 / (↑n + 1) < s → s < 2 / (↑n + 1) → 0 < FPW.Flow.cut n s",
+  "uses": [
+   "FPW.Flow.chi_pos",
+   "FPW.Flow.cut"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 191,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cut_lt_one",
+  "type": "∀ (n : ℕ) {s : ℝ}, 1 / (↑n + 1) < s → s < 2 / (↑n + 1) → FPW.Flow.cut n s < 1",
+  "uses": [
+   "FPW.Flow.chi_lt_one",
+   "FPW.Flow.cut"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 195,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cutD_pos",
+  "type": "∀ (n : ℕ) {s : ℝ}, 1 / (↑n + 1) < s → s < 2 / (↑n + 1) → 0 < FPW.Flow.cutD n s",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_pos",
+   "FPW.Flow.cutD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 200,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cutD_bound_all",
+  "type": "∀ (n : ℕ) (s : ℝ), s * FPW.Flow.cutD n s ≤ 4",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_bound",
+   "FPW.Flow.cutD",
+   "FPW.Flow.cutD.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 204,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cutD_bound",
+  "type": "∀ (n : ℕ) {s : ℝ}, 0 ≤ s → s * FPW.Flow.cutD n s ≤ 4",
+  "uses": [
+   "FPW.Flow.cutD",
+   "FPW.Flow.cutD_bound_all"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 207,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.eventually_threshold",
+  "type": "∀ {s : ℝ}, 0 < s → ∀ᶠ (n : ℕ) in Filter.atTop, 2 / (↑n + 1) ≤ s",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 215,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.eventually_cut_one",
+  "type": "∀ {s : ℝ}, 0 < s → ∀ᶠ (n : ℕ) in Filter.atTop, FPW.Flow.cut n s = 1",
+  "uses": [
+   "FPW.Flow.cut",
+   "FPW.Flow.cut_one",
+   "FPW.Flow.eventually_threshold"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 218,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.eventually_cutD_zero",
+  "type": "∀ {s : ℝ}, 0 < s → ∀ᶠ (n : ℕ) in Filter.atTop, FPW.Flow.cutD n s = 0",
+  "uses": [
+   "FPW.Flow.cutD",
+   "FPW.Flow.cutD_zero_right",
+   "FPW.Flow.eventually_threshold"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 223,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chiD_pos_iff",
+  "type": "∀ {s : ℝ}, 0 < FPW.Flow.chiD s ↔ 1 < s ∧ s < 2",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD_pos",
+   "FPW.Flow.chiD_zero_left",
+   "FPW.Flow.chiD_zero_right"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 228,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cutD_pos_iff",
+  "type": "∀ (n : ℕ) {s : ℝ}, 0 < FPW.Flow.cutD n s ↔ 1 / (↑n + 1) < s ∧ s < 2 / (↑n + 1)",
+  "uses": [
+   "FPW.Flow.cutD",
+   "FPW.Flow.cutD_pos",
+   "FPW.Flow.cutD_zero_left",
+   "FPW.Flow.cutD_zero_right"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 234,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cutD_ne_zero_iff",
+  "type": "∀ (n : ℕ) {s : ℝ}, FPW.Flow.cutD n s ≠ 0 ↔ 1 / (↑n + 1) < s ∧ s < 2 / (↑n + 1)",
+  "uses": [
+   "FPW.Flow.cutD",
+   "FPW.Flow.cutD_nonneg",
+   "FPW.Flow.cutD_pos_iff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 239,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cut_pos_iff",
+  "type": "∀ (n : ℕ) {s : ℝ}, 0 < FPW.Flow.cut n s ↔ 1 / (↑n + 1) < s",
+  "uses": [
+   "FPW.Flow.cut",
+   "FPW.Flow.cut_one",
+   "FPW.Flow.cut_pos",
+   "FPW.Flow.cut_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 245,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cut_lt_one_iff",
+  "type": "∀ (n : ℕ) {s : ℝ}, FPW.Flow.cut n s < 1 ↔ s < 2 / (↑n + 1)",
+  "uses": [
+   "FPW.Flow.cut",
+   "FPW.Flow.cut_lt_one",
+   "FPW.Flow.cut_one",
+   "FPW.Flow.cut_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 251,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cutD_abs_bound",
+  "type": "∀ (n : ℕ) (s : ℝ), |s * FPW.Flow.cutD n s| ≤ 4",
+  "uses": [
+   "FPW.Flow.cutD",
+   "FPW.Flow.cutD_bound_all",
+   "FPW.Flow.cutD_nonneg",
+   "FPW.Flow.cutD_zero_left"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 258,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.eventually_cutD_zero_all",
+  "type": "∀ (s : ℝ), ∀ᶠ (n : ℕ) in Filter.atTop, FPW.Flow.cutD n s = 0",
+  "uses": [
+   "FPW.Flow.cutD",
+   "FPW.Flow.cutD_zero_left",
+   "FPW.Flow.eventually_cutD_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi._proof_1",
+  "type": "(2 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi._proof_2",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chi.eq_1",
+  "type": "∀ (s : ℝ), FPW.Flow.chi s = FPW.Flow.posSq✝ (s - 1) * (3 - 2 * (s - 1)) + FPW.Flow.posSq✝ (s - 2) * (3 + 2 * (s - 2))",
+  "uses": [
+   "FPW.Flow.chi",
+   "FPW.Flow.chi._proof_1",
+   "FPW.Flow.chi._proof_2",
+   "_private.FPW.FluxCut.0.FPW.Flow.posSq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chiD._proof_1",
+  "type": "(5 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.chiD.eq_1",
+  "type": "∀ (s : ℝ), FPW.Flow.chiD s = 6 * max 0 (s - 1) * max 0 (2 - s)",
+  "uses": [
+   "FPW.Flow.chi._proof_2",
+   "FPW.Flow.chiD",
+   "FPW.Flow.chiD._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "FPW.Flow.cutD.eq_1",
+  "type": "∀ (n : ℕ) (s : ℝ), FPW.Flow.cutD n s = FPW.Flow.chiD ((↑n + 1) * s) * (↑n + 1)",
+  "uses": [
+   "FPW.Flow.chiD",
+   "FPW.Flow.cutD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxCut",
+  "module": "FPW.FluxCut",
+  "name": "_private.FPW.FluxCut.0.FPW.Flow.posSq.eq_1",
+  "type": "∀ (x : ℝ), FPW.Flow.posSq✝ x = max 0 x * x",
+  "uses": [
+   "_private.FPW.FluxCut.0.FPW.Flow.posSq"
+  ]
+ }
+]

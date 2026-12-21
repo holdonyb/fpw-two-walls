@@ -1,0 +1,241 @@
+[
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "_private.FPW.FluxLimit.0.FPW.Flow.integrable_of_stabilizing_energy",
+  "type": "∀ {F : ℕ → ℂ → ℝ} {G : ℂ → ℝ} {B : ℝ},\n  (∀ (n : ℕ) (x : ℂ), 0 ≤ F n x) →\n    (∀ (n : ℕ), MeasureTheory.Integrable (F n) MeasureTheory.volume) →\n      (∀ (n : ℕ), ∫ (x : ℂ), F n x ≤ B) → (∀ (x : ℂ), ∀ᶠ (n : ℕ) in Filter.atTop, F n x = G x) → MeasureTheory.Integrable G MeasureTheory.volume",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "_private.FPW.FluxLimit.0.FPW.Flow.integral_zero_of_stabilizing",
+  "type": "∀ {F : ℕ → ℂ → ℝ} {G E : ℂ → ℝ},\n  (∀ (n : ℕ), MeasureTheory.AEStronglyMeasurable (F n) MeasureTheory.volume) →\n    MeasureTheory.Integrable G MeasureTheory.volume →\n      MeasureTheory.Integrable E MeasureTheory.volume →\n        (∀ (n : ℕ) (x : ℂ), ‖F n x‖ ≤ |G x| + 8 * E x) →\n          (∀ (x : ℂ), ∀ᶠ (n : ℕ) in Filter.atTop, F n x = G x) → (∀ (n : ℕ), ∫ (x : ℂ), F n x = 0) → ∫ (x : ℂ), G x = 0",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 71,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "FPW.Flow.liveEnergy",
+  "type": "FPW.Field → (ℂ → ℝ) → ℂ → ℝ",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 74,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "FPW.Flow.liveEnergy_off",
+  "type": "∀ {u : FPW.Field} {φ : ℂ → ℝ} {x : ℂ}, u x = 0 → FPW.Flow.liveEnergy u φ x = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.liveEnergy"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 77,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "FPW.Flow.liveEnergy_on",
+  "type": "∀ {u : FPW.Field} {φ : ℂ → ℝ} {x : ℂ}, u x ≠ 0 → FPW.Flow.liveEnergy u φ x = φ x * FPW.Flow.cost u x",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.liveEnergy"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 81,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "FPW.Flow.liveEnergy_nonneg",
+  "type": "∀ {u : FPW.Field} {φ : ℂ → ℝ}, (∀ (x : ℂ), 0 ≤ φ x) → ∀ (x : ℂ), 0 ≤ FPW.Flow.liveEnergy u φ x",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cost_nonneg",
+   "FPW.Flow.liveEnergy",
+   "FPW.Flow.liveEnergy_off",
+   "FPW.Flow.liveEnergy_on"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 87,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "_private.FPW.FluxLimit.0.FPW.Flow.eventual_energy",
+  "type": "∀ (u : FPW.Field) (φ : ℂ → ℝ) (x : ℂ),\n  ∀ᶠ (n : ℕ) in Filter.atTop, φ x * FPW.Flow.cut n (‖u x‖ ^ 2) * FPW.Flow.cost u x = FPW.Flow.liveEnergy u φ x",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cut",
+   "FPW.Flow.cut_zero",
+   "FPW.Flow.eventually_cut_one",
+   "FPW.Flow.liveEnergy",
+   "FPW.Flow.liveEnergy_off",
+   "FPW.Flow.liveEnergy_on"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 96,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "_private.FPW.FluxLimit.0.FPW.Flow.liveEnergy_of_bound",
+  "type": "∀ {u : FPW.Field} {φ : ℂ → ℝ},\n  (∀ (x : ℂ), 0 ≤ φ x) →\n    (∃ C,\n        ∀ (n : ℕ),\n          MeasureTheory.Integrable (fun x => φ x * FPW.Flow.cut n (‖u x‖ ^ 2) * FPW.Flow.cost u x) MeasureTheory.volume ∧\n            ∫ (x : ℂ), φ x * FPW.Flow.cut n (‖u x‖ ^ 2) * FPW.Flow.cost u x ≤ C) →\n      MeasureTheory.Integrable (FPW.Flow.liveEnergy u φ) MeasureTheory.volume",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cost_nonneg",
+   "FPW.Flow.cut",
+   "FPW.Flow.cut_nonneg",
+   "FPW.Flow.liveEnergy",
+   "_private.FPW.FluxLimit.0.FPW.Flow.eventual_energy",
+   "_private.FPW.FluxLimit.0.FPW.Flow.integrable_of_stabilizing_energy"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 107,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "_private.FPW.FluxLimit.0.FPW.Flow.cutoff_pair_bound",
+  "type": "∀ (u : FPW.Field) (φ : ℂ → ℝ) (n : ℕ) (x : ℂ), ‖FPW.Flow.cut n (‖u x‖ ^ 2) * (FPW.Flow.pair u φ x).im‖ ≤ |(FPW.Flow.pair u φ x).im|",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.cut_le_one",
+   "FPW.Flow.cut_nonneg",
+   "FPW.Flow.pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 112,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "_private.FPW.FluxLimit.0.FPW.Flow.eventual_pair",
+  "type": "∀ (u : FPW.Field) (φ : ℂ → ℝ) (x : ℂ),\n  ∀ᶠ (n : ℕ) in Filter.atTop, FPW.Flow.cut n (‖u x‖ ^ 2) * (FPW.Flow.pair u φ x).im = (FPW.Flow.pair u φ x).im",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.eventually_cut_one",
+   "FPW.Flow.pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 119,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "_private.FPW.FluxLimit.0.FPW.Flow.eventual_null_derivative",
+  "type": "∀ (u : FPW.Field) (x : ℂ), ∀ᶠ (n : ℕ) in Filter.atTop, ‖u x‖ ^ 2 * FPW.Flow.cutD n (‖u x‖ ^ 2) = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cutD",
+   "FPW.Flow.eventually_cutD_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 126,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "_private.FPW.FluxLimit.0.FPW.Flow.cutoff_source_bound",
+  "type": "∀ {u : FPW.Field} {φ : ℂ → ℝ} {n : ℕ} {x z : ℂ},\n  ‖z‖ ≤ 8 * φ x * FPW.Flow.cost u x → (‖u x‖ ^ 2 * FPW.Flow.cutD n (‖u x‖ ^ 2) = 0 → z = 0) → ‖z.im‖ ≤ 8 * FPW.Flow.liveEnergy u φ x",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.cutD",
+   "FPW.Flow.liveEnergy",
+   "FPW.Flow.liveEnergy_off",
+   "FPW.Flow.liveEnergy_on"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 137,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "FPW.Flow.flux_pair_integrable",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      FPW.Helmholtz k u Ω →\n        ContDiff ℝ 1 φ →\n          HasCompactSupport φ → tsupport (fderiv ℝ φ) ⊆ Ω → MeasureTheory.Integrable (fun x => (FPW.Flow.pair u φ x).im) MeasureTheory.volume",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.pair",
+   "FPW.Flow.pair_integrable",
+   "FPW.Helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 150,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "FPW.Flow.liveEnergy_integrable",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        FPW.Helmholtz k u Ω →\n          ContDiff ℝ 1 φ →\n            HasCompactSupport φ →\n              tsupport (fderiv ℝ φ) ⊆ Ω → (∀ (x : ℂ), 0 ≤ φ x) → MeasureTheory.Integrable (FPW.Flow.liveEnergy u φ) MeasureTheory.volume",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.energy_bound",
+   "FPW.Flow.liveEnergy",
+   "FPW.Helmholtz",
+   "_private.FPW.FluxLimit.0.FPW.Flow.liveEnergy_of_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 153,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "FPW.Flow.energy_integrable",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        FPW.Helmholtz k u Ω →\n          ContDiff ℝ 1 φ →\n            HasCompactSupport φ →\n              tsupport (fderiv ℝ φ) ⊆ Ω →\n                (∀ (x : ℂ), 0 ≤ φ x) → MeasureTheory.IntegrableOn (fun x => φ x * FPW.Flow.cost u x) {x | u x ≠ 0} MeasureTheory.volume",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cost",
+   "FPW.Flow.liveEnergy_integrable",
+   "FPW.Helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 160,
+  "lookup": "FPW.FluxLimit",
+  "module": "FPW.FluxLimit",
+  "name": "FPW.Flow.flux_zero",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u : FPW.Field} {φ : ℂ → ℝ},\n  IsOpen Ω →\n    Continuous u →\n      (∀ x ∉ Ω, u x = 0) →\n        FPW.Helmholtz k u Ω →\n          ContDiff ℝ 1 φ → HasCompactSupport φ → tsupport (fderiv ℝ φ) ⊆ Ω → (∀ (x : ℂ), 0 ≤ φ x) → ∫ (x : ℂ), (FPW.Flow.pair u φ x).im = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.cut",
+   "FPW.Flow.cutD",
+   "FPW.Flow.extra",
+   "FPW.Flow.extra_bound",
+   "FPW.Flow.extra_zero",
+   "FPW.Flow.flux_imag_cut",
+   "FPW.Flow.flux_imag_integrable",
+   "FPW.Flow.flux_pair_integrable",
+   "FPW.Flow.liveEnergy",
+   "FPW.Flow.liveEnergy_integrable",
+   "FPW.Flow.pair",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second",
+   "_private.FPW.FluxLimit.0.FPW.Flow.cutoff_pair_bound",
+   "_private.FPW.FluxLimit.0.FPW.Flow.cutoff_source_bound",
+   "_private.FPW.FluxLimit.0.FPW.Flow.eventual_null_derivative",
+   "_private.FPW.FluxLimit.0.FPW.Flow.eventual_pair",
+   "_private.FPW.FluxLimit.0.FPW.Flow.integral_zero_of_stabilizing"
+  ]
+ }
+]

@@ -1,0 +1,1580 @@
+[
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterraMode",
+  "type": "ℝ → (ℝ → ℂ) → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "_private.FPW.StripVolterra.0.FPW.StripPacked.right_integral_continuous",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ {f : ℝ → ℂ}, ContinuousOn f (Set.Icc 0 T) → ContinuousOn (fun x => ∫ (y : ℝ) in x..T, f y) (Set.Icc 0 T)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterraMode_continuous",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ {f : ℝ → ℂ}, ContinuousOn f (Set.Icc 0 T) → ContinuousOn (FPW.StripPacked.volterraMode T f) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.StripPacked.volterraMode",
+   "_private.FPW.StripVolterra.0.FPW.StripPacked.right_integral_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 60,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "_private.FPW.StripVolterra.0.FPW.StripPacked.closed_strip_eq",
+  "type": "∀ {T : ℝ},\n  0 < T → ∀ {u v : ℝ → ℂ}, ContinuousOn u (Set.Icc 0 T) → ContinuousOn v (Set.Icc 0 T) → Set.EqOn u v (Set.Ioo 0 T) → Set.EqOn u v (Set.Icc 0 T)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 77,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterraMode_terminal",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ {u v f : ℝ → ℂ},\n      ContinuousOn u (Set.Icc 0 T) →\n        ContinuousOn v (Set.Ioc 0 T) →\n          ContinuousOn f (Set.Icc 0 T) →\n            (∀ t ∈ Set.Ioo 0 T, HasDerivAt u (v t) t) →\n              (∀ t ∈ Set.Ioo 0 T, HasDerivAt v (f t) t) →\n                Set.EqOn u (fun x => u T + (x - T) • v T + FPW.StripPacked.volterraMode T f x) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.StripPacked.volterraMode",
+   "FPW.StripPacked.volterraMode_continuous",
+   "FPW.StripPacked.volterraMode_terminal._abel_1_1",
+   "_private.FPW.StripVolterra.0.FPW.StripPacked.closed_strip_eq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 107,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tilt",
+  "type": "ℝ → ℕ → ℝ → ℤ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 110,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tilt_pos",
+  "type": "∀ (T : ℝ) (K : ℕ) (r : ℝ) (n : ℤ) (x : ℝ), 0 < FPW.StripPacked.tilt T K r n x",
+  "uses": [
+   "FPW.StripPacked.tilt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 114,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tilt_cancel",
+  "type": "∀ (T : ℝ) (K : ℕ) (r : ℝ) (n : ℤ) (x : ℝ), FPW.StripPacked.tilt T K r n x * FPW.StripPacked.tilt T K (-r) n x = 1",
+  "uses": [
+   "FPW.StripPacked.tilt",
+   "FPW.StripPacked.tilt_cancel._simp_1_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 120,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tilt_continuous",
+  "type": "∀ (T : ℝ) (K : ℕ) (r : ℝ) (n : ℤ), Continuous (FPW.StripPacked.tilt T K r n)",
+  "uses": [
+   "FPW.StripPacked.tilt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 129,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tilt_le",
+  "type": "∀ {T x : ℝ}, x ∈ Set.Icc 0 T → ∀ (K : ℕ) (r : ℝ) (n : ℤ), FPW.StripPacked.tilt T K r n x ≤ Real.exp (|r| * T)",
+  "uses": [
+   "FPW.StripPacked.tilt"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 139,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.vKernel",
+  "type": "ℝ → ℝ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 141,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.vMode",
+  "type": "ℝ → ℝ → (ℝ → ℂ) → ℝ → ℂ",
+  "uses": [
+   "FPW.StripPacked.vKernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 144,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.vMode_factor",
+  "type": "∀ (T r : ℝ) (f : ℝ → ℂ) (x : ℝ),\n  FPW.StripPacked.vMode T r f x = Real.exp (r * (x - T)) • FPW.StripPacked.volterraMode T (fun y => Real.exp (-r * (y - T)) • f y) x",
+  "uses": [
+   "FPW.StripPacked.vKernel",
+   "FPW.StripPacked.vMode",
+   "FPW.StripPacked.volterraMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 155,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.vMode_continuous",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (r : ℝ) {f : ℝ → ℂ}, ContinuousOn f (Set.Icc 0 T) → ContinuousOn (FPW.StripPacked.vMode T r f) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.StripPacked.vMode",
+   "FPW.StripPacked.vMode_factor",
+   "FPW.StripPacked.volterraMode",
+   "FPW.StripPacked.volterraMode_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 163,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.low_frequency",
+  "type": "∀ {K : ℕ} {n : ℤ}, n.natAbs ≤ K → FPW.stripFreq n ≤ ↑K",
+  "uses": [
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 166,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.low_bracket",
+  "type": "∀ {K : ℕ} {n : ℤ}, n.natAbs ≤ K → FPW.stripBracket n ≤ ↑K + 1",
+  "uses": [
+   "FPW.StripPacked.low_frequency",
+   "FPW.stripBracket",
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 175,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.vKernel_bound",
+  "type": "∀ {K : ℕ} {n : ℤ},\n  n.natAbs ≤ K →\n    ∀ {α : ℝ},\n      0 < α →\n        ∀ {x y : ℝ},\n          x ≤ y →\n            ∀ (T : ℝ), FPW.stripWeight T (FPW.stripFreq n) x * FPW.StripPacked.vKernel (↑K + α) x y ≤ FPW.stripWeight T (FPW.stripFreq n) y / α",
+  "uses": [
+   "FPW.StripPacked.low_frequency",
+   "FPW.StripPacked.vKernel",
+   "FPW.stripDepth",
+   "FPW.stripDepth_le_sub",
+   "FPW.stripFreq",
+   "FPW.stripWeight",
+   "FPW.stripWeight_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 200,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.vMode_bound",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ {K : ℕ} {n : ℤ},\n      n.natAbs ≤ K →\n        ∀ {α : ℝ},\n          0 < α →\n            ∀ {f : ℝ → ℂ},\n              ContinuousOn f (Set.Icc 0 T) →\n                ∀ {x : ℝ},\n                  x ∈ Set.Icc 0 T →\n                    FPW.stripWeight T (FPW.stripFreq n) x * ‖FPW.StripPacked.vMode T (↑K + α) f x‖ ≤\n                      T / α * FPW.stripModeSup T (FPW.stripFreq n) f",
+  "uses": [
+   "FPW.StripPacked.vKernel",
+   "FPW.StripPacked.vKernel_bound",
+   "FPW.StripPacked.vMode",
+   "FPW.le_stripModeSup",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_nonneg",
+   "FPW.stripWeight",
+   "FPW.stripWeight_pos"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 227,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowIntegral",
+  "type": "ℝ → ℕ → ℝ → (ℤ → ℝ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.StripPacked.vMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 230,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowIntegral_bound",
+  "type": "∀ {T : ℝ} {s : ℕ},\n  0 < T →\n    ∀ (K : ℕ) {α : ℝ},\n      0 < α →\n        ∀ {f : ℤ → ℝ → ℂ},\n          FPW.stripB T s f →\n            FPW.stripB T (s + 1) (FPW.StripPacked.lowIntegral T K α f) ∧\n              FPW.stripBNorm T (s + 1) (FPW.StripPacked.lowIntegral T K α f) ≤ (↑K + 1) * (T / α) * FPW.stripBNorm T s f",
+  "uses": [
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.lowIntegral.eq_1",
+   "FPW.StripPacked.low_bracket",
+   "FPW.StripPacked.vMode",
+   "FPW.StripPacked.vMode_bound",
+   "FPW.StripPacked.vMode_continuous",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripB_bound",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripColumn.eq_1",
+   "FPW.stripColumn_nonneg",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_le",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 264,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowIntegral_add",
+  "type": "∀ {T : ℝ} (K : ℕ) (α : ℝ) {f g : ℤ → ℝ → ℂ},\n  (∀ (n : ℤ), ContinuousOn (f n) (Set.Icc 0 T)) →\n    (∀ (n : ℤ), ContinuousOn (g n) (Set.Icc 0 T)) →\n      ∀ (n : ℤ) {x : ℝ},\n        x ∈ Set.Icc 0 T →\n          FPW.StripPacked.lowIntegral T K α (fun j y => f j y + g j y) n x =\n            FPW.StripPacked.lowIntegral T K α f n x + FPW.StripPacked.lowIntegral T K α g n x",
+  "uses": [
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.vKernel",
+   "FPW.StripPacked.vMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 278,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowIntegral_smul",
+  "type": "∀ (T : ℝ) (K : ℕ) (α : ℝ) (c : ℂ) (f : ℤ → ℝ → ℂ) (n : ℤ) (x : ℝ),\n  FPW.StripPacked.lowIntegral T K α (fun j y => c * f j y) n x = c * FPW.StripPacked.lowIntegral T K α f n x",
+  "uses": [
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.vKernel",
+   "FPW.StripPacked.vMode"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 289,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra",
+  "type": "{T : ℝ} → 0 < T → ℕ → ℕ → {α : ℝ} → 0 < α → ↥(FPW.StripPacked T) →L[ℂ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_11",
+   "FPW.StripPacked.volterra._proof_12",
+   "FPW.StripPacked.volterra._proof_2",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6",
+   "FPW.StripPacked.volterra._proof_7",
+   "FPW.StripPacked.volterra._proof_9",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 317,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.raw_volterra",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ) {α : ℝ} (hα : 0 < α) (U : ↥(FPW.StripPacked T)) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T →\n    FPW.StripPacked.raw (s + 1) ((FPW.StripPacked.volterra hT s K hα) U) n x = FPW.StripPacked.lowIntegral T K α (FPW.StripPacked.raw s U) n x",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.lowIntegral_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.volterra",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 322,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra_norm",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ) {α : ℝ} (hα : 0 < α), ‖FPW.StripPacked.volterra hT s K hα‖ ≤ (↑K + 1) * (T / α)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.lowIntegral_bound",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_norm",
+   "FPW.StripPacked.volterra",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 332,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.byProfile",
+  "type": "(ℤ → ℝ → ℝ) → (ℤ → ℝ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 335,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.profile_bound",
+  "type": "∀ {T : ℝ} {s : ℕ},\n  0 < T →\n    ∀ {φ : ℤ → ℝ → ℝ} {M : ℝ},\n      (∀ (n : ℤ), Continuous (φ n)) →\n        (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, |φ n x| ≤ M) →\n          ∀ {f : ℤ → ℝ → ℂ},\n            FPW.stripB T s f →\n              FPW.stripB T s (FPW.StripPacked.byProfile φ f) ∧ FPW.stripBNorm T s (FPW.StripPacked.byProfile φ f) ≤ M * FPW.stripBNorm T s f",
+  "uses": [
+   "FPW.StripPacked.byProfile",
+   "FPW.le_stripModeSup",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripB_bound",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_le",
+   "FPW.stripWeight",
+   "FPW.stripWeight_pos"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 352,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.profileOp",
+  "type": "{T : ℝ} →\n  0 < T →\n    ℕ →\n      (φ : ℤ → ℝ → ℝ) →\n        (M : ℝ) → (∀ (n : ℤ), Continuous (φ n)) → (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, |φ n x| ≤ M) → ↥(FPW.StripPacked T) →L[ℂ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.byProfile",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.profileOp._proof_1",
+   "FPW.StripPacked.profileOp._proof_2",
+   "FPW.StripPacked.profileOp._proof_4",
+   "FPW.StripPacked.profileOp._proof_6",
+   "FPW.StripPacked.profileOp._proof_7",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 376,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.raw_profileOp",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q : ℕ) (φ : ℤ → ℝ → ℝ) (M : ℝ) (hc : ∀ (n : ℤ), Continuous (φ n)) (hb : ∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, |φ n x| ≤ M)\n  (U : ↥(FPW.StripPacked T)) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T → FPW.StripPacked.raw q ((FPW.StripPacked.profileOp hT q φ M hc hb) U) n x = φ n x • FPW.StripPacked.raw q U n x",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.byProfile",
+   "FPW.StripPacked.profileOp",
+   "FPW.StripPacked.profile_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_pack",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 382,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.profileOp_norm",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q : ℕ) (φ : ℤ → ℝ → ℝ) (M : ℝ) (hc : ∀ (n : ℤ), Continuous (φ n)) (hb : ∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, |φ n x| ≤ M),\n  ‖FPW.StripPacked.profileOp hT q φ M hc hb‖ ≤ M",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.byProfile",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.StripPacked.profileOp",
+   "FPW.StripPacked.profile_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_norm",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 392,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tiltOp",
+  "type": "{T : ℝ} → 0 < T → ℕ → ℕ → ℝ → ↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.profileOp",
+   "FPW.StripPacked.tilt",
+   "FPW.StripPacked.tiltOp._proof_1",
+   "FPW.StripPacked.tiltOp._proof_3",
+   "FPW.StripPacked.tiltOp._proof_4",
+   "FPW.StripPacked.tiltOp._proof_5",
+   "FPW.StripPacked.tilt_continuous",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 396,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.raw_tiltOp",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q K : ℕ) (r : ℝ) (U : ↥(FPW.StripPacked T)) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T → FPW.StripPacked.raw q ((FPW.StripPacked.tiltOp hT q K r) U) n x = FPW.StripPacked.tilt T K r n x • FPW.StripPacked.raw q U n x",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_profileOp",
+   "FPW.StripPacked.tilt",
+   "FPW.StripPacked.tiltOp",
+   "FPW.StripPacked.tilt_continuous",
+   "FPW.StripPacked.tilt_le",
+   "FPW.StripPacked.tilt_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 402,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tiltOp_cancel",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q K : ℕ) (r : ℝ) (U : ↥(FPW.StripPacked T)),\n  (FPW.StripPacked.tiltOp hT q K r) ((FPW.StripPacked.tiltOp hT q K (-r)) U) = U",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_tiltOp",
+   "FPW.StripPacked.tilt",
+   "FPW.StripPacked.tiltOp",
+   "FPW.StripPacked.tilt_cancel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 408,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tiltOp_reverse",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q K : ℕ) (r : ℝ) (U : ↥(FPW.StripPacked T)),\n  (FPW.StripPacked.tiltOp hT q K (-r)) ((FPW.StripPacked.tiltOp hT q K r) U) = U",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.tiltOp",
+   "FPW.StripPacked.tiltOp.congr_simp",
+   "FPW.StripPacked.tiltOp_cancel"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 412,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.capSquare",
+  "type": "ℕ → ℤ → ℝ → ℝ",
+  "uses": [
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 415,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.capSquare_le",
+  "type": "∀ (K : ℕ) (n : ℤ) (x : ℝ), |FPW.StripPacked.capSquare K n x| ≤ ↑K ^ 2",
+  "uses": [
+   "FPW.StripPacked.capSquare",
+   "FPW.StripPacked.capSquare.eq_1",
+   "FPW.StripPacked.low_frequency",
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 422,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.squareOp",
+  "type": "{T : ℝ} → 0 < T → ℕ → ℕ → ↥(FPW.StripPacked T) →L[ℝ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.capSquare",
+   "FPW.StripPacked.capSquare_le",
+   "FPW.StripPacked.profileOp",
+   "FPW.StripPacked.squareOp._proof_1",
+   "FPW.StripPacked.tiltOp._proof_1",
+   "FPW.StripPacked.tiltOp._proof_3",
+   "FPW.StripPacked.tiltOp._proof_4",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 426,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.squareOp_norm",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q K : ℕ), ‖FPW.StripPacked.squareOp hT q K‖ ≤ ↑K ^ 2",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.capSquare",
+   "FPW.StripPacked.capSquare_le",
+   "FPW.StripPacked.profileOp_norm",
+   "FPW.StripPacked.squareOp",
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 430,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.raw_squareOp",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q K : ℕ) (U : ↥(FPW.StripPacked T)) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T →\n    FPW.StripPacked.raw q ((FPW.StripPacked.squareOp hT q K) U) n x = FPW.StripPacked.capSquare K n x • FPW.StripPacked.raw q U n x",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.capSquare",
+   "FPW.StripPacked.capSquare_le",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_profileOp",
+   "FPW.StripPacked.squareOp",
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 437,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowDatum",
+  "type": "ℕ → (ℝ → ℝ) → (ℤ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 440,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowDatum_bound",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (q K : ℕ) {p : ℝ → ℝ} {M : ℝ},\n      Continuous p →\n        (∀ x ∈ Set.Icc 0 T, |p x| ≤ M) →\n          ∀ (z : ↥FPW.StripEndpoint),\n            FPW.stripB T q (FPW.StripPacked.lowDatum K p (FPW.StripPacked.endpoint q z)) ∧\n              FPW.stripBNorm T q (FPW.StripPacked.lowDatum K p (FPW.StripPacked.endpoint q z)) ≤ Real.exp (↑K * T) * M * ‖z‖",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_norm",
+   "FPW.StripPacked.endpoint_summable",
+   "FPW.StripPacked.lowDatum",
+   "FPW.StripPacked.lowDatum.eq_1",
+   "FPW.StripPacked.low_frequency",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripColumn.eq_1",
+   "FPW.stripColumn_nonneg",
+   "FPW.stripDepth",
+   "FPW.stripDepth_nonneg",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_le",
+   "FPW.stripWeight",
+   "FPW.strip_l2_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 476,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowDatumOp",
+  "type": "{T : ℝ} → 0 < T → ℕ → ℕ → {p : ℝ → ℝ} → {M : ℝ} → Continuous p → (∀ x ∈ Set.Icc 0 T, |p x| ≤ M) → ↥FPW.StripEndpoint →L[ℂ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.lowDatum",
+   "FPW.StripPacked.lowDatumOp._proof_1",
+   "FPW.StripPacked.lowDatumOp._proof_2",
+   "FPW.StripPacked.lowDatumOp._proof_4",
+   "FPW.StripPacked.lowDatumOp._proof_6",
+   "FPW.StripPacked.lowDatumOp._proof_7",
+   "FPW.StripPacked.lowDatum_bound",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 502,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.raw_lowDatumOp",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q K : ℕ) {p : ℝ → ℝ} {M : ℝ} (hp : Continuous p) (hb : ∀ x ∈ Set.Icc 0 T, |p x| ≤ M) (z : ↥FPW.StripEndpoint) (n : ℤ)\n  {x : ℝ},\n  x ∈ Set.Icc 0 T →\n    FPW.StripPacked.raw q ((FPW.StripPacked.lowDatumOp hT q K hp hb) z) n x = FPW.StripPacked.lowDatum K p (FPW.StripPacked.endpoint q z) n x",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.lowDatum",
+   "FPW.StripPacked.lowDatumOp",
+   "FPW.StripPacked.lowDatum_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_pack",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 508,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.datumValue",
+  "type": "{T : ℝ} → 0 < T → ℕ → ℕ → ↥FPW.StripEndpoint →L[ℝ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.datumValue._proof_1",
+   "FPW.StripPacked.datumValue._proof_2",
+   "FPW.StripPacked.datumValue._proof_3",
+   "FPW.StripPacked.datumValue._proof_4",
+   "FPW.StripPacked.lowDatumOp",
+   "FPW.StripPacked.lowDatumOp._proof_1",
+   "FPW.StripPacked.tiltOp._proof_1",
+   "FPW.StripPacked.tiltOp._proof_3",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 512,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "_private.FPW.StripVolterra.0.FPW.StripPacked.slope_bound",
+  "type": "∀ {T : ℝ}, ∀ x ∈ Set.Icc 0 T, |x - T| ≤ T",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 516,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.datumSlope",
+  "type": "{T : ℝ} → 0 < T → ℕ → ℕ → ↥FPW.StripEndpoint →L[ℝ] ↥(FPW.StripPacked T)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.datumSlope._proof_1",
+   "FPW.StripPacked.datumValue._proof_1",
+   "FPW.StripPacked.datumValue._proof_2",
+   "FPW.StripPacked.lowDatumOp",
+   "FPW.StripPacked.lowDatumOp._proof_1",
+   "FPW.StripPacked.tiltOp._proof_1",
+   "FPW.StripPacked.tiltOp._proof_3",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6",
+   "_private.FPW.StripVolterra.0.FPW.StripPacked.slope_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 520,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.raw_datumValue",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q K : ℕ) (z : ↥FPW.StripEndpoint) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T → FPW.StripPacked.raw q ((FPW.StripPacked.datumValue hT q K) z) n x = if K < n.natAbs then 0 else FPW.StripPacked.endpoint q z n",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.datumValue",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.lowDatum",
+   "FPW.StripPacked.lowDatumOp",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_lowDatumOp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 527,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.raw_datumSlope",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q K : ℕ) (d : ↥FPW.StripEndpoint) (n : ℤ) {x : ℝ},\n  x ∈ Set.Icc 0 T →\n    FPW.StripPacked.raw q ((FPW.StripPacked.datumSlope hT q K) d) n x = if K < n.natAbs then 0 else (x - T) • FPW.StripPacked.endpoint q d n",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.datumSlope",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_lowDatumOp",
+   "_private.FPW.StripVolterra.0.FPW.StripPacked.slope_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.byProfile.eq_1",
+  "type": "∀ (φ : ℤ → ℝ → ℝ) (f : ℤ → ℝ → ℂ) (n : ℤ) (x : ℝ), FPW.StripPacked.byProfile φ f n x = φ n x • f n x",
+  "uses": [
+   "FPW.StripPacked.byProfile"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.capSquare.eq_1",
+  "type": "∀ (K : ℕ) (n : ℤ) (x : ℝ), FPW.StripPacked.capSquare K n x = if K < n.natAbs then 0 else FPW.stripFreq n ^ 2",
+  "uses": [
+   "FPW.StripPacked.capSquare",
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.datumSlope._proof_1",
+  "type": "∀ {T : ℝ}, Continuous fun x => x - T",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.datumValue._proof_1",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.datumValue._proof_2",
+  "type": "∀ {T : ℝ}, LinearMap.CompatibleSMul ↥FPW.StripEndpoint ↥(FPW.StripPacked T) ℝ ℂ",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.datumValue._proof_1",
+   "FPW.StripPacked.lowDatumOp._proof_1",
+   "FPW.StripPacked.tiltOp._proof_1",
+   "FPW.StripPacked.tiltOp._proof_3",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.datumValue._proof_3",
+  "type": "Continuous fun x => 1",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.datumValue._proof_4",
+  "type": "∀ {T : ℝ}, ∀ x ∈ Set.Icc 0 T, |1| ≤ 1",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.datumValue.congr_simp",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q q_1 : ℕ), q = q_1 → ∀ (K K_1 : ℕ), K = K_1 → FPW.StripPacked.datumValue hT q K = FPW.StripPacked.datumValue hT q_1 K_1",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.datumValue"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowDatum.eq_1",
+  "type": "∀ (K : ℕ) (p : ℝ → ℝ) (z : ℤ → ℂ) (n : ℤ) (x : ℝ), FPW.StripPacked.lowDatum K p z n x = if K < n.natAbs then 0 else p x • z n",
+  "uses": [
+   "FPW.StripPacked.lowDatum"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowDatumOp._proof_1",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowDatumOp._proof_2",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (q K : ℕ) {p : ℝ → ℝ} {M : ℝ},\n      Continuous p →\n        (∀ x ∈ Set.Icc 0 T, |p x| ≤ M) → ∀ (z : ↥FPW.StripEndpoint), FPW.stripB T q (FPW.StripPacked.lowDatum K p (FPW.StripPacked.endpoint q z))",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.lowDatum",
+   "FPW.StripPacked.lowDatum_bound",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowDatumOp._proof_3",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (q K : ℕ) {p : ℝ → ℝ} {M : ℝ},\n      Continuous p →\n        (∀ x ∈ Set.Icc 0 T, |p x| ≤ M) →\n          ∀ (z w : ↥FPW.StripEndpoint), FPW.stripB T q (FPW.StripPacked.lowDatum K p (FPW.StripPacked.endpoint q (z + w)))",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.lowDatum",
+   "FPW.StripPacked.lowDatum_bound",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowDatumOp._proof_4",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q K : ℕ) {p : ℝ → ℝ} {M : ℝ} (hp : Continuous p) (hb : ∀ x ∈ Set.Icc 0 T, |p x| ≤ M) (z w : ↥FPW.StripEndpoint),\n  FPW.StripPacked.pack hT ⋯ = FPW.StripPacked.pack hT ⋯ + FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_add",
+   "FPW.StripPacked.lowDatum",
+   "FPW.StripPacked.lowDatumOp._proof_2",
+   "FPW.StripPacked.lowDatumOp._proof_3",
+   "FPW.StripPacked.lowDatum_bound",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_add",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowDatumOp._proof_5",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (q K : ℕ) {p : ℝ → ℝ} {M : ℝ},\n      Continuous p →\n        (∀ x ∈ Set.Icc 0 T, |p x| ≤ M) →\n          ∀ (c : ℂ) (z : ↥FPW.StripEndpoint), FPW.stripB T q (FPW.StripPacked.lowDatum K p (FPW.StripPacked.endpoint q (c • z)))",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.lowDatum",
+   "FPW.StripPacked.lowDatumOp._proof_1",
+   "FPW.StripPacked.lowDatum_bound",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowDatumOp._proof_6",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q K : ℕ) {p : ℝ → ℝ} {M : ℝ} (hp : Continuous p) (hb : ∀ x ∈ Set.Icc 0 T, |p x| ≤ M) (c : ℂ) (z : ↥FPW.StripEndpoint),\n  FPW.StripPacked.pack hT ⋯ = (RingHom.id ℂ) c • FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint_smul",
+   "FPW.StripPacked.lowDatum",
+   "FPW.StripPacked.lowDatumOp._proof_1",
+   "FPW.StripPacked.lowDatumOp._proof_2",
+   "FPW.StripPacked.lowDatumOp._proof_5",
+   "FPW.StripPacked.lowDatum_bound",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.raw_smul",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowDatumOp._proof_7",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q K : ℕ) {p : ℝ → ℝ} {M : ℝ} (hp : Continuous p) (hb : ∀ x ∈ Set.Icc 0 T, |p x| ≤ M) (z : ↥FPW.StripEndpoint),\n  ‖{ toFun := fun z => FPW.StripPacked.pack hT ⋯, map_add' := ⋯, map_smul' := ⋯ } z‖ ≤ Real.exp (↑K * T) * M * ‖z‖",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.lowDatum",
+   "FPW.StripPacked.lowDatumOp._proof_1",
+   "FPW.StripPacked.lowDatumOp._proof_2",
+   "FPW.StripPacked.lowDatumOp._proof_4",
+   "FPW.StripPacked.lowDatumOp._proof_6",
+   "FPW.StripPacked.lowDatum_bound",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowDatumOp.congr_simp",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q q_1 : ℕ),\n  q = q_1 →\n    ∀ (K K_1 : ℕ),\n      K = K_1 →\n        ∀ {p p_1 : ℝ → ℝ} (e_p : p = p_1) {M M_1 : ℝ} (e_M : M = M_1) (hp : Continuous p) (hb : ∀ x ∈ Set.Icc 0 T, |p x| ≤ M),\n          FPW.StripPacked.lowDatumOp hT q K hp hb = FPW.StripPacked.lowDatumOp hT q_1 K_1 ⋯ ⋯",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowDatumOp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.lowIntegral.eq_1",
+  "type": "∀ (T : ℝ) (K : ℕ) (α : ℝ) (f : ℤ → ℝ → ℂ) (n : ℤ),\n  FPW.StripPacked.lowIntegral T K α f n = if K < n.natAbs then 0 else FPW.StripPacked.vMode T (↑K + α) (f n)",
+  "uses": [
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.vMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.profileOp._proof_1",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (q : ℕ) (φ : ℤ → ℝ → ℝ) (M : ℝ),\n      (∀ (n : ℤ), Continuous (φ n)) →\n        (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, |φ n x| ≤ M) →\n          ∀ (U : ↥(FPW.StripPacked T)),\n            FPW.stripB T q (FPW.StripPacked.byProfile φ (FPW.StripPacked.raw q U)) ∧\n              FPW.stripBNorm T q (FPW.StripPacked.byProfile φ (FPW.StripPacked.raw q U)) ≤ M * FPW.stripBNorm T q (FPW.StripPacked.raw q U)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.byProfile",
+   "FPW.StripPacked.profile_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.profileOp._proof_2",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (q : ℕ) (φ : ℤ → ℝ → ℝ) (M : ℝ),\n      (∀ (n : ℤ), Continuous (φ n)) →\n        (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, |φ n x| ≤ M) →\n          ∀ (U : ↥(FPW.StripPacked T)), FPW.stripB T q (FPW.StripPacked.byProfile φ (FPW.StripPacked.raw q U))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.byProfile",
+   "FPW.StripPacked.profile_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.profileOp._proof_3",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (q : ℕ) (φ : ℤ → ℝ → ℝ) (M : ℝ),\n      (∀ (n : ℤ), Continuous (φ n)) →\n        (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, |φ n x| ≤ M) →\n          ∀ (U V : ↥(FPW.StripPacked T)), FPW.stripB T q (FPW.StripPacked.byProfile φ (FPW.StripPacked.raw q (U + V)))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.byProfile",
+   "FPW.StripPacked.profile_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.profileOp._proof_4",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q : ℕ) (φ : ℤ → ℝ → ℝ) (M : ℝ) (hc : ∀ (n : ℤ), Continuous (φ n)) (hb : ∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, |φ n x| ≤ M)\n  (U V : ↥(FPW.StripPacked T)), FPW.StripPacked.pack hT ⋯ = FPW.StripPacked.pack hT ⋯ + FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.byProfile",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.profileOp._proof_2",
+   "FPW.StripPacked.profileOp._proof_3",
+   "FPW.StripPacked.profile_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_add",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.profileOp._proof_5",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (q : ℕ) (φ : ℤ → ℝ → ℝ) (M : ℝ),\n      (∀ (n : ℤ), Continuous (φ n)) →\n        (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, |φ n x| ≤ M) →\n          ∀ (c : ℂ) (U : ↥(FPW.StripPacked T)), FPW.stripB T q (FPW.StripPacked.byProfile φ (FPW.StripPacked.raw q (c • U)))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.byProfile",
+   "FPW.StripPacked.profile_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.profileOp._proof_6",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q : ℕ) (φ : ℤ → ℝ → ℝ) (M : ℝ) (hc : ∀ (n : ℤ), Continuous (φ n)) (hb : ∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, |φ n x| ≤ M) (c : ℂ)\n  (U : ↥(FPW.StripPacked T)), FPW.StripPacked.pack hT ⋯ = (RingHom.id ℂ) c • FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.byProfile",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.profileOp._proof_2",
+   "FPW.StripPacked.profileOp._proof_5",
+   "FPW.StripPacked.profile_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.raw_smul",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.profileOp._proof_7",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q : ℕ) (φ : ℤ → ℝ → ℝ) (M : ℝ) (hc : ∀ (n : ℤ), Continuous (φ n)) (hb : ∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, |φ n x| ≤ M)\n  (U : ↥(FPW.StripPacked T)), ‖{ toFun := fun U => FPW.StripPacked.pack hT ⋯, map_add' := ⋯, map_smul' := ⋯ } U‖ ≤ M * ‖U‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.byProfile",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.StripPacked.profileOp._proof_1",
+   "FPW.StripPacked.profileOp._proof_2",
+   "FPW.StripPacked.profileOp._proof_4",
+   "FPW.StripPacked.profileOp._proof_6",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_norm",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.squareOp._proof_1",
+  "type": "∀ (K : ℕ) (x : ℤ), Continuous fun x_1 => Decidable.rec (fun h => FPW.stripFreq x ^ 2) (fun h => 0) (K.decLt x.natAbs)",
+  "uses": [
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tilt.eq_1",
+  "type": "∀ (T : ℝ) (K : ℕ) (r : ℝ) (n : ℤ) (x : ℝ), FPW.StripPacked.tilt T K r n x = if K < n.natAbs then 1 else Real.exp (r * (x - T))",
+  "uses": [
+   "FPW.StripPacked.tilt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tiltOp._proof_1",
+  "type": "ContinuousConstSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tiltOp._proof_2",
+  "type": "ContinuousConstSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tiltOp._proof_3",
+  "type": "∀ {T : ℝ} (i : ℤ), IsBoundedSMul ℝ C(↑(Set.Icc 0 T), ℂ)",
+  "uses": [
+   "FPW.StripPacked.tiltOp._proof_2",
+   "FPW.StripPacked.volterra._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tiltOp._proof_4",
+  "type": "∀ {T : ℝ}, LinearMap.CompatibleSMul ↥(FPW.StripPacked T) ↥(FPW.StripPacked T) ℝ ℂ",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.tiltOp._proof_1",
+   "FPW.StripPacked.tiltOp._proof_3",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tiltOp._proof_5",
+  "type": "∀ {T : ℝ} (K : ℕ) (r : ℝ) (n : ℤ), ∀ x ∈ Set.Icc 0 T, |FPW.StripPacked.tilt T K r n x| ≤ Real.exp (|r| * T)",
+  "uses": [
+   "FPW.StripPacked.tilt",
+   "FPW.StripPacked.tilt_le",
+   "FPW.StripPacked.tilt_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tiltOp.congr_simp",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (q q_1 : ℕ),\n  q = q_1 → ∀ (K K_1 : ℕ), K = K_1 → ∀ (r r_1 : ℝ), r = r_1 → FPW.StripPacked.tiltOp hT q K r = FPW.StripPacked.tiltOp hT q_1 K_1 r_1",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.tiltOp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.tilt_cancel._simp_1_2",
+  "type": "∀ (x y : ℝ), Real.exp x * Real.exp y = Real.exp (x + y)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.vKernel.eq_1",
+  "type": "∀ (r x y : ℝ), FPW.StripPacked.vKernel r x y = (y - x) * Real.exp (r * (x - y))",
+  "uses": [
+   "FPW.StripPacked.vKernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.vMode.eq_1",
+  "type": "∀ (T r : ℝ) (f : ℝ → ℂ) (x : ℝ), FPW.StripPacked.vMode T r f x = ∫ (y : ℝ) in x..T, FPW.StripPacked.vKernel r x y • f y",
+  "uses": [
+   "FPW.StripPacked.vKernel",
+   "FPW.StripPacked.vMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra._proof_1",
+  "type": "∀ {T : ℝ}, CompactSpace ↑(Set.Icc 0 T)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra._proof_10",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (s K : ℕ) {α : ℝ},\n      0 < α → ∀ (c : ℂ) (U : ↥(FPW.StripPacked T)), FPW.stripB T (s + 1) (FPW.StripPacked.lowIntegral T K α (FPW.StripPacked.raw s (c • U)))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.lowIntegral_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra._proof_11",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ) {α : ℝ} (hα : 0 < α) (c : ℂ) (U : ↥(FPW.StripPacked T)),\n  FPW.StripPacked.pack hT ⋯ = (RingHom.id ℂ) c • FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.lowIntegral_bound",
+   "FPW.StripPacked.lowIntegral_smul",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.raw_smul",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_10",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6",
+   "FPW.StripPacked.volterra._proof_7",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra._proof_12",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ) {α : ℝ} (hα : 0 < α) (U : ↥(FPW.StripPacked T)),\n  ‖{ toFun := fun U => FPW.StripPacked.pack hT ⋯, map_add' := ⋯, map_smul' := ⋯ } U‖ ≤ (↑K + 1) * (T / α) * ‖U‖",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.pack_norm",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_norm",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_11",
+   "FPW.StripPacked.volterra._proof_2",
+   "FPW.StripPacked.volterra._proof_3",
+   "FPW.StripPacked.volterra._proof_4",
+   "FPW.StripPacked.volterra._proof_6",
+   "FPW.StripPacked.volterra._proof_7",
+   "FPW.StripPacked.volterra._proof_9",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra._proof_2",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (s K : ℕ) {α : ℝ},\n      0 < α →\n        ∀ (U : ↥(FPW.StripPacked T)),\n          FPW.stripB T (s + 1) (FPW.StripPacked.lowIntegral T K α (FPW.StripPacked.raw s U)) ∧\n            FPW.stripBNorm T (s + 1) (FPW.StripPacked.lowIntegral T K α (FPW.StripPacked.raw s U)) ≤\n              (↑K + 1) * (T / α) * FPW.stripBNorm T s (FPW.StripPacked.raw s U)",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.lowIntegral_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra._proof_3",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra._proof_4",
+  "type": "ContinuousConstSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra._proof_5",
+  "type": "ContinuousConstSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra._proof_6",
+  "type": "∀ {T : ℝ} (i : ℤ), IsBoundedSMul ℂ C(↑(Set.Icc 0 T), ℂ)",
+  "uses": [
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra._proof_7",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (s K : ℕ) {α : ℝ}, 0 < α → ∀ (U : ↥(FPW.StripPacked T)), FPW.stripB T (s + 1) (FPW.StripPacked.lowIntegral T K α (FPW.StripPacked.raw s U))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.lowIntegral_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra._proof_8",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (s K : ℕ) {α : ℝ},\n      0 < α → ∀ (U V : ↥(FPW.StripPacked T)), FPW.stripB T (s + 1) (FPW.StripPacked.lowIntegral T K α (FPW.StripPacked.raw s (U + V)))",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.lowIntegral_bound",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterra._proof_9",
+  "type": "∀ {T : ℝ} (hT : 0 < T) (s K : ℕ) {α : ℝ} (hα : 0 < α) (U V : ↥(FPW.StripPacked T)),\n  FPW.StripPacked.pack hT ⋯ = FPW.StripPacked.pack hT ⋯ + FPW.StripPacked.pack hT ⋯",
+  "uses": [
+   "FPW.StripPacked",
+   "FPW.StripPacked.lowIntegral",
+   "FPW.StripPacked.lowIntegral_add",
+   "FPW.StripPacked.lowIntegral_bound",
+   "FPW.StripPacked.pack",
+   "FPW.StripPacked.raw",
+   "FPW.StripPacked.raw_add",
+   "FPW.StripPacked.raw_continuous",
+   "FPW.StripPacked.raw_ext",
+   "FPW.StripPacked.raw_mem",
+   "FPW.StripPacked.raw_pack",
+   "FPW.StripPacked.volterra._proof_1",
+   "FPW.StripPacked.volterra._proof_7",
+   "FPW.StripPacked.volterra._proof_8",
+   "FPW.stripB",
+   "FPW.stripBNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripVolterra",
+  "module": "FPW.StripVolterra",
+  "name": "FPW.StripPacked.volterraMode_terminal._abel_1_1",
+  "type": "∀ {T : ℝ} {u v : ℝ → ℂ} ⦃x : ℝ⦄, u x = u T + (x - T) • v T + (-((x - T) • v T) - u T) + u x",
+  "uses": []
+ }
+]

@@ -1,0 +1,367 @@
+[
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.exterior",
+  "type": "Set ℂ → Set ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 16,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Admissible",
+  "type": "Set ℂ → Prop",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Admissible.isOpen",
+  "type": "∀ {D : Set ℂ}, FPW.Admissible D → IsOpen D",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Jordan",
+   "FPW.Jordan._proof_1",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.exterior_anti",
+  "type": "∀ {D E : Set ℂ}, D ⊆ E → FPW.exterior E ⊆ FPW.exterior D",
+  "uses": [
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.exterior_open",
+  "type": "∀ (D : Set ℂ), IsOpen (FPW.exterior D)",
+  "uses": [
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 32,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.total",
+  "type": "ℝ → ℂ → FPW.Field → FPW.Field",
+  "uses": [
+   "FPW.Field",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 35,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Solution",
+  "type": "ℝ → ℂ → Set ℂ → FPW.Field → FPW.Field → Prop",
+  "uses": [
+   "FPW.Field",
+   "FPW.Solution.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 35,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Solution.casesOn",
+  "type": "{k : ℝ} →\n  {d : ℂ} →\n    {D : Set ℂ} →\n      {s F : FPW.Field} →\n        {motive : FPW.Solution k d D s F → Sort u} →\n          (t : FPW.Solution k d D s F) →\n            ((pde : FPW.Helmholtz k (FPW.total k d s) (FPW.exterior D)) →\n                (trace : ContinuousOn (FPW.total k d s) Dᶜ) →\n                  (wall : ∀ x ∈ frontier D, FPW.total k d s x = 0) →\n                    (outgoing : FPW.Sommerfeld k s) → (far : FPW.FarExpansion k s F) → motive ⋯) →\n              motive t",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Solution",
+   "FPW.Solution.mk",
+   "FPW.Solution.rec",
+   "FPW.Sommerfeld",
+   "FPW.exterior",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 35,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Solution.mk",
+  "type": "∀ {k : ℝ} {d : ℂ} {D : Set ℂ} {s F : FPW.Field},\n  FPW.Helmholtz k (FPW.total k d s) (FPW.exterior D) →\n    ContinuousOn (FPW.total k d s) Dᶜ →\n      (∀ x ∈ frontier D, FPW.total k d s x = 0) → FPW.Sommerfeld k s → FPW.FarExpansion k s F → FPW.Solution k d D s F",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Solution",
+   "FPW.Solution.mk",
+   "FPW.Sommerfeld",
+   "FPW.exterior",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 35,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Solution.rec",
+  "type": "{k : ℝ} →\n  {d : ℂ} →\n    {D : Set ℂ} →\n      {s F : FPW.Field} →\n        {motive : FPW.Solution k d D s F → Sort u} →\n          ((pde : FPW.Helmholtz k (FPW.total k d s) (FPW.exterior D)) →\n              (trace : ContinuousOn (FPW.total k d s) Dᶜ) →\n                (wall : ∀ x ∈ frontier D, FPW.total k d s x = 0) → (outgoing : FPW.Sommerfeld k s) → (far : FPW.FarExpansion k s F) → motive ⋯) →\n            (t : FPW.Solution k d D s F) → motive t",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Solution",
+   "FPW.Solution.mk",
+   "FPW.Sommerfeld",
+   "FPW.exterior",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 35,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Solution.recOn",
+  "type": "{k : ℝ} →\n  {d : ℂ} →\n    {D : Set ℂ} →\n      {s F : FPW.Field} →\n        {motive : FPW.Solution k d D s F → Sort u} →\n          (t : FPW.Solution k d D s F) →\n            ((pde : FPW.Helmholtz k (FPW.total k d s) (FPW.exterior D)) →\n                (trace : ContinuousOn (FPW.total k d s) Dᶜ) →\n                  (wall : ∀ x ∈ frontier D, FPW.total k d s x = 0) →\n                    (outgoing : FPW.Sommerfeld k s) → (far : FPW.FarExpansion k s F) → motive ⋯) →\n              motive t",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Solution",
+   "FPW.Solution.mk",
+   "FPW.Solution.rec",
+   "FPW.Sommerfeld",
+   "FPW.exterior",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Solution.pde",
+  "type": "∀ {k : ℝ} {d : ℂ} {D : Set ℂ} {s F : FPW.Field}, FPW.Solution k d D s F → FPW.Helmholtz k (FPW.total k d s) (FPW.exterior D)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Solution",
+   "FPW.exterior",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Solution.trace",
+  "type": "∀ {k : ℝ} {d : ℂ} {D : Set ℂ} {s F : FPW.Field}, FPW.Solution k d D s F → ContinuousOn (FPW.total k d s) Dᶜ",
+  "uses": [
+   "FPW.Field",
+   "FPW.Solution",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 38,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Solution.wall",
+  "type": "∀ {k : ℝ} {d : ℂ} {D : Set ℂ} {s F : FPW.Field}, FPW.Solution k d D s F → ∀ x ∈ frontier D, FPW.total k d s x = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Solution",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 39,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Solution.outgoing",
+  "type": "∀ {k : ℝ} {d : ℂ} {D : Set ℂ} {s F : FPW.Field}, FPW.Solution k d D s F → FPW.Sommerfeld k s",
+  "uses": [
+   "FPW.Field",
+   "FPW.Solution",
+   "FPW.Sommerfeld"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Solution.far",
+  "type": "∀ {k : ℝ} {d : ℂ} {D : Set ℂ} {s F : FPW.Field}, FPW.Solution k d D s F → FPW.FarExpansion k s F",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Solution"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 42,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.UniqueAt",
+  "type": "ℝ → ℂ → Prop",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Field",
+   "FPW.SameData",
+   "FPW.Solution"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 46,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.TS_FPW2D_v1",
+  "type": "Prop",
+  "uses": [
+   "FPW.UniqueAt"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 50,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.SharedGeometry",
+  "type": "Set ℂ → Set ℂ → Prop",
+  "uses": [
+   "FPW.Jordan"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.SharedGeometry.distinct",
+  "type": "∀ {D E : Set ℂ}, FPW.SharedGeometry D E → D.Nonempty ∧ E.Nonempty ∧ closure D ⊂ closure E",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.Jordan._proof_1",
+   "FPW.SharedGeometry"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 68,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.NestedCollision",
+  "type": "ℝ → ℂ → Prop",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Field",
+   "FPW.SharedGeometry",
+   "FPW.Solution"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 72,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.AllParameterCounterexamples",
+  "type": "Prop",
+  "uses": [
+   "FPW.NestedCollision"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 75,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Solution.enlarge",
+  "type": "∀ {k : ℝ} {d : ℂ} {D E : Set ℂ} {s F : FPW.Field},\n  FPW.Solution k d D s F → D ⊆ E → (∀ x ∈ frontier E, FPW.total k d s x = 0) → FPW.Solution k d E s F",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz._proof_1",
+   "FPW.Solution",
+   "FPW.Solution.far",
+   "FPW.Solution.mk",
+   "FPW.Solution.outgoing",
+   "FPW.Solution.pde",
+   "FPW.Solution.trace",
+   "FPW.exterior",
+   "FPW.exterior_anti",
+   "FPW.second",
+   "FPW.total"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 81,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.NestedCollision.refutes",
+  "type": "∀ {k : ℝ} {d : ℂ}, FPW.NestedCollision k d → ¬FPW.UniqueAt k d",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Field",
+   "FPW.NestedCollision",
+   "FPW.SharedGeometry",
+   "FPW.Solution",
+   "FPW.UniqueAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 88,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.AllParameterCounterexamples.refutes",
+  "type": "FPW.AllParameterCounterexamples → ¬FPW.TS_FPW2D_v1",
+  "uses": [
+   "FPW.AllParameterCounterexamples",
+   "FPW.NestedCollision.refutes",
+   "FPW.TS_FPW2D_v1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.Contract",
+  "module": "FPW.Contract",
+  "name": "FPW.Solution.mk._flat_ctor",
+  "type": "∀ {k : ℝ} {d : ℂ} {D : Set ℂ} {s F : FPW.Field},\n  FPW.Helmholtz k (FPW.total k d s) (FPW.exterior D) →\n    ContinuousOn (FPW.total k d s) Dᶜ →\n      (∀ x ∈ frontier D, FPW.total k d s x = 0) → FPW.Sommerfeld k s → FPW.FarExpansion k s F → FPW.Solution k d D s F",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Solution",
+   "FPW.Solution.mk",
+   "FPW.Sommerfeld",
+   "FPW.exterior",
+   "FPW.total"
+  ]
+ }
+]

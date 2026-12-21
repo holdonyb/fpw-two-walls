@@ -1,0 +1,299 @@
+[
+ {
+  "kind": "theorem",
+  "line": 11,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.weight_radial_bound",
+  "type": "∀ (n : ℕ) {x : ℝ},\n  0 ≤ x →\n    0 < FPW.Nicholson.w n x + FPW.Nicholson.v₁ n x ∧\n      FPW.Nicholson.w n x + FPW.Nicholson.v₁ n x ≤ (1 + FPW.Nicholson.order n) * FPW.Nicholson.w n x",
+  "uses": [
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.order._proof_1",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w.eq_1",
+   "FPW.Nicholson.w₁"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.radial_avg_bound",
+  "type": "∀ (n : ℕ) {r : ℝ},\n  0 < r →\n    0 < FPW.Nicholson.avg (FPW.Nicholson.w n) r + FPW.Nicholson.avg (FPW.Nicholson.v₁ n) r ∧\n      FPW.Nicholson.avg (FPW.Nicholson.w n) r + FPW.Nicholson.avg (FPW.Nicholson.v₁ n) r ≤\n        (1 + FPW.Nicholson.order n) * FPW.Nicholson.avg (FPW.Nicholson.w n) r",
+  "uses": [
+   "FPW.Nicholson.Test",
+   "FPW.Nicholson.Test.avg_lin",
+   "FPW.Nicholson.Test.cont",
+   "FPW.Nicholson.Test.growth",
+   "FPW.Nicholson.Test.lin",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_integrable",
+   "FPW.Nicholson.kernel",
+   "FPW.Nicholson.kernel_pos",
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.v₁_test",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w_cont",
+   "FPW.Nicholson.w_slow",
+   "FPW.Nicholson.w_test",
+   "_private.FPW.NicholsonDtN.0.FPW.Nicholson.weight_radial_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 68,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "FPW.Nicholson.OutgoingBessel.mode_ne_zero",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ}, FPW.Nicholson.OutgoingBessel n H P → ∀ {r : ℝ}, 0 < r → H r ≠ 0",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.nicholson",
+   "FPW.macdonaldMoment",
+   "FPW.nicholsonIntegrand",
+   "FPW.nicholson_integral_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 75,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.identity_scaled",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  FPW.Nicholson.OutgoingBessel n H P → ∀ {r : ℝ}, 0 < r → r * ‖H r‖ ^ 2 = 8 / Real.pi ^ 2 * FPW.Nicholson.avg (FPW.Nicholson.w n) r",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.nicholson",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_eq_nicholson",
+   "FPW.Nicholson.w",
+   "FPW.macdonaldMoment",
+   "FPW.nicholsonIntegrand"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.differentiated",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  FPW.Nicholson.OutgoingBessel n H P →\n    ∀ {r : ℝ},\n      0 < r →\n        -2 * r ^ 2 * FPW.Nicholson.phasePair (H r) (P r) =\n          8 / Real.pi ^ 2 * (FPW.Nicholson.avg (FPW.Nicholson.w n) r + FPW.Nicholson.avg (FPW.Nicholson.v₁ n) r)",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.first",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_w_deriv",
+   "FPW.Nicholson.phasePair",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.w",
+   "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.identity_scaled"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 102,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "FPW.Nicholson.OutgoingBessel.dtn_real",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ}, FPW.Nicholson.OutgoingBessel n H P → ∀ {r : ℝ}, 0 < r → -(1 + 2 * ↑n) / (2 * r) ≤ (P r / H r).re ∧ (P r / H r).re < 0",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.mode_ne_zero",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.order",
+   "FPW.Nicholson.order._proof_1",
+   "FPW.Nicholson.order.eq_1",
+   "FPW.Nicholson.phasePair",
+   "FPW.Nicholson.phasePair.eq_1",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.w",
+   "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.differentiated",
+   "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.identity_scaled",
+   "_private.FPW.NicholsonDtN.0.FPW.Nicholson.radial_avg_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 125,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.flux",
+  "type": "(ℝ → ℂ) → (ℝ → ℂ) → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 128,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.flux_deriv",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ}, FPW.Nicholson.OutgoingBessel n H P → ∀ {r : ℝ}, 0 < r → HasDerivAt (FPW.Nicholson.OutgoingBessel.flux✝ H P) 0 r",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.first",
+   "FPW.Nicholson.OutgoingBessel.second",
+   "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.flux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 140,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.flux_limit",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  FPW.Nicholson.OutgoingBessel n H P → Filter.Tendsto (FPW.Nicholson.OutgoingBessel.flux✝ H P) Filter.atTop (nhds (2 / Real.pi))",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.amplitude",
+   "FPW.Nicholson.OutgoingBessel.outgoing",
+   "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.flux",
+   "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.flux.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 166,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "FPW.Nicholson.OutgoingBessel.radial_flux",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ}, FPW.Nicholson.OutgoingBessel n H P → ∀ {r : ℝ}, 0 < r → r * ((H r).re * (P r).im - (H r).im * (P r).re) = 2 / Real.pi",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.flux",
+   "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.flux_deriv",
+   "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.flux_limit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 176,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "FPW.Nicholson.OutgoingBessel.dtn_imag",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  FPW.Nicholson.OutgoingBessel n H P → ∀ {r : ℝ}, 0 < r → (P r / H r).im = 2 / (Real.pi * r * ‖H r‖ ^ 2) ∧ 0 < (P r / H r).im",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.mode_ne_zero",
+   "FPW.Nicholson.OutgoingBessel.radial_flux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 190,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "FPW.Nicholson.modulus_zero_le",
+  "type": "∀ {H P : ℕ → ℝ → ℂ}, (∀ (n : ℕ), FPW.Nicholson.OutgoingBessel n (H n) (P n)) → ∀ {r : ℝ}, 0 < r → ∀ (n : ℕ), ‖H 0 r‖ ^ 2 ≤ ‖H n r‖ ^ 2",
+  "uses": [
+   "FPW.MacdonaldData.pos₀",
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.nicholson",
+   "FPW.macdonaldMoment",
+   "FPW.macdonaldMoment_data",
+   "FPW.nicholsonIntegrand",
+   "FPW.nicholsonIntegrand._proof_1",
+   "FPW.nicholson_integrable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 204,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "FPW.Nicholson.dtn_bound",
+  "type": "∀ {H P : ℕ → ℝ → ℂ},\n  (∀ (n : ℕ), FPW.Nicholson.OutgoingBessel n (H n) (P n)) →\n    ∀ {r : ℝ}, 0 < r → ∀ (n : ℕ), ‖P n r / H n r‖ ≤ (1 + 2 * ↑n) / (2 * r) + 2 / (Real.pi * r * ‖H 0 r‖ ^ 2)",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.dtn_imag",
+   "FPW.Nicholson.OutgoingBessel.dtn_real",
+   "FPW.Nicholson.OutgoingBessel.mode_ne_zero",
+   "FPW.Nicholson.modulus_zero_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.differentiated._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.differentiated._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.differentiated._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.differentiated._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.differentiated._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.differentiated._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.differentiated._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.flux.eq_1",
+  "type": "∀ (H P : ℝ → ℂ) (r : ℝ), FPW.Nicholson.OutgoingBessel.flux✝ H P r = r * ((H r).re * (P r).im - (H r).im * (P r).re)",
+  "uses": [
+   "_private.FPW.NicholsonDtN.0.FPW.Nicholson.OutgoingBessel.flux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonDtN",
+  "module": "FPW.NicholsonDtN",
+  "name": "_private.FPW.NicholsonDtN.0.FPW.Nicholson.radial_avg_bound._simp_1_1",
+  "type": "∀ {α : Type u_2} {m0 : MeasurableSpace α} {μ : MeasureTheory.Measure α} {s : Set α}, (μ.restrict s = 0) = (μ s = 0)",
+  "uses": []
+ }
+]

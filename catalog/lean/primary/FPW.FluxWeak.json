@@ -1,0 +1,158 @@
+[
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.FluxWeak",
+  "module": "FPW.FluxWeak",
+  "name": "FPW.Flow.continuous_localized_mul",
+  "type": "∀ {Ω : Set ℂ} {u φ : ℂ → ℂ}, IsOpen Ω → Continuous φ → tsupport φ ⊆ Ω → ContinuousOn u Ω → Continuous fun x => φ x * u x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.FluxWeak",
+  "module": "FPW.FluxWeak",
+  "name": "FPW.Flow.integrable_localized_mul",
+  "type": "∀ {Ω : Set ℂ} {u φ : ℂ → ℂ},\n  IsOpen Ω →\n    Continuous φ → HasCompactSupport φ → tsupport φ ⊆ Ω → ContinuousOn u Ω → MeasureTheory.Integrable (fun x => φ x * u x) MeasureTheory.volume",
+  "uses": [
+   "FPW.Flow.continuous_localized_mul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 38,
+  "lookup": "FPW.FluxWeak",
+  "module": "FPW.FluxWeak",
+  "name": "FPW.Flow.directional_C1",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u : ℂ → ℂ}, IsOpen Ω → FPW.Helmholtz k u Ω → ∀ (e : ℂ), ContDiffOn ℝ 1 (fun x => (fderiv ℝ u x) e) Ω",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.FluxWeak",
+  "module": "FPW.FluxWeak",
+  "name": "FPW.Flow.second_continuousOn",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u : ℂ → ℂ}, IsOpen Ω → FPW.Helmholtz k u Ω → ∀ (e : ℂ), ContinuousOn (FPW.second u e) Ω",
+  "uses": [
+   "FPW.Flow.directional_C1",
+   "FPW.Helmholtz",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.FluxWeak",
+  "module": "FPW.FluxWeak",
+  "name": "FPW.Flow.weak_mul_integrable",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u φ : ℂ → ℂ},\n  IsOpen Ω →\n    FPW.Helmholtz k u Ω →\n      ContDiff ℝ 1 φ → HasCompactSupport φ → tsupport φ ⊆ Ω → MeasureTheory.Integrable (fun x => φ x * u x) MeasureTheory.volume",
+  "uses": [
+   "FPW.Flow.integrable_localized_mul",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.FluxWeak",
+  "module": "FPW.FluxWeak",
+  "name": "FPW.Flow.weak_rhs_integrable",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u φ : ℂ → ℂ},\n  IsOpen Ω →\n    FPW.Helmholtz k u Ω →\n      ContDiff ℝ 1 φ → HasCompactSupport φ → tsupport φ ⊆ Ω → MeasureTheory.Integrable (fun x => ↑k ^ 2 * φ x * u x) MeasureTheory.volume",
+  "uses": [
+   "FPW.Flow.weak_mul_integrable",
+   "FPW.Helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 60,
+  "lookup": "FPW.FluxWeak",
+  "module": "FPW.FluxWeak",
+  "name": "FPW.Flow.weak_dir_integrable",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u φ : ℂ → ℂ},\n  IsOpen Ω →\n    FPW.Helmholtz k u Ω →\n      ContDiff ℝ 1 φ →\n        HasCompactSupport φ →\n          tsupport φ ⊆ Ω → ∀ (e : ℂ), MeasureTheory.Integrable (fun x => (fderiv ℝ φ x) e * (fderiv ℝ u x) e) MeasureTheory.volume",
+  "uses": [
+   "FPW.Flow.directional_C1",
+   "FPW.Flow.integrable_localized_mul",
+   "FPW.Helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 67,
+  "lookup": "FPW.FluxWeak",
+  "module": "FPW.FluxWeak",
+  "name": "FPW.Flow.weak_lhs_integrable",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u φ : ℂ → ℂ},\n  IsOpen Ω →\n    FPW.Helmholtz k u Ω →\n      ContDiff ℝ 1 φ →\n        HasCompactSupport φ →\n          tsupport φ ⊆ Ω →\n            MeasureTheory.Integrable (fun x => (fderiv ℝ φ x) 1 * (fderiv ℝ u x) 1 + (fderiv ℝ φ x) Complex.I * (fderiv ℝ u x) Complex.I)\n              MeasureTheory.volume",
+  "uses": [
+   "FPW.Flow.weak_dir_integrable",
+   "FPW.Helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 72,
+  "lookup": "FPW.FluxWeak",
+  "module": "FPW.FluxWeak",
+  "name": "FPW.Flow.weak_second_integrable",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u φ : ℂ → ℂ},\n  IsOpen Ω →\n    FPW.Helmholtz k u Ω →\n      ContDiff ℝ 1 φ →\n        HasCompactSupport φ → tsupport φ ⊆ Ω → ∀ (e : ℂ), MeasureTheory.Integrable (fun x => φ x * FPW.second u e x) MeasureTheory.volume",
+  "uses": [
+   "FPW.Flow.integrable_localized_mul",
+   "FPW.Flow.second_continuousOn",
+   "FPW.Helmholtz",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 75,
+  "lookup": "FPW.FluxWeak",
+  "module": "FPW.FluxWeak",
+  "name": "FPW.Flow.weak_first_integrable",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u φ : ℂ → ℂ},\n  IsOpen Ω →\n    FPW.Helmholtz k u Ω →\n      ContDiff ℝ 1 φ →\n        HasCompactSupport φ → tsupport φ ⊆ Ω → ∀ (e : ℂ), MeasureTheory.Integrable (fun x => φ x * (fderiv ℝ u x) e) MeasureTheory.volume",
+  "uses": [
+   "FPW.Flow.directional_C1",
+   "FPW.Flow.integrable_localized_mul",
+   "FPW.Helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 79,
+  "lookup": "FPW.FluxWeak",
+  "module": "FPW.FluxWeak",
+  "name": "FPW.Flow.weak_direction",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u φ : ℂ → ℂ},\n  IsOpen Ω →\n    FPW.Helmholtz k u Ω →\n      ContDiff ℝ 1 φ →\n        HasCompactSupport φ → tsupport φ ⊆ Ω → ∀ (e : ℂ), ∫ (x : ℂ), (fderiv ℝ φ x) e * (fderiv ℝ u x) e = -∫ (x : ℂ), φ x * FPW.second u e x",
+  "uses": [
+   "FPW.Flow.directional_C1",
+   "FPW.Flow.weak_dir_integrable",
+   "FPW.Flow.weak_first_integrable",
+   "FPW.Flow.weak_second_integrable",
+   "FPW.Helmholtz",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 91,
+  "lookup": "FPW.FluxWeak",
+  "module": "FPW.FluxWeak",
+  "name": "FPW.Flow.weak",
+  "type": "∀ {Ω : Set ℂ} {k : ℝ} {u φ : ℂ → ℂ},\n  IsOpen Ω →\n    FPW.Helmholtz k u Ω →\n      ContDiff ℝ 1 φ →\n        HasCompactSupport φ →\n          tsupport φ ⊆ Ω →\n            ∫ (x : ℂ), (fderiv ℝ φ x) 1 * (fderiv ℝ u x) 1 + (fderiv ℝ φ x) Complex.I * (fderiv ℝ u x) Complex.I = ∫ (x : ℂ), ↑k ^ 2 * φ x * u x",
+  "uses": [
+   "FPW.Flow.weak_dir_integrable",
+   "FPW.Flow.weak_direction",
+   "FPW.Flow.weak_second_integrable",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second"
+  ]
+ }
+]

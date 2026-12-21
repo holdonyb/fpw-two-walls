@@ -1,0 +1,629 @@
+[
+ {
+  "kind": "other",
+  "line": 12,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.ringRadius",
+  "type": "ℕ → ℝ",
+  "uses": [
+   "FPW.ringRadius._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.ringAngle",
+  "type": "{N : ℕ} → Fin N → ℝ",
+  "uses": [
+   "FPW.ringAngle._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 17,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.ringCenter",
+  "type": "{N : ℕ} → Fin N → ℂ",
+  "uses": [
+   "FPW.ringAngle",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.ringWeight",
+  "type": "{N : ℕ} → Fin N → ℝ",
+  "uses": [
+   "FPW.ringAngle",
+   "FPW.ringAngle._proof_1",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.microRadius",
+  "type": "ℝ → {N : ℕ} → Fin N → ℝ",
+  "uses": [
+   "FPW.ringAngle._proof_1",
+   "FPW.ringRadius",
+   "FPW.ringWeight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 26,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.microClosedDisk",
+  "type": "ℝ → {N : ℕ} → Fin N → Set ℂ",
+  "uses": [
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 30,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.microEnvelope",
+  "type": "ℝ → ℕ → ℝ",
+  "uses": [
+   "FPW.microEnvelope._proof_1",
+   "FPW.ringRadius",
+   "FPW.ringRadius._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 33,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.ringRadius_nonneg",
+  "type": "∀ (N : ℕ), 0 ≤ FPW.ringRadius N",
+  "uses": [
+   "FPW.ringRadius",
+   "FPW.ringRadius._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.ringRadius_pos",
+  "type": "∀ {N : ℕ}, 0 < N → 0 < FPW.ringRadius N",
+  "uses": [
+   "FPW.ringRadius",
+   "FPW.ringRadius._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.ringWeight_bounds",
+  "type": "∀ {N : ℕ} (j : Fin N), 1 ≤ FPW.ringWeight j ∧ FPW.ringWeight j ≤ 3",
+  "uses": [
+   "FPW.ringAngle",
+   "FPW.ringAngle._proof_1",
+   "FPW.ringRadius",
+   "FPW.ringWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 48,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.microRadius_pos",
+  "type": "∀ (M : ℝ) {N : ℕ} (j : Fin N), 0 < FPW.microRadius M j",
+  "uses": [
+   "FPW.microRadius",
+   "FPW.ringAngle._proof_1",
+   "FPW.ringRadius",
+   "FPW.ringWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 51,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.microRadius_le_envelope",
+  "type": "∀ {M : ℝ}, 0 < M → ∀ {N : ℕ} (j : Fin N), FPW.microRadius M j ≤ FPW.microEnvelope M N",
+  "uses": [
+   "FPW.microEnvelope",
+   "FPW.microEnvelope._proof_1",
+   "FPW.microRadius",
+   "FPW.ringAngle._proof_1",
+   "FPW.ringRadius",
+   "FPW.ringRadius._proof_1",
+   "FPW.ringRadius_pos",
+   "FPW.ringWeight",
+   "FPW.ringWeight_bounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 72,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.ringRadius_tendsto_atTop",
+  "type": "Filter.Tendsto FPW.ringRadius Filter.atTop Filter.atTop",
+  "uses": [
+   "FPW.ringRadius",
+   "FPW.ringRadius._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 75,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.microEnvelope_tendsto_zero",
+  "type": "∀ {M : ℝ}, 0 < M → Filter.Tendsto (FPW.microEnvelope M) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.microEnvelope",
+   "FPW.microEnvelope._proof_1",
+   "FPW.ringRadius",
+   "FPW.ringRadius._proof_1",
+   "FPW.ringRadius_tendsto_atTop"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 81,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.eventually_microRadius_lt",
+  "type": "∀ {M ε : ℝ}, 0 < M → 0 < ε → ∀ᶠ (N : ℕ) in Filter.atTop, ∀ (j : Fin N), FPW.microRadius M j < ε",
+  "uses": [
+   "FPW.microEnvelope",
+   "FPW.microEnvelope_tendsto_zero",
+   "FPW.microRadius",
+   "FPW.microRadius_le_envelope"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 86,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.norm_ringCenter",
+  "type": "∀ {N : ℕ} (j : Fin N), ‖FPW.ringCenter j‖ = FPW.ringRadius N",
+  "uses": [
+   "FPW.ringAngle",
+   "FPW.ringCenter",
+   "FPW.ringCenter.eq_1",
+   "FPW.ringRadius",
+   "FPW.ringRadius_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 90,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "_private.FPW.RingGeometry.0.FPW.norm_unitChord",
+  "type": "∀ (x y : ℝ), ‖Complex.exp (Complex.I * ↑x) - Complex.exp (Complex.I * ↑y)‖ = |2 * Real.sin ((x - y) / 2)|",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 102,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.ringCenter_dist_eq",
+  "type": "∀ {N : ℕ} (i j : Fin N), dist (FPW.ringCenter i) (FPW.ringCenter j) = FPW.ringRadius N * |2 * Real.sin ((FPW.ringAngle i - FPW.ringAngle j) / 2)|",
+  "uses": [
+   "FPW.ringAngle",
+   "FPW.ringCenter",
+   "FPW.ringCenter.eq_1",
+   "FPW.ringRadius",
+   "FPW.ringRadius_nonneg",
+   "_private.FPW.RingGeometry.0.FPW.norm_unitChord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 108,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "_private.FPW.RingGeometry.0.FPW.sine_lower",
+  "type": "∀ {x d : ℝ}, 0 ≤ d → d ≤ x → d ≤ Real.pi - x → 2 / Real.pi * d ≤ Real.sin x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 118,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "_private.FPW.RingGeometry.0.FPW.ringCenter_dist_of_lt",
+  "type": "∀ {N : ℕ} {i j : Fin N}, i < j → 4 / 5 ≤ dist (FPW.ringCenter i) (FPW.ringCenter j)",
+  "uses": [
+   "FPW.ringAngle",
+   "FPW.ringAngle._proof_1",
+   "FPW.ringCenter",
+   "FPW.ringCenter_dist_eq",
+   "FPW.ringRadius",
+   "FPW.ringRadius._proof_1",
+   "FPW.ringRadius_nonneg",
+   "_private.FPW.RingGeometry.0.FPW.sine_lower"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 151,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.ringCenter_dist_lower",
+  "type": "∀ {N : ℕ} {i j : Fin N}, i ≠ j → 4 / 5 ≤ dist (FPW.ringCenter i) (FPW.ringCenter j)",
+  "uses": [
+   "FPW.ringCenter",
+   "_private.FPW.RingGeometry.0.FPW.ringCenter_dist_of_lt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 158,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.microEnvelope_eq",
+  "type": "∀ (M : ℝ) (N : ℕ), FPW.microEnvelope M N = Real.exp (-(Real.pi * √5 / (6 * M) * √↑N))",
+  "uses": [
+   "FPW.microEnvelope",
+   "FPW.microEnvelope._proof_1",
+   "FPW.ringRadius",
+   "FPW.ringRadius._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 174,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.microClosedDisk_gap",
+  "type": "∀ {M : ℝ} {N : ℕ} {i j : Fin N},\n  i ≠ j →\n    FPW.microRadius M i < 1 / 4 →\n      FPW.microRadius M j < 1 / 4 → ∀ {x y : ℂ}, x ∈ FPW.microClosedDisk M i → y ∈ FPW.microClosedDisk M j → 3 / 10 ≤ dist x y",
+  "uses": [
+   "FPW.microClosedDisk",
+   "FPW.microRadius",
+   "FPW.ringCenter",
+   "FPW.ringCenter_dist_lower"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 182,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.microClosedDisk_outside",
+  "type": "∀ {M B : ℝ} {N : ℕ} {j : Fin N}, B + 2 ≤ FPW.ringRadius N → FPW.microRadius M j < 1 / 4 → ∀ {x : ℂ}, x ∈ FPW.microClosedDisk M j → B + 1 ≤ ‖x‖",
+  "uses": [
+   "FPW.microClosedDisk",
+   "FPW.microRadius",
+   "FPW.norm_ringCenter",
+   "FPW.ringCenter",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 191,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry",
+  "type": "ℝ → ℝ → ℕ → Prop",
+  "uses": [
+   "FPW.RingGeometry.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 191,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.casesOn",
+  "type": "{M B : ℝ} →\n  {N : ℕ} →\n    {motive : FPW.RingGeometry M B N → Sort u} →\n      (t : FPW.RingGeometry M B N) →\n        ((n_pos : 0 < N) →\n            (ring_large : B + 2 ≤ FPW.ringRadius N) →\n              (radius_pos : ∀ (j : Fin N), 0 < FPW.microRadius M j) →\n                (radius_le : ∀ (j : Fin N), FPW.microRadius M j ≤ FPW.microEnvelope M N) →\n                  (radius_lt : ∀ (j : Fin N), FPW.microRadius M j < 1 / 4) →\n                    (outside : ∀ (j : Fin N), ∀ x ∈ FPW.microClosedDisk M j, B + 1 ≤ ‖x‖) →\n                      (center_gap : ∀ (j : Fin N), ∀ x ∈ FPW.microClosedDisk M j, ∀ y ∈ Metric.closedBall 0 B, 1 ≤ dist x y) →\n                        (pair_gap : ∀ (i j : Fin N), i ≠ j → ∀ x ∈ FPW.microClosedDisk M i, ∀ y ∈ FPW.microClosedDisk M j, 3 / 10 ≤ dist x y) →\n                          motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.mk",
+   "FPW.RingGeometry.rec",
+   "FPW.microClosedDisk",
+   "FPW.microEnvelope",
+   "FPW.microRadius",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 191,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.mk",
+  "type": "∀ {M B : ℝ} {N : ℕ},\n  0 < N →\n    B + 2 ≤ FPW.ringRadius N →\n      (∀ (j : Fin N), 0 < FPW.microRadius M j) →\n        (∀ (j : Fin N), FPW.microRadius M j ≤ FPW.microEnvelope M N) →\n          (∀ (j : Fin N), FPW.microRadius M j < 1 / 4) →\n            (∀ (j : Fin N), ∀ x ∈ FPW.microClosedDisk M j, B + 1 ≤ ‖x‖) →\n              (∀ (j : Fin N), ∀ x ∈ FPW.microClosedDisk M j, ∀ y ∈ Metric.closedBall 0 B, 1 ≤ dist x y) →\n                (∀ (i j : Fin N), i ≠ j → ∀ x ∈ FPW.microClosedDisk M i, ∀ y ∈ FPW.microClosedDisk M j, 3 / 10 ≤ dist x y) →\n                  FPW.RingGeometry M B N",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.mk",
+   "FPW.microClosedDisk",
+   "FPW.microEnvelope",
+   "FPW.microRadius",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 191,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.rec",
+  "type": "{M B : ℝ} →\n  {N : ℕ} →\n    {motive : FPW.RingGeometry M B N → Sort u} →\n      ((n_pos : 0 < N) →\n          (ring_large : B + 2 ≤ FPW.ringRadius N) →\n            (radius_pos : ∀ (j : Fin N), 0 < FPW.microRadius M j) →\n              (radius_le : ∀ (j : Fin N), FPW.microRadius M j ≤ FPW.microEnvelope M N) →\n                (radius_lt : ∀ (j : Fin N), FPW.microRadius M j < 1 / 4) →\n                  (outside : ∀ (j : Fin N), ∀ x ∈ FPW.microClosedDisk M j, B + 1 ≤ ‖x‖) →\n                    (center_gap : ∀ (j : Fin N), ∀ x ∈ FPW.microClosedDisk M j, ∀ y ∈ Metric.closedBall 0 B, 1 ≤ dist x y) →\n                      (pair_gap : ∀ (i j : Fin N), i ≠ j → ∀ x ∈ FPW.microClosedDisk M i, ∀ y ∈ FPW.microClosedDisk M j, 3 / 10 ≤ dist x y) →\n                        motive ⋯) →\n        (t : FPW.RingGeometry M B N) → motive t",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.mk",
+   "FPW.microClosedDisk",
+   "FPW.microEnvelope",
+   "FPW.microRadius",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 191,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.recOn",
+  "type": "{M B : ℝ} →\n  {N : ℕ} →\n    {motive : FPW.RingGeometry M B N → Sort u} →\n      (t : FPW.RingGeometry M B N) →\n        ((n_pos : 0 < N) →\n            (ring_large : B + 2 ≤ FPW.ringRadius N) →\n              (radius_pos : ∀ (j : Fin N), 0 < FPW.microRadius M j) →\n                (radius_le : ∀ (j : Fin N), FPW.microRadius M j ≤ FPW.microEnvelope M N) →\n                  (radius_lt : ∀ (j : Fin N), FPW.microRadius M j < 1 / 4) →\n                    (outside : ∀ (j : Fin N), ∀ x ∈ FPW.microClosedDisk M j, B + 1 ≤ ‖x‖) →\n                      (center_gap : ∀ (j : Fin N), ∀ x ∈ FPW.microClosedDisk M j, ∀ y ∈ Metric.closedBall 0 B, 1 ≤ dist x y) →\n                        (pair_gap : ∀ (i j : Fin N), i ≠ j → ∀ x ∈ FPW.microClosedDisk M i, ∀ y ∈ FPW.microClosedDisk M j, 3 / 10 ≤ dist x y) →\n                          motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.mk",
+   "FPW.RingGeometry.rec",
+   "FPW.microClosedDisk",
+   "FPW.microEnvelope",
+   "FPW.microRadius",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 192,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.n_pos",
+  "type": "∀ {M B : ℝ} {N : ℕ}, FPW.RingGeometry M B N → 0 < N",
+  "uses": [
+   "FPW.RingGeometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 193,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.ring_large",
+  "type": "∀ {M B : ℝ} {N : ℕ}, FPW.RingGeometry M B N → B + 2 ≤ FPW.ringRadius N",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 194,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.radius_pos",
+  "type": "∀ {M B : ℝ} {N : ℕ}, FPW.RingGeometry M B N → ∀ (j : Fin N), 0 < FPW.microRadius M j",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.microRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 195,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.radius_le",
+  "type": "∀ {M B : ℝ} {N : ℕ}, FPW.RingGeometry M B N → ∀ (j : Fin N), FPW.microRadius M j ≤ FPW.microEnvelope M N",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.microEnvelope",
+   "FPW.microRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 196,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.radius_lt",
+  "type": "∀ {M B : ℝ} {N : ℕ}, FPW.RingGeometry M B N → ∀ (j : Fin N), FPW.microRadius M j < 1 / 4",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.microRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 197,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.outside",
+  "type": "∀ {M B : ℝ} {N : ℕ}, FPW.RingGeometry M B N → ∀ (j : Fin N), ∀ x ∈ FPW.microClosedDisk M j, B + 1 ≤ ‖x‖",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.microClosedDisk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 198,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.center_gap",
+  "type": "∀ {M B : ℝ} {N : ℕ}, FPW.RingGeometry M B N → ∀ (j : Fin N), ∀ x ∈ FPW.microClosedDisk M j, ∀ y ∈ Metric.closedBall 0 B, 1 ≤ dist x y",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.microClosedDisk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 200,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.pair_gap",
+  "type": "∀ {M B : ℝ} {N : ℕ},\n  FPW.RingGeometry M B N → ∀ (i j : Fin N), i ≠ j → ∀ x ∈ FPW.microClosedDisk M i, ∀ y ∈ FPW.microClosedDisk M j, 3 / 10 ≤ dist x y",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.microClosedDisk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 203,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.pairwise_disjoint",
+  "type": "∀ {M B : ℝ} {N : ℕ}, FPW.RingGeometry M B N → Pairwise fun i j => Disjoint (FPW.microClosedDisk M i) (FPW.microClosedDisk M j)",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.radius_lt",
+   "FPW.microClosedDisk",
+   "FPW.microRadius",
+   "FPW.ringCenter",
+   "FPW.ringCenter_dist_lower"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 210,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.center_disjoint",
+  "type": "∀ {M B : ℝ} {N : ℕ}, FPW.RingGeometry M B N → ∀ (j : Fin N), Disjoint (FPW.microClosedDisk M j) (Metric.closedBall 0 B)",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.radius_lt",
+   "FPW.RingGeometry.ring_large",
+   "FPW.microClosedDisk",
+   "FPW.microRadius",
+   "FPW.norm_ringCenter",
+   "FPW.ringCenter",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 218,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.eventually_ringGeometry",
+  "type": "∀ {M : ℝ}, 0 < M → ∀ (B : ℝ), ∀ᶠ (N : ℕ) in Filter.atTop, FPW.RingGeometry M B N",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.mk",
+   "FPW.eventually_microRadius_lt",
+   "FPW.eventually_ringGeometry._simp_1_1",
+   "FPW.microClosedDisk",
+   "FPW.microClosedDisk_gap",
+   "FPW.microClosedDisk_outside",
+   "FPW.microRadius",
+   "FPW.microRadius_le_envelope",
+   "FPW.microRadius_pos",
+   "FPW.ringRadius",
+   "FPW.ringRadius_tendsto_atTop"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 235,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.eventually_microClosedDisk_gap_ball",
+  "type": "∀ {M : ℝ},\n  0 < M → ∀ (z : ℂ) (B : ℝ), ∀ᶠ (N : ℕ) in Filter.atTop, ∀ (j : Fin N), ∀ x ∈ FPW.microClosedDisk M j, ∀ y ∈ Metric.closedBall z B, 1 ≤ dist x y",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.center_gap",
+   "FPW.eventually_ringGeometry",
+   "FPW.microClosedDisk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.RingGeometry.mk._flat_ctor",
+  "type": "∀ {M B : ℝ} {N : ℕ},\n  0 < N →\n    B + 2 ≤ FPW.ringRadius N →\n      (∀ (j : Fin N), 0 < FPW.microRadius M j) →\n        (∀ (j : Fin N), FPW.microRadius M j ≤ FPW.microEnvelope M N) →\n          (∀ (j : Fin N), FPW.microRadius M j < 1 / 4) →\n            (∀ (j : Fin N), ∀ x ∈ FPW.microClosedDisk M j, B + 1 ≤ ‖x‖) →\n              (∀ (j : Fin N), ∀ x ∈ FPW.microClosedDisk M j, ∀ y ∈ Metric.closedBall 0 B, 1 ≤ dist x y) →\n                (∀ (i j : Fin N), i ≠ j → ∀ x ∈ FPW.microClosedDisk M i, ∀ y ∈ FPW.microClosedDisk M j, 3 / 10 ≤ dist x y) →\n                  FPW.RingGeometry M B N",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.mk",
+   "FPW.microClosedDisk",
+   "FPW.microEnvelope",
+   "FPW.microRadius",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.eventually_ringGeometry._simp_1_1",
+  "type": "∀ {α : Type u} [inst : PseudoMetricSpace α] {x y : α} {ε : ℝ}, (y ∈ Metric.closedBall x ε) = (dist y x ≤ ε)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.microEnvelope._proof_1",
+  "type": "(5 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.ringAngle._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.ringCenter.eq_1",
+  "type": "∀ {N : ℕ} (j : Fin N), FPW.ringCenter j = ↑(FPW.ringRadius N) * Complex.exp (Complex.I * ↑(FPW.ringAngle j))",
+  "uses": [
+   "FPW.ringAngle",
+   "FPW.ringCenter",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RingGeometry",
+  "module": "FPW.RingGeometry",
+  "name": "FPW.ringRadius._proof_1",
+  "type": "(4 + 1).AtLeastTwo",
+  "uses": []
+ }
+]

@@ -1,0 +1,1431 @@
+[
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.W",
+  "type": "(A : Type u_2) → [NormedCommRing A] → Type u_2",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 24,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.Decays",
+  "type": "{A : Type u_1} → [NormedCommRing A] → A → Prop",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 27,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.decays_of_norm_lt_one",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] {x : A}, ‖x‖ < 1 → FPW.RegularLift.Decays x",
+  "uses": [
+   "FPW.RegularLift.Decays"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 35,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.package",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → (f : ℕ → A) → {C : ℝ} → (∀ (n : ℕ), ‖f n‖ ≤ C) → FPW.RegularLift.W A",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.package._proof_1",
+   "FPW.RegularLift.package._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.package_apply",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] (f : ℕ → A) {C : ℝ} (h : ∀ (n : ℕ), ‖f n‖ ≤ C) (n : ℕ), (FPW.RegularLift.package f h) n = f n",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.package"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 43,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.coeff",
+  "type": "ℕ → ℕ → ℂ",
+  "uses": [
+   "FPW.RegularSeriesShape.d"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 45,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.coeff_le",
+  "type": "∀ (k m : ℕ), ‖FPW.RegularLift.coeff k m‖ ≤ 1 / ↑m.factorial",
+  "uses": [
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.coeff.eq_1",
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.norm_d_le"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 53,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.rowMap",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → (ℕ → ℤ) → ℕ → A → FPW.RegularInput.V →ₗ[ℂ] FPW.RegularLift.W A",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.package",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_11",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_5",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.rowMap._proof_7",
+   "FPW.RegularLift.rowMap._proof_9"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 69,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.rowMap_bound",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) (m : ℕ) (a : A) (v : FPW.RegularInput.V),\n  ‖(FPW.RegularLift.rowMap ι m a) v‖ ≤ 1 / ↑m.factorial * ‖a‖ * ‖v‖",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.coeff_le",
+   "FPW.RegularLift.rowMap"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 79,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.row",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → (ℕ → ℤ) → ℕ → A → FPW.RegularInput.V →L[ℂ] FPW.RegularLift.W A",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.rowMap",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_5",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.rowMap_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 82,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.row_apply",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) (m : ℕ) (a : A) (v : FPW.RegularInput.V) (n : ℕ),\n  ((FPW.RegularLift.row ι m a) v) n = (v (ι n) * FPW.RegularLift.coeff (ι n).natAbs m) • a",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.row"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 85,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.responseMap",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → (ℕ → ℤ) → ℕ → A →ₗ[ℂ] FPW.RegularInput.V →L[ℂ] FPW.RegularLift.W A",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.responseMap._proof_4",
+   "FPW.RegularLift.responseMap._proof_5",
+   "FPW.RegularLift.row",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_5",
+   "FPW.RegularLift.rowMap._proof_6"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 96,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.response",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → (ℕ → ℤ) → ℕ → A →L[ℂ] FPW.RegularInput.V →L[ℂ] FPW.RegularLift.W A",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.response._proof_1",
+   "FPW.RegularLift.response._proof_2",
+   "FPW.RegularLift.responseMap",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_5",
+   "FPW.RegularLift.rowMap._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 100,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.response_norm",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) (m : ℕ), ‖FPW.RegularLift.response ι m‖ ≤ 1 / ↑m.factorial",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.response",
+   "FPW.RegularLift.rowMap_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 105,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.diagonalSeries",
+  "type": "{A : Type u_1} →\n  [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → (ℕ → ℤ) → FormalMultilinearSeries ℂ A (FPW.RegularInput.V →L[ℂ] FPW.RegularLift.W A)",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.diagonalSeries._proof_1",
+   "FPW.RegularLift.diagonalSeries._proof_2",
+   "FPW.RegularLift.response",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_5",
+   "FPW.RegularLift.rowMap._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 108,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.diagonalSeries_radius",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ), (FPW.RegularLift.diagonalSeries ι).radius = ⊤",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.diagonalSeries",
+   "FPW.RegularLift.response",
+   "FPW.RegularLift.response_norm"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 122,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.diagonal",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → (ℕ → ℤ) → A → FPW.RegularInput.V →L[ℂ] FPW.RegularLift.W A",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.diagonal._proof_2",
+   "FPW.RegularLift.diagonal._proof_3",
+   "FPW.RegularLift.diagonal._proof_6",
+   "FPW.RegularLift.diagonalSeries",
+   "FPW.RegularLift.diagonalSeries._proof_1",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_5",
+   "FPW.RegularLift.rowMap._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 127,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.diagonal_analytic",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) [CompleteSpace A] (z : A),\n  AnalyticAt ℂ (FPW.RegularLift.diagonal ι) z",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.diagonal",
+   "FPW.RegularLift.diagonalSeries",
+   "FPW.RegularLift.diagonalSeries_radius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 133,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.diagonal_hasSum",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) [CompleteSpace A] (z : A) (v : FPW.RegularInput.V) (n : ℕ),\n  HasSum (fun m => (v (ι n) * FPW.RegularLift.coeff (ι n).natAbs m) • z ^ m) (((FPW.RegularLift.diagonal ι z) v) n)",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.diagonal",
+   "FPW.RegularLift.diagonalSeries",
+   "FPW.RegularLift.diagonalSeries_radius",
+   "FPW.RegularLift.row"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 147,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftMap",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → A → FPW.RegularLift.W A →ₗ[ℂ] FPW.RegularLift.W A",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.package",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shiftMap._proof_1",
+   "FPW.RegularLift.shiftMap._proof_3",
+   "FPW.RegularLift.shiftMap._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 160,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftMap_bound",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (x : A) (w : FPW.RegularLift.W A),\n  ‖(FPW.RegularLift.shiftMap x) w‖ ≤ ‖x‖ * ‖w‖",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.shiftMap"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 165,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftLinear",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → A →ₗ[ℂ] FPW.RegularLift.W A →L[ℂ] FPW.RegularLift.W A",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shiftLinear._proof_2",
+   "FPW.RegularLift.shiftLinear._proof_4",
+   "FPW.RegularLift.shiftMap",
+   "FPW.RegularLift.shiftMap_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 174,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shift",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → A →L[ℂ] FPW.RegularLift.W A →L[ℂ] FPW.RegularLift.W A",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.response._proof_1",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shift._proof_1",
+   "FPW.RegularLift.shiftLinear"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 179,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shift_apply",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (x : A) (w : FPW.RegularLift.W A) (k : ℕ),\n  ((FPW.RegularLift.shift x) w) k = x * w (k + 1)",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.shift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 181,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shift_pow_apply",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (x : A) (n : ℕ) (w : FPW.RegularLift.W A) (k : ℕ),\n  ((FPW.RegularLift.shift x ^ n) w) k = x ^ n * w (k + n)",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.shift",
+   "FPW.RegularLift.shift_apply",
+   "FPW.RegularLift.shift_pow_apply._proof_1_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 189,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shift_pow_norm",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (x : A) (n : ℕ), ‖FPW.RegularLift.shift x ^ n‖ ≤ ‖x ^ n‖",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.shift",
+   "FPW.RegularLift.shift_pow_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 200,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shift_summable",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {x : A},\n  FPW.RegularLift.Decays x → Summable fun n => FPW.RegularLift.shift x ^ n",
+  "uses": [
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.shift",
+   "FPW.RegularLift.shift_pow_norm"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 205,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftUnit",
+  "type": "{A : Type u_1} →\n  [inst : NormedCommRing A] →\n    [inst_1 : NormedAlgebra ℂ A] → [CompleteSpace A] → {x : A} → FPW.RegularLift.Decays x → (FPW.RegularLift.W A →L[ℂ] FPW.RegularLift.W A)ˣ",
+  "uses": [
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.diagonalSeries._proof_1",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shift",
+   "FPW.RegularLift.shiftUnit._proof_1",
+   "FPW.RegularLift.shiftUnit._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 211,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shift_hasSum",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {x : A},\n  FPW.RegularLift.Decays x → HasSum (fun n => FPW.RegularLift.shift x ^ n) (Ring.inverse (1 - FPW.RegularLift.shift x))",
+  "uses": [
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.shift",
+   "FPW.RegularLift.shiftUnit",
+   "FPW.RegularLift.shift_summable"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 216,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.evaluate",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → A → FPW.RegularLift.W A →L[ℂ] A",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.diagonalSeries._proof_1",
+   "FPW.RegularLift.evaluate._proof_1",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 219,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.evaluate_hasSum",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {x : A},\n  FPW.RegularLift.Decays x → ∀ (w : FPW.RegularLift.W A), HasSum (fun n => x ^ n * w n) ((FPW.RegularLift.evaluate x) w)",
+  "uses": [
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.evaluate",
+   "FPW.RegularLift.shift",
+   "FPW.RegularLift.shift_hasSum",
+   "FPW.RegularLift.shift_pow_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 227,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.evaluate_analytic",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {x : A},\n  FPW.RegularLift.Decays x → AnalyticAt ℂ FPW.RegularLift.evaluate x",
+  "uses": [
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.diagonalSeries._proof_1",
+   "FPW.RegularLift.evaluate",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shift",
+   "FPW.RegularLift.shiftUnit"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 244,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.block",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → (ℕ → ℤ) → A → A → FPW.RegularInput.V →L[ℂ] A",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.diagonal",
+   "FPW.RegularLift.evaluate",
+   "FPW.RegularLift.evaluate._proof_1",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_5",
+   "FPW.RegularLift.rowMap._proof_6"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 246,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.plus",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → A → A → FPW.RegularInput.V →L[ℂ] A",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.block"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 248,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.minus",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → A → A → FPW.RegularInput.V →L[ℂ] A",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.block",
+   "FPW.RegularLift.minus._proof_1",
+   "FPW.RegularLift.minus._proof_2",
+   "FPW.RegularLift.minus._proof_3",
+   "FPW.RegularLift.minus._proof_4",
+   "FPW.RegularLift.minus._proof_5",
+   "FPW.RegularLift.minus._proof_6",
+   "FPW.RegularLift.minus._proof_7",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 254,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.block_analytic",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) [CompleteSpace A] {x : A},\n  FPW.RegularLift.Decays x → ∀ (z : A), AnalyticAt ℂ (fun p => FPW.RegularLift.block ι p.1 p.2) (x, z)",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.block",
+   "FPW.RegularLift.diagonal",
+   "FPW.RegularLift.diagonal_analytic",
+   "FPW.RegularLift.evaluate",
+   "FPW.RegularLift.evaluate_analytic"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 264,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.plus_analytic",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {x : A},\n  FPW.RegularLift.Decays x → ∀ (z : A), AnalyticAt ℂ (fun p => FPW.RegularLift.plus p.1 p.2) (x, z)",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.block_analytic",
+   "FPW.RegularLift.plus"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 268,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.minus_analytic",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {y : A},\n  FPW.RegularLift.Decays y → ∀ (z : A), AnalyticAt ℂ (fun p => FPW.RegularLift.minus p.1 p.2) (y, z)",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.block",
+   "FPW.RegularLift.block_analytic",
+   "FPW.RegularLift.minus"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 276,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.block_inner",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) [CompleteSpace A] (x z : A) (v : FPW.RegularInput.V) (n : ℕ),\n  HasSum (fun m => (v (ι n) * FPW.RegularLift.coeff (ι n).natAbs m) • (x * z ^ m)) (x * ((FPW.RegularLift.diagonal ι z) v) n)",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.diagonal",
+   "FPW.RegularLift.diagonal_hasSum"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 282,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.plus_hasSum",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {x : A},\n  FPW.RegularLift.Decays x →\n    ∀ (z : A) (v : FPW.RegularInput.V),\n      HasSum (fun n => ∑' (m : ℕ), (v ↑n * ↑(FPW.RegularSeriesShape.d n m)) • (x ^ n * z ^ m)) ((FPW.RegularLift.plus x z) v)",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.block_inner",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.diagonal",
+   "FPW.RegularLift.evaluate",
+   "FPW.RegularLift.evaluate_hasSum",
+   "FPW.RegularLift.plus",
+   "FPW.RegularSeriesShape.d"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 289,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.minus_hasSum",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {y : A},\n  FPW.RegularLift.Decays y →\n    ∀ (z : A) (v : FPW.RegularInput.V),\n      HasSum (fun n => ∑' (m : ℕ), (v (-↑(n + 1)) * ↑(FPW.RegularSeriesShape.d (n + 1) m)) • (y ^ (n + 1) * z ^ m))\n        ((FPW.RegularLift.minus y z) v)",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.block_inner",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.diagonal",
+   "FPW.RegularLift.evaluate",
+   "FPW.RegularLift.evaluate_hasSum",
+   "FPW.RegularLift.minus",
+   "FPW.RegularSeriesShape.d"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 304,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.decays_of_power_bound",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] {x : A} {N : ℕ}, 0 < N → ∀ {q : ℝ}, 0 < q → q < 1 → ‖x ^ N‖ ≤ q ^ N → FPW.RegularLift.Decays x",
+  "uses": [
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.decays_of_power_bound._proof_1_1",
+   "FPW.RegularLift.decays_of_power_bound._proof_1_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 323,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.Decays.eventually",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] {x : A}, FPW.RegularLift.Decays x → ∀ᶠ (y : A) in nhds x, FPW.RegularLift.Decays y",
+  "uses": [
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.decays_of_power_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 341,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.isOpen_decays",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A], IsOpen {x | FPW.RegularLift.Decays x}",
+  "uses": [
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.Decays.eventually"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.coeff.eq_1",
+  "type": "∀ (k m : ℕ), FPW.RegularLift.coeff k m = ↑(FPW.RegularSeriesShape.d k m)",
+  "uses": [
+   "FPW.RegularLift.coeff",
+   "FPW.RegularSeriesShape.d"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.decays_of_power_bound._proof_1_1",
+  "type": "∀ {N : ℕ}, 0 < N → ∀ (n : ℕ), ¬n < N → ¬n - N < n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.decays_of_power_bound._proof_1_2",
+  "type": "∀ {N : ℕ} (n : ℕ), ¬n < N → ¬n = n - N + N → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.diagonal._proof_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A], IsTopologicalAddGroup (FPW.RegularLift.W A)",
+  "uses": [
+   "FPW.RegularLift.W"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.diagonal._proof_2",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A], ContinuousAdd (FPW.RegularInput.V →L[ℂ] FPW.RegularLift.W A)",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.diagonal._proof_1",
+   "FPW.RegularLift.diagonalSeries._proof_1",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_5",
+   "FPW.RegularLift.rowMap._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.diagonal._proof_3",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A], ContinuousConstSMul ℂ A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.diagonal._proof_4",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A], BoundedAdd A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.diagonal._proof_5",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A], ContinuousAdd A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.diagonal._proof_6",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A], ContinuousConstSMul ℂ (FPW.RegularInput.V →L[ℂ] FPW.RegularLift.W A)",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.diagonal._proof_4",
+   "FPW.RegularLift.diagonal._proof_5",
+   "FPW.RegularLift.diagonalSeries._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_5",
+   "FPW.RegularLift.rowMap._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.diagonalSeries._proof_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A], IsTopologicalAddGroup (FPW.RegularLift.W A)",
+  "uses": [
+   "FPW.RegularLift.W"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.diagonalSeries._proof_2",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A], ContinuousMul A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.evaluate._proof_1",
+  "type": "RingHomCompTriple (RingHom.id ℂ) (RingHom.id ℂ) (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.minus._proof_1",
+  "type": "RingHomCompTriple (RingHom.id ℂ) (RingHom.id ℂ) (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.minus._proof_2",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A], IsTopologicalAddGroup A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.minus._proof_3",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A], ContinuousAdd A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.minus._proof_4",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A], SMulCommClass ℂ ℂ A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.minus._proof_5",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A], ContinuousConstSMul ℂ A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.minus._proof_6",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A], IsScalarTower ℂ A A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.minus._proof_7",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A], SMulCommClass ℂ A A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.package._proof_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] (f : ℕ → A), Continuous f",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.package._proof_2",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] (f : ℕ → A) {C : ℝ}, (∀ (n : ℕ), ‖f n‖ ≤ C) → ∀ (i j : ℕ), dist (f i) (f j) ≤ C + C",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.package.congr_simp",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] (f f_1 : ℕ → A) (e_f : f = f_1) {C C_1 : ℝ} (e_C : C = C_1) (h : ∀ (n : ℕ), ‖f n‖ ≤ C),\n  FPW.RegularLift.package f h = FPW.RegularLift.package f_1 ⋯",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.package"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.response._proof_1",
+  "type": "RingHomIsometric (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.response._proof_2",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) (m : ℕ) (a : A),\n  ‖(FPW.RegularLift.responseMap ι m) a‖ ≤ 1 / ↑m.factorial * ‖a‖",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.response._proof_1",
+   "FPW.RegularLift.responseMap",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_5",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.rowMap_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.responseMap._proof_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A], ContinuousAdd (FPW.RegularLift.W A)",
+  "uses": [
+   "FPW.RegularLift.W"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.responseMap._proof_2",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A], SMulCommClass ℂ ℂ (BoundedContinuousFunction ℕ A)",
+  "uses": [
+   "FPW.RegularLift.rowMap._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.responseMap._proof_3",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A], ContinuousConstSMul ℂ (FPW.RegularLift.W A)",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.responseMap._proof_4",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) (m : ℕ) (a b : A),\n  FPW.RegularLift.row ι m (a + b) = FPW.RegularLift.row ι m a + FPW.RegularLift.row ι m b",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.row",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_5",
+   "FPW.RegularLift.rowMap._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.responseMap._proof_5",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) (m : ℕ) (z : ℂ) (a : A),\n  FPW.RegularLift.row ι m (z • a) = (RingHom.id ℂ) z • FPW.RegularLift.row ι m a",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.row",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_5",
+   "FPW.RegularLift.rowMap._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.rowMap._proof_1",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.rowMap._proof_10",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) (m : ℕ) (a : A) (z : ℂ) (v : FPW.RegularInput.V) (n : ℕ),\n  ‖((z • v) (ι n) * FPW.RegularLift.coeff (ι n).natAbs m) • a‖ ≤ ‖z • v‖ * (1 / ↑m.factorial) * ‖a‖",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.coeff_le",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.rowMap._proof_11",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) (m : ℕ) (a : A) (z : ℂ) (v : FPW.RegularInput.V),\n  FPW.RegularLift.package (fun n => ((z • v) (ι n) * FPW.RegularLift.coeff (ι n).natAbs m) • a) ⋯ =\n    (RingHom.id ℂ) z • FPW.RegularLift.package (fun n => (v (ι n) * FPW.RegularLift.coeff (ι n).natAbs m) • a) ⋯",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.coeff_le",
+   "FPW.RegularLift.package",
+   "FPW.RegularLift.package.congr_simp",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_10",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_5",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.rowMap._proof_7"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.rowMap._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.rowMap._proof_3",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A], BoundedAdd A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.rowMap._proof_4",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A], ContinuousAdd A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.rowMap._proof_5",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.rowMap._proof_6",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A], IsBoundedSMul ℂ A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.rowMap._proof_7",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) (m : ℕ) (a : A) (v : FPW.RegularInput.V) (n : ℕ),\n  ‖(v (ι n) * FPW.RegularLift.coeff (ι n).natAbs m) • a‖ ≤ ‖v‖ * (1 / ↑m.factorial) * ‖a‖",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.coeff_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.rowMap._proof_8",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) (m : ℕ) (a : A) (v w : FPW.RegularInput.V) (n : ℕ),\n  ‖((v + w) (ι n) * FPW.RegularLift.coeff (ι n).natAbs m) • a‖ ≤ ‖v + w‖ * (1 / ↑m.factorial) * ‖a‖",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.coeff_le",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.rowMap._proof_9",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (ι : ℕ → ℤ) (m : ℕ) (a : A) (v w : FPW.RegularInput.V),\n  FPW.RegularLift.package (fun n => ((v + w) (ι n) * FPW.RegularLift.coeff (ι n).natAbs m) • a) ⋯ =\n    FPW.RegularLift.package (fun n => (v (ι n) * FPW.RegularLift.coeff (ι n).natAbs m) • a) ⋯ +\n      FPW.RegularLift.package (fun n => (w (ι n) * FPW.RegularLift.coeff (ι n).natAbs m) • a) ⋯",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.coeff_le",
+   "FPW.RegularLift.package",
+   "FPW.RegularLift.package.congr_simp",
+   "FPW.RegularLift.rowMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_2",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_7",
+   "FPW.RegularLift.rowMap._proof_8"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shift._proof_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (x : A), ‖FPW.RegularLift.shiftLinear x‖ ≤ 1 * ‖x‖",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.response._proof_1",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shiftLinear",
+   "FPW.RegularLift.shiftMap_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftLinear._proof_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (x y : A) (w : FPW.RegularLift.W A),\n  ‖(FPW.RegularLift.shiftMap (x + y)) w‖ ≤ ‖x + y‖ * ‖w‖",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shiftMap",
+   "FPW.RegularLift.shiftMap_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftLinear._proof_2",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (x y : A),\n  (FPW.RegularLift.shiftMap (x + y)).mkContinuous ‖x + y‖ ⋯ =\n    (FPW.RegularLift.shiftMap x).mkContinuous ‖x‖ ⋯ + (FPW.RegularLift.shiftMap y).mkContinuous ‖y‖ ⋯",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shiftLinear._proof_1",
+   "FPW.RegularLift.shiftMap",
+   "FPW.RegularLift.shiftMap_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftLinear._proof_3",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (z : ℂ) (x : A) (w : FPW.RegularLift.W A),\n  ‖(FPW.RegularLift.shiftMap (z • x)) w‖ ≤ ‖z • x‖ * ‖w‖",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shiftMap",
+   "FPW.RegularLift.shiftMap_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftLinear._proof_4",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (z : ℂ) (x : A),\n  (FPW.RegularLift.shiftMap (z • x)).mkContinuous ‖z • x‖ ⋯ = (RingHom.id ℂ) z • (FPW.RegularLift.shiftMap x).mkContinuous ‖x‖ ⋯",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shiftLinear._proof_3",
+   "FPW.RegularLift.shiftMap",
+   "FPW.RegularLift.shiftMap_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftMap._proof_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] (x : A) (w : FPW.RegularLift.W A) (n : ℕ), ‖x * w (n + 1)‖ ≤ ‖x‖ * ‖w‖",
+  "uses": [
+   "FPW.RegularLift.W"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftMap._proof_2",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] (x : A) (w v : FPW.RegularLift.W A) (n : ℕ), ‖x * (w + v) (n + 1)‖ ≤ ‖x‖ * ‖w + v‖",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftMap._proof_3",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] (x : A) (w v : FPW.RegularLift.W A),\n  FPW.RegularLift.package (fun n => x * (w + v) (n + 1)) ⋯ =\n    FPW.RegularLift.package (fun n => x * w (n + 1)) ⋯ + FPW.RegularLift.package (fun n => x * v (n + 1)) ⋯",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.package",
+   "FPW.RegularLift.package.congr_simp",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.shiftMap._proof_1",
+   "FPW.RegularLift.shiftMap._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftMap._proof_4",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (x : A) (z : ℂ) (w : FPW.RegularLift.W A) (n : ℕ),\n  ‖x * (z • w) (n + 1)‖ ≤ ‖x‖ * ‖z • w‖",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftMap._proof_5",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (x : A) (z : ℂ) (w : FPW.RegularLift.W A),\n  FPW.RegularLift.package (fun n => x * (z • w) (n + 1)) ⋯ = (RingHom.id ℂ) z • FPW.RegularLift.package (fun n => x * w (n + 1)) ⋯",
+  "uses": [
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.package",
+   "FPW.RegularLift.package.congr_simp",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shiftMap._proof_1",
+   "FPW.RegularLift.shiftMap._proof_4"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftUnit._proof_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {x : A},\n  FPW.RegularLift.Decays x → (1 - FPW.RegularLift.shift x) * ∑' (i : ℕ), FPW.RegularLift.shift x ^ i = 1",
+  "uses": [
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.diagonal._proof_1",
+   "FPW.RegularLift.diagonalSeries._proof_1",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shift",
+   "FPW.RegularLift.shift_summable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shiftUnit._proof_2",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {x : A},\n  FPW.RegularLift.Decays x → (∑' (i : ℕ), FPW.RegularLift.shift x ^ i) * (1 - FPW.RegularLift.shift x) = 1",
+  "uses": [
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.diagonal._proof_1",
+   "FPW.RegularLift.diagonalSeries._proof_1",
+   "FPW.RegularLift.responseMap._proof_1",
+   "FPW.RegularLift.responseMap._proof_2",
+   "FPW.RegularLift.responseMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_3",
+   "FPW.RegularLift.rowMap._proof_4",
+   "FPW.RegularLift.rowMap._proof_6",
+   "FPW.RegularLift.shift",
+   "FPW.RegularLift.shift_summable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularLift",
+  "module": "FPW.RegularLift",
+  "name": "FPW.RegularLift.shift_pow_apply._proof_1_1",
+  "type": "∀ (n k : ℕ), ¬k + 1 + n = k + (n + 1) → False",
+  "uses": []
+ }
+]

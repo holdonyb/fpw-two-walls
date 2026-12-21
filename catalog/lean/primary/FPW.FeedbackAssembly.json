@@ -1,0 +1,68 @@
+[
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.FeedbackAssembly",
+  "module": "FPW.FeedbackAssembly",
+  "name": "FPW.feedbackRate",
+  "type": "NNReal → ℕ → NNReal",
+  "uses": [
+   "FPW.feedbackRate._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.FeedbackAssembly",
+  "module": "FPW.FeedbackAssembly",
+  "name": "FPW.feedbackRate_tendsto",
+  "type": "∀ (C : NNReal), Filter.Tendsto (fun N => ↑(FPW.feedbackRate C N)) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.feedbackRate"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 30,
+  "lookup": "FPW.FeedbackAssembly",
+  "module": "FPW.FeedbackAssembly",
+  "name": "FPW.feedback_comp_bounds",
+  "type": "∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V] {Z : Type u_3}\n  [inst_3 : NormedAddCommGroup Z] [inst_4 : NormedSpace ℝ Z] {K : Z →L[ℝ] V} {P : E → V →L[ℝ] Z} {D : Set E} {B t : NNReal},\n  ‖K‖ ≤ ↑B → (∀ g ∈ D, ‖P g‖ ≤ ↑t) → LipschitzOnWith t P D → (∀ g ∈ D, ‖K ∘SL P g‖ ≤ ↑(B * t)) ∧ LipschitzOnWith (B * t) (fun g => K ∘SL P g) D",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 71,
+  "lookup": "FPW.FeedbackAssembly",
+  "module": "FPW.FeedbackAssembly",
+  "name": "FPW.feedbackAssembly_eventually",
+  "type": "∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V] [CompleteSpace V]\n  {Y : ℕ → Type u_3} [inst_4 : (N : ℕ) → NormedAddCommGroup (Y N)] [inst_5 : (N : ℕ) → NormedSpace ℝ (Y N)] {K : ℕ → (N : ℕ) → Y N →L[ℝ] V}\n  {P : ℕ → (N : ℕ) → E → V →L[ℝ] Y N} {G : V → E} {v₀ : V} {r R : ℝ} {L : NNReal} {F : ℕ → ℕ → V} {B C : ℕ → NNReal} {C₀ : ℝ} {e : ℕ → ℕ → ℝ},\n  0 < r →\n    LipschitzOnWith L G (Metric.closedBall v₀ r) →\n      dist (G v₀) 0 + ↑L * r ≤ R →\n        (∀ᶠ (M : ℕ) in Filter.atTop, Filter.Tendsto (e M) Filter.atTop (nhds 0)) →\n          (∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop,\n              ‖K M N‖ ≤ ↑(B M) ∧\n                (∀ g ∈ Metric.closedBall 0 R, ‖P M N g‖ ≤ ↑(FPW.feedbackRate (C M) N)) ∧\n                  LipschitzOnWith (FPW.feedbackRate (C M) N) (P M N) (Metric.closedBall 0 R) ∧ dist (F M N) v₀ ≤ C₀ / ↑M + e M N) →\n            ∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop, ∃! v, v ∈ Metric.closedBall v₀ r ∧ v = F M N + (K M N) ((P M N (G v)) v)",
+  "uses": [
+   "FPW.feedbackRate",
+   "FPW.feedbackRate_tendsto",
+   "FPW.feedback_comp_bounds",
+   "FPW.feedback_eventually_existsUnique_of_error"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 95,
+  "lookup": "FPW.FeedbackAssembly",
+  "module": "FPW.FeedbackAssembly",
+  "name": "FPW.feedbackAssembly_exists",
+  "type": "∀ {E : Type u_1} {V : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup V] [inst_2 : NormedSpace ℝ V] [CompleteSpace V]\n  {Y : ℕ → Type u_3} [inst_4 : (N : ℕ) → NormedAddCommGroup (Y N)] [inst_5 : (N : ℕ) → NormedSpace ℝ (Y N)] {K : ℕ → (N : ℕ) → Y N →L[ℝ] V}\n  {P : ℕ → (N : ℕ) → E → V →L[ℝ] Y N} {G : V → E} {v₀ : V} {r R : ℝ} {L : NNReal} {F : ℕ → ℕ → V} {B C : ℕ → NNReal} {C₀ : ℝ} {e : ℕ → ℕ → ℝ},\n  0 < r →\n    LipschitzOnWith L G (Metric.closedBall v₀ r) →\n      dist (G v₀) 0 + ↑L * r ≤ R →\n        (∀ᶠ (M : ℕ) in Filter.atTop, Filter.Tendsto (e M) Filter.atTop (nhds 0)) →\n          (∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop,\n              ‖K M N‖ ≤ ↑(B M) ∧\n                (∀ g ∈ Metric.closedBall 0 R, ‖P M N g‖ ≤ ↑(FPW.feedbackRate (C M) N)) ∧\n                  LipschitzOnWith (FPW.feedbackRate (C M) N) (P M N) (Metric.closedBall 0 R) ∧ dist (F M N) v₀ ≤ C₀ / ↑M + e M N) →\n            ∀ {Geo : ℕ → ℕ → Prop},\n              (∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop, Geo M N) →\n                ∃ M,\n                  0 < M ∧ ∀ᶠ (N : ℕ) in Filter.atTop, 0 < N ∧ Geo M N ∧ ∃! v, v ∈ Metric.closedBall v₀ r ∧ v = F M N + (K M N) ((P M N (G v)) v)",
+  "uses": [
+   "FPW.feedbackAssembly_eventually",
+   "FPW.feedbackRate"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FeedbackAssembly",
+  "module": "FPW.FeedbackAssembly",
+  "name": "FPW.feedbackRate._proof_1",
+  "type": "∀ (C : NNReal) (N : ℕ), 0 ≤ ↑C / √↑N",
+  "uses": []
+ }
+]

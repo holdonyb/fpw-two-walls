@@ -1,0 +1,1362 @@
+[
+ {
+  "kind": "other",
+  "line": 24,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusLeadingDensity",
+  "type": "ℝ → {N : ℕ} → Fin N → ℂ",
+  "uses": [
+   "FPW.planeWave",
+   "FPW.ringCenter",
+   "FPW.ringRadius",
+   "FPW.ringWeight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 29,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusLeadingKernel",
+  "type": "{N : ℕ} → Fin N → ℂ → ℂ",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.focusKernel",
+   "FPW.oscExp",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 33,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusLayerSum",
+  "type": "(ℝ → ℂ) → ℝ → {N : ℕ} → (Fin N → FPW.LogTheta → ℂ) → ℂ → ℂ",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 39,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusDensityBounds",
+  "type": "ℝ → ℝ → ℝ → {N : ℕ} → (Fin N → FPW.LogTheta → ℂ) → Prop",
+  "uses": [
+   "FPW.FocusDensityBounds.mk",
+   "FPW.LogTheta"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 39,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusDensityBounds.casesOn",
+  "type": "{M U B : ℝ} →\n  {N : ℕ} →\n    {ρ : Fin N → FPW.LogTheta → ℂ} →\n      {motive : FPW.FocusDensityBounds M U B ρ → Sort u} →\n        (t : FPW.FocusDensityBounds M U B ρ) →\n          ((mem : ∀ (j : Fin N), MeasureTheory.MemLp (ρ j) 2 FPW.logCircleMeasure) →\n              (size : √((∑ j, ‖MeasureTheory.MemLp.toLp (ρ j) ⋯‖ ^ 2) / ↑N) ≤ U / √↑N) →\n                (error :\n                    √((∑ j, ‖∫ (t : FPW.LogTheta), ρ j t ∂FPW.logCircleMeasure - FPW.focusLeadingDensity M j‖ ^ 2) / ↑N) ≤ B * ↑N ^ (-(2 / 3))) →\n                  motive ⋯) →\n            motive t",
+  "uses": [
+   "FPW.FocusDensityBounds",
+   "FPW.FocusDensityBounds.mk",
+   "FPW.FocusDensityBounds.rec",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focusLeadingDensity",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 39,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusDensityBounds.mk",
+  "type": "∀ {M U B : ℝ} {N : ℕ} {ρ : Fin N → FPW.LogTheta → ℂ} (mem : ∀ (j : Fin N), MeasureTheory.MemLp (ρ j) 2 FPW.logCircleMeasure),\n  √((∑ j, ‖MeasureTheory.MemLp.toLp (ρ j) ⋯‖ ^ 2) / ↑N) ≤ U / √↑N →\n    √((∑ j, ‖∫ (t : FPW.LogTheta), ρ j t ∂FPW.logCircleMeasure - FPW.focusLeadingDensity M j‖ ^ 2) / ↑N) ≤ B * ↑N ^ (-(2 / 3)) →\n      FPW.FocusDensityBounds M U B ρ",
+  "uses": [
+   "FPW.FocusDensityBounds",
+   "FPW.FocusDensityBounds.mk",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focusLeadingDensity",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 39,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusDensityBounds.rec",
+  "type": "{M U B : ℝ} →\n  {N : ℕ} →\n    {ρ : Fin N → FPW.LogTheta → ℂ} →\n      {motive : FPW.FocusDensityBounds M U B ρ → Sort u} →\n        ((mem : ∀ (j : Fin N), MeasureTheory.MemLp (ρ j) 2 FPW.logCircleMeasure) →\n            (size : √((∑ j, ‖MeasureTheory.MemLp.toLp (ρ j) ⋯‖ ^ 2) / ↑N) ≤ U / √↑N) →\n              (error :\n                  √((∑ j, ‖∫ (t : FPW.LogTheta), ρ j t ∂FPW.logCircleMeasure - FPW.focusLeadingDensity M j‖ ^ 2) / ↑N) ≤ B * ↑N ^ (-(2 / 3))) →\n                motive ⋯) →\n          (t : FPW.FocusDensityBounds M U B ρ) → motive t",
+  "uses": [
+   "FPW.FocusDensityBounds",
+   "FPW.FocusDensityBounds.mk",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focusLeadingDensity",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 39,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusDensityBounds.recOn",
+  "type": "{M U B : ℝ} →\n  {N : ℕ} →\n    {ρ : Fin N → FPW.LogTheta → ℂ} →\n      {motive : FPW.FocusDensityBounds M U B ρ → Sort u} →\n        (t : FPW.FocusDensityBounds M U B ρ) →\n          ((mem : ∀ (j : Fin N), MeasureTheory.MemLp (ρ j) 2 FPW.logCircleMeasure) →\n              (size : √((∑ j, ‖MeasureTheory.MemLp.toLp (ρ j) ⋯‖ ^ 2) / ↑N) ≤ U / √↑N) →\n                (error :\n                    √((∑ j, ‖∫ (t : FPW.LogTheta), ρ j t ∂FPW.logCircleMeasure - FPW.focusLeadingDensity M j‖ ^ 2) / ↑N) ≤ B * ↑N ^ (-(2 / 3))) →\n                  motive ⋯) →\n            motive t",
+  "uses": [
+   "FPW.FocusDensityBounds",
+   "FPW.FocusDensityBounds.mk",
+   "FPW.FocusDensityBounds.rec",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focusLeadingDensity",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusDensityBounds.mem",
+  "type": "∀ {M U B : ℝ} {N : ℕ} {ρ : Fin N → FPW.LogTheta → ℂ},\n  FPW.FocusDensityBounds M U B ρ → ∀ (j : Fin N), MeasureTheory.MemLp (ρ j) 2 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.FocusDensityBounds",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusDensityBounds.size",
+  "type": "∀ {M U B : ℝ} {N : ℕ} {ρ : Fin N → FPW.LogTheta → ℂ} (self : FPW.FocusDensityBounds M U B ρ),\n  √((∑ j, ‖MeasureTheory.MemLp.toLp (ρ j) ⋯‖ ^ 2) / ↑N) ≤ U / √↑N",
+  "uses": [
+   "FPW.FocusDensityBounds",
+   "FPW.FocusDensityBounds.mem",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusDensityBounds.error",
+  "type": "∀ {M U B : ℝ} {N : ℕ} {ρ : Fin N → FPW.LogTheta → ℂ},\n  FPW.FocusDensityBounds M U B ρ →\n    √((∑ j, ‖∫ (t : FPW.LogTheta), ρ j t ∂FPW.logCircleMeasure - FPW.focusLeadingDensity M j‖ ^ 2) / ↑N) ≤ B * ↑N ^ (-(2 / 3))",
+  "uses": [
+   "FPW.FocusDensityBounds",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focusLeadingDensity",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 45,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusLeadingKernel_norm",
+  "type": "∀ {N : ℕ} (j : Fin N) (X : ℂ), ‖FPW.focusLeadingKernel j X‖ = ‖FPW.focusGamma‖ / √(FPW.ringRadius N)",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.focusKernel",
+   "FPW.focusKernel.eq_1",
+   "FPW.focusLeadingKernel",
+   "FPW.focusLeadingKernel.eq_1",
+   "FPW.norm_oscExp",
+   "FPW.norm_planeWave",
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.ringAngle",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 50,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_leading_sum",
+  "type": "∀ (M : ℝ) {N : ℕ}, 0 < N → ∀ (X : ℂ), ∑ j, FPW.focusLeadingDensity M j * FPW.focusLeadingKernel j X = FPW.focusLead M fun j => FPW.focusKernel j X",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.focusKernel",
+   "FPW.focusLead",
+   "FPW.focusLeadingDensity",
+   "FPW.focusLeadingKernel",
+   "FPW.focusWeighted",
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "FPW.ringCenter",
+   "FPW.ringRadius",
+   "FPW.ringRadius_pos",
+   "FPW.ringWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 61,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_sum_le_rms",
+  "type": "∀ {N : ℕ}, 0 < N → ∀ (a : Fin N → ℝ) {K : ℝ}, √((∑ j, a j ^ 2) / ↑N) ≤ K → ∑ j, a j ≤ ↑N * K",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 77,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_circle_L1",
+  "type": "∀ {ρ : FPW.LogTheta → ℂ} (hρ : MeasureTheory.MemLp ρ 2 FPW.logCircleMeasure),\n  ∫ (t : FPW.LogTheta), ‖ρ t‖ ∂FPW.logCircleMeasure ≤ ‖MeasureTheory.MemLp.toLp ρ hρ‖",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 86,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_circle_replacement",
+  "type": "∀ {ρ K : FPW.LogTheta → ℂ} (hρ : MeasureTheory.MemLp ρ 2 FPW.logCircleMeasure),\n  Continuous K →\n    ∀ {z : ℂ} {E : ℝ},\n      0 ≤ E →\n        (∀ (t : FPW.LogTheta), ‖K t - z‖ ≤ E) →\n          ‖∫ (t : FPW.LogTheta), ρ t * K t ∂FPW.logCircleMeasure - (∫ (t : FPW.LogTheta), ρ t ∂FPW.logCircleMeasure) * z‖ ≤\n            ‖MeasureTheory.MemLp.toLp ρ hρ‖ * E",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focus_circle_L1",
+   "FPW.focus_circle_replacement._simp_1_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 108,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskKernel",
+  "type": "(ℝ → ℂ) → ℝ → {N : ℕ} → Fin N → ℂ → FPW.LogTheta → ℂ",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.diskSource",
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 113,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_sum_replacement",
+  "type": "∀ {N : ℕ} {M U B : ℝ} {ρ : Fin N → FPW.LogTheta → ℂ},\n  0 < N →\n    FPW.FocusDensityBounds M U B ρ →\n      ∀ {H : ℝ → ℂ} {X : ℂ} {E : ℝ},\n        0 ≤ E →\n          (∀ (j : Fin N), Continuous (FPW.focusDiskKernel H M j X)) →\n            (∀ (j : Fin N) (t : FPW.LogTheta), ‖FPW.focusDiskKernel H M j X t - FPW.focusLeadingKernel j X‖ ≤ E) →\n              ‖FPW.focusLayerSum H M ρ X - FPW.focusLead M fun j => FPW.focusKernel j X‖ ≤\n                ↑N * (U / √↑N) * E + ↑N * (B * ↑N ^ (-(2 / 3))) * (‖FPW.focusGamma‖ / √(FPW.ringRadius N))",
+  "uses": [
+   "FPW.FocusDensityBounds",
+   "FPW.FocusDensityBounds.error",
+   "FPW.FocusDensityBounds.mem",
+   "FPW.FocusDensityBounds.size",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focusDiskKernel",
+   "FPW.focusGamma",
+   "FPW.focusKernel",
+   "FPW.focusLayerSum",
+   "FPW.focusLead",
+   "FPW.focusLeadingDensity",
+   "FPW.focusLeadingKernel",
+   "FPW.focusLeadingKernel_norm",
+   "FPW.focus_circle_replacement",
+   "FPW.focus_leading_sum",
+   "FPW.focus_sum_le_rms",
+   "FPW.focus_sum_replacement._simp_1_1",
+   "FPW.logCircleMeasure",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 151,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_sum_rates",
+  "type": "∀ {N : ℕ} {U D : ℝ} (B : ℝ),\n  0 < N →\n    0 ≤ U →\n      0 ≤ D →\n        ↑N * (U / √↑N) * (D / (FPW.ringRadius N * √(FPW.ringRadius N))) + ↑N * (B * ↑N ^ (-(2 / 3))) * (‖FPW.focusGamma‖ / √(FPW.ringRadius N)) ≤\n          (5 * √5 * U * D + √5 * B * ‖FPW.focusGamma‖) * FPW.focusRate N",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.focusRate",
+   "FPW.focusRate._proof_1",
+   "FPW.focusRate.eq_1",
+   "FPW.ringRadius",
+   "FPW.ringRadius._proof_1",
+   "FPW.ringRadius.eq_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 178,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusSeparation",
+  "type": "ℝ → ℝ → ℕ → Prop",
+  "uses": [
+   "FPW.FocusSeparation.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 178,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusSeparation.casesOn",
+  "type": "{M A : ℝ} →\n  {N : ℕ} →\n    {motive : FPW.FocusSeparation M A N → Sort u} →\n      (t : FPW.FocusSeparation M A N) →\n        ((large : 2 * (A + 1 + 1 + 1) ≤ FPW.ringRadius N) → (small : ∀ (j : Fin N), FPW.microRadius M j ≤ 1 / FPW.ringRadius N) → motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.FocusSeparation",
+   "FPW.FocusSeparation.mk",
+   "FPW.FocusSeparation.rec",
+   "FPW.microRadius",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 178,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusSeparation.mk",
+  "type": "∀ {M A : ℝ} {N : ℕ},\n  2 * (A + 1 + 1 + 1) ≤ FPW.ringRadius N → (∀ (j : Fin N), FPW.microRadius M j ≤ 1 / FPW.ringRadius N) → FPW.FocusSeparation M A N",
+  "uses": [
+   "FPW.FocusSeparation",
+   "FPW.FocusSeparation.mk",
+   "FPW.microRadius",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 178,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusSeparation.rec",
+  "type": "{M A : ℝ} →\n  {N : ℕ} →\n    {motive : FPW.FocusSeparation M A N → Sort u} →\n      ((large : 2 * (A + 1 + 1 + 1) ≤ FPW.ringRadius N) → (small : ∀ (j : Fin N), FPW.microRadius M j ≤ 1 / FPW.ringRadius N) → motive ⋯) →\n        (t : FPW.FocusSeparation M A N) → motive t",
+  "uses": [
+   "FPW.FocusSeparation",
+   "FPW.FocusSeparation.mk",
+   "FPW.microRadius",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 178,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusSeparation.recOn",
+  "type": "{M A : ℝ} →\n  {N : ℕ} →\n    {motive : FPW.FocusSeparation M A N → Sort u} →\n      (t : FPW.FocusSeparation M A N) →\n        ((large : 2 * (A + 1 + 1 + 1) ≤ FPW.ringRadius N) → (small : ∀ (j : Fin N), FPW.microRadius M j ≤ 1 / FPW.ringRadius N) → motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.FocusSeparation",
+   "FPW.FocusSeparation.mk",
+   "FPW.FocusSeparation.rec",
+   "FPW.microRadius",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 179,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusSeparation.large",
+  "type": "∀ {M A : ℝ} {N : ℕ}, FPW.FocusSeparation M A N → 2 * (A + 1 + 1 + 1) ≤ FPW.ringRadius N",
+  "uses": [
+   "FPW.FocusSeparation",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 180,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusSeparation.small",
+  "type": "∀ {M A : ℝ} {N : ℕ}, FPW.FocusSeparation M A N → ∀ (j : Fin N), FPW.microRadius M j ≤ 1 / FPW.ringRadius N",
+  "uses": [
+   "FPW.FocusSeparation",
+   "FPW.microRadius",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 182,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.eventually_focusSeparation",
+  "type": "∀ {M : ℝ}, 0 < M → ∀ (A : ℝ), ∀ᶠ (N : ℕ) in Filter.atTop, FPW.FocusSeparation M A N",
+  "uses": [
+   "FPW.FocusSeparation",
+   "FPW.FocusSeparation.mk",
+   "FPW.microEnvelope",
+   "FPW.microRadius",
+   "FPW.microRadius_le_envelope",
+   "FPW.ringRadius",
+   "FPW.ringRadius_nonneg",
+   "FPW.ringRadius_pos",
+   "FPW.ringRadius_tendsto_atTop"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 197,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "_private.FPW.FocusScattering.0.FPW.focus_phase_eq",
+  "type": "∀ (θ : ℝ), FPW.layerPhase θ = FPW.oscExp θ",
+  "uses": [
+   "FPW.layerPhase",
+   "FPW.layerPhase.eq_1",
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 200,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "_private.FPW.FocusScattering.0.FPW.focus_plane_eq",
+  "type": "∀ (e X : ℂ), FPW.planeWave 1 (-e) X = FPW.layerPhase (-(star e * X).re)",
+  "uses": [
+   "FPW.layerPhase",
+   "FPW.layerPhase.eq_1",
+   "FPW.planeWave",
+   "FPW.planeWave.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 204,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "_private.FPW.FocusScattering.0.FPW.focus_ring_center_eq",
+  "type": "∀ {N : ℕ} (j : Fin N), FPW.ringCenter j = ↑(FPW.ringRadius N) * FPW.oscExp (FPW.ringAngle j)",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1",
+   "FPW.ringAngle",
+   "FPW.ringCenter",
+   "FPW.ringCenter.eq_1",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 208,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "_private.FPW.FocusScattering.0.FPW.focus_shift_bound",
+  "type": "∀ {N : ℕ} (M : ℝ) (j : Fin N) (t : FPW.LogTheta), ‖↑(FPW.microRadius M j) * (fourier 1) t‖ = FPW.microRadius M j",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.microRadius",
+   "FPW.microRadius_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 213,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "_private.FPW.FocusScattering.0.FPW.focus_phase_shift",
+  "type": "∀ {e X y : ℂ}, ‖e‖ = 1 → ‖FPW.layerPhase (-(star e * (X - y)).re) - FPW.layerPhase (-(star e * X).re)‖ ≤ ‖y‖",
+  "uses": [
+   "FPW.focus_osc_lipschitz",
+   "FPW.layerPhase",
+   "FPW.oscExp",
+   "_private.FPW.FocusScattering.0.FPW.focus_phase_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 221,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "_private.FPW.FocusScattering.0.FPW.focus_disk_dist",
+  "type": "∀ {N : ℕ} (M : ℝ) (j : Fin N) (t : FPW.LogTheta) (X : ℂ),\n  ‖X - FPW.diskSource (FPW.ringCenter j) (FPW.microRadius M j) t‖ =\n    ‖↑(FPW.ringRadius N) * FPW.oscExp (FPW.ringAngle j) - (X - ↑(FPW.microRadius M j) * (fourier 1) t)‖",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.diskSource.eq_1",
+   "FPW.microRadius",
+   "FPW.oscExp",
+   "FPW.ringAngle",
+   "FPW.ringCenter",
+   "FPW.ringRadius",
+   "_private.FPW.FocusScattering.0.FPW.focus_ring_center_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 229,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskKernel_continuous",
+  "type": "∀ {M A : ℝ} {N : ℕ} {X : ℂ},\n  FPW.FocusSeparation M A N → ‖X‖ ≤ A → ∀ (j : Fin N) {H : ℝ → ℂ}, ContinuousOn H (Set.Ioi 0) → Continuous (FPW.focusDiskKernel H M j X)",
+  "uses": [
+   "FPW.FocusSeparation",
+   "FPW.FocusSeparation.large",
+   "FPW.FocusSeparation.small",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.diskSource_continuous",
+   "FPW.focusDiskKernel",
+   "FPW.microRadius",
+   "FPW.norm_oscExp",
+   "FPW.oscExp",
+   "FPW.ringAngle",
+   "FPW.ringCenter",
+   "FPW.ringRadius",
+   "_private.FPW.FocusScattering.0.FPW.focus_disk_dist",
+   "_private.FPW.FocusScattering.0.FPW.focus_shift_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 249,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskError",
+  "type": "ℝ → ℝ → ℝ",
+  "uses": [
+   "FPW.focusDiskError._proof_1",
+   "FPW.focusDiskError._proof_2",
+   "FPW.focusGamma"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 252,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskError_nonneg",
+  "type": "∀ {A C : ℝ}, 0 ≤ A → 0 ≤ C → 0 ≤ FPW.focusDiskError A C",
+  "uses": [
+   "FPW.focusDiskError",
+   "FPW.focusDiskError._proof_1",
+   "FPW.focusDiskError._proof_2",
+   "FPW.focusGamma"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 258,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskKernel_error",
+  "type": "∀ {M A C : ℝ} {N : ℕ} {X : ℂ} {H : ℝ → ℂ},\n  FPW.FocusSeparation M A N →\n    ‖X‖ ≤ A →\n      0 < C →\n        (∀ (t : ℝ), 1 ≤ t → ‖H t - FPW.focusGamma * FPW.layerPhase t / ↑√t‖ ≤ C / (t * √t)) →\n          ∀ (j : Fin N) (t : FPW.LogTheta),\n            ‖FPW.focusDiskKernel H M j X t - FPW.focusLeadingKernel j X‖ ≤ FPW.focusDiskError A C / (FPW.ringRadius N * √(FPW.ringRadius N))",
+  "uses": [
+   "FPW.FocusSeparation",
+   "FPW.FocusSeparation.large",
+   "FPW.FocusSeparation.small",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.focusDiskError",
+   "FPW.focusDiskError._proof_1",
+   "FPW.focusDiskError._proof_2",
+   "FPW.focusDiskKernel",
+   "FPW.focusDiskKernel.eq_1",
+   "FPW.focusGamma",
+   "FPW.focusLeadingKernel",
+   "FPW.layerPhase",
+   "FPW.layer_point_far",
+   "FPW.microRadius",
+   "FPW.norm_oscExp",
+   "FPW.oscExp",
+   "FPW.oscExp_add",
+   "FPW.planeWave",
+   "FPW.ringAngle",
+   "FPW.ringCenter",
+   "FPW.ringRadius",
+   "_private.FPW.FocusScattering.0.FPW.focus_disk_dist",
+   "_private.FPW.FocusScattering.0.FPW.focus_phase_eq",
+   "_private.FPW.FocusScattering.0.FPW.focus_phase_shift",
+   "_private.FPW.FocusScattering.0.FPW.focus_plane_eq",
+   "_private.FPW.FocusScattering.0.FPW.focus_shift_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 306,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusScatteringConstant",
+  "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+  "uses": [
+   "FPW.focusDiskError",
+   "FPW.focusGamma",
+   "FPW.focusScatteringConstant._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 309,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusLayerSum_bound",
+  "type": "∀ {N : ℕ} {M A C U B : ℝ} {ρ : Fin N → FPW.LogTheta → ℂ},\n  0 < N →\n    FPW.FocusSeparation M A N →\n      FPW.FocusDensityBounds M U B ρ →\n        ∀ {H : ℝ → ℂ},\n          ContinuousOn H (Set.Ioi 0) →\n            0 < C →\n              (∀ (t : ℝ), 1 ≤ t → ‖H t - FPW.focusGamma * FPW.layerPhase t / ↑√t‖ ≤ C / (t * √t)) →\n                ∀ {X : ℂ},\n                  ‖X‖ ≤ A →\n                    ‖FPW.focusLayerSum H M ρ X - FPW.focusLead M fun j => FPW.focusKernel j X‖ ≤\n                      FPW.focusScatteringConstant A C U B * FPW.focusRate N",
+  "uses": [
+   "FPW.FocusDensityBounds",
+   "FPW.FocusDensityBounds.mem",
+   "FPW.FocusDensityBounds.size",
+   "FPW.FocusSeparation",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focusDiskError",
+   "FPW.focusDiskError_nonneg",
+   "FPW.focusDiskKernel_continuous",
+   "FPW.focusDiskKernel_error",
+   "FPW.focusGamma",
+   "FPW.focusKernel",
+   "FPW.focusLayerSum",
+   "FPW.focusLead",
+   "FPW.focusRate",
+   "FPW.focusScatteringConstant",
+   "FPW.focus_sum_rates",
+   "FPW.focus_sum_replacement",
+   "FPW.layerPhase",
+   "FPW.logCircleMeasure",
+   "FPW.ringRadius",
+   "FPW.ringRadius_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 332,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusLayerSum_physical",
+  "type": "∀ {N : ℕ} {M A U B : ℝ} {ρ : Fin N → FPW.LogTheta → ℂ},\n  0 < N →\n    FPW.FocusSeparation M A N →\n      FPW.FocusDensityBounds M U B ρ →\n        ∀ {X : ℂ},\n          ‖X‖ ≤ A →\n            ‖FPW.focusLayerSum FPW.physicalH0 M ρ X - FPW.focusLead M fun j => FPW.focusKernel j X‖ ≤\n              FPW.focusScatteringConstant A (‖FPW.focusGamma‖ / 8) U B * FPW.focusRate N",
+  "uses": [
+   "FPW.FocusDensityBounds",
+   "FPW.FocusSeparation",
+   "FPW.LogTheta",
+   "FPW.focusGamma",
+   "FPW.focusKernel",
+   "FPW.focusLayerSum",
+   "FPW.focusLayerSum_bound",
+   "FPW.focusLead",
+   "FPW.focusRate",
+   "FPW.focusScatteringConstant",
+   "FPW.hasDerivAt_physicalH0",
+   "FPW.layerPhase",
+   "FPW.norm_focusGamma",
+   "FPW.oscExp",
+   "FPW.physicalGamma",
+   "FPW.physicalGamma_eq_focusGamma",
+   "FPW.physicalH0",
+   "FPW.physicalH0D",
+   "FPW.physicalH0_far",
+   "_private.FPW.FocusScattering.0.FPW.focus_phase_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 347,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusBounds_of_density",
+  "type": "∀ {N : ℕ} {M A U B : ℝ} {ρ : Fin N → FPW.LogTheta → ℂ},\n  2 ≤ N →\n    FPW.FocusSeparation M A N →\n      FPW.FocusDensityBounds M U B ρ →\n        ∀ {X : ℂ},\n          ‖X‖ ≤ A →\n            FPW.FocusBounds M (FPW.focusAngularConstant A) (FPW.focusScatteringConstant A (‖FPW.focusGamma‖ / 8) U B)\n              (fun j => FPW.focusKernel j X) (FPW.focusLayerSum FPW.physicalH0 M ρ X) (FPW.besselV0 X)",
+  "uses": [
+   "FPW.FocusBounds",
+   "FPW.FocusDensityBounds",
+   "FPW.FocusSeparation",
+   "FPW.LogTheta",
+   "FPW.besselV0",
+   "FPW.focusAngularConstant",
+   "FPW.focusBounds_of_density._proof_1_1",
+   "FPW.focusBounds_of_scattering",
+   "FPW.focusGamma",
+   "FPW.focusKernel",
+   "FPW.focusLayerSum",
+   "FPW.focusLayerSum_physical",
+   "FPW.focusScatteringConstant",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 355,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusPhysicalFree",
+  "type": "ℝ → {N : ℕ} → (Fin N → FPW.LogTheta → ℂ) → ℂ → ℂ",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.focusFree",
+   "FPW.focusLayerSum",
+   "FPW.physicalH0",
+   "FPW.planeWave"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 359,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusPhysicalFree_L2",
+  "type": "∀ {N : ℕ} {M A U B : ℝ} {ρ : Fin N → FPW.LogTheta → ℂ},\n  0 < M →\n    2 ≤ N →\n      FPW.FocusSeparation M A N →\n        FPW.FocusDensityBounds M U B ρ →\n          MeasureTheory.eLpNorm (fun X => FPW.focusPhysicalFree M ρ X - FPW.besselV0 X) 2 (FPW.focusBallMeasure A) ≤\n            FPW.focusL2Bound A\n              (2 / √(2 / Real.pi) / M + FPW.focusTail M (FPW.focusAngularConstant A) (FPW.focusScatteringConstant A (‖FPW.focusGamma‖ / 8) U B) N)",
+  "uses": [
+   "FPW.FocusDensityBounds",
+   "FPW.FocusSeparation",
+   "FPW.LogTheta",
+   "FPW.besselV0",
+   "FPW.focusAngularConstant",
+   "FPW.focusBallMeasure",
+   "FPW.focusFree_L2",
+   "FPW.focusGamma",
+   "FPW.focusL2Bound",
+   "FPW.focusLayerSum",
+   "FPW.focusLayerSum_physical",
+   "FPW.focusPhysicalFree",
+   "FPW.focusPhysicalFree_L2._proof_1_1",
+   "FPW.focusScatteringConstant",
+   "FPW.focusTail",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 369,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.eventually_focusPhysicalFree_L2_lt",
+  "type": "∀ {A ε : ℝ},\n  0 ≤ A →\n    0 < ε →\n      ∀ {U B : ℕ → ℝ} {ρ : ℕ → (N : ℕ) → Fin N → FPW.LogTheta → ℂ},\n        (∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop, FPW.FocusDensityBounds (↑M) (U M) (B M) (ρ M N)) →\n          ∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop,\n            MeasureTheory.eLpNorm (fun X => FPW.focusPhysicalFree (↑M) (ρ M N) X - FPW.besselV0 X) 2 (FPW.focusBallMeasure A) < ENNReal.ofReal ε",
+  "uses": [
+   "FPW.FocusDensityBounds",
+   "FPW.FocusSeparation",
+   "FPW.LogTheta",
+   "FPW.besselV0",
+   "FPW.eventually_focusFree_L2_lt",
+   "FPW.eventually_focusSeparation",
+   "FPW.focusBallMeasure",
+   "FPW.focusGamma",
+   "FPW.focusKernel",
+   "FPW.focusLayerSum",
+   "FPW.focusLayerSum_physical",
+   "FPW.focusLead",
+   "FPW.focusPhysicalFree",
+   "FPW.focusRate",
+   "FPW.focusScatteringConstant",
+   "FPW.physicalH0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 386,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDensity_of_circle",
+  "type": "∀ {N : ℕ} {M U B : ℝ} (p : Fin N → FPW.CircleSelf.Density),\n  √((∑ j, ‖p j‖ ^ 2) / ↑N) ≤ U / √↑N →\n    √((∑ j, ‖(p j).1 - FPW.focusLeadingDensity M j‖ ^ 2) / ↑N) ≤ B * ↑N ^ (-(2 / 3)) →\n      FPW.FocusDensityBounds M (2 * U) B fun j => FPW.CircleSelf.density (p j)",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.density",
+   "FPW.CircleSelf.density_mean",
+   "FPW.CircleSelf.density_memLp",
+   "FPW.CircleSelf.density_norm_le",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.FocusDensityBounds",
+   "FPW.FocusDensityBounds.mk",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focusLeadingDensity",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 406,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusCircleLead",
+  "type": "ℝ → {N : ℕ} → Fin N → FPW.CircleSelf.Density",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focusCircleLead._proof_1",
+   "FPW.focusCircleLead._proof_2",
+   "FPW.focusCircleLead._proof_3",
+   "FPW.focusLeadingDensity",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 409,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusCircleLead_norm",
+  "type": "∀ {M : ℝ}, 0 < M → ∀ {N : ℕ} (j : Fin N), ‖FPW.focusCircleLead M j‖ ≤ 3 * M / √↑N",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focusCircleLead",
+   "FPW.focusCircleLead._proof_1",
+   "FPW.focusCircleLead._proof_2",
+   "FPW.focusCircleLead._proof_3",
+   "FPW.focusCircleLead.eq_1",
+   "FPW.focusLeadingDensity",
+   "FPW.focusLeadingDensity.eq_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.norm_planeWave",
+   "FPW.planeWave",
+   "FPW.ringCenter",
+   "FPW.ringRadius",
+   "FPW.ringRadius._proof_1",
+   "FPW.ringWeight",
+   "FPW.ringWeight_bounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 434,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDensity_of_product_error",
+  "type": "∀ {M B : ℝ},\n  0 < M →\n    0 ≤ B →\n      ∀ {N : ℕ},\n        0 < N →\n          ∀ (p : Fin N → FPW.CircleSelf.Density),\n            √((∑ j, ‖p j - FPW.focusCircleLead M j‖ ^ 2) / ↑N) ≤ B * ↑N ^ (-(2 / 3)) →\n              FPW.FocusDensityBounds M (2 * √(2 * B ^ 2 + 2 * (3 * M) ^ 2)) B fun j => FPW.CircleSelf.density (p j)",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.density",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.FocusDensityBounds",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focusCircleLead",
+   "FPW.focusCircleLead_norm",
+   "FPW.focusDensity_of_circle",
+   "FPW.focusLeadingDensity",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 478,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.eventually_focusPhysicalFree_of_product_error",
+  "type": "∀ {A ε : ℝ},\n  0 ≤ A →\n    0 < ε →\n      ∀ {B : ℕ → ℝ} {p : ℕ → (N : ℕ) → Fin N → FPW.CircleSelf.Density},\n        (∀ᶠ (M : ℕ) in Filter.atTop, 0 ≤ B M) →\n          (∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop, √((∑ j, ‖p M N j - FPW.focusCircleLead (↑M) j‖ ^ 2) / ↑N) ≤ B M * ↑N ^ (-(2 / 3))) →\n            ∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop,\n              MeasureTheory.eLpNorm (fun X => FPW.focusPhysicalFree (↑M) (fun j => FPW.CircleSelf.density (p M N j)) X - FPW.besselV0 X) 2\n                  (FPW.focusBallMeasure A) <\n                ENNReal.ofReal ε",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.density",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.FocusDensityBounds",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.besselV0",
+   "FPW.eventually_focusPhysicalFree_L2_lt",
+   "FPW.focusBallMeasure",
+   "FPW.focusCircleLead",
+   "FPW.focusDensity_of_product_error",
+   "FPW.focusPhysicalFree",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusDensityBounds.mk._flat_ctor",
+  "type": "∀ {M U B : ℝ} {N : ℕ} {ρ : Fin N → FPW.LogTheta → ℂ} (mem : ∀ (j : Fin N), MeasureTheory.MemLp (ρ j) 2 FPW.logCircleMeasure),\n  √((∑ j, ‖MeasureTheory.MemLp.toLp (ρ j) ⋯‖ ^ 2) / ↑N) ≤ U / √↑N →\n    √((∑ j, ‖∫ (t : FPW.LogTheta), ρ j t ∂FPW.logCircleMeasure - FPW.focusLeadingDensity M j‖ ^ 2) / ↑N) ≤ B * ↑N ^ (-(2 / 3)) →\n      FPW.FocusDensityBounds M U B ρ",
+  "uses": [
+   "FPW.FocusDensityBounds",
+   "FPW.FocusDensityBounds.mk",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focusLeadingDensity",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.FocusSeparation.mk._flat_ctor",
+  "type": "∀ {M A : ℝ} {N : ℕ},\n  2 * (A + 1 + 1 + 1) ≤ FPW.ringRadius N → (∀ (j : Fin N), FPW.microRadius M j ≤ 1 / FPW.ringRadius N) → FPW.FocusSeparation M A N",
+  "uses": [
+   "FPW.FocusSeparation",
+   "FPW.FocusSeparation.mk",
+   "FPW.microRadius",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusBounds_of_density._proof_1_1",
+  "type": "∀ {N : ℕ}, 2 ≤ N → ¬0 < N → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusCircleLead._proof_1",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusCircleLead._proof_2",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusCircleLead._proof_3",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusCircleLead.eq_1",
+  "type": "∀ (M : ℝ) {N : ℕ} (j : Fin N), FPW.focusCircleLead M j = (FPW.focusLeadingDensity M j, 0)",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.focusCircleLead",
+   "FPW.focusCircleLead._proof_1",
+   "FPW.focusCircleLead._proof_2",
+   "FPW.focusCircleLead._proof_3",
+   "FPW.focusLeadingDensity",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusCoeff.eq_1",
+  "type": "∀ (M : ℝ) (N : ℕ), FPW.focusCoeff M N = -Complex.I * ↑M * FPW.focusGamma * FPW.oscExp (FPW.ringRadius N)",
+  "uses": [
+   "FPW.focusCoeff",
+   "FPW.focusGamma",
+   "FPW.oscExp",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskError._proof_1",
+  "type": "(3 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskError._proof_2",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskKernel.eq_1",
+  "type": "∀ (H : ℝ → ℂ) (M : ℝ) {N : ℕ} (j : Fin N) (X : ℂ) (t : FPW.LogTheta),\n  FPW.focusDiskKernel H M j X t = H ‖X - FPW.diskSource (FPW.ringCenter j) (FPW.microRadius M j) t‖",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.diskSource",
+   "FPW.focusDiskKernel",
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskKernel_error._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskKernel_error._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskKernel_error._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskKernel_error._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskKernel_error._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskKernel_error._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusDiskKernel_error._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusLeadingDensity.eq_1",
+  "type": "∀ (M : ℝ) {N : ℕ} (j : Fin N),\n  FPW.focusLeadingDensity M j = -Complex.I * ↑M * ↑√(FPW.ringRadius N) * ↑(FPW.ringWeight j) * FPW.planeWave 1 1 (FPW.ringCenter j) / ↑N",
+  "uses": [
+   "FPW.focusLeadingDensity",
+   "FPW.planeWave",
+   "FPW.ringCenter",
+   "FPW.ringRadius",
+   "FPW.ringWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusLeadingKernel.eq_1",
+  "type": "∀ {N : ℕ} (j : Fin N) (X : ℂ),\n  FPW.focusLeadingKernel j X = FPW.focusGamma * FPW.oscExp (FPW.ringRadius N) * FPW.focusKernel j X / ↑√(FPW.ringRadius N)",
+  "uses": [
+   "FPW.focusGamma",
+   "FPW.focusKernel",
+   "FPW.focusLeadingKernel",
+   "FPW.oscExp",
+   "FPW.ringRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusPhysicalFree_L2._proof_1_1",
+  "type": "∀ {N : ℕ}, 2 ≤ N → ¬0 < N → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusRate.eq_1",
+  "type": "∀ (N : ℕ), FPW.focusRate N = ↑N ^ (-(1 / 6))",
+  "uses": [
+   "FPW.focusRate",
+   "FPW.focusRate._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusScatteringConstant._proof_1",
+  "type": "(4 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focusWeighted.eq_1",
+  "type": "∀ {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℂ V] {N : ℕ} (E : Fin N → V),\n  FPW.focusWeighted E = FPW.focusMean (fun j => ↑(FPW.ringWeight j) * FPW.planeWave 1 1 (FPW.ringCenter j)) E",
+  "uses": [
+   "FPW.focusMean",
+   "FPW.focusWeighted",
+   "FPW.planeWave",
+   "FPW.ringCenter",
+   "FPW.ringWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_circle_replacement._simp_1_1",
+  "type": "∀ {α : Type u} [inst : NonUnitalNonAssocRing α] (a b c : α), a * b - a * c = a * (b - c)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_leading_sum._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_leading_sum._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_leading_sum._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_leading_sum._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_leading_sum._simp_1_7",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_leading_sum._simp_1_8",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_leading_sum._simp_1_9",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_sum_rates._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_sum_rates._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_sum_rates._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_sum_rates._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_sum_rates._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_sum_rates._simp_1_7",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_sum_rates._simp_1_8",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.focus_sum_replacement._simp_1_1",
+  "type": "∀ {ι : Type u_1} {R : Type u_4} [inst : NonUnitalNonAssocSemiring R] (s : Finset ι) (f : ι → R) (a : R), ∑ i ∈ s, f i * a = (∑ i ∈ s, f i) * a",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterReturn",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.instFactLtRealOfNatHMulPi_fPW_2",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FocusScattering",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.microEnvelope.eq_1",
+  "type": "∀ (M : ℝ) (N : ℕ), FPW.microEnvelope M N = Real.exp (-(5 * Real.pi / (6 * M) * √(FPW.ringRadius N)))",
+  "uses": [
+   "FPW.microEnvelope",
+   "FPW.microEnvelope._proof_1",
+   "FPW.ringRadius",
+   "FPW.ringRadius._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterReturn",
+  "module": "FPW.FocusScattering",
+  "name": "FPW.ringRadius.eq_1",
+  "type": "∀ (N : ℕ), FPW.ringRadius N = ↑N / 5",
+  "uses": [
+   "FPW.ringRadius",
+   "FPW.ringRadius._proof_1"
+  ]
+ }
+]

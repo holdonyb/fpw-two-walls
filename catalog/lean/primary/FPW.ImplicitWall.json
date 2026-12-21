@@ -1,0 +1,278 @@
+[
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "_private.FPW.ImplicitWall.0.FPW.wallBlockSplit",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] [inst_5 : NormedSpace ℝ Y] (D : X × V →L[ℝ] Y) (A : X ≃L[ℝ] Y),\n  (∀ (x : X), D (x, 0) = A x) → ∀ (x : X) (v : V), D (x, v) = A x + D (0, v)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 29,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.wallBlockEquiv",
+  "type": "{X : Type u_1} →\n  {V : Type u_2} →\n    {Y : Type u_3} →\n      [inst : NormedAddCommGroup X] →\n        [inst_1 : NormedSpace ℝ X] →\n          [inst_2 : NormedAddCommGroup V] →\n            [inst_3 : NormedSpace ℝ V] →\n              [inst_4 : NormedAddCommGroup Y] →\n                [inst_5 : NormedSpace ℝ Y] → (D : X × V →L[ℝ] Y) → (A : X ≃L[ℝ] Y) → (∀ (x : X), D (x, 0) = A x) → (X × V) ≃L[ℝ] Y × V",
+  "uses": [
+   "FPW.wallBlockEquiv._proof_1",
+   "FPW.wallBlockEquiv._proof_2",
+   "FPW.wallBlockEquiv._proof_3",
+   "FPW.wallBlockEquiv._proof_4",
+   "FPW.wallBlockEquiv._proof_5",
+   "FPW.wallBlockEquiv._proof_6"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 52,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall",
+  "type": "{X : Type u_1} →\n  {V : Type u_2} →\n    {Y : Type u_3} →\n      [inst : NormedAddCommGroup X] →\n        [NormedSpace ℝ X] →\n          [inst : NormedAddCommGroup V] → [NormedSpace ℝ V] → [NormedAddCommGroup Y] → (X × V → Y) → V → (V → X) → ℝ → ℝ → NNReal → Prop",
+  "uses": [
+   "FPW.IsImplicitWall.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 52,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall.casesOn",
+  "type": "{X : Type u_1} →\n  {V : Type u_2} →\n    {Y : Type u_3} →\n      [inst : NormedAddCommGroup X] →\n        [inst_1 : NormedSpace ℝ X] →\n          [inst_2 : NormedAddCommGroup V] →\n            [inst_3 : NormedSpace ℝ V] →\n              [inst_4 : NormedAddCommGroup Y] →\n                {F : X × V → Y} →\n                  {v₀ : V} →\n                    {G : V → X} →\n                      {r δ : ℝ} →\n                        {K : NNReal} →\n                          {motive : FPW.IsImplicitWall F v₀ G r δ K → Sort u} →\n                            (t : FPW.IsImplicitWall F v₀ G r δ K) →\n                              ((shape_pos : 0 < r) →\n                                  (input_pos : 0 < δ) →\n                                    (at_base : G v₀ = 0) →\n                                      (analytic : AnalyticOnNhd ℝ G (Metric.ball v₀ δ)) →\n                                        (lipschitz : LipschitzOnWith K G (Metric.ball v₀ δ)) →\n                                          (small : ∀ v ∈ Metric.ball v₀ δ, ‖G v‖ < r / 2) →\n                                            (projected_zero : ∀ v ∈ Metric.ball v₀ δ, F (G v, v) = 0) →\n                                              (unique : ∀ v ∈ Metric.ball v₀ δ, ∀ (x : X), ‖x‖ < r → F (x, v) = 0 → G v = x) → motive ⋯) →\n                                motive t",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.IsImplicitWall.mk",
+   "FPW.IsImplicitWall.rec"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 52,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall.mk",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] {F : X × V → Y} {v₀ : V} {G : V → X} {r δ : ℝ} {K : NNReal},\n  0 < r →\n    0 < δ →\n      G v₀ = 0 →\n        AnalyticOnNhd ℝ G (Metric.ball v₀ δ) →\n          LipschitzOnWith K G (Metric.ball v₀ δ) →\n            (∀ v ∈ Metric.ball v₀ δ, ‖G v‖ < r / 2) →\n              (∀ v ∈ Metric.ball v₀ δ, F (G v, v) = 0) →\n                (∀ v ∈ Metric.ball v₀ δ, ∀ (x : X), ‖x‖ < r → F (x, v) = 0 → G v = x) → FPW.IsImplicitWall F v₀ G r δ K",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.IsImplicitWall.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 52,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall.rec",
+  "type": "{X : Type u_1} →\n  {V : Type u_2} →\n    {Y : Type u_3} →\n      [inst : NormedAddCommGroup X] →\n        [inst_1 : NormedSpace ℝ X] →\n          [inst_2 : NormedAddCommGroup V] →\n            [inst_3 : NormedSpace ℝ V] →\n              [inst_4 : NormedAddCommGroup Y] →\n                {F : X × V → Y} →\n                  {v₀ : V} →\n                    {G : V → X} →\n                      {r δ : ℝ} →\n                        {K : NNReal} →\n                          {motive : FPW.IsImplicitWall F v₀ G r δ K → Sort u} →\n                            ((shape_pos : 0 < r) →\n                                (input_pos : 0 < δ) →\n                                  (at_base : G v₀ = 0) →\n                                    (analytic : AnalyticOnNhd ℝ G (Metric.ball v₀ δ)) →\n                                      (lipschitz : LipschitzOnWith K G (Metric.ball v₀ δ)) →\n                                        (small : ∀ v ∈ Metric.ball v₀ δ, ‖G v‖ < r / 2) →\n                                          (projected_zero : ∀ v ∈ Metric.ball v₀ δ, F (G v, v) = 0) →\n                                            (unique : ∀ v ∈ Metric.ball v₀ δ, ∀ (x : X), ‖x‖ < r → F (x, v) = 0 → G v = x) → motive ⋯) →\n                              (t : FPW.IsImplicitWall F v₀ G r δ K) → motive t",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.IsImplicitWall.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 52,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall.recOn",
+  "type": "{X : Type u_1} →\n  {V : Type u_2} →\n    {Y : Type u_3} →\n      [inst : NormedAddCommGroup X] →\n        [inst_1 : NormedSpace ℝ X] →\n          [inst_2 : NormedAddCommGroup V] →\n            [inst_3 : NormedSpace ℝ V] →\n              [inst_4 : NormedAddCommGroup Y] →\n                {F : X × V → Y} →\n                  {v₀ : V} →\n                    {G : V → X} →\n                      {r δ : ℝ} →\n                        {K : NNReal} →\n                          {motive : FPW.IsImplicitWall F v₀ G r δ K → Sort u} →\n                            (t : FPW.IsImplicitWall F v₀ G r δ K) →\n                              ((shape_pos : 0 < r) →\n                                  (input_pos : 0 < δ) →\n                                    (at_base : G v₀ = 0) →\n                                      (analytic : AnalyticOnNhd ℝ G (Metric.ball v₀ δ)) →\n                                        (lipschitz : LipschitzOnWith K G (Metric.ball v₀ δ)) →\n                                          (small : ∀ v ∈ Metric.ball v₀ δ, ‖G v‖ < r / 2) →\n                                            (projected_zero : ∀ v ∈ Metric.ball v₀ δ, F (G v, v) = 0) →\n                                              (unique : ∀ v ∈ Metric.ball v₀ δ, ∀ (x : X), ‖x‖ < r → F (x, v) = 0 → G v = x) → motive ⋯) →\n                                motive t",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.IsImplicitWall.mk",
+   "FPW.IsImplicitWall.rec"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall.shape_pos",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] {F : X × V → Y} {v₀ : V} {G : V → X} {r δ : ℝ} {K : NNReal},\n  FPW.IsImplicitWall F v₀ G r δ K → 0 < r",
+  "uses": [
+   "FPW.IsImplicitWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 55,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall.input_pos",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] {F : X × V → Y} {v₀ : V} {G : V → X} {r δ : ℝ} {K : NNReal},\n  FPW.IsImplicitWall F v₀ G r δ K → 0 < δ",
+  "uses": [
+   "FPW.IsImplicitWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 56,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall.at_base",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] {F : X × V → Y} {v₀ : V} {G : V → X} {r δ : ℝ} {K : NNReal},\n  FPW.IsImplicitWall F v₀ G r δ K → G v₀ = 0",
+  "uses": [
+   "FPW.IsImplicitWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall.analytic",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] {F : X × V → Y} {v₀ : V} {G : V → X} {r δ : ℝ} {K : NNReal},\n  FPW.IsImplicitWall F v₀ G r δ K → AnalyticOnNhd ℝ G (Metric.ball v₀ δ)",
+  "uses": [
+   "FPW.IsImplicitWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall.lipschitz",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] {F : X × V → Y} {v₀ : V} {G : V → X} {r δ : ℝ} {K : NNReal},\n  FPW.IsImplicitWall F v₀ G r δ K → LipschitzOnWith K G (Metric.ball v₀ δ)",
+  "uses": [
+   "FPW.IsImplicitWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 59,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall.small",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] {F : X × V → Y} {v₀ : V} {G : V → X} {r δ : ℝ} {K : NNReal},\n  FPW.IsImplicitWall F v₀ G r δ K → ∀ v ∈ Metric.ball v₀ δ, ‖G v‖ < r / 2",
+  "uses": [
+   "FPW.IsImplicitWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 60,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall.projected_zero",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] {F : X × V → Y} {v₀ : V} {G : V → X} {r δ : ℝ} {K : NNReal},\n  FPW.IsImplicitWall F v₀ G r δ K → ∀ v ∈ Metric.ball v₀ δ, F (G v, v) = 0",
+  "uses": [
+   "FPW.IsImplicitWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 61,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall.unique",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] {F : X × V → Y} {v₀ : V} {G : V → X} {r δ : ℝ} {K : NNReal},\n  FPW.IsImplicitWall F v₀ G r δ K → ∀ v ∈ Metric.ball v₀ δ, ∀ (x : X), ‖x‖ < r → F (x, v) = 0 → G v = x",
+  "uses": [
+   "FPW.IsImplicitWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 67,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.implicitWall_exists",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] [inst_5 : NormedSpace ℝ Y] [CompleteSpace X] [CompleteSpace V] {F : X × V → Y}\n  {v₀ : V} {A : X ≃L[ℝ] Y},\n  AnalyticAt ℝ F (0, v₀) → F (0, v₀) = 0 → HasFDerivAt (fun x => F (x, v₀)) (↑A) 0 → ∃ G r δ K, FPW.IsImplicitWall F v₀ G r δ K",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.IsImplicitWall.mk",
+   "FPW.wallBlockEquiv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 135,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.implicitWall_recovered",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] [inst_5 : NormedSpace ℝ Y] [CompleteSpace X] [CompleteSpace V] {F : X × V → Y}\n  {v₀ : V} {A : X ≃L[ℝ] Y},\n  AnalyticAt ℝ F (0, v₀) →\n    F (0, v₀) = 0 →\n      HasFDerivAt (fun x => F (x, v₀)) (↑A) 0 →\n        ∀ (rot : ℝ → X → X),\n          (∀ (α : ℝ) (x : X), ‖rot α x‖ = ‖x‖) →\n            ∀ (a : ℝ) (ev : ℝ → X →L[ℝ] ℂ),\n              (∀ (α θ : ℝ) (x : X), (ev θ) (rot α x) = (ev (θ - α)) x) →\n                ∃ G r δ K,\n                  FPW.IsImplicitWall F v₀ G r δ K ∧\n                    ∀ (v : ℝ → V),\n                      v 0 ∈ Metric.ball v₀ δ →\n                        AnalyticAt ℝ v 0 →\n                          (∀ᶠ (α : ℝ) in nhds 0, ∀ (x : X), ‖x‖ < r → F (x, v 0) = 0 → F (rot α x, v α) = 0) →\n                            AnalyticOnNhd ℝ (FPW.recoveredWall a ev (G (v 0))) Set.univ",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.IsImplicitWall.analytic",
+   "FPW.IsImplicitWall.projected_zero",
+   "FPW.IsImplicitWall.shape_pos",
+   "FPW.IsImplicitWall.small",
+   "FPW.IsImplicitWall.unique",
+   "FPW.implicitWall_exists",
+   "FPW.recoveredWall",
+   "FPW.recoveredWall_analytic"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.IsImplicitWall.mk._flat_ctor",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] {F : X × V → Y} {v₀ : V} {G : V → X} {r δ : ℝ} {K : NNReal},\n  0 < r →\n    0 < δ →\n      G v₀ = 0 →\n        AnalyticOnNhd ℝ G (Metric.ball v₀ δ) →\n          LipschitzOnWith K G (Metric.ball v₀ δ) →\n            (∀ v ∈ Metric.ball v₀ δ, ‖G v‖ < r / 2) →\n              (∀ v ∈ Metric.ball v₀ δ, F (G v, v) = 0) →\n                (∀ v ∈ Metric.ball v₀ δ, ∀ (x : X), ‖x‖ < r → F (x, v) = 0 → G v = x) → FPW.IsImplicitWall F v₀ G r δ K",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.IsImplicitWall.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.wallBlockEquiv._proof_1",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] [inst_5 : NormedSpace ℝ Y] (D : X × V →L[ℝ] Y) (p q : X × V),\n  (D (p + q), (p + q).2) = (D p, p.2) + (D q, q.2)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.wallBlockEquiv._proof_2",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] [inst_5 : NormedSpace ℝ Y] (D : X × V →L[ℝ] Y) (c : ℝ) (p : X × V),\n  (D (c • p), (c • p).2) = (RingHom.id ℝ) c • (D p, p.2)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.wallBlockEquiv._proof_3",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] [inst_5 : NormedSpace ℝ Y] (D : X × V →L[ℝ] Y) (A : X ≃L[ℝ] Y),\n  (∀ (x : X), D (x, 0) = A x) → ∀ (x : X × V), (A.symm ((D x, x.2).1 - D (0, (D x, x.2).2)), (D x, x.2).2) = x",
+  "uses": [
+   "_private.FPW.ImplicitWall.0.FPW.wallBlockSplit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.wallBlockEquiv._proof_4",
+  "type": "∀ {X : Type u_3} {V : Type u_2} {Y : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] [inst_5 : NormedSpace ℝ Y] (D : X × V →L[ℝ] Y) (A : X ≃L[ℝ] Y),\n  (∀ (x : X), D (x, 0) = A x) → ∀ (x : Y × V), (D (A.symm (x.1 - D (0, x.2)), x.2), (A.symm (x.1 - D (0, x.2)), x.2).2) = x",
+  "uses": [
+   "_private.FPW.ImplicitWall.0.FPW.wallBlockSplit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.wallBlockEquiv._proof_5",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {Y : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] [inst_5 : NormedSpace ℝ Y] (D : X × V →L[ℝ] Y), Continuous fun x => (D x, x.2)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ImplicitWall",
+  "module": "FPW.ImplicitWall",
+  "name": "FPW.wallBlockEquiv._proof_6",
+  "type": "∀ {X : Type u_3} {V : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup Y] [inst_5 : NormedSpace ℝ Y] (D : X × V →L[ℝ] Y) (A : X ≃L[ℝ] Y),\n  Continuous fun x => (A.symm (x.1 - D (0, x.2)), x.2)",
+  "uses": []
+ }
+]

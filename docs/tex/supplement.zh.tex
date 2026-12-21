@@ -1,0 +1,237 @@
+% XeLaTeX. Figures are in ../figures.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont[BoldFont=SimHei]{Microsoft YaHei}}{\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}}
+
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage{geometry}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=25pt}
+\usepackage{xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142E46}
+\definecolor{accent}{HTML}{00685E}
+\definecolor{faint}{HTML}{496176}
+\definecolor{warm}{HTML}{AB4B15}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,pdftitle={等径稀疏微盘、实体非共振与同数据障碍的数量},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}二维声软逆散射}
+\fancyhead[R]{\small\sffamily\color{accent}数学补篇}
+\fancyfoot[L]{\footnotesize\sffamily\color{faint}TS-FPW2D-v1\quad / \quad 中文}
+\fancyfoot[R]{\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1.2pt minus 0.5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\baselinestretch}{1.13}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\newsavebox{\expbox}
+\newlength{\availmath}
+\newcommand{\fitformula}[4]{%
+\setlength{\availmath}{\dimexpr\linewidth-#2\relax}%
+\sbox{\expbox}{\(\displaystyle #3\)}%
+\[\ifdim\wd\expbox>\availmath
+\typeout{REDUCE #1 \the\wd\expbox\space to \the\availmath}%
+\resizebox{\availmath}{!}{\usebox{\expbox}}%
+\else\usebox{\expbox}\fi #4\]%
+}
+\begin{document}
+{\sffamily\small\bfseries\color{warm}PI526 \quad / \quad 数学补篇 \hfill 2026-12-21\par}
+\vspace{2.5pt}
+{\fontsize{20}{26}\selectfont\sffamily\bfseries\color{ink}等径稀疏微盘、实体非共振与同数据障碍的数量\par}
+\vspace{3pt}
+\textbf{数学补篇}\quad 本文给出依赖主文的加强结果。下述加强未计入核心 Lean 端点的核验范围。
+
+\pdfbookmark[1]{0 结论范围}{b1930}
+\section*{\sffamily\color{accent}0\quad 结论范围}
+
+以下使用主文 PI525第 1 节的双壁定理、式 (8) 的单层规范及最后有限参数反馈论证。这里重做远盘构造，给出一条只有整数 \(N\) 的参数序列，所有极限只用于找到足够大的有限 \(N\)。
+
+1. 可取外围微盘全部等大。它们相互距离和到中心的距离均趋于无穷，外围共有完整圆盘的总周长及面积趋零，集合交仍包含中心实体。每组最终障碍仍然有界。
+
+2. 可同时使两个实体和所有圆盘分别在指定波数无内 Dirichlet 共振。两真壁之间的壳恰有二重本征值，且在第一至第三本征值里占据后两位。
+
+3. 对这一对障碍，只有一个平面波方向产生相同复远场，差远场算子在 \(L^2\) 密度上单射，在有限复测度上的核恰为二维。该现象与唯一性对固定入射失败相容。
+
+4. 在另一层量词上，可固定一个原型的组件数 \(m_0\)，对每个整数 \(q\ge1\) 构造同一固定波数、方向下至少 \(2^q\) 个同列障碍，各有 \(q m_0\) 个组件。远场可随 \(q\) 改变。
+
+以下均在 \(k=1,d=e_x=(1,0)\) 写出。\(a,b,L,T,A,\mathcal X,\mathcal V,v_0,\mathcal G,\gamma\) 沿用主文 PI525。盘中心 \(y_j=R e(\theta_j)\)，\(e(\theta)=(\cos\theta,\sin\theta)\)，\(\theta_j=2\pi j/N\)。本稿中 \(h_j\) 专指阵列权重，实体形导的位移另写 \(h(\theta)\)。第 1 节的常数只依赖固定球、固定的形状小邻域、固定微分阶及 (15) 的振幅界。第 5 节允许常数另依赖已选定的多项式和 \(M\)。
+
+\pdfbookmark[1]{1 显式稀疏尺度}{b2742}
+\section*{\sffamily\color{accent}1\quad 显式稀疏尺度}
+
+取
+\fitformula{1}{3em}{R=N^{3/2},\qquad \beta=\sqrt R/N=N^{-1/4},\qquad M=N^{1/12},\qquad
+ \rho=\exp[-\pi/(6M\beta)]=\exp[-\pi N^{1/6}/6].}{\tag{13}}
+每个槽位可空或放一个半径 \(\rho\) 的盘。所有子系统的向量范数按总槽数 \(N\) 归一，空位补零。以下先对完整槽位证明振荡界，任取子集是正交压缩。
+
+\pdfbookmark[2]{1.1 两种振荡和}{b3053}
+\subsection*{\sffamily\color{ink}1.1\quad 两种振荡和}
+
+设实相位在一段长至多 \(P\) 的整数区间上，一阶前差单调，相邻前差之差的模介于 \(c\lambda\) 和 \(C\lambda\) 间，\(0<\lambda<1\)。前差值域至多遇 \(O(1+P\lambda)\) 个 \(2\pi\) 整数倍的 \(\sqrt\lambda\) 邻域，每个邻域含 \(O(1+1/\sqrt\lambda)\) 项。其余按前差落入的相邻空隙分段，即使一步跨过整个邻域也分开。每段沿 PI525 §2.1 的望远镜求和，倒差分的上界和变差均为 \(O(1/\sqrt\lambda)\)。故任意子段上的指数和有界
+\fitformula{2}{3em}{C'(P\sqrt\lambda+1/\sqrt\lambda).}{\tag{14}}
+加入慢振幅时，按求和分部乘振幅上界与总变差之和。
+
+\textbf{循环矩阵。} 令 \(\mathbf A_N\) 非对角元为 \(H_0(|y_j-y_l|)\)，对角为零。对半圈 \(1\le l\le N/2\)，\(s_l=2R\sin(\pi l/N)\asymp Rl/N\)。Hankel 渐近余项的绝对和为 \(O((N/R)^{3/2})\)。\(l\le\sqrt N\) 的主项绝对和为 \(O(\sqrt{N/R}\,N^{1/4})=O(1)\)。其余以 \(l\asymp P\ge\sqrt N\) 倍增分段，主相位 \(s_l-2\pi m l/N\) 的二阶差模 \(\asymp RP/N^3\)，与 m 无关。由 (14) 和振幅的单调性，每段上界为
+\fitformula{3}{0pt}{C\sqrt{\frac{N}{RP}}\left(P\sqrt{\frac{RP}{N^3}}+
+ \sqrt{\frac{N^3}{RP}}\right)
+ = C\left(\frac PN+\frac{\sqrt N}{P}\right).}{}
+两项各自的倍增段总和均有界。另一半圈对称，循环矩阵酉对角化给 \(\|\mathbf A_N\|\le C\)。近掠射模也包括在内。
+
+\textbf{快速离散均值。} 对 \(q=1,2\)，
+\fitformula{4}{3em}{\frac1N\sum_j e^{iqR\cos\theta_j}a(\theta_j,X)=O(N^{-1/4})}{\tag{15}}
+只需固定球上 \(a\) 及一阶角导数一致有界。在 \(N/4,3N/4\) 周围各去掉宽 \(2\sqrt N\) 的槽段，绝对贡献为 \(O(N^{-1/2})\)。余下分到最近一个中心的距离 \(\asymp P\) 的倍增段，按左右两侧分段， \(\Delta^2(qR\cos\theta_j)=-4qR\sin^2(\pi/N)\cos\theta_{j+1}\)，故 (14) 仍适用。所有段上未归一和至多 \(C(\sqrt R+\sqrt{N^3/(R\sqrt N)})=O(N^{3/4})\)，即 (15)。这一步不作 \(2R<N\) 的假设。所用振幅是 \(e^{-ie(\theta)\cdot X}\) 乘固定三角多项式。
+
+\pdfbookmark[2]{1.2 等半径选址}{b4493}
+\subsection*{\sffamily\color{ink}1.2\quad 等半径选址}
+
+设 \(h_j=2+\cos(\theta_j-R\cos\theta_j)\)。在复 Hilbert 空间与实直和 \(L^2(B_{4A})\oplus\mathbb R\) 内（按实内积），令
+\fitformula{5}{0pt}{Z_j=(e^{iR\cos\theta_j}e^{-ie(\theta_j)\cdot X},1).}{}
+独立取 \(\chi_j\in\{0,1\}\)，取 1 的概率 \(h_j/3\)。
+\fitformula{6}{3em}{\mathbb E\left\|\frac1N\sum_j(3\chi_j-h_j)Z_j\right\|^2
+ =\frac1{N^2}\sum_j h_j(3-h_j)\|Z_j\|^2
+ \le \frac{9(|B_{4A}|+1)}{4N}.}{\tag{16}}
+可固定一个达到此界的选址。也可逐项将当前部分和加上两种候选增量，选择范数较小者（平局取 0），因为条件均方恰为原平方加该项方差，这就给出同一确定性界。用 (15) 及末坐标，保留槽数 \(n_N=(2/3+O(N^{-1/4}))N\)。相邻槽距为 \(2R\sin(\pi/N)\sim 2\pi\sqrt N\)，外围盘组总周长至多 \(2\pi N\rho\to0\)。取定的选址对所有后续形状不动。
+
+\pdfbookmark[2]{1.3 完整反馈与二阶余量}{b5159}
+\subsection*{\sffamily\color{ink}1.3\quad 完整反馈与二阶余量}
+
+精确单层卷积常模为 \(-i/(3M\beta)+O(1)\)，故逆为 \(3iM\beta+O((M\beta)^2)\)。零均值逆一致有界，异盘误差范数至多 \(CN\rho\)。因 \(\|\mathbf A_N\|\) 有界，预条件扰动为 \(O(M\beta+N\rho)=O(N^{-1/6})\)，对所有选址一致。按 PI525 (8)–(9) 的投影计算重新估计，绝不对其中带下标 \(M\) 的常数作一致假设。于是对各盘附近 \(D_f\) 有界的输入，
+\fitformula{7}{3em}{\|\mu\|\le C M\beta D_f,\qquad
+ \|\mathbf b+3iM\beta(\chi_j f(y_j))_j\|
+ \le C(M\beta)^2D_f,\qquad
+ \|\boldsymbol\sigma\|\le C(\rho+N\rho M\beta)D_f .}{\tag{17}}
+这里最后两项直接分别从常模方程与零均值方程读出，所有含 \(\rho\) 的多项式倍数小于任意负幂。到中心固定球的算子范数 \(O(N/\sqrt R)=O(1/\beta)\)，于是 \(\|K_N f\|_{\mathcal V}\le C M D_f\)。令 \(\lambda=-M\gamma e^{iR}/2\)。除以 \(\lambda\) 后，常模误差 \(O(M\beta)\)，角非常模及圆心替代误差超多项式小，远区核展开误差 \(O(R^{-1})\)。由 (16) 选址误差为 \(O(N^{-1/2})\)。按 PI525 §2.3 展开角权，快速项用 (15)，非振荡均值同积分的误差为 \(O_A(1/N)\)，用一次导数界即得。
+\fitformula{8}{3em}{K_N p/\lambda=v_0+O_{\mathcal V}(N^{-1/6}),\qquad
+ \sup_g(\|T_g\|+\|D_gT_g\|)\le C M R^{-1/2}=O(N^{-2/3}).}{\tag{18}}
+故对每个充分大的有限 \(N\)，PI525 §3 的严格球内压缩与物理拼接全部适用。写 \(\epsilon=|\lambda|^{-1}\asymp N^{-1/12},\ \zeta_N=|\lambda|/\lambda\)，得到
+\fitformula{9}{3em}{v_*=v_0+\epsilon\zeta_N p+O_{\mathcal V}(\epsilon^2),
+ \quad
+ g_*=\epsilon\,(D\mathcal G)_{v_0}[\zeta_N p]+O_{\mathcal X}(\epsilon^2).}{\tag{19}}
+并未要求相位有统一极限。
+
+\pdfbookmark[1]{2 真实障碍各分量可同时非共振}{b6439}
+\section*{\sffamily\color{accent}2\quad 真实障碍各分量可同时非共振}
+
+\pdfbookmark[2]{2.1 偏移二阶形导}{b6535}
+\subsection*{\sffamily\color{ink}2.1\quad 偏移二阶形导}
+
+取 \(|\zeta|=1\)，令 \(g=(D\mathcal G)_{v_0}[\zeta p]\)， \(h=\operatorname{Re} g(i\theta)\)，\(l=\operatorname{Re} g(L+i\theta)\)。这里的二阶指 Fourier 阶 \(2\)，只需一次形导。由 Jacobi–Anger 和 PI525 (5)，入射增量对输出的第 \(n\) 个模为
+\fitformula{10}{0pt}{\frac{\zeta i^{|n+1|}}{J'_1(b)}
+       (J_{|n+1|}(b)-R_{|n+1|} J_{|n+1|}(a)).}{}
+其中 \(n=0,-2\) 为零。\(n=2\) 项非零，因为若为零，\(J_3\) 与 \(H_3\) 在两个端点线性相关，在 \(a<r<b\) 上产生非零的阶 3 双 Dirichlet 圆波。阶 1 由 \(J_1\) 给出无内零的径向第一模，值为 1；阶 3 的径向能量商严格高至少 \(8/b^2\)，故不可能。因此 \(h_0=l_0=0\)，且
+\fitformula{11}{3em}{b l_2-C R_3 h_2=i\zeta(J_3(b)-R_3J_3(a))/J_1'(b),\qquad
+ l_2=R_1^2 h_2 .}{\tag{20}}
+两位移的第 2 模的模都有与 \(\zeta\) 无关的正下界。该检验也排除了把构造误读为在不变同心圆上改变背景。
+
+\pdfbookmark[2]{2.2 实心域上的两模排斥}{b7271}
+\subsection*{\sffamily\color{ink}2.2\quad 实心域上的两模排斥}
+
+任取 \(r_0=a\) 或 \(b\)。若有无穷多 \(N\) 使相应的实体域有 Dirichlet 本征值 1，取单位 \(L^2\) 本征函数并沿子列令 \(\zeta_N\to\zeta\)。将边界位移沿半径截断延入固定盘，拉回映射在 \(W^{1,\infty}\) 中趋于恒等，Dirichlet 能量给 \(H^1_0\) 弱紧和 \(L^2\) 强紧。弱方程极限为圆盘上非零的本征函数。以下直接验证限函数必为 \(J_1(r)(c_+e^{i\theta}+c_-e^{-i\theta})\)。
+
+在 \(0<x\le2\) 上，交错级数给 \(2J_1(x)/x\ge 1-x^2/8\)。在 4 处取级数的前五项作为上界，得 \(J_1(4)/2\le1-2+4/3-4/9+4/45=-1/45\)。故 \(2<a<4\)。阶 1 环的首值为 1，按第 2.3 节的正弦试探和势的正性，有 \(\pi<b-a\le4\pi/\sqrt{13}\)，故 \(5<b<8\)。在 \(r=a,b\) 有 \(J_0(r)=J'_1(r)\ne0\)。盘中角阶 \(n\ge r\) 由角势 \(n^2/x^2>1\) 排除。余下由 Bessel 递推，在 \(J_1(r)=0\) 时记 \(z=r^2\)，得到
+\fitformula{12}{0pt}{\begin{aligned}
+ J_2/J_0&=-1,& J_3/J_0&=-4/r,& J_4/J_0&=(z-24)/r^2,\\
+ J_5/J_0&=12(z-16)/r^3,&
+ J_6/J_0&=-(z^2-144z+1920)/r^4,&
+ J_7/J_0&=-24(z^2-80z+960)/r^5 .
+ \end{aligned}}{}
+在 \(a\) 只需前两项。在 \(b\) 用 \(25<z<64\)，两个首一二次式在两端都为负。所以两个盘在阈值上恰有两个模。
+
+以两固定整解 \(\varphi_\pm=J_1(r)e^{\pm i\theta}\) 用双线性 Green 公式， \(\int_{\partial D_N}\varphi_\pm\partial_\nu u_N\,ds=0\)。拉回的法向密度在 \(H^{-1/2}\) 弱收敛，由固定提升计算，梯度系数和质量系数均一致收敛。按 (19)，拉回后的 \(\varphi_\pm/\epsilon\) 在 \(H^{1/2}\) 强收敛到 \(r_0J'_1(r_0)f(\theta)e^{\pm i\theta}\)，其中 \(f=h\) 或 \(l\)。角位移不贡献，因为 \(J_1(r_0)=0\)。极限给出
+\fitformula{13}{0pt}{\begin{pmatrix}f_{-2}&f_0\\ f_0&f_2\end{pmatrix}\binom{c_+}{c_-}=0 .}{}
+按两个测试函数和两列均先正后负的次序，行列式为 \(+|f_2|^2>0\)，矛盾。故最终两实体域都无内共振。每个小盘的首本征值 \(j_{0,1}^2/\rho^2>1\)，有限不交并上取直和即得两个真实障碍都无内共振。此结论由构造推出，未在正问题或反例证明里假定。
+
+还可直接得到实体两条本征值的分裂系数。极小极大比较使阈值附近恰有两个值 \(\Lambda_N=1+O(\epsilon)\)。沿子列令 \((1-\Lambda_N)/\epsilon\to d\)。双线性 Green 公式右侧仍为边界配对，左侧换成 \((1-\Lambda_N)\int_{D_N}\varphi_\pm u_N\)。由 Bessel 方程直接微分 \((r^2 J_1'^2+(r^2-1)J_1^2)/2\) 得 \(rJ_1^2\)。故以 \(\epsilon\pi r_0^2 J_1'(r_0)^2\) 除后取极限，得到
+\fitformula{14}{0pt}{d\begin{pmatrix}0&1\\1&0\end{pmatrix}c
+ =2\begin{pmatrix}f_{-2}&f_0\\f_0&f_2\end{pmatrix}c .}{}
+于是 \(d=\pm2|f_2|\)。两正交归一列在子列极限中仍正交，不会选择同一直线。 \(|f_2|\) 与相位无关，故按大小排序后两值为 \(1\pm 2|f_2|\epsilon+o(\epsilon)\)。固定原型之前没有谱隙对全部 \(N\) 一致的断言。
+
+\pdfbookmark[2]{2.3 夹壳恰好二重}{b9268}
+\subsection*{\sffamily\color{ink}2.3\quad 夹壳恰好二重}
+
+基态环的径向变换 \(u\mapsto\sqrt r\,u\) 给一维势 \((n^2-1/4)/r^2\)。阶 1 第一值为 1，所有更高角阶的第一值严格大于 1，阶 0 第一值严格小于 1。以正弦函数试探阶 1，得 \(\pi^2/(b-a)^2\ge1-3/(4a^2)\)。 \(a>2\) 由 \(J_1\) 的交错幂级数即得。阶 0 第二值至少 \(4\pi^2/(b-a)^2-1/(4a^2)>1\)，故基态恰有 \(\lambda_2=\lambda_3=1\)，两侧有谱隙。 \(P_g\) 给壳上 \(C^1\) 小变形，拉回能量商上下界趋于一倍，由极小极大原理第一值仍严格小于 1，第四值仍严格大于 1。PI525 §4 两个独立实模迫使中间两个值精确为 1。这段只需双壁形状足够小，同样适用于原定标。
+
+\pdfbookmark[1]{3 一个方向，两个测度，一个二重壳}{b9719}
+\section*{\sffamily\color{accent}3\quad 一个方向，两个测度，一个二重壳}
+
+对第 2 节任选一对所得障碍。记小侧总场为 \(U\)，小侧散射为 \(s\)，小侧所有真壁并为 \(\Gamma\)，法导为 \(q\)。只在本节将正问题线性扩展到有限复测度 \(\mu\) 的整入射
+\fitformula{15}{0pt}{{\cal H}\mu(X)=\int_{S^1} e^{i\omega\cdot X}\,d\mu(\omega).}{}
+记两侧远场之差为 \({\cal R}\mu\)。这用来分析这对障碍，没有为原问题添加测量。若 \({\cal R}\mu=0\)，由 Rellich 和连通性，小侧总场限制到壳内为 Dirichlet 本征函数。这个限制在核上单射。事实上，壳内为零则由唯一延拓小侧外部总场为零， \({\cal H}\mu\) 为全平面正则出射解，故恒为零。对充分小的正半径，圆 Fourier 系数为 \(i^n J_n(r)\) 乘测度的第 \(n\) 个系数。每一固定阶的 \(J_n\) 均不恒零，故测度的每阶系数都为零，三角多项式的稠密性给 \(\mu=0\)。由第 2 节，\(\dim_{\mathbb C}\ker{\cal R}\le2\)。
+
+令 \(dm=d\theta/(2\pi)\)，这个测度只是角平均的约定。取
+\fitformula{16}{3em}{\psi(\omega)=\frac i2\int_\Gamma e^{-i\omega\cdot Y}\overline{q(Y)}\,ds_Y,\qquad
+ \mu_*=\delta_{-e_x}+\psi\,dm .}{\tag{21}}
+由 \(s=-S_\Gamma q\) 与 \(G-\overline G=iJ_0/2\)，
+\fitformula{17}{0pt}{\overline U={\cal H}\mu_*-S_\Gamma\overline q .}{}
+右侧第二项为出射波，此场在全部公共微盘和两个中心壁均零。所以 \(\mu_*\) 与 \(\delta_{e_x}\) 同属核，两个原子位置不同，二者线性无关。按合同的远场规范也可直接验算 \(\psi(\omega)=2\overline{F_-(-\omega)}/\overline\gamma\)。若 \(\psi=0\)，则 \(\overline s\) 同时出射与入射，故由两种辐射条件和 Rellich 知 \(s=0\)，与单位模入射的零边界矛盾。于是
+\fitformula{18}{3em}{\ker{\cal R}=\operatorname{span}_{\mathbb C}\{\delta_{e_x},\mu_*\},\qquad
+ \ker{\cal R}\cap L^2(dm)=\{0\}.}{\tag{22}}
+唯一落在核中的单位方向原子是 \(\delta_{e_x}\)，反方向原子本身不在核中。若还要求 \(e^{i\theta}\mu\) 也在核中，比较两个原子后必须有 \(b(e^{i\theta}+1)\psi(\theta)=0\) 几乎处处，其中 \(b\) 为 \(\mu_*\) 的系数。故 \(b=0\)。继续乘角因子不再缩小这一条直线。
+
+该方向是远场差随入射角变化的简单零。先固定几何，只对紧集上的入射数据求导，不在测度全变差范数下对原子求导。导数为 \(iX_2p\)，两侧外部 Dirichlet 解随边界数据有界线性变化。若导数的全角远场差也为零，该输入的小侧总场在壳内为 \(U,\overline U\) 的线性组合。延拓到整个小侧外部，右侧在无穷远有界，左侧沿 \(X_1=0\) 无界，矛盾。这里的导数仅用于陈述新性质，主构造没有用到任何方向或频率导数。
+
+\pdfbookmark[1]{4 同一列可含任意多候选，谱预算取到等号}{b11403}
+\section*{\sffamily\color{accent}4\quad 同一列可含任意多候选，谱预算取到等号}
+
+\pdfbookmark[2]{4.1 允许整组的局部入射扰动}{b11510}
+\subsection*{\sffamily\color{ink}4.1\quad 允许整组的局部入射扰动}
+
+先固定 PI525 (12) 的球与常数。由 (18) 选足够大的有限 \(N_0\)，使 \(\|v_{\rm free}(p)-v_0\|_{\mathcal V}<\delta/2\)，PI525 (12) 后两条压缩不等式严格成立，且第 2 节的实体非共振和壳谱隙均已成立。将中心与已经选定的有限盘组统称为单元，记任一选择的组件数 \(m_0=1+n_{N_0}\)。选固定 \(L_0\) 使所有盘的 \(1/4\) 邻域和 \(\overline B_{5A}\) 均紧含于 \(B_{L_0/2}\)。令 \({\cal V}_0\) 是 \(B_{L_0}\) 中正则 Helmholtz 解的 \(L^2\) 闭子空间。对其中靠近 \(p\) 的任意 \(f\)，把 PI525 (12) 中的自由项改成
+\fitformula{19}{0pt}{(f|_{B_{4A}}+K_{N_0}f)/\lambda .}{}
+返回算子 \(T_g\) 不变。内域估计给 \(D_f\le C_{L_0}\|f\|_{{\cal V}_0}\)，故在 \(p\) 附近小闭球中，原压缩仍一致成立。解出的 \(g(f),v_*(f)\) 在这个球上 Lipschitz，由同一压缩系数小于一及对 \(f\) 的有界线性估计得到。每个解都给两条实解析壁。将出射修正之和记为 \(s[f]\)，即
+\fitformula{20}{0pt}{s[f]=\lambda s_{g(f)}[v_*(f)]+
+ W_{N_0}[f+\lambda s_{g(f)}[v_*(f)]] .}{}
+它无须把 \(f\) 延至全平面。它在本单元小障碍外出射，\(f+s[f]\) 在输入定义域内的全部公共壁和两条可选壁精确为零。对 \(|X|\ge 2L_0\) 有
+\fitformula{21}{3em}{|s[f](X)|\le C|X|^{-1/2},\qquad
+ |s[f](X)-s[\widehat f](X)|\le
+ C |X|^{-1/2}\|f-\widehat f\|_{{\cal V}_0}.}{\tag{23}}
+第一项由 PI525 (1)–(2) 及形状微分界，第二项由固定盘组的有界密度解算子和远场核界。两项都满足上述两种估计。常数可依赖已固定的单元，与复制数和间距无关。
+
+\pdfbookmark[2]{4.2 同时闭合所有返回}{b12609}
+\subsection*{\sffamily\color{ink}4.2\quad 同时闭合所有返回}
+
+对整数 \(q\ge1\) 取 \(c_i=iD e_y,\ 1\le i\le q,\ e_y=(0,1)\)，这里 \(i\) 是整数编号。中心沿入射的垂直方向排布，故局部坐标下的原平面波恰为 \(p\)。在 \({\cal V}_0^q\) 的最大范数乘积闭球上求
+\fitformula{22}{3em}{f_i(X)=p(X)+\sum_{j\ne i}s[f_j](X+c_i-c_j),\qquad X\in B_{L_0}.}{\tag{24}}
+取 \(D>4L_0\)。由 (23) 和 \(\sum_{l=1}^q l^{-1/2}\le2\sqrt q\)，右端减 \(p\) 的范数和 Lipschitz 常数均至多 \(C'\sqrt{q/D}\)。取 \(C'=8\sqrt{\pi/3}\,L_0 C\) 即可，因为每个距离至多出现两次且 \(|X+c_i-c_j|\ge3D|i-j|/4\)。先固定 \(q\)，再取充分大的有限 \(D\)，得到唯一不动点。于是
+\fitformula{23}{0pt}{p(X)+\sum_j s[f_j](X-c_j)}{}
+同时在所有公共盘和 \(2q\) 条候选中心壁取零。在每个单元独立选内壁或外壁，均给出同一个出射远场。故该列至少有 \(2^q\) 个不同的合法障碍，各有 \(qm_0\) 个分量。可缩小 \(f\) 邻域使实心域保持非共振，因第 2 节中固定单元有严格谱隙，能量商在 \(C^1\) 小变形下连续。各壳仍有 \(\lambda_1<1<\lambda_4\)，同一个全局总场的双实相位迫使 \(\lambda_2=\lambda_3=1\)。
+
+令 \(T\) 只包含构造的这 \(2^q\) 个成员。PI521 中 \(X_T\) 为全部选大壁时的开障碍，因为最大成员实际在族中且外部连通。全体闭交等于全部选小壁的闭障碍。因此 \(Y_T\) 为恰好 \(q\) 个壳的不交并，按重数有
+\fitformula{24}{3em}{N_{\le1}(Y_T)=3q,\qquad
+ \log_2|T|=N_{\le1}(Y_T)/3.}{\tag{25}}
+这给 PI521 谱计数系数的等号例。未断言这列仅有这 \(2^q\) 个成员。 PI519 的有限性适用于每一个固定数据，(24) 的数据允许随 \(q\) 变化。
+
+\pdfbookmark[2]{4.3 等号的范围与非嵌套成员}{b13715}
+\subsection*{\sffamily\color{ink}4.3\quad 等号的范围与非嵌套成员}
+
+(25) 中只对真正差域计重。PI521 的较松指标 \(P_T=N_{\le1}(X_T)-N_{\le1}(B_T)\) 在本构造中等于 \(9q\)。基圆 \(b\) 内的阶 0 低谱有两维，因为 \(J'_0=-J_1\)， \(J_0\) 在 \(0,a,b\) 的符号依次为正、负、正，两单调段各有一根。阶 1 首根贡献两维。阶 \(n\ge2\) 的第二径向值严格高于阶 1 的第二值 1。第 2.2 节递推给 \(J_2(b),J_3(b)<0,\ J_4(b)>0\)，由近零正号和根简单，阶 2、3 各有一根，阶 4 没有根，更高阶由角势比较排除。故原有八维严格低谱。实体双模分裂后大侧各得九维低谱，小扰动保持，所有公共盘均无低谱。
+
+对任意两个不同成员，逐单元取二者较大者仍为族中一员，其外部就是两者的共同外部，故连通。选任一处不同的单元，从该单元选小的一侧把核测度的总场限制到这一个壳，就有第 3 节的单射。所有成员在给定方向共享 \(F\)，因而 (21) 的 \(\psi\) 也相同。共轭总场在共同外部相等，给出同一 \(\mu_*\) 核元。所以每对不同成员都恰有 (22) 的二维测度核，且仅在同一方向发生简单碰撞。这个推理不要求这两个成员相互包含。
+
+\pdfbookmark[1]{5 另一个校准法，令归一化系数等于一}{b14356}
+\section*{\sffamily\color{accent}5\quad 另一个校准法，令归一化系数等于一}
+
+本节无需 (19) 的非共振推论。对任意 \(v\in\mathcal V\)，给定任意正误差 \(\delta\)，先取固定三角多项式 \(D(\theta)\)，使
+\fitformula{25}{0pt}{p(X)+\int D(\theta)e^{-ie(\theta)\cdot X}\,dm(\theta)}{}
+在 \(\mathcal V\) 内逼近 \(v\) 至半误差。事实上 \(v-p\) 的角 Fourier 投影在球内 \(L^2\) 收敛，径向 ODE 与原点正则性迫使每个模为 \(J_{|n|}\) 的倍数，角积分由 Jacobi–Anger 逐模给非零倍数的该正则模。对 \(v=v_0\) 可取 \(D=i e^{i\theta}-\sum_{|n|\le m}e^{in(\theta-\pi)}\)，取 \(m\) 充分大。
+
+保留 \(R=N^{3/2},\ \beta=N^{-1/4}\)，改取 \(M>2\|D\|_\infty/|\gamma|\) 固定且大于 1。仍令 \(\rho=\exp[-\pi/(6M\beta)]\)，置
+\fitformula{26}{0pt}{c=i e^{-iR}/\gamma,\qquad
+ h_j=2+(2/M)\Re(cD(\theta_j)e^{-iR\cos\theta_j}).}{}
+于是 \(h_j\in[1,3]\)，仍可用 (16) 取等径盘子集。展开可得
+\fitformula{27}{0pt}{Mh_j e^{iR\cos\theta_j}=2M e^{iR\cos\theta_j}+
+ \overline{cD(\theta_j)} e^{2iR\cos\theta_j}+cD(\theta_j).}{}
+(15) 对相位依赖 \(N\) 而范数不变的振幅仍一致成立。因 \(-i\gamma e^{iR}c=1\)，(17) 后的误差在固定 \(M\) 下趋零。所以实际单位入射的 \(p+K_Np\) 达到给定误差，且中心返回及形导为 \(O_M(R^{-1/2})\)。若目标为 \(v_0\)，同一压缩可取 \(\lambda=1\)。该版本强调归一化可移除，没有用额外外部源实现这样的目标。
+
+\pdfbookmark[1]{6 核验范围}{b15422}
+\section*{\sffamily\color{accent}6\quad 核验范围}
+
+独立脚本验证了稀疏尺度的循环谱和快速平均、等半径取整的有限维类比、位移分裂的角积分、 共轭层势的符号及复制相互作用的有限维诊断。脚本没有替代全模极限估计，没有给出指定阵列已满足隐函数小球的数值证书。第 1 节只依赖 PI525 的局部双壁和正问题算子，第 2 节至第 4 节的推论均依赖该构造。主反例不以任何一项加强为前提。
+
+
+\end{document}

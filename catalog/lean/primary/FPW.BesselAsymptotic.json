@@ -1,0 +1,278 @@
+[
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "_private.FPW.BesselAsymptotic.0.FPW.sin_even_nonneg",
+  "type": "∀ (n : ℕ) (t : ℝ), 0 ≤ Real.sin t ^ (2 * n)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 24,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselMoment_le_zeroMoment",
+  "type": "∀ (n : ℕ) (x : ℝ), FPW.besselMoment n x ≤ FPW.besselMoment n 0",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselMoment._proof_1",
+   "FPW.besselMoment.eq_1",
+   "FPW.besselMoment_zero",
+   "_private.FPW.BesselAsymptotic.0.FPW.sin_even_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselMoment_lower",
+  "type": "∀ (n : ℕ) (x : ℝ), FPW.besselMoment n 0 - x ^ 2 / 2 * (FPW.besselMoment n 0 - FPW.besselMoment (n + 1) 0) ≤ FPW.besselMoment n x",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselMoment_zero",
+   "_private.FPW.BesselAsymptotic.0.FPW.sin_even_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 64,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselShape_le_one",
+  "type": "∀ (n : ℕ) (x : ℝ), FPW.besselShape n x ≤ 1",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselMoment_le_zeroMoment",
+   "FPW.besselMoment_zero_pos",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 67,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselShape_lower",
+  "type": "∀ (n : ℕ) (x : ℝ), 1 - x ^ 2 / (4 * (↑n + 1)) ≤ FPW.besselShape n x",
+  "uses": [
+   "FPW.besselMoment",
+   "FPW.besselMoment_lower",
+   "FPW.besselMoment_zero_pos",
+   "FPW.besselMoment_zero_succ",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 76,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.abs_besselShape_sub_one_le",
+  "type": "∀ (n : ℕ) (x : ℝ), |FPW.besselShape n x - 1| ≤ x ^ 2 / (4 * (↑n + 1))",
+  "uses": [
+   "FPW.besselShape",
+   "FPW.besselShape_le_one",
+   "FPW.besselShape_lower"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 81,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselJ_ratio_eq_shape",
+  "type": "∀ (n : ℕ) {x : ℝ}, x ≠ 0 → FPW.besselJ n x / ((x / 2) ^ n / ↑n.factorial) = FPW.besselShape n x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselLeading",
+   "FPW.besselMoment._proof_1",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 89,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselJ_ratio_error",
+  "type": "∀ (n : ℕ) {x : ℝ}, x ≠ 0 → |FPW.besselJ n x / ((x / 2) ^ n / ↑n.factorial) - 1| ≤ x ^ 2 / (4 * (↑n + 1))",
+  "uses": [
+   "FPW.abs_besselShape_sub_one_le",
+   "FPW.besselJ",
+   "FPW.besselJ_ratio_eq_shape",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 94,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselJ_error",
+  "type": "∀ (n : ℕ) (x : ℝ), |FPW.besselJ n x - FPW.besselLeading n x| ≤ |FPW.besselLeading n x| * (x ^ 2 / (4 * (↑n + 1)))",
+  "uses": [
+   "FPW.abs_besselShape_sub_one_le",
+   "FPW.besselJ",
+   "FPW.besselJ.eq_1",
+   "FPW.besselLeading",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 100,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselShape_error_tendsto",
+  "type": "∀ (R : ℝ), Filter.Tendsto (fun n => R ^ 2 / (4 * (↑n + 1))) Filter.atTop (nhds 0)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 106,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselShape_tendsto",
+  "type": "∀ (x : ℝ), Filter.Tendsto (fun n => FPW.besselShape n x) Filter.atTop (nhds 1)",
+  "uses": [
+   "FPW.abs_besselShape_sub_one_le",
+   "FPW.besselShape",
+   "FPW.besselShape_error_tendsto"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 112,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselJ_ratio_tendsto",
+  "type": "∀ {x : ℝ}, 0 < x → Filter.Tendsto (fun n => FPW.besselJ n x / ((x / 2) ^ n / ↑n.factorial)) Filter.atTop (nhds 1)",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ_ratio_eq_shape",
+   "FPW.besselShape",
+   "FPW.besselShape_tendsto"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 117,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselShape_uniform",
+  "type": "∀ (R : ℝ), TendstoUniformlyOn FPW.besselShape (fun x => 1) Filter.atTop (Set.Icc (-R) R)",
+  "uses": [
+   "FPW.abs_besselShape_sub_one_le",
+   "FPW.besselShape",
+   "FPW.besselShape_error_tendsto"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 128,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselJ_ratio_uniform",
+  "type": "∀ {a : ℝ},\n  0 < a → ∀ (b : ℝ), TendstoUniformlyOn (fun n x => FPW.besselJ n x / ((x / 2) ^ n / ↑n.factorial)) (fun x => 1) Filter.atTop (Set.Icc a b)",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ_ratio_eq_shape",
+   "FPW.besselShape",
+   "FPW.besselShape_uniform"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 137,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselJ_pos_of_order",
+  "type": "∀ (n : ℕ) {x : ℝ}, 0 < x → x ^ 2 < 4 * (↑n + 1) → 0 < FPW.besselJ n x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselLeading",
+   "FPW.besselMoment._proof_1",
+   "FPW.besselShape",
+   "FPW.besselShape_lower"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 146,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.eventually_besselJ_pos",
+  "type": "∀ {x : ℝ}, 0 < x → ∀ᶠ (n : ℕ) in Filter.atTop, 0 < FPW.besselJ n x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ_pos_of_order",
+   "FPW.besselShape_error_tendsto"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselShape_lower._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselShape_lower._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselShape_lower._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselShape_lower._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselShape_lower._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselShape_lower._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselAsymptotic",
+  "module": "FPW.BesselAsymptotic",
+  "name": "FPW.besselShape_lower._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

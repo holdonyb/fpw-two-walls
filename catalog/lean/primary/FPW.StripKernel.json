@@ -1,0 +1,2232 @@
+[
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripDepth",
+  "type": "ℝ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripDepth_le_sub",
+  "type": "∀ (T x y : ℝ), FPW.stripDepth T x - FPW.stripDepth T y ≤ |x - y|",
+  "uses": [
+   "FPW.stripDepth"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripDepth_lipschitz",
+  "type": "∀ (T x y : ℝ), |FPW.stripDepth T x - FPW.stripDepth T y| ≤ |x - y|",
+  "uses": [
+   "FPW.stripDepth",
+   "FPW.stripDepth_le_sub"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripDepth_nonneg",
+  "type": "∀ {T x : ℝ}, x ∈ Set.Icc 0 T → 0 ≤ FPW.stripDepth T x",
+  "uses": [
+   "FPW.stripDepth"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripDepth_middle",
+  "type": "∀ (L : ℝ), FPW.stripDepth (2 * L) L = L",
+  "uses": [
+   "FPW.stripDepth"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 44,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripWeight",
+  "type": "ℝ → ℝ → ℝ → ℝ",
+  "uses": [
+   "FPW.stripDepth"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 46,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripWeight_pos",
+  "type": "∀ (T m x : ℝ), 0 < FPW.stripWeight T m x",
+  "uses": [
+   "FPW.stripDepth",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 48,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripWeight_transfer",
+  "type": "∀ {m : ℝ}, 0 ≤ m → ∀ (T x y : ℝ), FPW.stripWeight T m x * Real.exp (-(m * |x - y|)) ≤ FPW.stripWeight T m y",
+  "uses": [
+   "FPW.stripDepth",
+   "FPW.stripDepth_le_sub",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.sinh_pos_aux",
+  "type": "∀ {u : ℝ}, 0 < u → 0 < Real.sinh u",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.sinh_nonneg_aux",
+  "type": "∀ {u : ℝ}, 0 ≤ u → 0 ≤ Real.sinh u",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 63,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_sinh_ratio_le",
+  "type": "∀ {u v : ℝ}, 0 < v → u ≤ v → Real.sinh u / Real.sinh v ≤ Real.exp (u - v)",
+  "uses": [
+   "_private.FPW.StripKernel.0.FPW.sinh_pos_aux"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 72,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLift",
+  "type": "ℝ → ℝ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 74,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLift_nonneg",
+  "type": "∀ {T m x : ℝ}, 0 < T → 0 < m → 0 ≤ x → 0 ≤ FPW.stripLift T m x",
+  "uses": [
+   "FPW.stripLift",
+   "_private.FPW.StripKernel.0.FPW.sinh_nonneg_aux",
+   "_private.FPW.StripKernel.0.FPW.sinh_pos_aux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 78,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLift_le",
+  "type": "∀ {T m x : ℝ}, 0 < T → 0 < m → x ≤ T → FPW.stripLift T m x ≤ Real.exp (-(m * (T - x)))",
+  "uses": [
+   "FPW.stripLift",
+   "FPW.strip_sinh_ratio_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 83,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLift_weighted_le",
+  "type": "∀ {T m x : ℝ}, 0 < T → 0 < m → x ∈ Set.Icc 0 T → FPW.stripWeight T m x * FPW.stripLift T m x ≤ 1",
+  "uses": [
+   "FPW.stripDepth",
+   "FPW.stripLift",
+   "FPW.stripLift_le",
+   "FPW.stripWeight",
+   "FPW.stripWeight_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 92,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLift_left",
+  "type": "∀ (T m : ℝ), FPW.stripLift T m 0 = 0",
+  "uses": [
+   "FPW.stripLift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 95,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLift_right",
+  "type": "∀ {T m : ℝ}, 0 < T → 0 < m → FPW.stripLift T m T = 1",
+  "uses": [
+   "FPW.stripLift",
+   "_private.FPW.StripKernel.0.FPW.sinh_pos_aux"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 99,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripKernel",
+  "type": "ℝ → ℝ → ℝ → ℝ → ℝ",
+  "uses": [
+   "FPW.stripLift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 102,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripKernel_nonneg",
+  "type": "∀ {T m x y : ℝ}, 0 < T → 0 < m → x ∈ Set.Icc 0 T → y ∈ Set.Icc 0 T → 0 ≤ FPW.stripKernel T m x y",
+  "uses": [
+   "FPW.stripKernel",
+   "FPW.stripLift",
+   "FPW.stripLift_nonneg",
+   "_private.FPW.StripKernel.0.FPW.sinh_nonneg_aux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 107,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripKernel_exp_le",
+  "type": "∀ {T m x y : ℝ}, 0 < T → 0 < m → x ∈ Set.Icc 0 T → y ∈ Set.Icc 0 T → FPW.stripKernel T m x y ≤ Real.exp (-(m * |x - y|)) / (2 * m)",
+  "uses": [
+   "FPW.stripKernel",
+   "FPW.stripLift",
+   "FPW.stripLift_le",
+   "FPW.stripLift_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 126,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripKernel_weighted_le",
+  "type": "∀ {T m x y : ℝ},\n  0 < T → 0 < m → x ∈ Set.Icc 0 T → y ∈ Set.Icc 0 T → FPW.stripWeight T m x * FPW.stripKernel T m x y ≤ FPW.stripWeight T m y / (2 * m)",
+  "uses": [
+   "FPW.stripKernel",
+   "FPW.stripKernel_exp_le",
+   "FPW.stripWeight",
+   "FPW.stripWeight_pos",
+   "FPW.stripWeight_transfer"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 135,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreen",
+  "type": "ℝ → ℝ → (ℝ → ℂ) → ℝ → ℂ",
+  "uses": [
+   "FPW.stripKernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 138,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreen_weighted_le",
+  "type": "∀ {T m x B : ℝ},\n  0 < T →\n    0 < m →\n      x ∈ Set.Icc 0 T →\n        ∀ {f : ℝ → ℂ}, (∀ y ∈ Set.Icc 0 T, FPW.stripWeight T m y * ‖f y‖ ≤ B) → FPW.stripWeight T m x * ‖FPW.stripGreen T m f x‖ ≤ T / (2 * m) * B",
+  "uses": [
+   "FPW.stripGreen",
+   "FPW.stripKernel",
+   "FPW.stripKernel_nonneg",
+   "FPW.stripKernel_weighted_le",
+   "FPW.stripWeight",
+   "FPW.stripWeight_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 160,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLift_data_weighted_le",
+  "type": "∀ {T m x : ℝ}, 0 < T → 0 < m → x ∈ Set.Icc 0 T → ∀ (z : ℂ), FPW.stripWeight T m x * ‖FPW.stripLift T m x • z‖ ≤ ‖z‖",
+  "uses": [
+   "FPW.stripLift",
+   "FPW.stripLift_nonneg",
+   "FPW.stripLift_weighted_le",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 166,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreen_lift_weighted_le",
+  "type": "∀ {T m x B : ℝ},\n  0 < T →\n    0 < m →\n      x ∈ Set.Icc 0 T →\n        ∀ {f : ℝ → ℂ},\n          (∀ y ∈ Set.Icc 0 T, FPW.stripWeight T m y * ‖f y‖ ≤ B) →\n            ∀ (z : ℂ), FPW.stripWeight T m x * ‖FPW.stripLift T m x • z + FPW.stripGreen T m f x‖ ≤ ‖z‖ + T / (2 * m) * B",
+  "uses": [
+   "FPW.stripGreen",
+   "FPW.stripGreen_weighted_le",
+   "FPW.stripLift",
+   "FPW.stripLift_data_weighted_le",
+   "FPW.stripWeight",
+   "FPW.stripWeight_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 175,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.sinh_deriv_aux",
+  "type": "∀ (x : ℝ), HasDerivAt Real.sinh (Real.cosh x) x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 181,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.cosh_deriv_aux",
+  "type": "∀ (x : ℝ), HasDerivAt Real.cosh (Real.sinh x) x",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 188,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLeft",
+  "type": "ℝ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 190,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripRight",
+  "type": "ℝ → ℝ → ℝ → ℝ",
+  "uses": [
+   "FPW.stripLift"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 192,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLeftD",
+  "type": "ℝ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 194,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripRightD",
+  "type": "ℝ → ℝ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 197,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLeft_deriv",
+  "type": "∀ {m : ℝ}, 0 < m → ∀ (x : ℝ), HasDerivAt (FPW.stripLeft m) (FPW.stripLeftD m x) x",
+  "uses": [
+   "FPW.stripLeft",
+   "FPW.stripLeftD",
+   "_private.FPW.StripKernel.0.FPW.sinh_deriv_aux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 203,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLeftD_deriv",
+  "type": "∀ {m : ℝ}, 0 < m → ∀ (x : ℝ), HasDerivAt (FPW.stripLeftD m) (m ^ 2 * FPW.stripLeft m x) x",
+  "uses": [
+   "FPW.stripLeft",
+   "FPW.stripLeftD",
+   "_private.FPW.StripKernel.0.FPW.cosh_deriv_aux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 212,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripRight_deriv",
+  "type": "∀ (T m x : ℝ), HasDerivAt (FPW.stripRight T m) (FPW.stripRightD T m x) x",
+  "uses": [
+   "FPW.stripLift",
+   "FPW.stripRight",
+   "FPW.stripRightD",
+   "_private.FPW.StripKernel.0.FPW.sinh_deriv_aux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 219,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripRightD_deriv",
+  "type": "∀ (T m x : ℝ), HasDerivAt (FPW.stripRightD T m) (m ^ 2 * FPW.stripRight T m x) x",
+  "uses": [
+   "FPW.stripLift",
+   "FPW.stripRight",
+   "FPW.stripRightD",
+   "_private.FPW.StripKernel.0.FPW.cosh_deriv_aux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 230,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_wronskian",
+  "type": "∀ {m T : ℝ}, 0 < T → 0 < m → ∀ (x : ℝ), FPW.stripRightD T m x * FPW.stripLeft m x - FPW.stripLeftD m x * FPW.stripRight T m x = -1",
+  "uses": [
+   "FPW.stripLeft",
+   "FPW.stripLeftD",
+   "FPW.stripLift",
+   "FPW.stripRight",
+   "FPW.stripRightD",
+   "_private.FPW.StripKernel.0.FPW.sinh_pos_aux"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 240,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreenFormula",
+  "type": "ℝ → ℝ → (ℝ → ℂ) → ℝ → ℂ",
+  "uses": [
+   "FPW.stripLeft",
+   "FPW.stripRight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 244,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreenD",
+  "type": "ℝ → ℝ → (ℝ → ℂ) → ℝ → ℂ",
+  "uses": [
+   "FPW.stripLeft",
+   "FPW.stripLeftD",
+   "FPW.stripRight",
+   "FPW.stripRightD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 248,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreen_eq_formula",
+  "type": "∀ {T x : ℝ} (m : ℝ) {f : ℝ → ℂ}, Continuous f → x ∈ Set.Icc 0 T → FPW.stripGreen T m f x = FPW.stripGreenFormula T m f x",
+  "uses": [
+   "FPW.stripGreen",
+   "FPW.stripGreenFormula",
+   "FPW.stripKernel",
+   "FPW.stripLeft",
+   "FPW.stripLift",
+   "FPW.stripRight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 269,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.strip_left_integral_deriv",
+  "type": "∀ (m x : ℝ) {f : ℝ → ℂ}, Continuous f → HasDerivAt (fun u => ∫ (y : ℝ) in 0..u, FPW.stripLeft m y • f y) (FPW.stripLeft m x • f x) x",
+  "uses": [
+   "FPW.stripLeft"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 277,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.strip_right_integral_deriv",
+  "type": "∀ (T m x : ℝ) {f : ℝ → ℂ}, Continuous f → HasDerivAt (fun u => ∫ (y : ℝ) in u..T, FPW.stripRight T m y • f y) (-(FPW.stripRight T m x • f x)) x",
+  "uses": [
+   "FPW.stripLift",
+   "FPW.stripRight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 286,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreenFormula_deriv",
+  "type": "∀ {m : ℝ}, 0 < m → ∀ (T x : ℝ) {f : ℝ → ℂ}, Continuous f → HasDerivAt (FPW.stripGreenFormula T m f) (FPW.stripGreenD T m f x) x",
+  "uses": [
+   "FPW.stripGreenD",
+   "FPW.stripGreenFormula",
+   "FPW.stripLeft",
+   "FPW.stripLeftD",
+   "FPW.stripLeft_deriv",
+   "FPW.stripRight",
+   "FPW.stripRightD",
+   "FPW.stripRight_deriv",
+   "_private.FPW.StripKernel.0.FPW.strip_left_integral_deriv",
+   "_private.FPW.StripKernel.0.FPW.strip_right_integral_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 294,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreenD_deriv",
+  "type": "∀ {m T : ℝ},\n  0 < T → 0 < m → ∀ (x : ℝ) {f : ℝ → ℂ}, Continuous f → HasDerivAt (FPW.stripGreenD T m f) (m ^ 2 • FPW.stripGreenFormula T m f x - f x) x",
+  "uses": [
+   "FPW.stripGreenD",
+   "FPW.stripGreenFormula",
+   "FPW.stripLeft",
+   "FPW.stripLeftD",
+   "FPW.stripLeftD_deriv",
+   "FPW.stripRight",
+   "FPW.stripRightD",
+   "FPW.stripRightD_deriv",
+   "FPW.strip_wronskian",
+   "_private.FPW.StripKernel.0.FPW.strip_left_integral_deriv",
+   "_private.FPW.StripKernel.0.FPW.strip_right_integral_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 304,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.strip_extend",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ {f : ℝ → ℂ}, ContinuousOn f (Set.Icc 0 T) → ∃ g, Continuous g ∧ Set.EqOn g f (Set.Icc 0 T)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 314,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreen_solves",
+  "type": "∀ {T m : ℝ},\n  0 < T →\n    0 < m →\n      ∀ {f : ℝ → ℂ},\n        ContinuousOn f (Set.Icc 0 T) →\n          ContinuousOn (FPW.stripGreen T m f) (Set.Icc 0 T) ∧\n            FPW.stripGreen T m f 0 = 0 ∧\n              FPW.stripGreen T m f T = 0 ∧\n                ∀ x ∈ Set.Ioo 0 T,\n                  HasDerivAt (FPW.stripGreen T m f) (deriv (FPW.stripGreen T m f) x) x ∧\n                    HasDerivAt (deriv (FPW.stripGreen T m f)) (m ^ 2 • FPW.stripGreen T m f x - f x) x",
+  "uses": [
+   "FPW.stripGreen",
+   "FPW.stripGreenD",
+   "FPW.stripGreenD_deriv",
+   "FPW.stripGreenFormula",
+   "FPW.stripGreenFormula_deriv",
+   "FPW.stripGreen_eq_formula",
+   "FPW.stripKernel",
+   "FPW.stripLeft",
+   "FPW.stripLift",
+   "FPW.stripLift_left",
+   "FPW.stripRight",
+   "_private.FPW.StripKernel.0.FPW.strip_extend"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 348,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripModeSup",
+  "type": "ℝ → ℝ → (ℝ → ℂ) → ℝ",
+  "uses": [
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 351,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripModeSup_le",
+  "type": "∀ {T m B : ℝ}, 0 < T → ∀ {f : ℝ → ℂ}, (∀ x ∈ Set.Icc 0 T, FPW.stripWeight T m x * ‖f x‖ ≤ B) → FPW.stripModeSup T m f ≤ B",
+  "uses": [
+   "FPW.stripModeSup",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 357,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.le_stripModeSup",
+  "type": "∀ {T x : ℝ} (m : ℝ) {f : ℝ → ℂ}, ContinuousOn f (Set.Icc 0 T) → x ∈ Set.Icc 0 T → FPW.stripWeight T m x * ‖f x‖ ≤ FPW.stripModeSup T m f",
+  "uses": [
+   "FPW.stripDepth",
+   "FPW.stripModeSup",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 365,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripModeSup_nonneg",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (m : ℝ) {f : ℝ → ℂ}, ContinuousOn f (Set.Icc 0 T) → 0 ≤ FPW.stripModeSup T m f",
+  "uses": [
+   "FPW.le_stripModeSup",
+   "FPW.stripModeSup",
+   "FPW.stripWeight",
+   "FPW.stripWeight_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 370,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreen_sup_le",
+  "type": "∀ {T m : ℝ},\n  0 < T → 0 < m → ∀ {f : ℝ → ℂ}, ContinuousOn f (Set.Icc 0 T) → FPW.stripModeSup T m (FPW.stripGreen T m f) ≤ T / (2 * m) * FPW.stripModeSup T m f",
+  "uses": [
+   "FPW.le_stripModeSup",
+   "FPW.stripGreen",
+   "FPW.stripGreen_weighted_le",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 376,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripModeSup_mid",
+  "type": "∀ {L : ℝ}, 0 < L → ∀ (m : ℝ) {f : ℝ → ℂ}, ContinuousOn f (Set.Icc 0 (2 * L)) → Real.exp (m * L) * ‖f L‖ ≤ FPW.stripModeSup (2 * L) m f",
+  "uses": [
+   "FPW.le_stripModeSup",
+   "FPW.stripDepth",
+   "FPW.stripDepth_middle",
+   "FPW.stripModeSup",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 383,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripFreq",
+  "type": "ℤ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 385,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripFreq_eq",
+  "type": "∀ (n : ℤ), FPW.stripFreq n = |↑n|",
+  "uses": [
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 389,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripBracket",
+  "type": "ℤ → ℝ",
+  "uses": [
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 391,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripBracket_nonneg",
+  "type": "∀ (n : ℤ), 0 ≤ FPW.stripBracket n",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 394,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripColumn",
+  "type": "ℝ → ℕ → (ℤ → ℝ → ℂ) → ℤ → ℝ",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripFreq",
+   "FPW.stripModeSup"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 397,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripB",
+  "type": "ℝ → ℕ → (ℤ → ℝ → ℂ) → Prop",
+  "uses": [
+   "FPW.stripColumn"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 400,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripBNorm",
+  "type": "ℝ → ℕ → (ℤ → ℝ → ℂ) → ℝ",
+  "uses": [
+   "FPW.stripColumn"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 403,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripColumn_nonneg",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (s : ℕ) {f : ℤ → ℝ → ℂ}, (∀ (n : ℤ), ContinuousOn (f n) (Set.Icc 0 T)) → ∀ (n : ℤ), 0 ≤ FPW.stripColumn T s f n",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 408,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_l2_bound",
+  "type": "∀ {u v : ℤ → ℝ} {C : ℝ},\n  0 ≤ C →\n    (Summable fun n => u n ^ 2) →\n      (∀ (n : ℤ), 0 ≤ v n ∧ v n ≤ C * u n) → (Summable fun n => v n ^ 2) ∧ √(∑' (n : ℤ), v n ^ 2) ≤ C * √(∑' (n : ℤ), u n ^ 2)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 423,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripB_bound",
+  "type": "∀ {T C : ℝ},\n  0 < T →\n    0 ≤ C →\n      ∀ {s t : ℕ} {f g : ℤ → ℝ → ℂ},\n        FPW.stripB T s f →\n          (∀ (n : ℤ), ContinuousOn (g n) (Set.Icc 0 T)) →\n            (∀ (n : ℤ), FPW.stripColumn T t g n ≤ C * FPW.stripColumn T s f n) →\n              FPW.stripB T t g ∧ FPW.stripBNorm T t g ≤ C * FPW.stripBNorm T s f",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripColumn",
+   "FPW.stripColumn_nonneg",
+   "FPW.strip_l2_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 432,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripB_middle",
+  "type": "∀ {L : ℝ},\n  0 < L →\n    ∀ {s : ℕ} {f : ℤ → ℝ → ℂ},\n      FPW.stripB (2 * L) s f →\n        (Summable fun n => (FPW.stripBracket n ^ s * (Real.exp (FPW.stripFreq n * L) * ‖f n L‖)) ^ 2) ∧\n          √(∑' (n : ℤ), (FPW.stripBracket n ^ s * (Real.exp (FPW.stripFreq n * L) * ‖f n L‖)) ^ 2) ≤ FPW.stripBNorm (2 * L) s f",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_mid",
+   "FPW.strip_l2_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 448,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighGreen",
+  "type": "ℝ → ℕ → (ℤ → ℝ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripGreen"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 451,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_high_freq",
+  "type": "∀ {K : ℕ} {n : ℤ}, K < n.natAbs → ↑K + 1 ≤ FPW.stripFreq n",
+  "uses": [
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 456,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_high_pos",
+  "type": "∀ {K : ℕ} {n : ℤ}, K < n.natAbs → 0 < FPW.stripFreq n",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.strip_high_freq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 459,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighGreen_continuous",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {f : ℤ → ℝ → ℂ}, (∀ (n : ℤ), ContinuousOn (f n) (Set.Icc 0 T)) → ∀ (n : ℤ), ContinuousOn (FPW.stripHighGreen T K f n) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripGreen",
+   "FPW.stripGreen_solves",
+   "FPW.stripHighGreen",
+   "FPW.strip_high_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 467,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighGreen_column",
+  "type": "∀ {T C : ℝ},\n  0 < T →\n    0 ≤ C →\n      ∀ (K s t : ℕ) {f : ℤ → ℝ → ℂ},\n        (∀ (n : ℤ), ContinuousOn (f n) (Set.Icc 0 T)) →\n          (∀ (n : ℤ), K < n.natAbs → FPW.stripBracket n ^ t * (T / (2 * FPW.stripFreq n)) ≤ C * FPW.stripBracket n ^ s) →\n            ∀ (n : ℤ), FPW.stripColumn T t (FPW.stripHighGreen T K f) n ≤ C * FPW.stripColumn T s f n",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripColumn_nonneg",
+   "FPW.stripFreq",
+   "FPW.stripGreen",
+   "FPW.stripGreen_sup_le",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen.eq_1",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_le",
+   "FPW.stripModeSup_nonneg",
+   "FPW.stripWeight",
+   "FPW.strip_high_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 487,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighGreen_gain",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {s : ℕ} {f : ℤ → ℝ → ℂ},\n      FPW.stripB T s f →\n        FPW.stripB T (s + 1) (FPW.stripHighGreen T K f) ∧ FPW.stripBNorm T (s + 1) (FPW.stripHighGreen T K f) ≤ T * FPW.stripBNorm T s f",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripB_bound",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_column",
+   "FPW.stripHighGreen_continuous",
+   "FPW.strip_high_freq",
+   "FPW.strip_high_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 506,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighGreen_bound",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {s : ℕ} {f : ℤ → ℝ → ℂ},\n      FPW.stripB T s f →\n        FPW.stripB T s (FPW.stripHighGreen T K f) ∧ FPW.stripBNorm T s (FPW.stripHighGreen T K f) ≤ T / (2 * (↑K + 1)) * FPW.stripBNorm T s f",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripB_bound",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_column",
+   "FPW.stripHighGreen_continuous",
+   "FPW.strip_high_freq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 521,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighLift",
+  "type": "ℝ → ℕ → (ℤ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripLift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 524,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighLift_bound",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {s : ℕ} (z : ℤ → ℂ),\n      (Summable fun n => (FPW.stripBracket n ^ s * ‖z n‖) ^ 2) →\n        FPW.stripB T s (FPW.stripHighLift T K z) ∧\n          FPW.stripBNorm T s (FPW.stripHighLift T K z) ≤ √(∑' (n : ℤ), (FPW.stripBracket n ^ s * ‖z n‖) ^ 2)",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripColumn_nonneg",
+   "FPW.stripFreq",
+   "FPW.stripHighLift",
+   "FPW.stripLift",
+   "FPW.stripLift_data_weighted_le",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_le",
+   "FPW.stripWeight",
+   "FPW.strip_high_pos",
+   "FPW.strip_l2_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 552,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighRHS",
+  "type": "ℝ → ℕ → (ℤ → ℂ) → (ℤ → ℝ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.stripHighGreen",
+   "FPW.stripHighLift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 555,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighRHS_sup_le",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) (z : ℤ → ℂ) {f : ℤ → ℝ → ℂ},\n      (∀ (n : ℤ), ContinuousOn (f n) (Set.Icc 0 T)) →\n        ∀ {n : ℤ},\n          K < n.natAbs →\n            FPW.stripModeSup T (FPW.stripFreq n) (FPW.stripHighRHS T K z f n) ≤\n              ‖z n‖ + T / (2 * FPW.stripFreq n) * FPW.stripModeSup T (FPW.stripFreq n) (f n)",
+  "uses": [
+   "FPW.le_stripModeSup",
+   "FPW.stripFreq",
+   "FPW.stripGreen",
+   "FPW.stripGreen_lift_weighted_le",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen.eq_1",
+   "FPW.stripHighLift",
+   "FPW.stripHighLift.eq_1",
+   "FPW.stripHighRHS",
+   "FPW.stripHighRHS.eq_1",
+   "FPW.stripLift",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_le",
+   "FPW.stripWeight",
+   "FPW.strip_high_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 567,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighRHS_bound",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {s : ℕ} (z : ℤ → ℂ),\n      (Summable fun n => (FPW.stripBracket n ^ (s + 1) * ‖z n‖) ^ 2) →\n        ∀ {f : ℤ → ℝ → ℂ},\n          FPW.stripB T s f →\n            FPW.stripB T (s + 1) (FPW.stripHighRHS T K z f) ∧\n              FPW.stripBNorm T (s + 1) (FPW.stripHighRHS T K z f) ^ 2 ≤\n                2 * ∑' (n : ℤ), (FPW.stripBracket n ^ (s + 1) * ‖z n‖) ^ 2 + 2 * T ^ 2 * FPW.stripBNorm T s f ^ 2",
+  "uses": [
+   "FPW.le_stripModeSup",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripColumn_nonneg",
+   "FPW.stripFreq",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_gain",
+   "FPW.stripHighLift",
+   "FPW.stripHighLift_bound",
+   "FPW.stripHighRHS",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_le",
+   "FPW.stripWeight",
+   "FPW.stripWeight_pos"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 615,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripRadial",
+  "type": "(ℝ → ℝ) → (ℤ → ℝ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 617,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripRadial_bound",
+  "type": "∀ {T C : ℝ},\n  0 < T →\n    ∀ {c : ℝ → ℝ},\n      ContinuousOn c (Set.Icc 0 T) →\n        (∀ x ∈ Set.Icc 0 T, |c x| ≤ C) →\n          ∀ {s : ℕ} {f : ℤ → ℝ → ℂ},\n            FPW.stripB T s f → FPW.stripB T s (FPW.stripRadial c f) ∧ FPW.stripBNorm T s (FPW.stripRadial c f) ≤ C * FPW.stripBNorm T s f",
+  "uses": [
+   "FPW.le_stripModeSup",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripB_bound",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_le",
+   "FPW.stripRadial",
+   "FPW.stripWeight",
+   "FPW.stripWeight_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 636,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighGreen_radial",
+  "type": "∀ {T C : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {c : ℝ → ℝ},\n      ContinuousOn c (Set.Icc 0 T) →\n        (∀ x ∈ Set.Icc 0 T, |c x| ≤ C) →\n          ∀ {s : ℕ} {f : ℤ → ℝ → ℂ},\n            FPW.stripB T s f →\n              FPW.stripB T s (FPW.stripHighGreen T K (FPW.stripRadial c f)) ∧\n                FPW.stripBNorm T s (FPW.stripHighGreen T K (FPW.stripRadial c f)) ≤ T * C / (2 * (↑K + 1)) * FPW.stripBNorm T s f",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_bound",
+   "FPW.stripRadial",
+   "FPW.stripRadial_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 647,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_exists_cutoff",
+  "type": "∀ (T C : ℝ), ∃ K, T * C / (2 * (↑K + 1)) < 1 / 4",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 653,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.strip_wronskian_const",
+  "type": "∀ {T m : ℝ} {a b : ℝ → ℝ} {u v : ℝ → ℂ},\n  (∀ (x : ℝ), HasDerivAt a (b x) x) →\n    (∀ (x : ℝ), HasDerivAt b (m ^ 2 * a x) x) →\n      (∀ x ∈ Set.Ioo 0 T, HasDerivAt u (v x) x) →\n        (∀ x ∈ Set.Ioo 0 T, HasDerivAt v (m ^ 2 • u x) x) →\n          ∀ {x y : ℝ}, x ∈ Set.Ioo 0 T → y ∈ Set.Ioo 0 T → b x • u x - a x • v x = b y • u y - a y • v y",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 674,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_homogeneous_unique",
+  "type": "∀ {T m : ℝ},\n  0 < T →\n    0 < m →\n      ∀ {u v : ℝ → ℂ},\n        ContinuousOn u (Set.Icc 0 T) →\n          u 0 = 0 →\n            u T = 0 → (∀ x ∈ Set.Ioo 0 T, HasDerivAt u (v x) x) → (∀ x ∈ Set.Ioo 0 T, HasDerivAt v (m ^ 2 • u x) x) → ∀ x ∈ Set.Icc 0 T, u x = 0",
+  "uses": [
+   "FPW.stripLeft",
+   "FPW.stripLeftD",
+   "FPW.stripLeftD_deriv",
+   "FPW.stripLeft_deriv",
+   "FPW.stripLift",
+   "FPW.stripLift_right",
+   "FPW.stripRight",
+   "FPW.stripRightD",
+   "FPW.stripRightD_deriv",
+   "FPW.stripRight_deriv",
+   "FPW.strip_wronskian",
+   "_private.FPW.StripKernel.0.FPW.sinh_pos_aux",
+   "_private.FPW.StripKernel.0.FPW.strip_extend",
+   "_private.FPW.StripKernel.0.FPW.strip_wronskian_const"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 716,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreen_representation",
+  "type": "∀ {T m : ℝ},\n  0 < T →\n    0 < m →\n      ∀ {u v f : ℝ → ℂ},\n        ContinuousOn f (Set.Icc 0 T) →\n          ContinuousOn u (Set.Icc 0 T) →\n            u 0 = 0 →\n              u T = 0 →\n                (∀ x ∈ Set.Ioo 0 T, HasDerivAt u (v x) x) →\n                  (∀ x ∈ Set.Ioo 0 T, HasDerivAt v (m ^ 2 • u x - f x) x) → Set.EqOn u (FPW.stripGreen T m f) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.stripGreen",
+   "FPW.stripGreen_solves",
+   "FPW.strip_homogeneous_unique"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 735,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLiftD",
+  "type": "ℝ → ℝ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 737,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLift_deriv",
+  "type": "∀ (T m x : ℝ), HasDerivAt (FPW.stripLift T m) (FPW.stripLiftD T m x) x",
+  "uses": [
+   "FPW.stripLift",
+   "FPW.stripLiftD",
+   "_private.FPW.StripKernel.0.FPW.sinh_deriv_aux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 744,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLiftD_deriv",
+  "type": "∀ (T m x : ℝ), HasDerivAt (FPW.stripLiftD T m) (m ^ 2 * FPW.stripLift T m x) x",
+  "uses": [
+   "FPW.stripLift",
+   "FPW.stripLiftD",
+   "_private.FPW.StripKernel.0.FPW.cosh_deriv_aux"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 755,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_mode_eq_lift_add_Green",
+  "type": "∀ {T m : ℝ},\n  0 < T →\n    0 < m →\n      ∀ {u v f : ℝ → ℂ},\n        ContinuousOn f (Set.Icc 0 T) →\n          ContinuousOn u (Set.Icc 0 T) →\n            u 0 = 0 →\n              (∀ x ∈ Set.Ioo 0 T, HasDerivAt u (v x) x) →\n                (∀ x ∈ Set.Ioo 0 T, HasDerivAt v (m ^ 2 • u x - f x) x) →\n                  ∀ {x : ℝ}, x ∈ Set.Icc 0 T → u x = FPW.stripLift T m x • u T + FPW.stripGreen T m f x",
+  "uses": [
+   "FPW.stripGreen",
+   "FPW.stripGreen_representation",
+   "FPW.stripLift",
+   "FPW.stripLiftD",
+   "FPW.stripLiftD_deriv",
+   "FPW.stripLift_deriv",
+   "FPW.stripLift_left",
+   "FPW.stripLift_right"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 779,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighRHS_representation",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {u v f : ℤ → ℝ → ℂ},\n      (∀ (n : ℤ), ContinuousOn (f n) (Set.Icc 0 T)) →\n        (∀ (n : ℤ), ContinuousOn (u n) (Set.Icc 0 T)) →\n          (∀ (n : ℤ), u n 0 = 0) →\n            (∀ (n : ℤ), K < n.natAbs → ∀ x ∈ Set.Ioo 0 T, HasDerivAt (u n) (v n x) x) →\n              (∀ (n : ℤ), K < n.natAbs → ∀ x ∈ Set.Ioo 0 T, HasDerivAt (v n) (FPW.stripFreq n ^ 2 • u n x - f n x) x) →\n                ∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, (if K < n.natAbs then u n x else 0) = FPW.stripHighRHS T K (fun j => u j T) f n x",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripGreen",
+   "FPW.stripHighGreen",
+   "FPW.stripHighLift",
+   "FPW.stripHighRHS",
+   "FPW.stripLift",
+   "FPW.strip_high_pos",
+   "FPW.strip_mode_eq_lift_add_Green"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 795,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripMass",
+  "type": "ℝ → (ℝ → ℂ) → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 797,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripMass_nonneg",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (u : ℝ → ℂ), 0 ≤ FPW.stripMass T u",
+  "uses": [
+   "FPW.stripMass"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 800,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.strip_energy_pointwise",
+  "type": "∀ (m : ℝ) (u v f : ℂ), m ^ 4 * ‖u‖ ^ 2 - ‖f‖ ^ 2 ≤ 2 * m ^ 2 * (inner ℝ u (m ^ 2 • u - f) + inner ℝ v v)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 809,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.strip_energy",
+  "type": "∀ {T m : ℝ},\n  0 < T →\n    ∀ {u v f : ℝ → ℂ},\n      Continuous f →\n        u 0 = 0 →\n          u T = 0 →\n            (∀ (x : ℝ), HasDerivAt u (v x) x) → (∀ (x : ℝ), HasDerivAt v (m ^ 2 • u x - f x) x) → m ^ 4 * FPW.stripMass T u ≤ FPW.stripMass T f",
+  "uses": [
+   "FPW.stripMass",
+   "_private.FPW.StripKernel.0.FPW.strip_energy_pointwise"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 833,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripMass_congr",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ {u v : ℝ → ℂ}, Set.EqOn u v (Set.Icc 0 T) → FPW.stripMass T u = FPW.stripMass T v",
+  "uses": [
+   "FPW.stripMass"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 843,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreen_mass",
+  "type": "∀ {T m : ℝ}, 0 < T → 0 < m → ∀ {f : ℝ → ℂ}, ContinuousOn f (Set.Icc 0 T) → m ^ 4 * FPW.stripMass T (FPW.stripGreen T m f) ≤ FPW.stripMass T f",
+  "uses": [
+   "FPW.stripGreen",
+   "FPW.stripGreenD",
+   "FPW.stripGreenD_deriv",
+   "FPW.stripGreenFormula",
+   "FPW.stripGreenFormula_deriv",
+   "FPW.stripGreen_eq_formula",
+   "FPW.stripKernel",
+   "FPW.stripLeft",
+   "FPW.stripLift",
+   "FPW.stripLift_left",
+   "FPW.stripMass",
+   "FPW.stripMass_congr",
+   "FPW.stripRight",
+   "_private.FPW.StripKernel.0.FPW.strip_energy",
+   "_private.FPW.StripKernel.0.FPW.strip_extend"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 861,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighGreen_mass",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {f : ℤ → ℝ → ℂ},\n      (∀ (n : ℤ), ContinuousOn (f n) (Set.Icc 0 T)) →\n        (Summable fun n => FPW.stripMass T (f n)) →\n          (Summable fun n => FPW.stripMass T (FPW.stripHighGreen T K f n)) ∧\n            (↑K + 1) ^ 4 * ∑' (n : ℤ), FPW.stripMass T (FPW.stripHighGreen T K f n) ≤ ∑' (n : ℤ), FPW.stripMass T (f n)",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripGreen",
+   "FPW.stripGreen_mass",
+   "FPW.stripHighGreen",
+   "FPW.stripMass",
+   "FPW.stripMass_nonneg",
+   "FPW.strip_high_freq",
+   "FPW.strip_high_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 887,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripMass_zero",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ {u : ℝ → ℂ}, ContinuousOn u (Set.Icc 0 T) → FPW.stripMass T u ≤ 0 → ∀ x ∈ Set.Icc 0 T, u x = 0",
+  "uses": [
+   "FPW.stripMass"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 900,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighGreen_difference_zero",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {C : ℝ},\n      C ^ 2 < (↑K + 1) ^ 4 →\n        ∀ {u f : ℤ → ℝ → ℂ},\n          (∀ (n : ℤ), ContinuousOn (u n) (Set.Icc 0 T)) →\n            (∀ (n : ℤ), ContinuousOn (f n) (Set.Icc 0 T)) →\n              (Summable fun n => FPW.stripMass T (f n)) →\n                (∀ (n : ℤ), Set.EqOn (u n) (FPW.stripHighGreen T K f n) (Set.Icc 0 T)) →\n                  ∑' (n : ℤ), FPW.stripMass T (f n) ≤ C ^ 2 * ∑' (n : ℤ), FPW.stripMass T (u n) → ∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, u n x = 0",
+  "uses": [
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_mass",
+   "FPW.stripMass",
+   "FPW.stripMass_congr",
+   "FPW.stripMass_nonneg",
+   "FPW.stripMass_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 922,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.strip_cauchy",
+  "type": "∀ {u v w : ℤ → ℝ},\n  (∀ (n : ℤ), 0 ≤ u n) →\n    (∀ (n : ℤ), 0 ≤ v n) →\n      (∀ (n : ℤ), 0 ≤ w n) →\n        Summable u → Summable v → (∀ (n : ℤ), w n ^ 2 ≤ u n * v n) → Summable w ∧ (∑' (n : ℤ), w n) ^ 2 ≤ (∑' (n : ℤ), u n) * ∑' (n : ℤ), v n",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 938,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripBracket_one_le",
+  "type": "∀ (n : ℤ), 1 ≤ FPW.stripBracket n",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 941,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripBracket_sq",
+  "type": "∀ (n : ℤ), FPW.stripBracket n ^ 2 = 1 + ↑n ^ 2",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 945,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.strip_summable_inv_bracket",
+  "type": "Summable fun n => 1 / FPW.stripBracket n ^ 2",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket_sq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 960,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.stripEmbedConstant",
+  "type": "ℝ",
+  "uses": [
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 962,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.strip_embed_positive",
+  "type": "0 < FPW.stripEmbedConstant✝",
+  "uses": [
+   "FPW.stripBracket",
+   "_private.FPW.StripKernel.0.FPW.stripEmbedConstant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 966,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.strip_embed_bound",
+  "type": "∀ {s : ℕ},\n  1 ≤ s →\n    ∀ {a : ℤ → ℝ},\n      (∀ (n : ℤ), 0 ≤ a n) →\n        (Summable fun n => (FPW.stripBracket n ^ s * a n) ^ 2) →\n          Summable a ∧ (∑' (n : ℤ), a n) ^ 2 ≤ FPW.stripEmbedConstant✝ ^ 2 * ∑' (n : ℤ), (FPW.stripBracket n ^ s * a n) ^ 2",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket_one_le",
+   "_private.FPW.StripKernel.0.FPW.stripEmbedConstant",
+   "_private.FPW.StripKernel.0.FPW.strip_cauchy",
+   "_private.FPW.StripKernel.0.FPW.strip_summable_inv_bracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 986,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_summable_of_weighted",
+  "type": "∀ {s : ℕ}, 1 ≤ s → ∀ {a : ℤ → ℝ}, (∀ (n : ℤ), 0 ≤ a n) → (Summable fun n => (FPW.stripBracket n ^ s * a n) ^ 2) → Summable a",
+  "uses": [
+   "FPW.stripBracket",
+   "_private.FPW.StripKernel.0.FPW.stripEmbedConstant",
+   "_private.FPW.StripKernel.0.FPW.strip_embed_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 990,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_summable_convolution",
+  "type": "∀ {a b : ℤ → ℝ}, (∀ (n : ℤ), 0 ≤ a n) → (∀ (n : ℤ), 0 ≤ b n) → Summable a → Summable b → ∀ (n : ℤ), Summable fun k => a k * b (n - k)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 999,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_young_one_two",
+  "type": "∀ {a b : ℤ → ℝ},\n  (∀ (n : ℤ), 0 ≤ a n) →\n    (∀ (n : ℤ), 0 ≤ b n) →\n      Summable a →\n        (Summable fun n => b n ^ 2) →\n          (∀ (n : ℤ), Summable fun k => a k * b (n - k)) ∧\n            (Summable fun n => (∑' (k : ℤ), a k * b (n - k)) ^ 2) ∧\n              ∑' (n : ℤ), (∑' (k : ℤ), a k * b (n - k)) ^ 2 ≤ (∑' (k : ℤ), a k) ^ 2 * ∑' (i : ℤ), b i ^ 2",
+  "uses": [
+   "_private.FPW.StripKernel.0.FPW.strip_cauchy"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1042,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripBracket_pow_sub_le",
+  "type": "∀ (s : ℕ) (n k : ℤ), FPW.stripBracket n ^ s ≤ 4 ^ s * (FPW.stripBracket k ^ s + FPW.stripBracket (n - k) ^ s)",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripBracket_one_le",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1068,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.strip_young_majorization",
+  "type": "∀ {s : ℕ} {a b : ℤ → ℝ},\n  (∀ (n : ℤ), 0 ≤ a n) →\n    (∀ (n : ℤ), 0 ≤ b n) →\n      Summable a →\n        Summable b →\n          (∀ (n : ℤ), Summable fun k => a k * (FPW.stripBracket (n - k) ^ s * b (n - k))) →\n            (∀ (n : ℤ), Summable fun k => b k * (FPW.stripBracket (n - k) ^ s * a (n - k))) →\n              ∀ (n : ℤ),\n                FPW.stripBracket n ^ s * ∑' (k : ℤ), a k * b (n - k) ≤\n                  4 ^ s *\n                    (∑' (k : ℤ), a k * (FPW.stripBracket (n - k) ^ s * b (n - k)) + ∑' (k : ℤ), b k * (FPW.stripBracket (n - k) ^ s * a (n - k)))",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket_pow_sub_le",
+   "FPW.strip_summable_convolution"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1089,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.strip_young_combine",
+  "type": "∀ {u v w : ℤ → ℝ} {c A B : ℝ},\n  0 ≤ c →\n    0 ≤ A →\n      0 ≤ B →\n        (Summable fun n => u n ^ 2) →\n          (Summable fun n => v n ^ 2) →\n            ∑' (n : ℤ), u n ^ 2 ≤ FPW.stripEmbedConstant✝ ^ 2 * A * B →\n              ∑' (n : ℤ), v n ^ 2 ≤ FPW.stripEmbedConstant✝ ^ 2 * B * A →\n                (∀ (n : ℤ), 0 ≤ w n ∧ w n ≤ c * (u n + v n)) →\n                  (Summable fun n => w n ^ 2) ∧ √(∑' (n : ℤ), w n ^ 2) ≤ 2 * c * FPW.stripEmbedConstant✝ * √A * √B",
+  "uses": [
+   "_private.FPW.StripKernel.0.FPW.stripEmbedConstant",
+   "_private.FPW.StripKernel.0.FPW.strip_embed_positive"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1114,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_weighted_young",
+  "type": "∀ (s : ℕ),\n  1 ≤ s →\n    ∃ C,\n      0 < C ∧\n        ∀ (a b : ℤ → ℝ),\n          (∀ (n : ℤ), 0 ≤ a n) →\n            (∀ (n : ℤ), 0 ≤ b n) →\n              (Summable fun n => (FPW.stripBracket n ^ s * a n) ^ 2) →\n                (Summable fun n => (FPW.stripBracket n ^ s * b n) ^ 2) →\n                  (Summable fun n => (FPW.stripBracket n ^ s * ∑' (k : ℤ), a k * b (n - k)) ^ 2) ∧\n                    √(∑' (n : ℤ), (FPW.stripBracket n ^ s * ∑' (k : ℤ), a k * b (n - k)) ^ 2) ≤\n                      C * √(∑' (n : ℤ), (FPW.stripBracket n ^ s * a n) ^ 2) * √(∑' (n : ℤ), (FPW.stripBracket n ^ s * b n) ^ 2)",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.strip_young_one_two",
+   "_private.FPW.StripKernel.0.FPW.stripEmbedConstant",
+   "_private.FPW.StripKernel.0.FPW.strip_embed_bound",
+   "_private.FPW.StripKernel.0.FPW.strip_embed_positive",
+   "_private.FPW.StripKernel.0.FPW.strip_young_combine",
+   "_private.FPW.StripKernel.0.FPW.strip_young_majorization"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 1148,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripUniformSq",
+  "type": "ℝ → (ℤ → ℝ → ℂ) → Prop",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 1153,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripWeight_ge_one_of_nonneg",
+  "type": "∀ {T m x : ℝ}, 0 ≤ m → x ∈ Set.Icc 0 T → 1 ≤ FPW.stripWeight T m x",
+  "uses": [
+   "FPW.stripDepth",
+   "FPW.stripDepth_nonneg",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1157,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripB_uniformSq",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ {s : ℕ} {u : ℤ → ℝ → ℂ}, FPW.stripB T s u → FPW.stripUniformSq T u",
+  "uses": [
+   "FPW.le_stripModeSup",
+   "FPW.stripB",
+   "FPW.stripBracket",
+   "FPW.stripBracket_one_le",
+   "FPW.stripColumn",
+   "FPW.stripColumn_nonneg",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_nonneg",
+   "FPW.stripUniformSq",
+   "FPW.stripWeight",
+   "FPW.stripWeight_ge_one_of_nonneg"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1168,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripUniformSq.sub",
+  "type": "∀ {T : ℝ} {u v : ℤ → ℝ → ℂ}, FPW.stripUniformSq T u → FPW.stripUniformSq T v → FPW.stripUniformSq T fun n x => u n x - v n x",
+  "uses": [
+   "FPW.stripUniformSq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1179,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripUniformSq.add",
+  "type": "∀ {T : ℝ} {u v : ℤ → ℝ → ℂ}, FPW.stripUniformSq T u → FPW.stripUniformSq T v → FPW.stripUniformSq T fun n x => u n x + v n x",
+  "uses": [
+   "FPW.stripUniformSq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 1190,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripPointMass",
+  "type": "(ℤ → ℝ → ℂ) → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 1192,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripUniformSq.pointwise",
+  "type": "∀ {T x : ℝ} {u : ℤ → ℝ → ℂ}, FPW.stripUniformSq T u → x ∈ Set.Icc 0 T → Summable fun n => ‖u n x‖ ^ 2",
+  "uses": [
+   "FPW.stripUniformSq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1199,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripUniformSq.mass_continuous",
+  "type": "∀ {T : ℝ} {u : ℤ → ℝ → ℂ}, FPW.stripUniformSq T u → ContinuousOn (FPW.stripPointMass u) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.stripPointMass",
+   "FPW.stripUniformSq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1207,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripUniformSq.mass_interchange",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ {u : ℤ → ℝ → ℂ}, FPW.stripUniformSq T u → HasSum (fun n => FPW.stripMass T (u n)) (∫ (x : ℝ) in 0..T, FPW.stripPointMass u x)",
+  "uses": [
+   "FPW.stripMass",
+   "FPW.stripPointMass",
+   "FPW.stripUniformSq",
+   "FPW.stripUniformSq.pointwise"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 1228,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripAngularProduct",
+  "type": "(ℤ → ℝ → ℂ) → (ℤ → ℝ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 1233,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripAngularProduct_pointmass",
+  "type": "∀ {T : ℝ} {c u : ℤ → ℝ → ℂ} {a : ℤ → ℝ},\n  (∀ (j : ℤ), ContinuousOn (c j) (Set.Icc 0 T)) →\n    (∀ (j : ℤ), 0 ≤ a j) →\n      Summable a →\n        (∀ (j : ℤ), ∀ x ∈ Set.Icc 0 T, ‖c j x‖ ≤ a j) →\n          FPW.stripUniformSq T u →\n            FPW.stripUniformSq T (FPW.stripAngularProduct c u) ∧\n              ∀ x ∈ Set.Icc 0 T, FPW.stripPointMass (FPW.stripAngularProduct c u) x ≤ (∑' (j : ℤ), a j) ^ 2 * FPW.stripPointMass u x",
+  "uses": [
+   "FPW.stripAngularProduct",
+   "FPW.stripPointMass",
+   "FPW.stripUniformSq",
+   "FPW.stripUniformSq.pointwise",
+   "FPW.strip_young_one_two"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1269,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripAngularProduct_mass",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ {c u : ℤ → ℝ → ℂ} {a : ℤ → ℝ},\n      (∀ (j : ℤ), ContinuousOn (c j) (Set.Icc 0 T)) →\n        (∀ (j : ℤ), 0 ≤ a j) →\n          Summable a →\n            (∀ (j : ℤ), ∀ x ∈ Set.Icc 0 T, ‖c j x‖ ≤ a j) →\n              FPW.stripUniformSq T u →\n                FPW.stripUniformSq T (FPW.stripAngularProduct c u) ∧\n                  ∑' (n : ℤ), FPW.stripMass T (FPW.stripAngularProduct c u n) ≤ (∑' (j : ℤ), a j) ^ 2 * ∑' (n : ℤ), FPW.stripMass T (u n)",
+  "uses": [
+   "FPW.stripAngularProduct",
+   "FPW.stripAngularProduct_pointmass",
+   "FPW.stripMass",
+   "FPW.stripPointMass",
+   "FPW.stripUniformSq",
+   "FPW.stripUniformSq.mass_continuous",
+   "FPW.stripUniformSq.mass_interchange"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1285,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripAngularProduct_unique",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {c u : ℤ → ℝ → ℂ} {a : ℤ → ℝ},\n      (∀ (j : ℤ), ContinuousOn (c j) (Set.Icc 0 T)) →\n        (∀ (j : ℤ), 0 ≤ a j) →\n          Summable a →\n            (∀ (j : ℤ), ∀ x ∈ Set.Icc 0 T, ‖c j x‖ ≤ a j) →\n              FPW.stripUniformSq T u →\n                (∑' (j : ℤ), a j) ^ 2 < (↑K + 1) ^ 4 →\n                  (∀ (n : ℤ), Set.EqOn (u n) (FPW.stripHighGreen T K (FPW.stripAngularProduct c u) n) (Set.Icc 0 T)) →\n                    ∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, u n x = 0",
+  "uses": [
+   "FPW.stripAngularProduct",
+   "FPW.stripAngularProduct_mass",
+   "FPW.stripHighGreen",
+   "FPW.stripHighGreen_difference_zero",
+   "FPW.stripMass",
+   "FPW.stripPointMass",
+   "FPW.stripUniformSq",
+   "FPW.stripUniformSq.mass_interchange"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 1296,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripMajorant",
+  "type": "ℝ → (ℤ → ℝ → ℂ) → ℤ → ℝ",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripModeSup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1299,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripB_majorant",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ {s : ℕ},\n      1 ≤ s →\n        ∀ {c : ℤ → ℝ → ℂ},\n          FPW.stripB T s c →\n            (∀ (j : ℤ), 0 ≤ FPW.stripMajorant T c j) ∧\n              Summable (FPW.stripMajorant T c) ∧ ∀ (j : ℤ), ∀ x ∈ Set.Icc 0 T, ‖c j x‖ ≤ FPW.stripMajorant T c j",
+  "uses": [
+   "FPW.le_stripModeSup",
+   "FPW.stripB",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq",
+   "FPW.stripMajorant",
+   "FPW.stripModeSup_nonneg",
+   "FPW.stripWeight",
+   "FPW.stripWeight_ge_one_of_nonneg",
+   "FPW.strip_summable_of_weighted"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1310,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreen_sub",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (m : ℝ) {f g : ℝ → ℂ},\n      ContinuousOn f (Set.Icc 0 T) →\n        ContinuousOn g (Set.Icc 0 T) → ∀ (x : ℝ), FPW.stripGreen T m f x - FPW.stripGreen T m g x = FPW.stripGreen T m (fun y => f y - g y) x",
+  "uses": [
+   "FPW.stripGreen",
+   "FPW.stripKernel",
+   "FPW.stripLift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1323,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighRHS_sub",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) (z : ℤ → ℂ) {f g : ℤ → ℝ → ℂ},\n      (∀ (n : ℤ), ContinuousOn (f n) (Set.Icc 0 T)) →\n        (∀ (n : ℤ), ContinuousOn (g n) (Set.Icc 0 T)) →\n          ∀ (n : ℤ) (x : ℝ), FPW.stripHighRHS T K z f n x - FPW.stripHighRHS T K z g n x = FPW.stripHighGreen T K (fun j y => f j y - g j y) n x",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripGreen",
+   "FPW.stripGreen_sub",
+   "FPW.stripHighGreen",
+   "FPW.stripHighLift",
+   "FPW.stripHighRHS",
+   "FPW.stripHighRHS.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1334,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.stripAngularProduct_summable",
+  "type": "∀ {T : ℝ} {c u : ℤ → ℝ → ℂ} {a : ℤ → ℝ},\n  (∀ (j : ℤ), 0 ≤ a j) →\n    Summable a →\n      (∀ (j : ℤ), ∀ x ∈ Set.Icc 0 T, ‖c j x‖ ≤ a j) →\n        FPW.stripUniformSq T u → ∀ (n : ℤ) {x : ℝ}, x ∈ Set.Icc 0 T → Summable fun j => c j x * u (n - j) x",
+  "uses": [
+   "FPW.stripUniformSq",
+   "FPW.stripUniformSq.pointwise",
+   "FPW.strip_young_one_two"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1348,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighRHS_identify",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {s : ℕ},\n      1 ≤ s →\n        ∀ (z : ℤ → ℂ) {c u v low : ℤ → ℝ → ℂ},\n          FPW.stripB T s c →\n            FPW.stripUniformSq T u →\n              FPW.stripUniformSq T v →\n                FPW.stripUniformSq T low →\n                  (∑' (j : ℤ), FPW.stripMajorant T c j) ^ 2 < (↑K + 1) ^ 4 →\n                    (∀ (n : ℤ), Set.EqOn (u n) (FPW.stripHighRHS T K z (FPW.stripAngularProduct c fun j x => low j x + u j x) n) (Set.Icc 0 T)) →\n                      (∀ (n : ℤ),\n                          Set.EqOn (v n) (FPW.stripHighRHS T K z (FPW.stripAngularProduct c fun j x => low j x + v j x) n) (Set.Icc 0 T)) →\n                        ∀ (n : ℤ), Set.EqOn (u n) (v n) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.stripAngularProduct",
+   "FPW.stripAngularProduct_pointmass",
+   "FPW.stripAngularProduct_unique",
+   "FPW.stripB",
+   "FPW.stripB_majorant",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripGreen",
+   "FPW.stripHighGreen",
+   "FPW.stripHighRHS",
+   "FPW.stripHighRHS_identify._simp_1_3",
+   "FPW.stripHighRHS_sub",
+   "FPW.stripKernel",
+   "FPW.stripMajorant",
+   "FPW.stripPointMass",
+   "FPW.stripUniformSq",
+   "FPW.stripUniformSq.add",
+   "FPW.stripUniformSq.sub",
+   "_private.FPW.StripKernel.0.FPW.stripAngularProduct_summable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1384,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_uniform_cutoff",
+  "type": "∀ {T B : ℝ},\n  0 < T →\n    0 ≤ B →\n      ∀ (M : ℝ),\n        ∃ K,\n          T * B / (2 * (↑K + 1)) < 1 / 4 ∧\n            ∀ (s : ℕ),\n              1 ≤ s → ∀ (c : ℤ → ℝ → ℂ), FPW.stripB T s c → FPW.stripBNorm T s c ≤ M → (∑' (j : ℤ), FPW.stripMajorant T c j) ^ 2 < (↑K + 1) ^ 4",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripB_majorant",
+   "FPW.stripBracket",
+   "FPW.stripColumn",
+   "FPW.stripMajorant",
+   "_private.FPW.StripKernel.0.FPW.stripEmbedConstant",
+   "_private.FPW.StripKernel.0.FPW.strip_embed_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1403,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_primitive_sq",
+  "type": "∀ {T x : ℝ},\n  0 < T →\n    x ∈ Set.Icc 0 T →\n      ∀ {v : ℝ → ℂ},\n        IntervalIntegrable v MeasureTheory.volume 0 T →\n          IntervalIntegrable (fun t => ‖v t‖ ^ 2) MeasureTheory.volume 0 T → ‖∫ (t : ℝ) in 0..x, v t‖ ^ 2 ≤ T * FPW.stripMass T v",
+  "uses": [
+   "FPW.stripMass"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1427,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripUniformSq_of_primitive",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ {u v : ℤ → ℝ → ℂ},\n      (∀ (n : ℤ), ContinuousOn (u n) (Set.Icc 0 T)) →\n        (∀ (n : ℤ), IntervalIntegrable (v n) MeasureTheory.volume 0 T) →\n          (∀ (n : ℤ), IntervalIntegrable (fun t => ‖v n t‖ ^ 2) MeasureTheory.volume 0 T) →\n            (∀ (n : ℤ), ∀ x ∈ Set.Icc 0 T, u n x = ∫ (t : ℝ) in 0..x, v n t) → (Summable fun n => FPW.stripMass T (v n)) → FPW.stripUniformSq T u",
+  "uses": [
+   "FPW.stripMass",
+   "FPW.stripMass_nonneg",
+   "FPW.stripUniformSq",
+   "FPW.strip_primitive_sq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1442,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripB_of_high",
+  "type": "∀ {T : ℝ} (K : ℕ) {s : ℕ} {u v : ℤ → ℝ → ℂ},\n  (∀ (n : ℤ), ContinuousOn (u n) (Set.Icc 0 T)) →\n    FPW.stripB T s v → (∀ (n : ℤ), K < n.natAbs → Set.EqOn (u n) (v n) (Set.Icc 0 T)) → FPW.stripB T s u",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripBracket",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 1465,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripUpper",
+  "type": "ℕ → (ℤ → ℝ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 1468,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLower",
+  "type": "ℕ → (ℤ → ℝ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 1471,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripUniformSq.project",
+  "type": "∀ {T : ℝ} (K : ℕ) {u : ℤ → ℝ → ℂ}, FPW.stripUniformSq T u → FPW.stripUniformSq T (FPW.stripUpper K u) ∧ FPW.stripUniformSq T (FPW.stripLower K u)",
+  "uses": [
+   "FPW.stripLower",
+   "FPW.stripUniformSq",
+   "FPW.stripUpper"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1504,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_recover_band",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {s : ℕ},\n      1 ≤ s →\n        ∀ {c u du w : ℤ → ℝ → ℂ},\n          FPW.stripB T s c →\n            FPW.stripUniformSq T u →\n              (∑' (j : ℤ), FPW.stripMajorant T c j) ^ 2 < (↑K + 1) ^ 4 →\n                (∀ (n : ℤ), u n 0 = 0) →\n                  (∀ (n : ℤ), K < n.natAbs → ∀ x ∈ Set.Ioo 0 T, HasDerivAt (u n) (du n x) x) →\n                    (∀ (n : ℤ),\n                        K < n.natAbs → ∀ x ∈ Set.Ioo 0 T, HasDerivAt (du n) (FPW.stripFreq n ^ 2 • u n x - FPW.stripAngularProduct c u n x) x) →\n                      FPW.stripB T (s + 1) w →\n                        (∀ (n : ℤ),\n                            Set.EqOn (w n)\n                              (FPW.stripHighRHS T K (fun j => u j T) (FPW.stripAngularProduct c fun j x => FPW.stripLower K u j x + w j x) n)\n                              (Set.Icc 0 T)) →\n                          FPW.stripB T (s + 1) u ∧ ∀ (n : ℤ), Set.EqOn (FPW.stripUpper K u n) (w n) (Set.Icc 0 T)",
+  "uses": [
+   "FPW.stripAngularProduct",
+   "FPW.stripAngularProduct_pointmass",
+   "FPW.stripB",
+   "FPW.stripB_majorant",
+   "FPW.stripB_of_high",
+   "FPW.stripB_uniformSq",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripHighRHS",
+   "FPW.stripHighRHS_identify",
+   "FPW.stripHighRHS_representation",
+   "FPW.stripLower",
+   "FPW.stripMajorant",
+   "FPW.stripPointMass",
+   "FPW.stripUniformSq",
+   "FPW.stripUniformSq.project",
+   "FPW.stripUpper"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1534,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_shifted_trace",
+  "type": "∀ {L : ℝ},\n  0 < L →\n    ∀ {s : ℕ} {f : ℤ → ℝ → ℂ},\n      FPW.stripB (2 * L) s f →\n        ∀ (c : ℂ),\n          (Summable fun n => (FPW.stripBracket n ^ s * (Real.exp (FPW.stripFreq n * L) * ‖c * f (n + 1) L‖)) ^ 2) ∧\n            √(∑' (n : ℤ), (FPW.stripBracket n ^ s * (Real.exp (FPW.stripFreq n * L) * ‖c * f (n + 1) L‖)) ^ 2) ≤\n              2 ^ s * Real.exp L * ‖c‖ * FPW.stripBNorm (2 * L) s f",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripBracket_sq",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_mid",
+   "FPW.strip_l2_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1580,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighGreen_add",
+  "type": "∀ {T : ℝ},\n  0 < T →\n    ∀ (K : ℕ) {f g : ℤ → ℝ → ℂ},\n      (∀ (n : ℤ), ContinuousOn (f n) (Set.Icc 0 T)) →\n        (∀ (n : ℤ), ContinuousOn (g n) (Set.Icc 0 T)) →\n          ∀ (n : ℤ) (x : ℝ), FPW.stripHighGreen T K (fun j y => f j y + g j y) n x = FPW.stripHighGreen T K f n x + FPW.stripHighGreen T K g n x",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripGreen",
+   "FPW.stripHighGreen",
+   "FPW.stripKernel",
+   "FPW.stripLift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1595,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighGreen_smul",
+  "type": "∀ (T : ℝ) (K : ℕ) (z : ℂ) (f : ℤ → ℝ → ℂ) (n : ℤ) (x : ℝ), FPW.stripHighGreen T K (fun j y => z * f j y) n x = z * FPW.stripHighGreen T K f n x",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripGreen",
+   "FPW.stripHighGreen",
+   "FPW.stripKernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1606,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighLift_add",
+  "type": "∀ (T : ℝ) (K : ℕ) (u v : ℤ → ℂ) (n : ℤ) (x : ℝ),\n  FPW.stripHighLift T K (fun j => u j + v j) n x = FPW.stripHighLift T K u n x + FPW.stripHighLift T K v n x",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripHighLift",
+   "FPW.stripLift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1611,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighLift_smul",
+  "type": "∀ (T : ℝ) (K : ℕ) (z : ℂ) (u : ℤ → ℂ) (n : ℤ) (x : ℝ), FPW.stripHighLift T K (fun j => z * u j) n x = z * FPW.stripHighLift T K u n x",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripHighLift",
+   "FPW.stripLift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 1618,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLower_mem",
+  "type": "∀ {T : ℝ}, 0 < T → ∀ (K s : ℕ) {u : ℤ → ℝ → ℂ}, (∀ (n : ℤ), ContinuousOn (u n) (Set.Icc 0 T)) → FPW.stripB T s (FPW.stripLower K u)",
+  "uses": [
+   "FPW.stripB",
+   "FPW.stripB_of_high",
+   "FPW.stripBracket",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripLower",
+   "FPW.stripModeSup",
+   "FPW.stripModeSup_le",
+   "FPW.stripModeSup_nonneg",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripAngularProduct.eq_1",
+  "type": "∀ (c u : ℤ → ℝ → ℂ) (n : ℤ) (x : ℝ), FPW.stripAngularProduct c u n x = ∑' (j : ℤ), c j x * u (n - j) x",
+  "uses": [
+   "FPW.stripAngularProduct"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripColumn.eq_1",
+  "type": "∀ (T : ℝ) (s : ℕ) (f : ℤ → ℝ → ℂ) (n : ℤ), FPW.stripColumn T s f n = FPW.stripBracket n ^ s * FPW.stripModeSup T (FPW.stripFreq n) (f n)",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripColumn",
+   "FPW.stripFreq",
+   "FPW.stripModeSup"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreen.eq_1",
+  "type": "∀ (T m : ℝ) (f : ℝ → ℂ) (x : ℝ), FPW.stripGreen T m f x = ∫ (y : ℝ) in 0..T, FPW.stripKernel T m x y • f y",
+  "uses": [
+   "FPW.stripGreen",
+   "FPW.stripKernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripGreenFormula.eq_1",
+  "type": "∀ (T m : ℝ) (f : ℝ → ℂ) (x : ℝ),\n  FPW.stripGreenFormula T m f x =\n    (FPW.stripRight T m x • ∫ (y : ℝ) in 0..x, FPW.stripLeft m y • f y) + FPW.stripLeft m x • ∫ (y : ℝ) in x..T, FPW.stripRight T m y • f y",
+  "uses": [
+   "FPW.stripGreenFormula",
+   "FPW.stripLeft",
+   "FPW.stripRight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighGreen.eq_1",
+  "type": "∀ (T : ℝ) (K : ℕ) (f : ℤ → ℝ → ℂ) (n : ℤ), FPW.stripHighGreen T K f n = if K < n.natAbs then FPW.stripGreen T (FPW.stripFreq n) (f n) else 0",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripGreen",
+   "FPW.stripHighGreen"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighLift.eq_1",
+  "type": "∀ (T : ℝ) (K : ℕ) (z : ℤ → ℂ) (n : ℤ), FPW.stripHighLift T K z n = if K < n.natAbs then fun x => FPW.stripLift T (FPW.stripFreq n) x • z n else 0",
+  "uses": [
+   "FPW.stripFreq",
+   "FPW.stripHighLift",
+   "FPW.stripLift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighRHS.eq_1",
+  "type": "∀ (T : ℝ) (K : ℕ) (z : ℤ → ℂ) (f : ℤ → ℝ → ℂ) (n : ℤ) (x : ℝ),\n  FPW.stripHighRHS T K z f n x = FPW.stripHighLift T K z n x + FPW.stripHighGreen T K f n x",
+  "uses": [
+   "FPW.stripHighGreen",
+   "FPW.stripHighLift",
+   "FPW.stripHighRHS"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripHighRHS_identify._simp_1_3",
+  "type": "∀ {α : Type u} [inst : NonUnitalNonAssocRing α] (a b c : α), a * b - a * c = a * (b - c)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripKernel.eq_1",
+  "type": "∀ (T m x y : ℝ), FPW.stripKernel T m x y = Real.sinh (m * min x y) / m * FPW.stripLift T m (T - max x y)",
+  "uses": [
+   "FPW.stripKernel",
+   "FPW.stripLift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLeft.eq_1",
+  "type": "∀ (m x : ℝ), FPW.stripLeft m x = Real.sinh (m * x) / m",
+  "uses": [
+   "FPW.stripLeft"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLeftD_deriv._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLeftD_deriv._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLeftD_deriv._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLeftD_deriv._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLeftD_deriv._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLeftD_deriv._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLeftD_deriv._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLift.eq_1",
+  "type": "∀ (T m x : ℝ), FPW.stripLift T m x = Real.sinh (m * x) / Real.sinh (m * T)",
+  "uses": [
+   "FPW.stripLift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripLower.eq_1",
+  "type": "∀ (K : ℕ) (u : ℤ → ℝ → ℂ) (n : ℤ) (x : ℝ), FPW.stripLower K u n x = if K < n.natAbs then 0 else u n x",
+  "uses": [
+   "FPW.stripLower"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripMass.eq_1",
+  "type": "∀ (T : ℝ) (u : ℝ → ℂ), FPW.stripMass T u = ∫ (x : ℝ) in 0..T, ‖u x‖ ^ 2",
+  "uses": [
+   "FPW.stripMass"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripRight.eq_1",
+  "type": "∀ (T m x : ℝ), FPW.stripRight T m x = FPW.stripLift T m (T - x)",
+  "uses": [
+   "FPW.stripLift",
+   "FPW.stripRight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripUpper.eq_1",
+  "type": "∀ (K : ℕ) (u : ℤ → ℝ → ℂ) (n : ℤ) (x : ℝ), FPW.stripUpper K u n x = if K < n.natAbs then u n x else 0",
+  "uses": [
+   "FPW.stripUpper"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.stripWeight.eq_1",
+  "type": "∀ (T m x : ℝ), FPW.stripWeight T m x = Real.exp (m * FPW.stripDepth T x)",
+  "uses": [
+   "FPW.stripDepth",
+   "FPW.stripWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "FPW.strip_homogeneous_unique._simp_1_3",
+  "type": "∀ {R : Type u_1} {M : Type u_3} [inst : Semiring R] [inst_1 : AddCommMonoid M] [inst_2 : _root_.Module R M] {r : R} {m : M}\n  [Module.IsTorsionFree R M] [IsCancelMulZero R], (r • m = 0) = (r = 0 ∨ m = 0)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripKernel",
+  "module": "FPW.StripKernel",
+  "name": "_private.FPW.StripKernel.0.FPW.strip_energy._simp_1_1",
+  "type": "∀ {α : Type u} [inst : AddGroup α] [inst_1 : LE α] [AddRightMono α] {a b : α}, (a - b ≤ 0) = (a ≤ b)",
+  "uses": []
+ }
+]

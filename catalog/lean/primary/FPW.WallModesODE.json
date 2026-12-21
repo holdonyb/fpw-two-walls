@@ -1,0 +1,428 @@
+[
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.instFactLtRealOfNatHMulPi_fPW",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.continuous_slice",
+  "type": "∀ {U : FPW.WallModes.Function2} {x : ℝ} {S : Set ℝ}, ContinuousOn (Function.uncurry U) (S ×ˢ Set.univ) → x ∈ S → Continuous (U x)",
+  "uses": [
+   "FPW.WallModes.Function2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 30,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.continuous_column",
+  "type": "∀ {U : FPW.WallModes.Function2} {S : Set ℝ}, ContinuousOn (Function.uncurry U) (S ×ˢ Set.univ) → ∀ (t : ℝ), ContinuousOn (fun y => U y t) S",
+  "uses": [
+   "FPW.WallModes.Function2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.rectangle_bound",
+  "type": "∀ {U : FPW.WallModes.Function2} {S : Set ℝ},\n  IsCompact S → ContinuousOn (Function.uncurry U) (S ×ˢ Set.univ) → ∃ B, ∀ x ∈ S, ∀ t ∈ Set.Icc 0 (2 * Real.pi), ‖U x t‖ ≤ B",
+  "uses": [
+   "FPW.WallModes.Function2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "_private.FPW.WallModesODE.0.FPW.WallModes.period_inclusion",
+  "type": "Set.uIoc 0 (2 * Real.pi) ⊆ Set.Icc 0 (2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 46,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.mode_bounded",
+  "type": "∀ {U : FPW.WallModes.Function2} {S : Set ℝ},\n  IsCompact S → ContinuousOn (Function.uncurry U) (S ×ˢ Set.univ) → ∃ B, ∀ (n : ℤ), ∀ x ∈ S, ‖FPW.WallModes.mode U n x‖ ≤ B",
+  "uses": [
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.mean.eq_1",
+   "FPW.RegularFourier.norm_weight",
+   "FPW.RegularFourier.weight",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.mode",
+   "FPW.WallModes.mode.eq_1",
+   "FPW.WallModes.rectangle_bound",
+   "_private.FPW.WallModesODE.0.FPW.WallModes.period_inclusion"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 59,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.mode_continuous",
+  "type": "∀ {U : FPW.WallModes.Function2} {S : Set ℝ},\n  IsCompact S → ContinuousOn (Function.uncurry U) (S ×ˢ Set.univ) → ∀ (n : ℤ), ContinuousOn (FPW.WallModes.mode U n) S",
+  "uses": [
+   "FPW.RegularFourier.continuous_weight",
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.norm_weight",
+   "FPW.RegularFourier.weight",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.continuous_column",
+   "FPW.WallModes.continuous_slice",
+   "FPW.WallModes.mode",
+   "FPW.WallModes.rectangle_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 78,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.mode_deriv",
+  "type": "∀ {U V : FPW.WallModes.Function2} {T x : ℝ} (n : ℤ),\n  x ∈ Set.Ioo 0 T →\n    ContinuousOn (Function.uncurry U) (FPW.WallModes.region T) →\n      ContinuousOn (Function.uncurry V) (FPW.WallModes.region T) →\n        (∀ y ∈ Set.Ioo 0 T, ∀ (t : ℝ), HasDerivAt (fun r => U r t) (V y t) y) → HasDerivAt (FPW.WallModes.mode U n) (FPW.WallModes.mode V n x) x",
+  "uses": [
+   "FPW.RegularFourier.continuous_weight",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.norm_weight",
+   "FPW.RegularFourier.weight",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.continuous_slice",
+   "FPW.WallModes.mode",
+   "FPW.WallModes.rectangle_bound",
+   "FPW.WallModes.region",
+   "_private.FPW.WallModesODE.0.FPW.WallModes.period_inclusion"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 105,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.mean_eq_fourierCoeff",
+  "type": "∀ {f : ℝ → ℂ} {Z : FPW.LogTheta → ℂ}, (∀ (t : ℝ), Z ↑t = f t) → ∀ (n : ℤ), FPW.RegularFourier.mean n f = fourierCoeff Z n",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.RegularFourier.fourier_osc",
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.mean.eq_1",
+   "FPW.RegularFourier.weight",
+   "FPW.WallModes.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 115,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.trace_of_periodic",
+  "type": "∀ {f : ℝ → ℂ}, Continuous f → Function.Periodic f (2 * Real.pi) → ∃ Z, ∀ (t : ℝ), Z ↑t = f t",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallModes.instFactLtRealOfNatHMulPi_fPW"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 128,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.Cylinder.trace",
+  "type": "∀ {U Ux Uxx Ut Utt : FPW.WallModes.Function2} {L a x : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt →\n    x ∈ Set.Icc 0 (2 * L) →\n      ∀ {F : ℂ → ℂ}, (∀ (t : ℝ), U x t = F (FPW.WallSolution.point L a q g x t)) → FPW.WallSolution.Trace L a q g F (FPW.WallModes.mode U) x",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.RegularFourier.mean",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Cylinder.cont",
+   "FPW.WallModes.Cylinder.period",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.continuous_slice",
+   "FPW.WallModes.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.WallModes.mean_eq_fourierCoeff",
+   "FPW.WallModes.mode",
+   "FPW.WallModes.trace_of_periodic",
+   "FPW.WallSolution.Trace",
+   "FPW.WallSolution.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.WallSolution.point"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 135,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "_private.FPW.WallModesODE.0.FPW.WallModes.phase_shift",
+  "type": "∀ (n j : ℤ) (t : ℝ), FPW.RegularFourier.weight n t * FPW.wallPhase t ^ j = FPW.RegularFourier.weight (n - j) t",
+  "uses": [
+   "FPW.RegularFourier.weight",
+   "FPW.oscExp",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 145,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.convolution_mean",
+  "type": "∀ {c : ℤ → ℂ} {V : ℝ → ℂ} (n : ℤ),\n  (Summable fun j => ‖c j‖) →\n    (∀ (t : ℝ), HasSum (fun j => c j * FPW.wallPhase t ^ j) (V t)) →\n      ∀ {f : ℝ → ℂ}, Continuous f → (FPW.RegularFourier.mean n fun t => V t * f t) = ∑' (j : ℤ), c j * FPW.RegularFourier.mean (n - j) f",
+  "uses": [
+   "FPW.RegularFourier.continuous_weight",
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.norm_weight",
+   "FPW.RegularFourier.weight",
+   "FPW.wallPhase",
+   "_private.FPW.WallModesODE.0.FPW.WallModes.period_inclusion",
+   "_private.FPW.WallModesODE.0.FPW.WallModes.phase_shift"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 175,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.density",
+  "type": "ℝ → (ℤ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 178,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.potential_mean",
+  "type": "∀ {U : FPW.WallModes.Function2} {L x : ℝ} {q : ℕ},\n  0 < L →\n    4 ≤ q →\n      ∀ (a : ℝ) (g : FPW.ModeBanach.Space),\n        x ∈ Set.Icc 0 (2 * L) →\n          ∀ (n : ℤ),\n            Continuous (U x) →\n              (FPW.RegularFourier.mean n fun t => FPW.WallModes.density a (FPW.WarpCylinder.coeff L q g) x t * U x t) =\n                FPW.stripAngularProduct (FPW.stripPotential a (FPW.WarpCylinder.coeff L q g)) (FPW.WallModes.mode U) n x",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.RegularFourier.mean",
+   "FPW.StripPacked.factor",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.convolution_mean",
+   "FPW.WallModes.density",
+   "FPW.WallModes.mode",
+   "FPW.WallModes.potential_mean._proof_1_1",
+   "FPW.WallModes.potential_mean._proof_1_2",
+   "FPW.WallSolution.length_pos",
+   "FPW.WarpCylinder.P_potential_fourier",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_im",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.coord_re",
+   "FPW.shapeData",
+   "FPW.stripAbs",
+   "FPW.stripAbs_point",
+   "FPW.stripAbs_summable",
+   "FPW.stripAngularProduct",
+   "FPW.stripB",
+   "FPW.stripBNorm",
+   "FPW.stripPotential",
+   "FPW.stripPotential_bound",
+   "FPW.stripPprime",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 198,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "_private.FPW.WallModesODE.0.FPW.WallModes.angular_period",
+  "type": "∀ {f h : ℝ → ℂ}, Function.Periodic f (2 * Real.pi) → (∀ (t : ℝ), HasDerivAt f (h t) t) → h (2 * Real.pi) = h 0",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 208,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.Cylinder.angular_mean",
+  "type": "∀ {U Ux Uxx Ut Utt : FPW.WallModes.Function2} {L a x : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt →\n    x ∈ Set.Ioo 0 (2 * L) → ∀ (n : ℤ), FPW.RegularFourier.mean n (Utt x) = -(FPW.stripFreq n ^ 2 • FPW.WallModes.mode U n x)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean_deriv",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Cylinder.cont_t",
+   "FPW.WallModes.Cylinder.cont_tt",
+   "FPW.WallModes.Cylinder.deriv_t",
+   "FPW.WallModes.Cylinder.deriv_tt",
+   "FPW.WallModes.Cylinder.period",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.continuous_slice",
+   "FPW.WallModes.mode",
+   "FPW.WallModes.mode.eq_1",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq",
+   "_private.FPW.WallModesODE.0.FPW.WallModes.angular_period"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 219,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.Cylinder.radial_ode",
+  "type": "∀ {U Ux Uxx Ut Utt : FPW.WallModes.Function2} {L a x : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt →\n    0 < L →\n      4 ≤ q →\n        x ∈ Set.Ioo 0 (2 * L) →\n          ∀ (n : ℤ),\n            HasDerivAt (FPW.WallModes.mode Ux n)\n              (FPW.stripFreq n ^ 2 • FPW.WallModes.mode U n x -\n                FPW.stripAngularProduct (FPW.stripPotential a (FPW.WarpCylinder.coeff L q g)) (FPW.WallModes.mode U) n x)\n              x",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean_add",
+   "FPW.RegularFourier.mean_mul",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Cylinder.angular_mean",
+   "FPW.WallModes.Cylinder.cont",
+   "FPW.WallModes.Cylinder.cont_tt",
+   "FPW.WallModes.Cylinder.cont_x",
+   "FPW.WallModes.Cylinder.cont_xx",
+   "FPW.WallModes.Cylinder.deriv_xx",
+   "FPW.WallModes.Cylinder.equation",
+   "FPW.WallModes.Cylinder.radial_ode._abel_1_2",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.continuous_slice",
+   "FPW.WallModes.density",
+   "FPW.WallModes.mode",
+   "FPW.WallModes.mode.eq_1",
+   "FPW.WallModes.mode_deriv",
+   "FPW.WallModes.potential_mean",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.stripAngularProduct",
+   "FPW.stripFreq",
+   "FPW.stripPotential"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 241,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.Cylinder.physical",
+  "type": "∀ {U Ux Uxx Ut Utt : FPW.WallModes.Function2} {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt →\n    0 < L → 4 ≤ q → (∀ (t : ℝ), U 0 t = 0) → FPW.WallSolution.Physical L a q g (FPW.WallModes.mode U) (FPW.WallModes.mode Ux)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.weight",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Cylinder.cont",
+   "FPW.WallModes.Cylinder.cont_x",
+   "FPW.WallModes.Cylinder.deriv_x",
+   "FPW.WallModes.Cylinder.radial_ode",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.closedRegion",
+   "FPW.WallModes.mode",
+   "FPW.WallModes.mode_bounded",
+   "FPW.WallModes.mode_continuous",
+   "FPW.WallModes.mode_deriv",
+   "FPW.WallModes.region",
+   "FPW.WallSolution.Physical",
+   "FPW.WallSolution.Physical.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 253,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.terminal_continuous",
+  "type": "∀ {Ux : FPW.WallModes.Function2} {L c : ℝ},\n  c < 2 * L →\n    ContinuousOn (Function.uncurry Ux) (Set.Icc c (2 * L) ×ˢ Set.univ) →\n      ∀ (n : ℤ), ContinuousWithinAt (FPW.WallModes.mode Ux n) (Set.Ioc 0 (2 * L)) (2 * L)",
+  "uses": [
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.mode",
+   "FPW.WallModes.mode_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 262,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.Cylinder.terminal",
+  "type": "∀ {U Ux Uxx Ut Utt : FPW.WallModes.Function2} {L a : ℝ} {q : ℕ} {g : FPW.ModeBanach.Space},\n  FPW.WallModes.Cylinder L a q g U Ux Uxx Ut Utt →\n    0 < L →\n      4 ≤ q →\n        (∀ (t : ℝ), U 0 t = 0) →\n          ∀ {c : ℝ},\n            c < 2 * L →\n              ContinuousOn (Function.uncurry Ux) (Set.Icc c (2 * L) ×ˢ Set.univ) →\n                ∀ {z : ↥FPW.StripEndpoint},\n                  (FPW.StripPacked.endpoint q z = fun n => FPW.WallModes.mode U n (2 * L)) →\n                    ∀ (K : ℕ), FPW.WallSolution.Terminal L a q K g z (FPW.WallModes.mode U) (FPW.WallModes.mode Ux)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.WallModes.Cylinder",
+   "FPW.WallModes.Cylinder.physical",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.mode",
+   "FPW.WallModes.terminal_continuous",
+   "FPW.WallSolution.Terminal",
+   "FPW.WallSolution.Terminal.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.Cylinder.radial_ode._abel_1_2",
+  "type": "∀ {U Uxx : FPW.WallModes.Function2} {x : ℝ} (n : ℤ),\n  FPW.RegularFourier.mean n (Uxx x) =\n    FPW.stripFreq n ^ 2 • FPW.WallModes.mode U n x - -(FPW.RegularFourier.mean n (Uxx x) + -(FPW.stripFreq n ^ 2 • FPW.WallModes.mode U n x))",
+  "uses": [
+   "FPW.RegularFourier.mean",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.mode",
+   "FPW.stripFreq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.mode.eq_1",
+  "type": "∀ (U : FPW.WallModes.Function2) (n : ℤ) (x : ℝ), FPW.WallModes.mode U n x = FPW.RegularFourier.mean n (U x)",
+  "uses": [
+   "FPW.RegularFourier.mean",
+   "FPW.WallModes.Function2",
+   "FPW.WallModes.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.potential_mean._proof_1_1",
+  "type": "∀ {q : ℕ}, 4 ≤ q → ¬1 ≤ q - 1 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallModesODE",
+  "module": "FPW.WallModesODE",
+  "name": "FPW.WallModes.potential_mean._proof_1_2",
+  "type": "∀ {q : ℕ}, 4 ≤ q → ¬1 ≤ q → False",
+  "uses": []
+ }
+]

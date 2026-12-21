@@ -1,0 +1,643 @@
+[
+ {
+  "kind": "other",
+  "line": 24,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringDFT",
+  "type": "{N : ℕ} → [NeZero N] → (ZMod N → ℂ) → ZMod N → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringDFT_exp",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (x : ZMod N → ℂ) (m : ZMod N),\n  FPW.ringDFT x m = ∑ j, Complex.exp (-(2 * ↑Real.pi * Complex.I * ↑j.val * ↑m.val) / ↑N) * x j",
+  "uses": [
+   "FPW.ringDFT"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ring_char_orthogonality",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (i j : ZMod N),\n  ∑ m, ZMod.stdAddChar (-(i * m)) * (starRingEnd ℂ) (ZMod.stdAddChar (-(j * m))) = if i = j then ↑N else 0",
+  "uses": [
+   "FPW.ring_char_orthogonality._simp_1_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ring_parseval",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (x : ZMod N → ℂ), ∑ m, ‖FPW.ringDFT x m‖ ^ 2 = ↑N * ∑ j, ‖x j‖ ^ 2",
+  "uses": [
+   "FPW.ringDFT",
+   "FPW.ring_char_orthogonality"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 78,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringDFT_circulant_mulVec",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (k x : ZMod N → ℂ) (m : ZMod N), FPW.ringDFT ((Matrix.circulant k).mulVec x) m = FPW.ringDFT k m * FPW.ringDFT x m",
+  "uses": [
+   "FPW.ringDFT"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 91,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringL2",
+  "type": "{N : ℕ} → [NeZero N] → (ZMod N → ℂ) → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 94,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringL2_nonneg",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (x : ZMod N → ℂ), 0 ≤ FPW.ringL2 x",
+  "uses": [
+   "FPW.ringL2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 97,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringL2_sq",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (x : ZMod N → ℂ), FPW.ringL2 x ^ 2 = (∑ j, ‖x j‖ ^ 2) / ↑N",
+  "uses": [
+   "FPW.ringL2",
+   "FPW.ringL2.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 103,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ring_normalized_parseval",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (x : ZMod N → ℂ), FPW.ringL2 x ^ 2 = (∑ m, ‖FPW.ringDFT x m‖ ^ 2) / ↑N ^ 2",
+  "uses": [
+   "FPW.ringDFT",
+   "FPW.ringL2",
+   "FPW.ringL2_sq",
+   "FPW.ring_parseval"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 110,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringL2_circulant_le",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (k x : ZMod N → ℂ) {B : ℝ},\n  (∀ (m : ZMod N), ‖FPW.ringDFT k m‖ ≤ B) → FPW.ringL2 ((Matrix.circulant k).mulVec x) ≤ B * FPW.ringL2 x",
+  "uses": [
+   "FPW.ringDFT",
+   "FPW.ringDFT_circulant_mulVec",
+   "FPW.ringL2",
+   "FPW.ringL2_nonneg",
+   "FPW.ring_normalized_parseval"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 123,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringMode",
+  "type": "{N : ℕ} → [NeZero N] → ZMod N → ZMod N → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 125,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringMode_eigen",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (k : ZMod N → ℂ) (m i : ZMod N), (Matrix.circulant k).mulVec (FPW.ringMode m) i = FPW.ringDFT k m * FPW.ringMode m i",
+  "uses": [
+   "FPW.ringDFT",
+   "FPW.ringMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 134,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringL2_mul_mode",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (c : ℂ) (m : ZMod N), (FPW.ringL2 fun j => c * FPW.ringMode m j) = ‖c‖",
+  "uses": [
+   "FPW.ringL2",
+   "FPW.ringMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 141,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringL2_mode",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (m : ZMod N), FPW.ringL2 (FPW.ringMode m) = 1",
+  "uses": [
+   "FPW.ringL2",
+   "FPW.ringL2.congr_simp",
+   "FPW.ringL2_mul_mode",
+   "FPW.ringMode"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 145,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringFourierMax",
+  "type": "{N : ℕ} → [NeZero N] → (ZMod N → ℂ) → ℝ",
+  "uses": [
+   "FPW.ringDFT",
+   "FPW.ringFourierMax._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 148,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringDFT_le_max",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (k : ZMod N → ℂ) (m : ZMod N), ‖FPW.ringDFT k m‖ ≤ FPW.ringFourierMax k",
+  "uses": [
+   "FPW.ringDFT",
+   "FPW.ringFourierMax"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 153,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringL2OpNorm",
+  "type": "{N : ℕ} → [NeZero N] → Matrix (ZMod N) (ZMod N) ℂ → ℝ",
+  "uses": [
+   "FPW.ringL2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 157,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringL2OpNorm_circulant",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (k : ZMod N → ℂ), FPW.ringL2OpNorm (Matrix.circulant k) = FPW.ringFourierMax k",
+  "uses": [
+   "FPW.ringDFT",
+   "FPW.ringDFT_le_max",
+   "FPW.ringFourierMax",
+   "FPW.ringL2",
+   "FPW.ringL2OpNorm",
+   "FPW.ringL2_circulant_le",
+   "FPW.ringL2_mode",
+   "FPW.ringL2_mul_mode",
+   "FPW.ringMode",
+   "FPW.ringMode_eigen"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 176,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingCenter",
+  "type": "{N : ℕ} → [NeZero N] → ZMod N → ℂ",
+  "uses": [
+   "FPW.microRingCenter._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 179,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "_private.FPW.Circulant.0.FPW.ring_character_chord",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (l : ZMod N), ‖ZMod.stdAddChar l - 1‖ = 2 * Real.sin (Real.pi * ↑l.val / ↑N)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 194,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingCenter_chord",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (i j : ZMod N),\n  ‖FPW.microRingCenter i - FPW.microRingCenter j‖ = 2 * (↑N / 5) * Real.sin (Real.pi * ↑(i - j).val / ↑N)",
+  "uses": [
+   "FPW.microRingCenter",
+   "FPW.microRingCenter._proof_1",
+   "FPW.microRingCenter.eq_1",
+   "_private.FPW.Circulant.0.FPW.ring_character_chord"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 206,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingKernel",
+  "type": "{N : ℕ} → (ℝ → ℂ) → ZMod N → ℂ",
+  "uses": [
+   "FPW.microRingCenter._proof_1",
+   "FPW.microRingKernel._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 210,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingMatrix",
+  "type": "(N : ℕ) → [NeZero N] → (ℝ → ℂ) → Matrix (ZMod N) (ZMod N) ℂ",
+  "uses": [
+   "FPW.microRingCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 213,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingMatrix_eq_circulant",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (H : ℝ → ℂ), FPW.microRingMatrix N H = Matrix.circulant (FPW.microRingKernel H)",
+  "uses": [
+   "FPW.microRingCenter",
+   "FPW.microRingCenter._proof_1",
+   "FPW.microRingCenter_chord",
+   "FPW.microRingKernel",
+   "FPW.microRingKernel._proof_1",
+   "FPW.microRingMatrix",
+   "FPW.microRingMatrix_eq_circulant._simp_1_3"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 220,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingFourierSum",
+  "type": "{N : ℕ} → [NeZero N] → (ℝ → ℂ) → ZMod N → ℂ",
+  "uses": [
+   "FPW.microRingCenter._proof_1",
+   "FPW.microRingKernel._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 225,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingKernel_dft",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (H : ℝ → ℂ) (m : ZMod N), FPW.ringDFT (FPW.microRingKernel H) m = FPW.microRingFourierSum H m",
+  "uses": [
+   "FPW.microRingCenter._proof_1",
+   "FPW.microRingFourierSum",
+   "FPW.microRingFourierSum.eq_1",
+   "FPW.microRingKernel",
+   "FPW.microRingKernel._proof_1",
+   "FPW.microRingKernel.eq_1",
+   "FPW.ringDFT",
+   "FPW.ringDFT_exp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 234,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRing_mulVec_le",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (H : ℝ → ℂ) (x : ZMod N → ℂ) {B : ℝ},\n  (∀ (m : ZMod N), ‖FPW.microRingFourierSum H m‖ ≤ B) → FPW.ringL2 ((FPW.microRingMatrix N H).mulVec x) ≤ B * FPW.ringL2 x",
+  "uses": [
+   "FPW.microRingFourierSum",
+   "FPW.microRingKernel",
+   "FPW.microRingKernel_dft",
+   "FPW.microRingMatrix",
+   "FPW.microRingMatrix_eq_circulant",
+   "FPW.ringDFT",
+   "FPW.ringL2",
+   "FPW.ringL2_circulant_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 244,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRing_opNorm_eq_max",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (H : ℝ → ℂ), FPW.ringL2OpNorm (FPW.microRingMatrix N H) = Finset.univ.sup' ⋯ fun m => ‖FPW.microRingFourierSum H m‖",
+  "uses": [
+   "FPW.microRingFourierSum",
+   "FPW.microRingKernel",
+   "FPW.microRingKernel_dft",
+   "FPW.microRingMatrix",
+   "FPW.microRingMatrix_eq_circulant",
+   "FPW.ringDFT",
+   "FPW.ringFourierMax",
+   "FPW.ringFourierMax._proof_1",
+   "FPW.ringL2OpNorm",
+   "FPW.ringL2OpNorm_circulant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 251,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRing_opNorm_le",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (H : ℝ → ℂ) {B : ℝ},\n  (∀ (m : ZMod N), ‖FPW.microRingFourierSum H m‖ ≤ B) → FPW.ringL2OpNorm (FPW.microRingMatrix N H) ≤ B",
+  "uses": [
+   "FPW.microRingFourierSum",
+   "FPW.microRingMatrix",
+   "FPW.microRing_opNorm_eq_max",
+   "FPW.ringL2OpNorm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingCenter._proof_1",
+  "type": "(4 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingCenter.congr_simp",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (i i_1 : ZMod N), i = i_1 → FPW.microRingCenter i = FPW.microRingCenter i_1",
+  "uses": [
+   "FPW.microRingCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingCenter.eq_1",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (i : ZMod N), FPW.microRingCenter i = ↑(↑N / 5) * ZMod.stdAddChar i",
+  "uses": [
+   "FPW.microRingCenter",
+   "FPW.microRingCenter._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingFourierSum.congr_simp",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (H H_1 : ℝ → ℂ), H = H_1 → ∀ (m m_1 : ZMod N), m = m_1 → FPW.microRingFourierSum H m = FPW.microRingFourierSum H_1 m_1",
+  "uses": [
+   "FPW.microRingFourierSum"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingFourierSum.eq_1",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (H : ℝ → ℂ) (m : ZMod N),\n  FPW.microRingFourierSum H m =\n    ∑ l ∈ Finset.univ.erase 0,\n      Complex.exp (-(2 * ↑Real.pi * Complex.I * ↑l.val * ↑m.val) / ↑N) * H (2 * (↑N / 5) * Real.sin (Real.pi * ↑l.val / ↑N))",
+  "uses": [
+   "FPW.microRingCenter._proof_1",
+   "FPW.microRingFourierSum",
+   "FPW.microRingKernel._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingKernel._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingKernel.eq_1",
+  "type": "∀ {N : ℕ} (H : ℝ → ℂ) (l : ZMod N), FPW.microRingKernel H l = if l = 0 then 0 else H (2 * (↑N / 5) * Real.sin (Real.pi * ↑l.val / ↑N))",
+  "uses": [
+   "FPW.microRingCenter._proof_1",
+   "FPW.microRingKernel",
+   "FPW.microRingKernel._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingMatrix.eq_1",
+  "type": "∀ (N : ℕ) [inst : NeZero N] (H : ℝ → ℂ),\n  FPW.microRingMatrix N H = Matrix.of fun i j => if i = j then 0 else H ‖FPW.microRingCenter i - FPW.microRingCenter j‖",
+  "uses": [
+   "FPW.microRingCenter",
+   "FPW.microRingMatrix"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.microRingMatrix_eq_circulant._simp_1_3",
+  "type": "∀ {G : Type u_3} [inst : AddGroup G] {a b : G}, (a - b = 0) = (a = b)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringDFT.congr_simp",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (x x_1 : ZMod N → ℂ), x = x_1 → ∀ (m m_1 : ZMod N), m = m_1 → FPW.ringDFT x m = FPW.ringDFT x_1 m_1",
+  "uses": [
+   "FPW.ringDFT"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringDFT.eq_1",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (x : ZMod N → ℂ) (m : ZMod N), FPW.ringDFT x m = ∑ j, ZMod.stdAddChar (-(j * m)) * x j",
+  "uses": [
+   "FPW.ringDFT"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringFourierMax._proof_1",
+  "type": "∀ {N : ℕ} [inst : NeZero N], Finset.univ.Nonempty",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringFourierMax.eq_1",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (k : ZMod N → ℂ), FPW.ringFourierMax k = Finset.univ.sup' ⋯ fun m => ‖FPW.ringDFT k m‖",
+  "uses": [
+   "FPW.ringDFT",
+   "FPW.ringFourierMax",
+   "FPW.ringFourierMax._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringL2.congr_simp",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (x x_1 : ZMod N → ℂ), x = x_1 → FPW.ringL2 x = FPW.ringL2 x_1",
+  "uses": [
+   "FPW.ringL2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringL2.eq_1",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (x : ZMod N → ℂ), FPW.ringL2 x = √((∑ j, ‖x j‖ ^ 2) / ↑N)",
+  "uses": [
+   "FPW.ringL2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringMode.congr_simp",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (m m_1 : ZMod N), m = m_1 → ∀ (j j_1 : ZMod N), j = j_1 → FPW.ringMode m j = FPW.ringMode m_1 j_1",
+  "uses": [
+   "FPW.ringMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ringMode.eq_1",
+  "type": "∀ {N : ℕ} [inst : NeZero N] (m j : ZMod N), FPW.ringMode m j = ZMod.stdAddChar (j * m)",
+  "uses": [
+   "FPW.ringMode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ring_char_orthogonality._simp_1_1",
+  "type": "∀ {A : Type u_1} {M : Type u_3} [inst : AddMonoid A] [inst_1 : Monoid M] (ψ : AddChar A M) (x y : A), ψ x * ψ y = ψ (x + y)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ring_normalized_parseval._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ring_normalized_parseval._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ring_normalized_parseval._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ring_normalized_parseval._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ring_normalized_parseval._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ring_normalized_parseval._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "FPW.ring_normalized_parseval._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Circulant",
+  "module": "FPW.Circulant",
+  "name": "ZMod.stdAddChar.congr_simp",
+  "type": "∀ {N : ℕ} [inst : NeZero N], ZMod.stdAddChar = ZMod.stdAddChar",
+  "uses": []
+ }
+]

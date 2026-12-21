@@ -1,0 +1,1626 @@
+[
+ {
+  "kind": "other",
+  "line": 13,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.XY",
+  "type": "Type",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.B",
+  "type": "Type",
+  "uses": [
+   "FPW.WallDivide.XY"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 15,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.G",
+  "type": "Type",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 21,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.axis",
+  "type": "ℤ → ℤ → FPW.WallDivide.G",
+  "uses": [
+   "FPW.WallDivide.G",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_3",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_4"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.axis_apply",
+  "type": "∀ (k l : ℤ) (x : FPW.WallDivide.XY), (FPW.WallDivide.axis✝ k l) x = ↑k * (↑x.1 * Complex.I) + ↑l * (↑x.2 * Complex.I)",
+  "uses": [
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 30,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.axis_bound",
+  "type": "∀ (k l : ℤ), ‖FPW.WallDivide.axis✝ k l‖ ≤ |↑k| + |↑l|",
+  "uses": [
+   "FPW.WallDivide.G",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis_apply"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 40,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+  "type": "ℤ → ℤ → FPW.WallDivide.XY → ℂ",
+  "uses": [
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 42,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.grad",
+  "type": "ℤ → ℤ → FPW.WallDivide.XY → FPW.WallDivide.G",
+  "uses": [
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.atom_phase",
+  "type": "∀ (k l : ℤ) (x : FPW.WallDivide.XY), FPW.WallDivide.atom✝ k l x = FPW.wallPhase x.1 ^ k * FPW.wallPhase x.2 ^ l",
+  "uses": [
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "FPW.wallPhase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom.eq_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.atom_norm",
+  "type": "∀ (k l : ℤ) (x : FPW.WallDivide.XY), ‖FPW.WallDivide.atom✝ k l x‖ = 1",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom_phase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 53,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.atom_diff",
+  "type": "∀ (k l : ℤ) (x : FPW.WallDivide.XY), HasFDerivAt (FPW.WallDivide.atom✝ k l) (FPW.WallDivide.grad✝ k l x) x",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.grad_bound",
+  "type": "∀ (k l : ℤ) (x : FPW.WallDivide.XY), ‖FPW.WallDivide.grad✝ k l x‖ ≤ |↑k| + |↑l|",
+  "uses": [
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom_norm",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_3",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis_bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad.eq_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 62,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.freq",
+  "type": "ℤ → ℕ → ℤ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 65,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sign",
+  "type": "ℤ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 67,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+  "type": "{E : Type} → [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (ℤ → ℤ → FPW.WallDivide.XY → E) → ℤ → FPW.WallDivide.XY → E",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.freq",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sign"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 72,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.poly_diff",
+  "type": "∀ (m : ℤ) (x : FPW.WallDivide.XY), HasFDerivAt (FPW.WallDivide.poly✝ FPW.WallDivide.atom✝ m) (FPW.WallDivide.poly✝ FPW.WallDivide.grad✝ m x) x",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom_diff",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.freq",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sign"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 78,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.poly_continuous",
+  "type": "∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℤ → ℤ → FPW.WallDivide.XY → E},\n  (∀ (k l : ℤ), Continuous (f k l)) → ∀ (m : ℤ), Continuous (FPW.WallDivide.poly✝ f m)",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.freq",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sign"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 83,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.freq_le",
+  "type": "∀ (m : ℤ) {i : ℕ}, i < m.natAbs → |↑(FPW.WallDivide.freq✝ m i)| ≤ ↑m.natAbs",
+  "uses": [
+   "_private.FPW.WallDivide.0.FPW.WallDivide.freq",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.freq.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 93,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.poly_bound",
+  "type": "∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℤ → ℤ → FPW.WallDivide.XY → E},\n  (∀ (k l : ℤ) (x : FPW.WallDivide.XY), ‖f k l x‖ ≤ 1 + |↑k| + |↑l|) →\n    ∀ (n : ℤ) (x : FPW.WallDivide.XY), ‖FPW.WallDivide.poly✝ f (n + 1) x‖ ≤ 3 * (1 + |↑n|) ^ 2",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.freq",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.freq_le",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly.eq_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_bound._proof_1_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sign"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 119,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.poly_atom",
+  "type": "∀ (n : ℤ) (x : FPW.WallDivide.XY), ‖FPW.WallDivide.poly✝ FPW.WallDivide.atom✝ (n + 1) x‖ ≤ 3 * (1 + |↑n|) ^ 2",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom_norm",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 123,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.poly_grad",
+  "type": "∀ (n : ℤ) (x : FPW.WallDivide.XY), ‖FPW.WallDivide.poly✝ FPW.WallDivide.grad✝ (n + 1) x‖ ≤ 3 * (1 + |↑n|) ^ 2",
+  "uses": [
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad_bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 127,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.inverse_succ",
+  "type": "∀ (z : ℂ) (i : ℕ), z ^ (-(↑i + 1)) = z⁻¹ * z⁻¹ ^ i",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 132,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.inverse_sum",
+  "type": "∀ (p q : ℂ), p ≠ 0 → q ≠ 0 → ∀ (m : ℕ), (-∑ i ∈ Finset.range m, p ^ (-(↑i + 1)) * q ^ (-(↑(m - 1 - i) + 1))) * (p - q) = p⁻¹ ^ m - q⁻¹ ^ m",
+  "uses": [
+   "_private.FPW.WallDivide.0.FPW.WallDivide.inverse_succ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 147,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.poly_mul",
+  "type": "∀ (m : ℤ) (x : FPW.WallDivide.XY),\n  FPW.WallDivide.poly✝ FPW.WallDivide.atom✝ m x * (FPW.wallPhase x.1 - FPW.wallPhase x.2) = FPW.wallPhase x.1 ^ m - FPW.wallPhase x.2 ^ m",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "FPW.wallPhase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom_phase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.freq",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.inverse_sum",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_mul._proof_1_4",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_mul._proof_1_5",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sign"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 160,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.phase_periodic",
+  "type": "∀ (t : ℝ), FPW.wallPhase (t + 2 * Real.pi) = FPW.wallPhase t",
+  "uses": [
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 165,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.poly_eq_of_phase",
+  "type": "∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℤ → ℤ → FPW.WallDivide.XY → E} {x y : FPW.WallDivide.XY},\n  (∀ (k l : ℤ), f k l x = f k l y) → ∀ (m : ℤ), FPW.WallDivide.poly✝ f m x = FPW.WallDivide.poly✝ f m y",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.freq",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sign"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 170,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.atom_eq_of_phase",
+  "type": "∀ {x y : FPW.WallDivide.XY},\n  FPW.wallPhase x.1 = FPW.wallPhase y.1 →\n    FPW.wallPhase x.2 = FPW.wallPhase y.2 → ∀ (k l : ℤ), FPW.WallDivide.atom✝ k l x = FPW.WallDivide.atom✝ k l y",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "FPW.wallPhase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom_phase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 180,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.coeff_bound",
+  "type": "∀ {L : ℝ} {s : ℕ},\n  0 ≤ L → 4 ≤ s → ∀ (u : FPW.ModeBanach.Space) (n : ℤ), ‖FPW.WarpCylinder.coeff L s u n‖ * (1 + |↑n|) ^ 2 ≤ 12 * ‖u‖ * FPW.WarpCylinder.decay n",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coeff_shapeSize",
+   "FPW.WarpCylinder.coefficient_majorant",
+   "FPW.WarpCylinder.decay",
+   "FPW.WarpCylinder.height",
+   "FPW.WarpCylinder.height_ge_one",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 197,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.bound",
+  "type": "ℝ → FPW.ModeBanach.Space → ℤ → ℝ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.decay",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.bound._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 200,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.summable_bound",
+  "type": "∀ (a : ℝ) (u : FPW.ModeBanach.Space), Summable (FPW.WallDivide.bound✝ a u)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.decay",
+   "FPW.WarpCylinder.decay_summable",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.bound._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 207,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.term",
+  "type": "{E : Type} →\n  [inst : NormedAddCommGroup E] → [NormedSpace ℂ E] → (ℤ → FPW.WallDivide.XY → E) → ℝ → ℝ → ℕ → FPW.ModeBanach.Space → ℤ → FPW.WallDivide.XY → E",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.coeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 211,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.term_bound",
+  "type": "∀ {L : ℝ} {s : ℕ} {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℤ → FPW.WallDivide.XY → E},\n  (∀ (n : ℤ) (x : FPW.WallDivide.XY), ‖f (n + 1) x‖ ≤ 3 * (1 + |↑n|) ^ 2) →\n    ∀ (a : ℝ),\n      0 ≤ L →\n        4 ≤ s → ∀ (u : FPW.ModeBanach.Space) (n : ℤ) (x : FPW.WallDivide.XY), ‖FPW.WallDivide.term✝ f a L s u n x‖ ≤ FPW.WallDivide.bound✝ a u n",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.decay",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.bound._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.coeff_bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 226,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.term_summable",
+  "type": "∀ {L : ℝ} {s : ℕ} {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {f : ℤ → FPW.WallDivide.XY → E},\n  (∀ (n : ℤ) (x : FPW.WallDivide.XY), ‖f (n + 1) x‖ ≤ 3 * (1 + |↑n|) ^ 2) →\n    ∀ (a : ℝ), 0 ≤ L → 4 ≤ s → ∀ (u : FPW.ModeBanach.Space) (x : FPW.WallDivide.XY), Summable fun n => FPW.WallDivide.term✝ f a L s u n x",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.summable_bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 233,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sum_bound",
+  "type": "∀ {L : ℝ} {s : ℕ} {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {f : ℤ → FPW.WallDivide.XY → E},\n  (∀ (n : ℤ) (x : FPW.WallDivide.XY), ‖f (n + 1) x‖ ≤ 3 * (1 + |↑n|) ^ 2) →\n    ∀ (a : ℝ),\n      0 ≤ L →\n        4 ≤ s →\n          ∀ (u : FPW.ModeBanach.Space) (x : FPW.WallDivide.XY),\n            ‖∑' (n : ℤ), FPW.WallDivide.term✝ f a L s u n x‖ ≤ (36 * |a| * ∑' (n : ℤ), FPW.WarpCylinder.decay n) * ‖u‖",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.decay",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.bound._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.summable_bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 246,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sumBCF",
+  "type": "{L : ℝ} →\n  {s : ℕ} →\n    {E : Type} →\n      [inst : NormedAddCommGroup E] →\n        [NormedSpace ℂ E] →\n          [CompleteSpace E] →\n            {f : ℤ → FPW.WallDivide.XY → E} →\n              (∀ (m : ℤ), Continuous (f m)) →\n                (∀ (n : ℤ) (x : FPW.WallDivide.XY), ‖f (n + 1) x‖ ≤ 3 * (1 + |↑n|) ^ 2) →\n                  ℝ → 0 ≤ L → 4 ≤ s → FPW.ModeBanach.Space → BoundedContinuousFunction FPW.WallDivide.XY E",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.decay",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.bound._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumBCF._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumBCF._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sum_bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 257,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM",
+  "type": "{L : ℝ} →\n  {s : ℕ} →\n    {E : Type} →\n      [inst : NormedAddCommGroup E] →\n        [inst_1 : NormedSpace ℂ E] →\n          [CompleteSpace E] →\n            [inst_3 : NormedSpace ℝ E] →\n              [IsScalarTower ℝ ℂ E] →\n                {f : ℤ → FPW.WallDivide.XY → E} →\n                  (∀ (m : ℤ), Continuous (f m)) →\n                    (∀ (n : ℤ) (x : FPW.WallDivide.XY), ‖f (n + 1) x‖ ≤ 3 * (1 + |↑n|) ^ 2) →\n                      ℝ → 0 ≤ L → 4 ≤ s → FPW.ModeBanach.Space →L[ℝ] BoundedContinuousFunction FPW.WallDivide.XY E",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.decay",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.bound._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumBCF",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumBCF._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_3",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_4",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_5",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_6",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_7"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 286,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction",
+  "type": "{L : ℝ} → {s : ℕ} → ℝ → 0 ≤ L → 4 ≤ s → FPW.ModeBanach.Space →L[ℝ] FPW.WallDivide.B",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction._proof_1",
+   "FPW.WallDivide.correction._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 290,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.gradient",
+  "type": "{L : ℝ} → {s : ℕ} → ℝ → 0 ≤ L → 4 ≤ s → FPW.ModeBanach.Space →L[ℝ] BoundedContinuousFunction FPW.WallDivide.XY FPW.WallDivide.G",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.gradient._proof_1",
+   "FPW.WallDivide.gradient._proof_3",
+   "FPW.WallDivide.gradient._proof_4",
+   "FPW.WallDivide.gradient._proof_8",
+   "FPW.WallDivide.gradient._proof_9",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_grad",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 296,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction₁",
+  "type": "{L : ℝ} → {s : ℕ} → ℝ → 0 ≤ L → 4 ≤ s → FPW.ModeBanach.Space →L[ℝ] FPW.WallDivide.B",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction₁._proof_1",
+   "FPW.WallDivide.correction₁._proof_2",
+   "FPW.WallDivide.correction₁._proof_3",
+   "FPW.WallDivide.correction₁._proof_4",
+   "FPW.WallDivide.correction₁._proof_5",
+   "FPW.WallDivide.correction₁._proof_6",
+   "FPW.WallDivide.correction₁._proof_7",
+   "FPW.WallDivide.correction₁._proof_8",
+   "FPW.WallDivide.correction₁._proof_9",
+   "FPW.WallDivide.gradient",
+   "FPW.WallDivide.gradient._proof_1",
+   "FPW.WallDivide.gradient._proof_4",
+   "FPW.WallDivide.gradient._proof_5",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_3"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 300,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction₂",
+  "type": "{L : ℝ} → {s : ℕ} → ℝ → 0 ≤ L → 4 ≤ s → FPW.ModeBanach.Space →L[ℝ] FPW.WallDivide.B",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction₁._proof_1",
+   "FPW.WallDivide.correction₁._proof_2",
+   "FPW.WallDivide.correction₁._proof_3",
+   "FPW.WallDivide.correction₁._proof_4",
+   "FPW.WallDivide.correction₁._proof_5",
+   "FPW.WallDivide.correction₁._proof_6",
+   "FPW.WallDivide.correction₁._proof_7",
+   "FPW.WallDivide.correction₁._proof_8",
+   "FPW.WallDivide.correction₁._proof_9",
+   "FPW.WallDivide.gradient",
+   "FPW.WallDivide.gradient._proof_1",
+   "FPW.WallDivide.gradient._proof_4",
+   "FPW.WallDivide.gradient._proof_5",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_3"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 305,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D",
+  "type": "{L : ℝ} → {s : ℕ} → ℝ → 0 ≤ L → 4 ≤ s → FPW.ModeBanach.Space → FPW.WallDivide.B",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D._proof_1",
+   "FPW.WallDivide.D._proof_2",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 309,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_apply",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (x : FPW.WallDivide.XY),\n  (FPW.WallDivide.D a hL hs u) x = ↑a + ((FPW.WallDivide.correction a hL hs) u) x",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 312,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_hasFDerivAt",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (x : FPW.WallDivide.XY),\n  HasFDerivAt (⇑(FPW.WallDivide.D a hL hs u)) (((FPW.WallDivide.gradient a hL hs) u) x) x",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.gradient",
+   "FPW.WarpCylinder.coeff",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_diff",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_grad",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.summable_bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term_bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term_summable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 321,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_C1",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space), ContDiff ℝ 1 ⇑(FPW.WallDivide.D a hL hs u)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_hasFDerivAt",
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.gradient"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 328,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_hasDerivAt_fst",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t v : ℝ),\n  HasDerivAt (fun y => (FPW.WallDivide.D a hL hs u) (y, v)) (((FPW.WallDivide.correction₁ a hL hs) u) (t, v)) t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_hasFDerivAt",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction₁",
+   "FPW.WallDivide.correction₁._proof_1",
+   "FPW.WallDivide.correction₁._proof_2",
+   "FPW.WallDivide.correction₁._proof_5",
+   "FPW.WallDivide.gradient",
+   "FPW.WallDivide.gradient._proof_1",
+   "FPW.WallDivide.gradient._proof_4",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 334,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_hasDerivAt_snd",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t v : ℝ),\n  HasDerivAt (fun y => (FPW.WallDivide.D a hL hs u) (t, y)) (((FPW.WallDivide.correction₂ a hL hs) u) (t, v)) v",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_hasFDerivAt",
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction₂",
+   "FPW.WallDivide.gradient"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 340,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_eq_of_phase",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) {x y : FPW.WallDivide.XY},\n  FPW.wallPhase x.1 = FPW.wallPhase y.1 → FPW.wallPhase x.2 = FPW.wallPhase y.2 → (FPW.WallDivide.D a hL hs u) x = (FPW.WallDivide.D a hL hs u) y",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.coeff",
+   "FPW.wallPhase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom_eq_of_phase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_eq_of_phase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 347,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.gradient_eq_of_phase",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) {x y : FPW.WallDivide.XY},\n  FPW.wallPhase x.1 = FPW.wallPhase y.1 →\n    FPW.wallPhase x.2 = FPW.wallPhase y.2 → ((FPW.WallDivide.gradient a hL hs) u) x = ((FPW.WallDivide.gradient a hL hs) u) y",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.gradient",
+   "FPW.WarpCylinder.coeff",
+   "FPW.wallPhase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom_eq_of_phase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_3",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad.eq_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_eq_of_phase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 356,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_periodic_fst",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (v : ℝ),\n  Function.Periodic (fun t => (FPW.WallDivide.D a hL hs u) (t, v)) (2 * Real.pi)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_eq_of_phase",
+   "FPW.WallDivide.XY",
+   "FPW.wallPhase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.phase_periodic"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 361,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_periodic_snd",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n  Function.Periodic (fun v => (FPW.WallDivide.D a hL hs u) (t, v)) (2 * Real.pi)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_eq_of_phase",
+   "FPW.WallDivide.XY",
+   "FPW.wallPhase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.phase_periodic"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 366,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.phase_coord",
+  "type": "∀ (t : ℝ), Complex.exp (FPW.WarpCylinder.coord 0 t) = FPW.wallPhase t",
+  "uses": [
+   "FPW.WarpCylinder.coord",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 369,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.term_mul_sub",
+  "type": "∀ (a L : ℝ) (s : ℕ) (u : FPW.ModeBanach.Space) (n : ℤ) (t v : ℝ),\n  FPW.WallDivide.term✝ (FPW.WallDivide.poly✝ FPW.WallDivide.atom✝) a L s u n (t, v) * (FPW.wallPhase t - FPW.wallPhase v) =\n    ↑a * FPW.wallPhase t * FPW.WarpCylinder.mode (FPW.WarpCylinder.coeff L s u) 0 n (FPW.WarpCylinder.coord 0 t) -\n      ↑a * FPW.wallPhase v * FPW.WarpCylinder.mode (FPW.WarpCylinder.coeff L s u) 0 n (FPW.WarpCylinder.coord 0 v)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.mode",
+   "FPW.wallPhase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.phase_coord",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_mul",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 380,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_mul_sub",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t v : ℝ),\n  (FPW.WallDivide.D a hL hs u) (t, v) * (FPW.wallPhase t - FPW.wallPhase v) =\n    FPW.WarpCylinder.P a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord 0 t) -\n      FPW.WarpCylinder.P a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord 0 v)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P.eq_1",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.mode",
+   "FPW.WarpCylinder.mode_summable",
+   "FPW.wallPhase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.phase_coord",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term_mul_sub"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 395,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_eq_div",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) {t v : ℝ},\n  FPW.wallPhase t ≠ FPW.wallPhase v →\n    (FPW.WallDivide.D a hL hs u) (t, v) =\n      (FPW.WarpCylinder.P a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord 0 t) -\n          FPW.WarpCylinder.P a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord 0 v)) /\n        (FPW.wallPhase t - FPW.wallPhase v)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_mul_sub",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 402,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_wall_mul_sub",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t v : ℝ),\n  (FPW.WallDivide.D a hL hs u) (t, v) * (FPW.wallPhase t - FPW.wallPhase v) =\n    FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u t - FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u v",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_mul_sub",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_inner",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.recoveredWall",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 410,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_diag_mul",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n  (FPW.WallDivide.D a hL hs u) (t, t) * FPW.wallPhase t = FPW.WarpCylinder.P₁ a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord 0 t)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_hasDerivAt_fst",
+   "FPW.WallDivide.D_mul_sub",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction₁",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_t",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_hasDerivAt_t",
+   "FPW.wallPhase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.phase_coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 432,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_diag",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space) (t : ℝ),\n  (FPW.WallDivide.D a hL hs u) (t, t) = FPW.WarpCylinder.P₁ a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord 0 t) / FPW.wallPhase t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_diag_mul",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 438,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D_ne_zero",
+  "type": "∀ {L : ℝ} {s : ℕ} {a : ℝ},\n  0 < a →\n    ∀ (hL : 0 ≤ L) (hs : 4 ≤ s) {u : FPW.ModeBanach.Space},\n      FPW.WarpCylinder.Small (2 * L) s (FPW.WarpCylinder.coeff L s u) → ∀ (t v : ℝ), (FPW.WallDivide.D a hL hs u) (t, v) ≠ 0",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.D",
+   "FPW.WallDivide.D_diag",
+   "FPW.WallDivide.D_eq_div",
+   "FPW.WallDivide.D_eq_of_phase",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_eq_iff_exp_eq",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.P₁_ne_zero",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.shapeData",
+   "FPW.wallPhase",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.phase_coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 452,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction_norm",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space),\n  ‖(FPW.WallDivide.correction a hL hs) u‖ ≤ (36 * |a| * ∑' (n : ℤ), FPW.WarpCylinder.decay n) * ‖u‖",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.B",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.correction",
+   "FPW.WarpCylinder.decay",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sum_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 456,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.gradient_norm",
+  "type": "∀ {L : ℝ} {s : ℕ} (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space),\n  ‖(FPW.WallDivide.gradient a hL hs) u‖ ≤ (36 * |a| * ∑' (n : ℤ), FPW.WarpCylinder.decay n) * ‖u‖",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.gradient",
+   "FPW.WarpCylinder.decay",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_grad",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sum_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D._proof_1",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.D._proof_2",
+  "type": "IsBoundedSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction._proof_1",
+  "type": "IsScalarTower ℝ ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction._proof_2",
+  "type": "∀ (m : ℤ), Continuous (FPW.WallDivide.poly✝ FPW.WallDivide.atom✝ m)",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom_diff",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction₁._proof_1",
+  "type": "BoundedAdd (ℝ × ℝ →L[ℝ] ℂ)",
+  "uses": [
+   "FPW.WallDivide.gradient._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction₁._proof_2",
+  "type": "ContinuousAdd (ℝ × ℝ →L[ℝ] ℂ)",
+  "uses": [
+   "FPW.WallDivide.gradient._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction₁._proof_3",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction₁._proof_4",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction₁._proof_5",
+  "type": "IsBoundedSMul ℝ (ℝ × ℝ →L[ℝ] ℂ)",
+  "uses": [
+   "FPW.WallDivide.gradient._proof_1",
+   "FPW.WallDivide.gradient._proof_4"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction₁._proof_6",
+  "type": "IsBoundedSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction₁._proof_7",
+  "type": "RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction₁._proof_8",
+  "type": "SMulCommClass ℝ ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.correction₁._proof_9",
+  "type": "ContinuousConstSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.gradient._proof_1",
+  "type": "RingHomIsometric (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.gradient._proof_2",
+  "type": "IsUniformAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.gradient._proof_3",
+  "type": "CompleteSpace (ℝ × ℝ →L[ℝ] ℂ)",
+  "uses": [
+   "FPW.WallDivide.gradient._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.gradient._proof_4",
+  "type": "SMulCommClass ℝ ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.gradient._proof_5",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.gradient._proof_6",
+  "type": "SMulCommClass ℝ ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.gradient._proof_7",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.gradient._proof_8",
+  "type": "IsScalarTower ℝ ℂ FPW.WallDivide.G",
+  "uses": [
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.gradient._proof_1",
+   "FPW.WallDivide.gradient._proof_5",
+   "FPW.WallDivide.gradient._proof_6",
+   "FPW.WallDivide.gradient._proof_7",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "FPW.WallDivide.gradient._proof_9",
+  "type": "∀ (m : ℤ), Continuous (FPW.WallDivide.poly✝ FPW.WallDivide.grad✝ m)",
+  "uses": [
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "FPW.WallDivide.gradient._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom_diff",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_3",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.atom.eq_1",
+  "type": "∀ (k l : ℤ) (x : FPW.WallDivide.XY), FPW.WallDivide.atom✝ k l x = Complex.exp ((FPW.WallDivide.axis✝ k l) x)",
+  "uses": [
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_1",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_2",
+  "type": "SMulCommClass ℝ ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_3",
+  "type": "ContinuousConstSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_4",
+  "type": "RingHomCompTriple (RingHom.id ℝ) (RingHom.id ℝ) (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.bound._proof_1",
+  "type": "(35 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.freq.eq_1",
+  "type": "∀ (m : ℤ) (i : ℕ), FPW.WallDivide.freq✝ m i = if 0 ≤ m then ↑i else -(↑i + 1)",
+  "uses": [
+   "_private.FPW.WallDivide.0.FPW.WallDivide.freq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.grad.eq_1",
+  "type": "∀ (k l : ℤ) (x : FPW.WallDivide.XY), FPW.WallDivide.grad✝ k l x = FPW.WallDivide.atom✝ k l x • FPW.WallDivide.axis✝ k l",
+  "uses": [
+   "FPW.WallDivide.G",
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.atom",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.axis._proof_3",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.grad"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.poly.eq_1",
+  "type": "∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] (f : ℤ → ℤ → FPW.WallDivide.XY → E) (m : ℤ) (x : FPW.WallDivide.XY),\n  FPW.WallDivide.poly✝ f m x =\n    FPW.WallDivide.sign✝ m • ∑ i ∈ Finset.range m.natAbs, f (FPW.WallDivide.freq✝ m i) (FPW.WallDivide.freq✝ m (m.natAbs - 1 - i)) x",
+  "uses": [
+   "FPW.WallDivide.XY",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.freq",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.poly",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sign"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.poly_bound._proof_1_2",
+  "type": "∀ (n : ℤ), ∀ i < (n + 1).natAbs, ¬(n + 1).natAbs - 1 - i < (n + 1).natAbs → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.poly_mul._proof_1_4",
+  "type": "∀ (m : ℤ), 0 ≤ m → ¬↑m.natAbs = m → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.poly_mul._proof_1_5",
+  "type": "∀ (m : ℤ), ¬0 ≤ m → ¬-↑m.natAbs = m → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sign.eq_1",
+  "type": "∀ (m : ℤ), FPW.WallDivide.sign✝ m = if 0 ≤ m then 1 else -1",
+  "uses": [
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sign"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sumBCF._proof_1",
+  "type": "(2 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sumBCF._proof_2",
+  "type": "∀ {L : ℝ} {s : ℕ} {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [CompleteSpace E] {f : ℤ → FPW.WallDivide.XY → E},\n  (∀ (m : ℤ), Continuous (f m)) →\n    (∀ (n : ℤ) (x : FPW.WallDivide.XY), ‖f (n + 1) x‖ ≤ 3 * (1 + |↑n|) ^ 2) →\n      ∀ (a : ℝ), 0 ≤ L → 4 ≤ s → ∀ (u : FPW.ModeBanach.Space), Continuous fun x => ∑' (n : ℤ), FPW.WallDivide.term✝ f a L s u n x",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.coeff",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumBCF._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.summable_bound",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_1",
+  "type": "∀ {E : Type} [inst : NormedAddCommGroup E], BoundedAdd E",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_2",
+  "type": "∀ {E : Type} [inst : NormedAddCommGroup E], ContinuousAdd E",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_3",
+  "type": "∀ (i : ℕ), IsBoundedSMul ℝ (ℂ × ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_4",
+  "type": "∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E], IsBoundedSMul ℝ E",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_5",
+  "type": "∀ {L : ℝ} {s : ℕ} {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [inst_2 : CompleteSpace E] {f : ℤ → FPW.WallDivide.XY → E}\n  (hc : ∀ (m : ℤ), Continuous (f m)) (hf : ∀ (n : ℤ) (x : FPW.WallDivide.XY), ‖f (n + 1) x‖ ≤ 3 * (1 + |↑n|) ^ 2) (a : ℝ) (hL : 0 ≤ L)\n  (hs : 4 ≤ s) (u v : FPW.ModeBanach.Space),\n  FPW.WallDivide.sumBCF✝ hc hf a hL hs (u + v) = FPW.WallDivide.sumBCF✝ hc hf a hL hs u + FPW.WallDivide.sumBCF✝ hc hf a hL hs v",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_add",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumBCF",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term_summable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_6",
+  "type": "∀ {L : ℝ} {s : ℕ} {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [inst_2 : CompleteSpace E] [inst_3 : NormedSpace ℝ E]\n  [IsScalarTower ℝ ℂ E] {f : ℤ → FPW.WallDivide.XY → E} (hc : ∀ (m : ℤ), Continuous (f m))\n  (hf : ∀ (n : ℤ) (x : FPW.WallDivide.XY), ‖f (n + 1) x‖ ≤ 3 * (1 + |↑n|) ^ 2) (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (r : ℝ)\n  (u : FPW.ModeBanach.Space), FPW.WallDivide.sumBCF✝ hc hf a hL hs (r • u) = (RingHom.id ℝ) r • FPW.WallDivide.sumBCF✝ hc hf a hL hs u",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_smul",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumBCF",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_3",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_4",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term.eq_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term_summable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_7",
+  "type": "∀ {L : ℝ} {s : ℕ} {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] [inst_2 : CompleteSpace E] [inst_3 : NormedSpace ℝ E]\n  [inst_4 : IsScalarTower ℝ ℂ E] {f : ℤ → FPW.WallDivide.XY → E} (hc : ∀ (m : ℤ), Continuous (f m))\n  (hf : ∀ (n : ℤ) (x : FPW.WallDivide.XY), ‖f (n + 1) x‖ ≤ 3 * (1 + |↑n|) ^ 2) (a : ℝ) (hL : 0 ≤ L) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space),\n  ‖{ toFun := FPW.WallDivide.sumBCF✝ hc hf a hL hs, map_add' := ⋯, map_smul' := ⋯ } u‖ ≤ (36 * |a| * ∑' (n : ℤ), FPW.WarpCylinder.decay n) * ‖u‖",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.decay",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.bound._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumBCF",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumBCF._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_1",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_2",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_3",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_4",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_5",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sumCLM._proof_6",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.sum_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallDivide",
+  "module": "FPW.WallDivide",
+  "name": "_private.FPW.WallDivide.0.FPW.WallDivide.term.eq_1",
+  "type": "∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] (f : ℤ → FPW.WallDivide.XY → E) (a L : ℝ) (s : ℕ) (u : FPW.ModeBanach.Space)\n  (n : ℤ) (x : FPW.WallDivide.XY), FPW.WallDivide.term✝ f a L s u n x = (↑a * FPW.WarpCylinder.coeff L s u n) • f (n + 1) x",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WallDivide.XY",
+   "FPW.WarpCylinder.coeff",
+   "_private.FPW.WallDivide.0.FPW.WallDivide.term"
+  ]
+ }
+]

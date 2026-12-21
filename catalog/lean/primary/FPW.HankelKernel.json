@@ -1,0 +1,388 @@
+[
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.z._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.amp",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.z",
+   "FPW.Hankel.z._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 24,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z_re",
+  "type": "∀ (s : ℝ), (FPW.Hankel.z s).re = 1",
+  "uses": [
+   "FPW.Hankel.z",
+   "FPW.Hankel.z._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 27,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z_norm",
+  "type": "∀ (s : ℝ), 1 ≤ ‖FPW.Hankel.z s‖",
+  "uses": [
+   "FPW.Hankel.z",
+   "FPW.Hankel.z_re"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 30,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z_ne",
+  "type": "∀ (s : ℝ), FPW.Hankel.z s ≠ 0",
+  "uses": [
+   "FPW.Hankel.z",
+   "FPW.Hankel.z_re"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.amp_norm",
+  "type": "∀ (s : ℝ), ‖FPW.Hankel.amp s‖ ≤ 1",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.amp.eq_1",
+   "FPW.Hankel.z",
+   "FPW.Hankel.z._proof_1",
+   "FPW.Hankel.z_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.amp_zero",
+  "type": "FPW.Hankel.amp 0 = 1",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.z",
+   "FPW.Hankel.z._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.amp_hasDerivAt",
+  "type": "∀ (s : ℝ), HasDerivAt FPW.Hankel.amp (-Complex.I / 4 * FPW.Hankel.amp s / FPW.Hankel.z s) s",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.z",
+   "FPW.Hankel.z._proof_1",
+   "FPW.Hankel.z_ne",
+   "FPW.Hankel.z_re"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.continuous_amp",
+  "type": "Continuous FPW.Hankel.amp",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.amp_hasDerivAt",
+   "FPW.Hankel.z"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 60,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z_amp_hasDerivAt",
+  "type": "∀ (s : ℝ), HasDerivAt (fun w => FPW.Hankel.z w * FPW.Hankel.amp w) (Complex.I / 4 * FPW.Hankel.amp s) s",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.amp_hasDerivAt",
+   "FPW.Hankel.z",
+   "FPW.Hankel.z._proof_1",
+   "FPW.Hankel.z_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 69,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.amp_sub_one",
+  "type": "∀ (s : ℝ), 0 ≤ s → ‖FPW.Hankel.amp s - 1‖ ≤ s / 4",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.amp_hasDerivAt",
+   "FPW.Hankel.amp_norm",
+   "FPW.Hankel.amp_zero",
+   "FPW.Hankel.z",
+   "FPW.Hankel.z_norm"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 81,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.gauss",
+  "type": "ℕ → ℝ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 83,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.kernel",
+  "type": "ℕ → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.gauss"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 85,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.moment",
+  "type": "ℕ → ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.kernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 87,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.gauss_nonneg",
+  "type": "∀ (n : ℕ) (r t : ℝ), 0 ≤ FPW.Hankel.gauss n r t",
+  "uses": [
+   "FPW.Hankel.gauss"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 91,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.gauss_integrable",
+  "type": "∀ (n : ℕ) {r : ℝ}, 0 < r → MeasureTheory.Integrable (FPW.Hankel.gauss n r) MeasureTheory.volume",
+  "uses": [
+   "FPW.Hankel.gauss"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 98,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.kernel_continuous",
+  "type": "∀ (n : ℕ) (r : ℝ), Continuous (FPW.Hankel.kernel n r)",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.continuous_amp",
+   "FPW.Hankel.gauss",
+   "FPW.Hankel.kernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 104,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.kernel_norm",
+  "type": "∀ (n : ℕ) (r t : ℝ), ‖FPW.Hankel.kernel n r t‖ ≤ FPW.Hankel.gauss n r t",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.amp_norm",
+   "FPW.Hankel.gauss",
+   "FPW.Hankel.gauss_nonneg",
+   "FPW.Hankel.kernel",
+   "FPW.Hankel.kernel.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 108,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.kernel_integrable",
+  "type": "∀ (n : ℕ) {r : ℝ}, 0 < r → MeasureTheory.Integrable (FPW.Hankel.kernel n r) MeasureTheory.volume",
+  "uses": [
+   "FPW.Hankel.gauss",
+   "FPW.Hankel.gauss_integrable",
+   "FPW.Hankel.kernel",
+   "FPW.Hankel.kernel_continuous",
+   "FPW.Hankel.kernel_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 112,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.kernel_hasDerivAt",
+  "type": "∀ (n : ℕ) (r t : ℝ), HasDerivAt (fun x => FPW.Hankel.kernel n x t) (-FPW.Hankel.kernel (n + 1) r t) r",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.gauss",
+   "FPW.Hankel.kernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 122,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.moment_hasDerivAt",
+  "type": "∀ (n : ℕ) {r : ℝ}, 0 < r → HasDerivAt (FPW.Hankel.moment n) (-FPW.Hankel.moment (n + 1) r) r",
+  "uses": [
+   "FPW.Hankel.gauss",
+   "FPW.Hankel.gauss_integrable",
+   "FPW.Hankel.kernel",
+   "FPW.Hankel.kernel_continuous",
+   "FPW.Hankel.kernel_hasDerivAt",
+   "FPW.Hankel.kernel_integrable",
+   "FPW.Hankel.kernel_norm",
+   "FPW.Hankel.moment"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.amp.eq_1",
+  "type": "∀ (s : ℝ), FPW.Hankel.amp s = FPW.Hankel.z s ^ ↑(-(1 / 2))",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.z",
+   "FPW.Hankel.z._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.kernel.eq_1",
+  "type": "∀ (n : ℕ) (r t : ℝ), FPW.Hankel.kernel n r t = ↑(FPW.Hankel.gauss n r t) * FPW.Hankel.amp (t ^ 2)",
+  "uses": [
+   "FPW.Hankel.amp",
+   "FPW.Hankel.gauss",
+   "FPW.Hankel.kernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z.eq_1",
+  "type": "∀ (s : ℝ), FPW.Hankel.z s = 1 + ↑s * Complex.I / 2",
+  "uses": [
+   "FPW.Hankel.z",
+   "FPW.Hankel.z._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z_amp_hasDerivAt._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z_amp_hasDerivAt._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z_amp_hasDerivAt._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z_amp_hasDerivAt._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z_amp_hasDerivAt._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z_amp_hasDerivAt._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelKernel",
+  "module": "FPW.HankelKernel",
+  "name": "FPW.Hankel.z_amp_hasDerivAt._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

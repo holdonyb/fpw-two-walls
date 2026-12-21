@@ -1,0 +1,262 @@
+[
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.waveSeries",
+  "type": "(ℤ → ℂ) → ℤ → ℂ → ℂ",
+  "uses": [
+   "FPW.RegularInput.wave"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.waveSeriesD",
+  "type": "(ℤ → ℂ) → ℤ → ℤ → ℂ → ℂ →L[ℝ] ℂ",
+  "uses": [
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.waveSeriesD._proof_1",
+   "FPW.RegularInput.waveSeriesD._proof_2"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.waveSeriesBound",
+  "type": "(ℤ → ℂ) → ℤ → ℝ → ℤ → ℝ",
+  "uses": [
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.waveSeriesD_bound",
+  "type": "∀ {x : ℂ} {b : ℝ}, ‖x‖ ≤ b → ∀ (u : ℤ → ℂ) (k n : ℤ), ‖FPW.RegularInput.waveSeriesD u k n x‖ ≤ FPW.RegularInput.waveSeriesBound u k b n",
+  "uses": [
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.waveSeriesBound",
+   "FPW.RegularInput.waveSeriesBound.eq_1",
+   "FPW.RegularInput.waveSeriesD",
+   "FPW.RegularInput.waveSeriesD._proof_1",
+   "FPW.RegularInput.waveSeriesD._proof_2",
+   "FPW.RegularInput.waveSeriesD.eq_1",
+   "FPW.RegularInput.wave_fderiv_norm_bound",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 33,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.Converges.summable",
+  "type": "∀ {R : ℝ} {u : ℤ → ℂ} {k : ℤ} {x : ℂ}, FPW.RegularInput.Converges R u k → ‖x‖ < R → Summable fun n => u n * FPW.RegularInput.wave (n + k) x",
+  "uses": [
+   "FPW.RegularInput.Converges",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.wave_norm_bound",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.Converges.derivBound",
+  "type": "∀ {R : ℝ} {u : ℤ → ℂ} {k : ℤ}, FPW.RegularInput.Converges R u k → ∀ {b : ℝ}, b ∈ Set.Ioo 0 R → Summable (FPW.RegularInput.waveSeriesBound u k b)",
+  "uses": [
+   "FPW.RegularInput.Converges",
+   "FPW.RegularInput.Converges.next",
+   "FPW.RegularInput.Converges.prev",
+   "FPW.RegularInput.waveSeriesBound",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.Converges.summableD",
+  "type": "∀ {R : ℝ} {u : ℤ → ℂ} {k : ℤ} {x : ℂ}, FPW.RegularInput.Converges R u k → ‖x‖ < R → Summable fun n => FPW.RegularInput.waveSeriesD u k n x",
+  "uses": [
+   "FPW.RegularInput.Converges",
+   "FPW.RegularInput.Converges.derivBound",
+   "FPW.RegularInput.waveSeriesBound",
+   "FPW.RegularInput.waveSeriesD",
+   "FPW.RegularInput.waveSeriesD_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.Converges.hasFDerivAt",
+  "type": "∀ {R : ℝ} {u : ℤ → ℂ} {k : ℤ} {x : ℂ},\n  FPW.RegularInput.Converges R u k → ‖x‖ < R → HasFDerivAt (FPW.RegularInput.waveSeries u k) (∑' (n : ℤ), FPW.RegularInput.waveSeriesD u k n x) x",
+  "uses": [
+   "FPW.RegularInput.Converges",
+   "FPW.RegularInput.Converges.derivBound",
+   "FPW.RegularInput.Converges.summable",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.waveSeries",
+   "FPW.RegularInput.waveSeriesBound",
+   "FPW.RegularInput.waveSeriesD",
+   "FPW.RegularInput.waveSeriesD_bound",
+   "FPW.RegularInput.wave_differentiable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 61,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.Converges.differentiableOn",
+  "type": "∀ {R : ℝ} {u : ℤ → ℂ} {k : ℤ}, FPW.RegularInput.Converges R u k → DifferentiableOn ℝ (FPW.RegularInput.waveSeries u k) (Metric.ball 0 R)",
+  "uses": [
+   "FPW.RegularInput.Converges",
+   "FPW.RegularInput.Converges.hasFDerivAt",
+   "FPW.RegularInput.waveSeries",
+   "FPW.RegularInput.waveSeriesD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 65,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.Converges.fderiv_apply",
+  "type": "∀ {R : ℝ} {u : ℤ → ℂ} {k : ℤ} {x : ℂ},\n  FPW.RegularInput.Converges R u k →\n    ‖x‖ < R →\n      ∀ (e : ℂ),\n        (fderiv ℝ (FPW.RegularInput.waveSeries u k) x) e =\n          FPW.RegularInput.lowerFactor e * FPW.RegularInput.waveSeries u (k - 1) x +\n            FPW.RegularInput.upperFactor e * FPW.RegularInput.waveSeries u (k + 1) x",
+  "uses": [
+   "FPW.RegularInput.Converges",
+   "FPW.RegularInput.Converges.hasFDerivAt",
+   "FPW.RegularInput.Converges.next",
+   "FPW.RegularInput.Converges.prev",
+   "FPW.RegularInput.Converges.summable",
+   "FPW.RegularInput.Converges.summableD",
+   "FPW.RegularInput.lowerFactor",
+   "FPW.RegularInput.upperFactor",
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.waveSeries",
+   "FPW.RegularInput.waveSeriesD",
+   "FPW.RegularInput.waveSeriesD._proof_1",
+   "FPW.RegularInput.waveSeriesD._proof_2",
+   "FPW.RegularInput.waveSeriesD.eq_1",
+   "FPW.RegularInput.wave_fderiv_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 81,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.Converges.contDiffOn",
+  "type": "∀ {R : ℝ} {u : ℤ → ℂ} {k : ℤ}, FPW.RegularInput.Converges R u k → ∀ (m : ℕ), ContDiffOn ℝ (↑m) (FPW.RegularInput.waveSeries u k) (Metric.ball 0 R)",
+  "uses": [
+   "FPW.RegularInput.Converges",
+   "FPW.RegularInput.Converges.differentiableOn",
+   "FPW.RegularInput.Converges.fderiv_apply",
+   "FPW.RegularInput.Converges.next",
+   "FPW.RegularInput.Converges.prev",
+   "FPW.RegularInput.lowerFactor",
+   "FPW.RegularInput.upperFactor",
+   "FPW.RegularInput.waveSeries"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 97,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.Converges.second",
+  "type": "∀ {R : ℝ} {u : ℤ → ℂ} {k : ℤ} {x : ℂ},\n  FPW.RegularInput.Converges R u k →\n    ‖x‖ < R →\n      ∀ (e : ℂ),\n        FPW.second (FPW.RegularInput.waveSeries u k) e x =\n          FPW.RegularInput.lowerFactor e *\n              (FPW.RegularInput.lowerFactor e * FPW.RegularInput.waveSeries u (k - 1 - 1) x +\n                FPW.RegularInput.upperFactor e * FPW.RegularInput.waveSeries u k x) +\n            FPW.RegularInput.upperFactor e *\n              (FPW.RegularInput.lowerFactor e * FPW.RegularInput.waveSeries u k x +\n                FPW.RegularInput.upperFactor e * FPW.RegularInput.waveSeries u (k + 1 + 1) x)",
+  "uses": [
+   "FPW.RegularInput.Converges",
+   "FPW.RegularInput.Converges.fderiv_apply",
+   "FPW.RegularInput.Converges.hasFDerivAt",
+   "FPW.RegularInput.Converges.next",
+   "FPW.RegularInput.Converges.prev",
+   "FPW.RegularInput.lowerFactor",
+   "FPW.RegularInput.upperFactor",
+   "FPW.RegularInput.waveSeries",
+   "FPW.RegularInput.waveSeriesD",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 117,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.Converges.helmholtz",
+  "type": "∀ {R : ℝ} {u : ℤ → ℂ} {k : ℤ}, FPW.RegularInput.Converges R u k → FPW.Helmholtz 1 (FPW.RegularInput.waveSeries u k) (Metric.ball 0 R)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.RegularInput.Converges",
+   "FPW.RegularInput.Converges.contDiffOn",
+   "FPW.RegularInput.Converges.second",
+   "FPW.RegularInput.lowerFactor",
+   "FPW.RegularInput.lowerFactor._proof_1",
+   "FPW.RegularInput.lowerFactor.eq_1",
+   "FPW.RegularInput.upperFactor",
+   "FPW.RegularInput.upperFactor.eq_1",
+   "FPW.RegularInput.waveSeries",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.waveSeriesBound.eq_1",
+  "type": "∀ (u : ℤ → ℂ) (k : ℤ) (b : ℝ) (n : ℤ),\n  FPW.RegularInput.waveSeriesBound u k b n = ‖u n‖ * FPW.besselLeading (n + (k - 1)).natAbs b + ‖u n‖ * FPW.besselLeading (n + (k + 1)).natAbs b",
+  "uses": [
+   "FPW.RegularInput.waveSeriesBound",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.waveSeriesD._proof_1",
+  "type": "SMulCommClass ℝ ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.waveSeriesD._proof_2",
+  "type": "ContinuousConstSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularWaveSeries",
+  "module": "FPW.RegularWaveSeries",
+  "name": "FPW.RegularInput.waveSeriesD.eq_1",
+  "type": "∀ (u : ℤ → ℂ) (k n : ℤ) (x : ℂ), FPW.RegularInput.waveSeriesD u k n x = u n • fderiv ℝ (FPW.RegularInput.wave (n + k)) x",
+  "uses": [
+   "FPW.RegularInput.wave",
+   "FPW.RegularInput.waveSeriesD",
+   "FPW.RegularInput.waveSeriesD._proof_1",
+   "FPW.RegularInput.waveSeriesD._proof_2"
+  ]
+ }
+]

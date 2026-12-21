@@ -1,0 +1,82 @@
+[
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.IncidentPower",
+  "module": "FPW.IncidentPower",
+  "name": "_private.FPW.IncidentPower.0.FPW.IncidentPower.bracket_geometric",
+  "type": "∀ {t : ℝ}, 0 ≤ t → t < 1 → ∀ (q : ℕ), Summable fun n => FPW.stripBracket ↑n ^ q * t ^ n",
+  "uses": [
+   "FPW.stripBracket",
+   "FPW.stripBracket.eq_1",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripFreq",
+   "FPW.stripFreq.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.IncidentPower",
+  "module": "FPW.IncidentPower",
+  "name": "FPW.IncidentPower.mode_bound",
+  "type": "∀ (q : ℕ) [inst : NeZero q] {z : ℂ}, ‖z‖ < 1 → ∀ {m : ℤ}, m = 1 ∨ m = -1 → FPW.RegularLift.Decays (FPW.EndpointAlg.mode q m z)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.factor",
+   "FPW.EndpointAlg.factor_pos",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode_pow",
+   "FPW.EndpointAlg.norm_mode",
+   "FPW.RegularLift.Decays",
+   "FPW.stripBracket",
+   "FPW.stripBracket_nonneg",
+   "FPW.stripFreq",
+   "_private.FPW.IncidentPower.0.FPW.IncidentPower.bracket_geometric"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 53,
+  "lookup": "FPW.IncidentPower",
+  "module": "FPW.IncidentPower",
+  "name": "FPW.IncidentPower.scaled_mode",
+  "type": "∀ (q : ℕ) [inst : NeZero q] {R : ℝ} {z : ℂ}, ‖z‖ < R → ∀ {m : ℤ}, m = 1 ∨ m = -1 → FPW.RegularLift.Decays ((↑R)⁻¹ • FPW.EndpointAlg.mode q m z)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.algebraMap_eq_mode",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.mode_mul_mode",
+   "FPW.IncidentPower.mode_bound",
+   "FPW.RegularLift.Decays"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 63,
+  "lookup": "FPW.IncidentPower",
+  "module": "FPW.IncidentPower",
+  "name": "FPW.IncidentPower.read_lt",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] {x : A},\n  FPW.RegularLift.Decays x → ∀ (f : A →L[ℂ] ℂ), f 1 = 1 → (∀ (a b : A), f (a * b) = f a * f b) → ‖f x‖ < 1",
+  "uses": [
+   "FPW.RegularLift.Decays"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 81,
+  "lookup": "FPW.IncidentPower",
+  "module": "FPW.IncidentPower",
+  "name": "FPW.IncidentPower.scaled_read_lt",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] {x : A} {R : ℝ},\n  0 < R → FPW.RegularLift.Decays ((↑R)⁻¹ • x) → ∀ (f : A →L[ℂ] ℂ), f 1 = 1 → (∀ (a b : A), f (a * b) = f a * f b) → ‖f x‖ < R",
+  "uses": [
+   "FPW.IncidentPower.read_lt",
+   "FPW.RegularLift.Decays"
+  ]
+ }
+]

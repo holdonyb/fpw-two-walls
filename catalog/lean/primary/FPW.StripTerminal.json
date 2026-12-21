@@ -1,0 +1,128 @@
+[
+ {
+  "kind": "theorem",
+  "line": 12,
+  "lookup": "FPW.StripTerminal",
+  "module": "FPW.StripTerminal",
+  "name": "_private.FPW.StripTerminal.0.FPW.StripPacked.low_iff",
+  "type": "∀ {j : ℤ} {K : ℕ}, j ∈ Finset.Icc (-↑K) ↑K ↔ j.natAbs ≤ K",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.StripTerminal",
+  "module": "FPW.StripTerminal",
+  "name": "FPW.StripPacked.slopeDatum",
+  "type": "ℕ → ℕ → (ℤ → ℂ) → ↥FPW.StripEndpoint",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.slopeDatum._proof_1",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.StripTerminal",
+  "module": "FPW.StripTerminal",
+  "name": "FPW.StripPacked.endpoint_slopeDatum",
+  "type": "∀ (q K : ℕ) (v : ℤ → ℂ) (n : ℤ), n.natAbs ≤ K → FPW.StripPacked.endpoint q (FPW.StripPacked.slopeDatum q K v) n = v n",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.StripPacked.endpoint.eq_1",
+   "FPW.StripPacked.slopeDatum",
+   "FPW.StripPacked.slopeDatum._proof_1",
+   "FPW.StripPacked.slopeDatum.eq_1",
+   "FPW.stripBracket",
+   "FPW.stripBracket_pos'",
+   "_private.FPW.StripTerminal.0.FPW.StripPacked.low_iff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 30,
+  "lookup": "FPW.StripTerminal",
+  "module": "FPW.StripTerminal",
+  "name": "_private.FPW.StripTerminal.0.FPW.StripPacked.fin_analyticAt",
+  "type": "∀ {P : Type u_1} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] {p : P} {f : ℤ → P → ↥FPW.StripEndpoint} {S : Finset ℤ},\n  (∀ n ∈ S, AnalyticAt ℝ (f n) p) → AnalyticAt ℝ (fun y => ∑ n ∈ S, f n y) p",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.StripTerminal",
+  "module": "FPW.StripTerminal",
+  "name": "FPW.StripPacked.slopeDatum_analyticAt",
+  "type": "∀ {P : Type u_1} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] {p : P} (q K : ℕ) {v : P → ℤ → ℂ},\n  (∀ (n : ℤ), n.natAbs ≤ K → AnalyticAt ℝ (fun y => v y n) p) → AnalyticAt ℝ (fun y => FPW.StripPacked.slopeDatum q K (v y)) p",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.slopeDatum",
+   "FPW.stripBracket",
+   "_private.FPW.StripTerminal.0.FPW.StripPacked.fin_analyticAt",
+   "_private.FPW.StripTerminal.0.FPW.StripPacked.low_iff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.StripTerminal",
+  "module": "FPW.StripTerminal",
+  "name": "FPW.StripPacked.cauchySolution_finite_analyticAt",
+  "type": "∀ {P : Type u_1} [inst : NormedAddCommGroup P] [inst_1 : NormedSpace ℝ P] {p : P} {T : ℝ} {s : ℕ} (hT : 0 < T) (hs : 1 ≤ s) (K : ℕ) {α : ℝ}\n  (hα : 0 < α) (a : ℝ) {g z : P → ↥FPW.StripEndpoint} {v : P → ℤ → ℂ},\n  AnalyticAt ℝ g p →\n    AnalyticAt ℝ z p →\n      (∀ (n : ℤ), n.natAbs ≤ K → AnalyticAt ℝ (fun y => v y n) p) →\n        FPW.StripPacked.MixedAdmissible hT hs K hα a (g p) →\n          AnalyticAt ℝ (fun t => FPW.StripPacked.cauchySolution hT hs K hα a (g t) (z t) (FPW.StripPacked.slopeDatum (s + 1) K (v t))) p",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked",
+   "FPW.StripPacked.MixedAdmissible",
+   "FPW.StripPacked._proof_2",
+   "FPW.StripPacked.cauchySolution",
+   "FPW.StripPacked.cauchySolution_analyticAt",
+   "FPW.StripPacked.slopeDatum",
+   "FPW.StripPacked.slopeDatum_analyticAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripTerminal",
+  "module": "FPW.StripTerminal",
+  "name": "FPW.StripPacked.endpoint.eq_1",
+  "type": "∀ (s : ℕ) (z : ↥FPW.StripEndpoint) (n : ℤ), FPW.StripPacked.endpoint s z n = (FPW.stripBracket n ^ s)⁻¹ • ↑z n",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.StripPacked.endpoint",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripTerminal",
+  "module": "FPW.StripTerminal",
+  "name": "FPW.StripPacked.slopeDatum._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.StripTerminal",
+  "module": "FPW.StripTerminal",
+  "name": "FPW.StripPacked.slopeDatum.eq_1",
+  "type": "∀ (q K : ℕ) (v : ℤ → ℂ), FPW.StripPacked.slopeDatum q K v = ∑ j ∈ Finset.Icc (-↑K) ↑K, lp.single 2 j (FPW.stripBracket j ^ q • v j)",
+  "uses": [
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.slopeDatum",
+   "FPW.StripPacked.slopeDatum._proof_1",
+   "FPW.stripBracket"
+  ]
+ }
+]

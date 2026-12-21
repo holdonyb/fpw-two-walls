@@ -1,0 +1,620 @@
+[
+ {
+  "kind": "other",
+  "line": 19,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.Family",
+  "type": "Type u_1 → ℕ → Type u_1",
+  "uses": [
+   "FPW.HankelArray.Family._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.Densities",
+  "type": "ℕ → Type",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.HankelArray.Family"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 21,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.Traces",
+  "type": "ℕ → Type",
+  "uses": [
+   "FPW.CircleSelf.Trace",
+   "FPW.HankelArray.Family"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 27,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.rms",
+  "type": "∀ {N : ℕ} {X : Type u_1} [inst : NormedAddCommGroup X] (x : FPW.HankelArray.Family X N), ‖x‖ / √↑N = √((∑ i, ‖x.ofLp i‖ ^ 2) / ↑N)",
+  "uses": [
+   "FPW.HankelArray.Family",
+   "FPW.HankelArray.Family._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.norm_of_pointwise",
+  "type": "∀ {N : ℕ} {X : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedAddCommGroup Y] (x : FPW.HankelArray.Family X N)\n  (y : FPW.HankelArray.Family Y N) {C : ℝ}, 0 ≤ C → (∀ (i : Fin N), ‖y.ofLp i‖ ≤ C * ‖x.ofLp i‖) → ‖y‖ ≤ C * ‖x‖",
+  "uses": [
+   "FPW.HankelArray.Family",
+   "FPW.HankelArray.Family._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 39,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.norm_of_uniform",
+  "type": "∀ {N : ℕ} {X : Type u_1} [inst : NormedAddCommGroup X] (x : FPW.HankelArray.Family X N) {C : ℝ},\n  0 ≤ C → (∀ (i : Fin N), ‖x.ofLp i‖ ≤ C) → ‖x‖ ≤ √↑N * C",
+  "uses": [
+   "FPW.HankelArray.Family",
+   "FPW.HankelArray.Family._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.sum_norm_le",
+  "type": "∀ {N : ℕ} {X : Type u_1} [inst : NormedAddCommGroup X] (x : FPW.HankelArray.Family X N), ∑ i, ‖x.ofLp i‖ ≤ √↑N * ‖x‖",
+  "uses": [
+   "FPW.HankelArray.Family",
+   "FPW.HankelArray.Family._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 56,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.bundle",
+  "type": "{N : ℕ} →\n  {X : Type u_1} →\n    [inst : NormedAddCommGroup X] →\n      [inst_1 : NormedSpace ℂ X] →\n        {Z : Type u_3} → [inst_2 : NormedAddCommGroup Z] → [inst_3 : NormedSpace ℂ Z] → (Fin N → X →L[ℂ] Z) → X →L[ℂ] FPW.HankelArray.Family Z N",
+  "uses": [
+   "FPW.HankelArray.Family",
+   "FPW.HankelArray.Family._proof_1",
+   "FPW.HankelArray.bundle._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 61,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.blocks",
+  "type": "{N : ℕ} →\n  {X : Type u_1} →\n    {Y : Type u_2} →\n      [inst : NormedAddCommGroup X] →\n        [inst_1 : NormedAddCommGroup Y] →\n          [inst_2 : NormedSpace ℂ X] →\n            [inst_3 : NormedSpace ℂ Y] → (Fin N → Fin N → X →L[ℂ] Y) → FPW.HankelArray.Family X N →L[ℂ] FPW.HankelArray.Family Y N",
+  "uses": [
+   "FPW.HankelArray.Family",
+   "FPW.HankelArray.Family._proof_1",
+   "FPW.HankelArray.blocks._proof_1",
+   "FPW.HankelArray.bundle",
+   "FPW.HankelArray.bundle._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 64,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.blocks_apply",
+  "type": "∀ {N : ℕ} {X : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedAddCommGroup Y] [inst_2 : NormedSpace ℂ X]\n  [inst_3 : NormedSpace ℂ Y] (T : Fin N → Fin N → X →L[ℂ] Y) (x : FPW.HankelArray.Family X N) (i : Fin N),\n  ((FPW.HankelArray.blocks T) x).ofLp i = ∑ j, (T i j) (x.ofLp j)",
+  "uses": [
+   "FPW.HankelArray.Family",
+   "FPW.HankelArray.Family._proof_1",
+   "FPW.HankelArray.blocks"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 71,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.blocks_norm_le",
+  "type": "∀ {N : ℕ} {X : Type u_1} {Y : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedAddCommGroup Y] [inst_2 : NormedSpace ℂ X]\n  [inst_3 : NormedSpace ℂ Y] (T : Fin N → Fin N → X →L[ℂ] Y) {ε : ℝ}, 0 ≤ ε → (∀ (i j : Fin N), ‖T i j‖ ≤ ε) → ‖FPW.HankelArray.blocks T‖ ≤ ↑N * ε",
+  "uses": [
+   "FPW.HankelArray.Family",
+   "FPW.HankelArray.Family._proof_1",
+   "FPW.HankelArray.blocks",
+   "FPW.HankelArray.blocks_apply",
+   "FPW.HankelArray.norm_of_uniform",
+   "FPW.HankelArray.sum_norm_le"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 89,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.scale",
+  "type": "ℂ",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.hankelLogFactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 91,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.scale_ne",
+  "type": "FPW.HankelArray.scale ≠ 0",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.HankelArray.scale",
+   "FPW.hankelLogFactor",
+   "FPW.hankelLogFactor_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 93,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.scale_raw",
+  "type": "∀ (r : ℝ), FPW.HankelArray.scale * FPW.Hankel.raw r = FPW.physicalH0 r",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw",
+   "FPW.HankelArray.scale",
+   "FPW.HankelArray.scale.eq_1",
+   "FPW.hankelLogFactor",
+   "FPW.physicalH0",
+   "FPW.physicalH0_eq_raw",
+   "FPW.physicalScale_eq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 96,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.meanBound",
+  "type": "ℝ → ℝ",
+  "uses": [
+   "FPW.CircleSelf.meanScale",
+   "FPW.HankelArray.scale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 97,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.restBound",
+  "type": "ℝ",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.HankelArray.restBound._proof_1",
+   "FPW.HankelArray.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 99,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.meanBound_nonneg",
+  "type": "∀ {M : ℝ}, 0 < M → 0 ≤ FPW.HankelArray.meanBound M",
+  "uses": [
+   "FPW.CircleSelf.meanScale",
+   "FPW.CircleSelf.meanScale._proof_1",
+   "FPW.Hankel.beta",
+   "FPW.HankelArray.meanBound",
+   "FPW.HankelArray.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 103,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.restBound_nonneg",
+  "type": "0 ≤ FPW.HankelArray.restBound",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.HankelArray.restBound",
+   "FPW.HankelArray.restBound._proof_1",
+   "FPW.HankelArray.scale"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 107,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.GoodArray",
+  "type": "ℝ → ℕ → Prop",
+  "uses": [
+   "FPW.CircleSelf.Good",
+   "FPW.microRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 109,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.diagonal",
+  "type": "{M : ℝ} → {N : ℕ} → FPW.HankelArray.GoodArray M N → FPW.HankelArray.Densities N ≃L[ℂ] FPW.HankelArray.Traces N",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.scaledEquiv",
+   "FPW.HankelArray.Densities",
+   "FPW.HankelArray.Family._proof_1",
+   "FPW.HankelArray.GoodArray",
+   "FPW.HankelArray.Traces",
+   "FPW.HankelArray.bundle._proof_1",
+   "FPW.HankelArray.diagonal._proof_1",
+   "FPW.HankelArray.diagonal._proof_2",
+   "FPW.HankelArray.diagonal._proof_3",
+   "FPW.HankelArray.diagonal._proof_4",
+   "FPW.HankelArray.scale",
+   "FPW.HankelArray.scale_ne",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces",
+   "FPW.microRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 114,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.diagonal_apply",
+  "type": "∀ {M : ℝ} {N : ℕ} (h : FPW.HankelArray.GoodArray M N) (x : FPW.HankelArray.Densities N) (i : Fin N),\n  ((FPW.HankelArray.diagonal h) x).ofLp i = (FPW.CircleSelf.scaledEquiv FPW.HankelArray.scale FPW.HankelArray.scale_ne ⋯) (x.ofLp i)",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.scaledEquiv",
+   "FPW.HankelArray.Densities",
+   "FPW.HankelArray.Family._proof_1",
+   "FPW.HankelArray.GoodArray",
+   "FPW.HankelArray.Traces",
+   "FPW.HankelArray.diagonal",
+   "FPW.HankelArray.scale",
+   "FPW.HankelArray.scale_ne",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces",
+   "FPW.microRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 117,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.diagonal_symm_apply",
+  "type": "∀ {M : ℝ} {N : ℕ} (h : FPW.HankelArray.GoodArray M N) (y : FPW.HankelArray.Traces N) (i : Fin N),\n  ((FPW.HankelArray.diagonal h).symm y).ofLp i = (FPW.CircleSelf.scaledEquiv FPW.HankelArray.scale FPW.HankelArray.scale_ne ⋯).symm (y.ofLp i)",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.scaledEquiv",
+   "FPW.HankelArray.Densities",
+   "FPW.HankelArray.Family._proof_1",
+   "FPW.HankelArray.GoodArray",
+   "FPW.HankelArray.Traces",
+   "FPW.HankelArray.diagonal",
+   "FPW.HankelArray.scale",
+   "FPW.HankelArray.scale_ne",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces",
+   "FPW.microRadius"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 120,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.projection",
+  "type": "(N : ℕ) → FPW.HankelArray.Traces N →L[ℂ] FPW.HankelArray.Traces N",
+  "uses": [
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.HankelArray.Family._proof_1",
+   "FPW.HankelArray.Traces",
+   "FPW.HankelArray.bundle",
+   "FPW.HankelArray.bundle._proof_1",
+   "FPW.HankelArray.diagonal._proof_1",
+   "FPW.HankelArray.diagonal._proof_2",
+   "FPW.HankelArray.diagonal._proof_3",
+   "FPW.HankelArray.diagonal._proof_4",
+   "FPW.HankelArray.projection._proof_1",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 124,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.projection_apply",
+  "type": "∀ {N : ℕ} (y : FPW.HankelArray.Traces N) (i : Fin N), ((FPW.HankelArray.projection N) y).ofLp i = ((y.ofLp i).1, 0)",
+  "uses": [
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.HankelArray.Family._proof_1",
+   "FPW.HankelArray.Traces",
+   "FPW.HankelArray.projection",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 127,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.rest_apply",
+  "type": "∀ {N : ℕ} (y : FPW.HankelArray.Traces N) (i : Fin N),\n  ((ContinuousLinearMap.id ℂ (FPW.HankelArray.Traces N) - FPW.HankelArray.projection N) y).ofLp i = (0, (y.ofLp i).2)",
+  "uses": [
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.HankelArray.Family._proof_1",
+   "FPW.HankelArray.Traces",
+   "FPW.HankelArray.projection",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 132,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.diagonal_mean",
+  "type": "∀ {M : ℝ} {N : ℕ},\n  0 < M →\n    ∀ (h : FPW.HankelArray.GoodArray M N),\n      ‖↑(FPW.HankelArray.diagonal h).symm ∘SL FPW.HankelArray.projection N‖ ≤ FPW.HankelArray.meanBound M / √↑N",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.meanScale",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.scaledEquiv",
+   "FPW.CircleSelf.scaledEquiv_symm_mean_micro",
+   "FPW.CircleSelf.scaledEquiv_symm_rest",
+   "FPW.Hankel.beta",
+   "FPW.HankelArray.Densities",
+   "FPW.HankelArray.Family._proof_1",
+   "FPW.HankelArray.GoodArray",
+   "FPW.HankelArray.Traces",
+   "FPW.HankelArray.diagonal",
+   "FPW.HankelArray.diagonal_symm_apply",
+   "FPW.HankelArray.meanBound",
+   "FPW.HankelArray.meanBound_nonneg",
+   "FPW.HankelArray.norm_of_pointwise",
+   "FPW.HankelArray.projection",
+   "FPW.HankelArray.projection_apply",
+   "FPW.HankelArray.scale",
+   "FPW.HankelArray.scale_ne",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces",
+   "FPW.microRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 149,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.diagonal_rest",
+  "type": "∀ {M : ℝ} {N : ℕ} (h : FPW.HankelArray.GoodArray M N),\n  ‖↑(FPW.HankelArray.diagonal h).symm ∘SL (ContinuousLinearMap.id ℂ (FPW.HankelArray.Traces N) - FPW.HankelArray.projection N)‖ ≤\n    FPW.HankelArray.restBound",
+  "uses": [
+   "FPW.CircleSelf.Density",
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.mean",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.scaledEquiv",
+   "FPW.CircleSelf.scaledEquiv_symm_mean",
+   "FPW.CircleSelf.scaledEquiv_symm_rest",
+   "FPW.Hankel.beta",
+   "FPW.HankelArray.Densities",
+   "FPW.HankelArray.Family._proof_1",
+   "FPW.HankelArray.GoodArray",
+   "FPW.HankelArray.Traces",
+   "FPW.HankelArray.diagonal",
+   "FPW.HankelArray.diagonal_symm_apply",
+   "FPW.HankelArray.norm_of_pointwise",
+   "FPW.HankelArray.projection",
+   "FPW.HankelArray.restBound",
+   "FPW.HankelArray.restBound_nonneg",
+   "FPW.HankelArray.rest_apply",
+   "FPW.HankelArray.scale",
+   "FPW.HankelArray.scale_ne",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleSources",
+   "FPW.logCircleTraces",
+   "FPW.microRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.Family._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.blocks._proof_1",
+  "type": "∀ {Y : Type u_1} [inst : NormedAddCommGroup Y], ContinuousAdd Y",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.bundle._proof_1",
+  "type": "RingHomCompTriple (RingHom.id ℂ) (RingHom.id ℂ) (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.diagonal._proof_1",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.diagonal._proof_2",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.diagonal._proof_3",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.diagonal._proof_4",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.projection._proof_1",
+  "type": "IsScalarTower ℂ ℂ (↥FPW.LogCircleL2 × ↥FPW.LogCircleSeq)",
+  "uses": [
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.HankelArray.diagonal._proof_1",
+   "FPW.HankelArray.diagonal._proof_2",
+   "FPW.HankelArray.diagonal._proof_3",
+   "FPW.HankelArray.diagonal._proof_4",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.restBound._proof_1",
+  "type": "(3 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelArrayBasic",
+  "module": "FPW.HankelArrayBasic",
+  "name": "FPW.HankelArray.scale.eq_1",
+  "type": "FPW.HankelArray.scale = FPW.hankelLogFactor / FPW.Hankel.beta",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.HankelArray.scale",
+   "FPW.hankelLogFactor"
+  ]
+ }
+]

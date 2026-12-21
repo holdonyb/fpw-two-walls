@@ -1,0 +1,328 @@
+[
+ {
+  "kind": "other",
+  "line": 11,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.mode",
+  "type": "ℝ → ℤ → ℂ → ℂ",
+  "uses": [
+   "FPW.besselShape",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 15,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.shape_bound",
+  "type": "∀ (n : ℕ) (r : ℝ), |FPW.besselShape n r| ≤ 1 + r ^ 2",
+  "uses": [
+   "FPW.abs_besselShape_sub_one_le",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.mode_bound",
+  "type": "∀ {R : ℝ}, 0 < R → ∀ (n : ℤ) (x : ℂ), ‖FPW.RegularInput.mode R n x‖ ≤ (1 + ‖x‖ ^ 2) * (‖x‖ / R) ^ n.natAbs",
+  "uses": [
+   "FPW.RegularInput.mode",
+   "FPW.RegularInput.shape_bound",
+   "FPW.besselShape",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.mode_identity",
+  "type": "∀ {R : ℝ},\n  0 < R → ∀ (n : ℤ) (x : ℂ), ↑(FPW.besselLeading n.natAbs R) * FPW.RegularInput.mode R n x = ↑(FPW.besselJ n.natAbs ‖x‖) * FPW.oscExp (↑n * x.arg)",
+  "uses": [
+   "FPW.RegularInput.mode",
+   "FPW.RegularInput.mode.eq_1",
+   "FPW.besselJ",
+   "FPW.besselJ.eq_1",
+   "FPW.besselLeading",
+   "FPW.besselLeading.eq_1",
+   "FPW.besselMoment._proof_1",
+   "FPW.besselShape",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.summable_mode",
+  "type": "∀ {R : ℝ} {x : ℂ}, ‖x‖ < R → ∀ (v : FPW.RegularInput.V), Summable fun n => v n * FPW.RegularInput.mode R n x",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.mode",
+   "FPW.RegularInput.mode_bound",
+   "FPW.RegularInput.summable_bilateral"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 49,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.evaluate",
+  "type": "ℝ → FPW.RegularInput.V →ₗ[ℂ] FPW.Field",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate._proof_1",
+   "FPW.RegularInput.evaluate._proof_2",
+   "FPW.RegularInput.evaluate._proof_3",
+   "FPW.RegularInput.evaluate._proof_4",
+   "FPW.RegularInput.evaluate._proof_5",
+   "FPW.RegularInput.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 65,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.evaluate_apply",
+  "type": "∀ {R : ℝ} {x : ℂ}, ‖x‖ < R → ∀ (v : FPW.RegularInput.V), (FPW.RegularInput.evaluate R) v x = ∑' (n : ℤ), v n * FPW.RegularInput.mode R n x",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 68,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.evaluate_basis",
+  "type": "∀ {R : ℝ} {x : ℂ}, ‖x‖ < R → ∀ (n : ℤ), (FPW.RegularInput.evaluate R) (FPW.RegularInput.basis n) x = FPW.RegularInput.mode R n x",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.basis",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.evaluate_apply",
+   "FPW.RegularInput.mode"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 74,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.base",
+  "type": "ℝ → FPW.RegularInput.V",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.basis",
+   "FPW.RegularInput.evaluate._proof_3",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 76,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.evaluate_base",
+  "type": "∀ {R : ℝ} {x : ℂ}, ‖x‖ < R → (FPW.RegularInput.evaluate R) (FPW.RegularInput.base R) x = FPW.besselV0 x",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.base",
+   "FPW.RegularInput.base.eq_1",
+   "FPW.RegularInput.basis",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.evaluate._proof_3",
+   "FPW.RegularInput.evaluate_basis",
+   "FPW.RegularInput.mode",
+   "FPW.RegularInput.mode_identity",
+   "FPW.besselJ",
+   "FPW.besselJ1",
+   "FPW.besselJ_one_eq",
+   "FPW.besselLeading",
+   "FPW.besselV0",
+   "FPW.besselV0_polar",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 82,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.mode_on_polar",
+  "type": "∀ {R : ℝ},\n  0 < R →\n    ∀ {r : ℝ},\n      0 < r →\n        ∀ (θ : ℝ) (n : ℤ),\n          ↑(FPW.besselLeading n.natAbs R) * FPW.RegularInput.mode R n (↑r * FPW.oscExp θ) = ↑(FPW.besselJ n.natAbs r) * FPW.oscExp (↑n * θ)",
+  "uses": [
+   "FPW.RegularInput.mode",
+   "FPW.RegularInput.mode_identity",
+   "FPW.besselJ",
+   "FPW.besselLeading",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.base.eq_1",
+  "type": "∀ (R : ℝ), FPW.RegularInput.base R = ↑(FPW.besselLeading 1 R) • FPW.RegularInput.basis 1",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.base",
+   "FPW.RegularInput.basis",
+   "FPW.RegularInput.evaluate._proof_3",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.evaluate._proof_1",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.evaluate._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.evaluate._proof_3",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.evaluate._proof_4",
+  "type": "∀ (R : ℝ) (v w : FPW.RegularInput.V),\n  (fun x => if ‖x‖ < R then ∑' (n : ℤ), (v + w) n * FPW.RegularInput.mode R n x else 0) =\n    (fun x => if ‖x‖ < R then ∑' (n : ℤ), v n * FPW.RegularInput.mode R n x else 0) + fun x =>\n      if ‖x‖ < R then ∑' (n : ℤ), w n * FPW.RegularInput.mode R n x else 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate._proof_1",
+   "FPW.RegularInput.evaluate._proof_2",
+   "FPW.RegularInput.mode",
+   "FPW.RegularInput.summable_mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.evaluate._proof_5",
+  "type": "∀ (R : ℝ) (c : ℂ) (v : FPW.RegularInput.V),\n  (fun x => if ‖x‖ < R then ∑' (n : ℤ), (c • v) n * FPW.RegularInput.mode R n x else 0) =\n    (RingHom.id ℂ) c • fun x => if ‖x‖ < R then ∑' (n : ℤ), v n * FPW.RegularInput.mode R n x else 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate._proof_1",
+   "FPW.RegularInput.evaluate._proof_2",
+   "FPW.RegularInput.evaluate._proof_3",
+   "FPW.RegularInput.mode",
+   "FPW.RegularInput.summable_mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.mode.eq_1",
+  "type": "∀ (R : ℝ) (n : ℤ) (x : ℂ), FPW.RegularInput.mode R n x = ↑(‖x‖ / R) ^ n.natAbs * ↑(FPW.besselShape n.natAbs ‖x‖) * FPW.oscExp (↑n * x.arg)",
+  "uses": [
+   "FPW.RegularInput.mode",
+   "FPW.besselShape",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.mode_identity._simp_1_1",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.mode_identity._simp_1_2",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.mode_identity._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.mode_identity._simp_1_4",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.mode_identity._simp_1_5",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.mode_identity._simp_1_6",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEvaluation",
+  "module": "FPW.RegularEvaluation",
+  "name": "FPW.RegularInput.mode_identity._simp_1_7",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

@@ -1,0 +1,226 @@
+[
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "_private.FPW.ExteriorConnected.0.FPW.connected_circle",
+  "type": "∀ (c : ℂ) {R : ℝ}, 0 ≤ R → IsConnected (Metric.sphere c R)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "_private.FPW.ExteriorConnected.0.FPW.side_hits_circle",
+  "type": "∀ {U A B : Set ℂ} {c x : ℂ} {r R : ℝ},\n  IsPreconnected U →\n    c ∈ U →\n      0 < R →\n        r < R →\n          IsOpen A →\n            IsOpen B →\n              U \\ Metric.closedBall c r ⊆ A ∪ B →\n                ¬(U \\ Metric.closedBall c r ∩ (A ∩ B)).Nonempty → x ∈ U → x ∈ A → R < dist x c → (Metric.sphere c R ∩ A).Nonempty",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.isConnected_sdiff_closedBall",
+  "type": "∀ {U : Set ℂ}, IsOpen U → IsConnected U → ∀ {c : ℂ} {r : ℝ}, Metric.closedBall c r ⊆ U → IsConnected (U \\ Metric.closedBall c r)",
+  "uses": [
+   "FPW.isConnected_sdiff_closedBall._simp_1_1",
+   "_private.FPW.ExteriorConnected.0.FPW.connected_circle",
+   "_private.FPW.ExteriorConnected.0.FPW.side_hits_circle"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 85,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.isPathConnected_sdiff_iUnion_closedBall",
+  "type": "∀ {ι : Type u_1} [Finite ι] {U : Set ℂ},\n  IsOpen U →\n    IsConnected U →\n      ∀ (c : ι → ℂ) (r : ι → ℝ),\n        (∀ (i : ι), Metric.closedBall (c i) (r i) ⊆ U) →\n          (Pairwise fun i j => Disjoint (Metric.closedBall (c i) (r i)) (Metric.closedBall (c j) (r j))) →\n            IsPathConnected (U \\ ⋃ i, Metric.closedBall (c i) (r i))",
+  "uses": [
+   "FPW.isConnected_sdiff_closedBall",
+   "FPW.isPathConnected_sdiff_iUnion_closedBall._simp_1_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 108,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.isPathConnected_compl_iUnion_closedBall",
+  "type": "∀ {ι : Type u_1} [Finite ι] (c : ι → ℂ) (r : ι → ℝ),\n  (Pairwise fun i j => Disjoint (Metric.closedBall (c i) (r i)) (Metric.closedBall (c j) (r j))) →\n    IsPathConnected (⋃ i, Metric.closedBall (c i) (r i))ᶜ",
+  "uses": [
+   "FPW.isPathConnected_sdiff_iUnion_closedBall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 116,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.isConnected_compl_iUnion_closedBall",
+  "type": "∀ {ι : Type u_1} [Finite ι] (c : ι → ℂ) (r : ι → ℝ),\n  (Pairwise fun i j => Disjoint (Metric.closedBall (c i) (r i)) (Metric.closedBall (c j) (r j))) →\n    IsConnected (⋃ i, Metric.closedBall (c i) (r i))ᶜ",
+  "uses": [
+   "FPW.isPathConnected_compl_iUnion_closedBall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 124,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.isPathConnected_exterior_image_ball",
+  "type": "∀ (e : ℂ ≃ₜ ℂ) (x : ℂ) {r : ℝ}, 0 < r → IsPathConnected (FPW.exterior (⇑e '' Metric.ball x r))",
+  "uses": [
+   "FPW.exterior",
+   "FPW.exterior.eq_1",
+   "FPW.isConnected_sdiff_closedBall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 134,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.isConnected_exterior_image_ball",
+  "type": "∀ (e : ℂ ≃ₜ ℂ) (x : ℂ) {r : ℝ}, 0 < r → IsConnected (FPW.exterior (⇑e '' Metric.ball x r))",
+  "uses": [
+   "FPW.exterior",
+   "FPW.isPathConnected_exterior_image_ball"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 142,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.RingGeometry.exterior_pathConnected",
+  "type": "∀ {M B : ℝ} {N : ℕ},\n  FPW.RingGeometry M B N →\n    ∀ {D : Set ℂ},\n      IsConnected (FPW.exterior D) →\n        closure D ⊆ Metric.closedBall 0 B → IsPathConnected (FPW.exterior (D ∪ ⋃ i, Metric.ball (FPW.ringCenter i) (FPW.microRadius M i)))",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.center_disjoint",
+   "FPW.RingGeometry.pairwise_disjoint",
+   "FPW.RingGeometry.radius_pos",
+   "FPW.exterior",
+   "FPW.exterior.eq_1",
+   "FPW.exterior_open",
+   "FPW.isPathConnected_sdiff_iUnion_closedBall",
+   "FPW.microClosedDisk",
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 156,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.RingGeometry.exterior_connected",
+  "type": "∀ {M B : ℝ} {N : ℕ},\n  FPW.RingGeometry M B N →\n    ∀ {D : Set ℂ},\n      IsConnected (FPW.exterior D) →\n        closure D ⊆ Metric.closedBall 0 B → IsConnected (FPW.exterior (D ∪ ⋃ i, Metric.ball (FPW.ringCenter i) (FPW.microRadius M i)))",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.exterior_pathConnected",
+   "FPW.exterior",
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 163,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.RingGeometry.exterior_image_ball_pathConnected",
+  "type": "∀ {M B : ℝ} {N : ℕ},\n  FPW.RingGeometry M B N →\n    ∀ (e : ℂ ≃ₜ ℂ),\n      (∀ (z : ℂ), B < ‖z‖ → e z = z) →\n        ∀ {r : ℝ},\n          0 < r → r ≤ B → IsPathConnected (FPW.exterior (⇑e '' Metric.ball 0 r ∪ ⋃ i, Metric.ball (FPW.ringCenter i) (FPW.microRadius M i)))",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.exterior_image_ball_pathConnected._simp_1_1",
+   "FPW.RingGeometry.exterior_image_ball_pathConnected._simp_1_2",
+   "FPW.RingGeometry.exterior_pathConnected",
+   "FPW.exterior",
+   "FPW.isConnected_exterior_image_ball",
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 179,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.RingGeometry.exterior_image_pathConnected",
+  "type": "∀ {M B : ℝ} {N : ℕ},\n  FPW.RingGeometry M B N →\n    ∀ {D : Set ℂ},\n      IsConnected (FPW.exterior D) →\n        closure D ⊆ Metric.closedBall 0 B →\n          ∀ (e : ℂ ≃ₜ ℂ),\n            ⇑e '' ⋃ i, Metric.ball (FPW.ringCenter i) (FPW.microRadius M i) = ⋃ i, Metric.ball (FPW.ringCenter i) (FPW.microRadius M i) →\n              IsPathConnected (FPW.exterior (⇑e '' D ∪ ⋃ i, Metric.ball (FPW.ringCenter i) (FPW.microRadius M i)))",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.exterior_pathConnected",
+   "FPW.exterior",
+   "FPW.exterior.eq_1",
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 192,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.RingGeometry.exterior_image_ball_of_fixed_array",
+  "type": "∀ {M B : ℝ} {N : ℕ},\n  FPW.RingGeometry M B N →\n    ∀ (e : ℂ ≃ₜ ℂ),\n      ⇑e '' ⋃ i, Metric.ball (FPW.ringCenter i) (FPW.microRadius M i) = ⋃ i, Metric.ball (FPW.ringCenter i) (FPW.microRadius M i) →\n        ∀ {r : ℝ},\n          0 < r → r ≤ B → IsPathConnected (FPW.exterior (⇑e '' Metric.ball 0 r ∪ ⋃ i, Metric.ball (FPW.ringCenter i) (FPW.microRadius M i)))",
+  "uses": [
+   "FPW.RingGeometry",
+   "FPW.RingGeometry.exterior_image_pathConnected",
+   "FPW.exterior",
+   "FPW.exterior.eq_1",
+   "FPW.isConnected_sdiff_closedBall",
+   "FPW.microRadius",
+   "FPW.ringCenter"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.RingGeometry.exterior_image_ball_pathConnected._simp_1_1",
+  "type": "∀ {α : Type u} [inst : PseudoMetricSpace α] {x y : α} {ε : ℝ}, (y ∈ Metric.closedBall x ε) = (dist y x ≤ ε)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.RingGeometry.exterior_image_ball_pathConnected._simp_1_2",
+  "type": "∀ {α : Type u_1} [inst : LinearOrder α] {a b : α}, (¬a ≤ b) = (b < a)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.exterior.eq_1",
+  "type": "∀ (D : Set ℂ), FPW.exterior D = (closure D)ᶜ",
+  "uses": [
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.isConnected_sdiff_closedBall._simp_1_1",
+  "type": "∀ {α : Type u} [inst : LinearOrder α] {a b c : α}, (a < min b c) = (a < b ∧ a < c)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ExteriorConnected",
+  "module": "FPW.ExteriorConnected",
+  "name": "FPW.isPathConnected_sdiff_iUnion_closedBall._simp_1_1",
+  "type": "∀ {α : Type u_1} {t : Set α} {ι : Sort u_12} {s : ι → Set α}, Disjoint t (⋃ i, s i) = ∀ (i : ι), Disjoint t (s i)",
+  "uses": []
+ }
+]

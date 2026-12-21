@@ -1,0 +1,255 @@
+[
+ {
+  "kind": "other",
+  "line": 12,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.B",
+  "type": "Type",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.onCurve",
+  "type": "ℝ → FPW.IncidentRead.B → FPW.RegularInput.V →L[ℂ] FPW.IncidentRead.B",
+  "uses": [
+   "FPW.IncidentRead.B",
+   "FPW.IncidentRead.onCurve._proof_1",
+   "FPW.IncidentRead.onCurve._proof_2",
+   "FPW.IncidentRead.onCurve._proof_3",
+   "FPW.IncidentRead.read",
+   "FPW.RegularInput.V"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 18,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "_private.FPW.IncidentCurve.0.FPW.IncidentRead.bound",
+  "type": "∀ {R : ℝ} {X : FPW.IncidentRead.B}, ‖X‖ < R → FPW.RegularLift.Decays ((↑R)⁻¹ • X)",
+  "uses": [
+   "FPW.IncidentRead.B",
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.decays_of_norm_lt_one"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.onCurve_val",
+  "type": "∀ {R : ℝ} {X : FPW.IncidentRead.B},\n  ‖X‖ < R → ∀ (v : FPW.RegularInput.V) (t : ℝ), ((FPW.IncidentRead.onCurve R X) v) t = (FPW.RegularInput.evaluate R) v (X t)",
+  "uses": [
+   "FPW.Field",
+   "FPW.IncidentRead.B",
+   "FPW.IncidentRead.onCurve",
+   "FPW.IncidentRead.read_val",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "_private.FPW.IncidentCurve.0.FPW.IncidentRead.bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.onCurve_analytic",
+  "type": "∀ {R : ℝ} {X : FPW.IncidentRead.B}, ‖X‖ < R → AnalyticAt ℝ (FPW.IncidentRead.onCurve R) X",
+  "uses": [
+   "FPW.IncidentRead.B",
+   "FPW.IncidentRead.onCurve",
+   "FPW.IncidentRead.read",
+   "FPW.IncidentRead.read_analytic",
+   "FPW.RegularInput.V",
+   "_private.FPW.IncidentCurve.0.FPW.IncidentRead.bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 40,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.gradient",
+  "type": "ℝ → FPW.IncidentRead.B → FPW.IncidentRead.B → FPW.RegularInput.V →L[ℂ] FPW.IncidentRead.B",
+  "uses": [
+   "FPW.IncidentRead.B",
+   "FPW.IncidentRead.gradient._proof_1",
+   "FPW.IncidentRead.gradient._proof_2",
+   "FPW.IncidentRead.gradient._proof_3",
+   "FPW.IncidentRead.gradient._proof_4",
+   "FPW.IncidentRead.gradient._proof_5",
+   "FPW.IncidentRead.gradient._proof_6",
+   "FPW.IncidentRead.gradient._proof_7",
+   "FPW.IncidentRead.gradient._proof_8",
+   "FPW.IncidentRead.onCurve",
+   "FPW.IncidentRead.onCurve._proof_1",
+   "FPW.IncidentRead.onCurve._proof_2",
+   "FPW.RegularInput.V"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "_private.FPW.IncidentCurve.0.FPW.IncidentRead.der_eval",
+  "type": "∀ {X : FPW.IncidentRead.B} {F : Type u_1} [inst : NormedAddCommGroup F] [inst_1 : NormedSpace ℝ F] [CompleteSpace F] {f : FPW.IncidentRead.B → F},\n  AnalyticAt ℝ f X → ∀ (D : FPW.IncidentRead.B), AnalyticAt ℝ (fun p => (fderiv ℝ f p.1) p.2) (X, D)",
+  "uses": [
+   "FPW.IncidentRead.B"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 51,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.gradient_analytic",
+  "type": "∀ {R : ℝ} {X : FPW.IncidentRead.B}, ‖X‖ < R → ∀ (D : FPW.IncidentRead.B), AnalyticAt ℝ (fun p => FPW.IncidentRead.gradient R p.1 p.2) (X, D)",
+  "uses": [
+   "FPW.IncidentRead.B",
+   "FPW.IncidentRead.gradient",
+   "FPW.IncidentRead.onCurve",
+   "FPW.IncidentRead.onCurve_analytic",
+   "FPW.RegularInput.V",
+   "_private.FPW.IncidentCurve.0.FPW.IncidentRead.der_eval"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 55,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.gradient_val",
+  "type": "∀ {R : ℝ} {X : FPW.IncidentRead.B},\n  ‖X‖ < R →\n    ∀ (D : FPW.IncidentRead.B) (v : FPW.RegularInput.V) (t : ℝ),\n      ((FPW.IncidentRead.gradient R X D) v) t = (fderiv ℝ ((FPW.RegularInput.evaluate R) v) (X t)) (D t)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz._proof_1",
+   "FPW.IncidentRead.B",
+   "FPW.IncidentRead.gradient",
+   "FPW.IncidentRead.onCurve",
+   "FPW.IncidentRead.onCurve_analytic",
+   "FPW.IncidentRead.onCurve_val",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.evaluate_helmholtz",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.gradient._proof_1",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.gradient._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.gradient._proof_3",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.gradient._proof_4",
+  "type": "IsTopologicalAddGroup FPW.IncidentRead.B",
+  "uses": [
+   "FPW.IncidentRead.B"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.gradient._proof_5",
+  "type": "IsBoundedSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.gradient._proof_6",
+  "type": "SMulCommClass ℂ ℝ (BoundedContinuousFunction ℝ ℂ)",
+  "uses": [
+   "FPW.IncidentRead.gradient._proof_3",
+   "FPW.IncidentRead.gradient._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.gradient._proof_7",
+  "type": "ContinuousConstSMul ℝ FPW.IncidentRead.B",
+  "uses": [
+   "FPW.IncidentRead.B",
+   "FPW.IncidentRead.gradient._proof_1",
+   "FPW.IncidentRead.gradient._proof_2",
+   "FPW.IncidentRead.gradient._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.gradient._proof_8",
+  "type": "ContinuousAdd FPW.IncidentRead.B",
+  "uses": [
+   "FPW.IncidentRead.B"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.onCurve._proof_1",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.onCurve._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentCurve",
+  "module": "FPW.IncidentCurve",
+  "name": "FPW.IncidentRead.onCurve._proof_3",
+  "type": "NormedStarGroup ℂ",
+  "uses": []
+ }
+]

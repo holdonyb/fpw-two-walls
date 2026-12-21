@@ -1,0 +1,292 @@
+[
+ {
+  "kind": "other",
+  "line": 14,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "FPW.Nicholson.intX",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.w"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 15,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "FPW.Nicholson.intY",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.intY._proof_1",
+   "FPW.Nicholson.v₁"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 16,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "FPW.Nicholson.intZ",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.intY._proof_1",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.v₂",
+   "FPW.Nicholson.w"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "_private.FPW.NicholsonIdentity.0.FPW.Nicholson.intX_deriv",
+  "type": "∀ (n : ℕ) {r : ℝ}, 0 < r → HasDerivAt (FPW.Nicholson.intX n) (2 * FPW.Nicholson.intY n r) r",
+  "uses": [
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_w_deriv",
+   "FPW.Nicholson.intX",
+   "FPW.Nicholson.intY",
+   "FPW.Nicholson.intY._proof_1",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.w"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "_private.FPW.NicholsonIdentity.0.FPW.Nicholson.intY_deriv",
+  "type": "∀ (n : ℕ) {r : ℝ},\n  0 < r → HasDerivAt (FPW.Nicholson.intY n) (FPW.Nicholson.intZ n r - (1 + FPW.Nicholson.potential n / r ^ 2) * FPW.Nicholson.intX n r) r",
+  "uses": [
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_v₁_deriv",
+   "FPW.Nicholson.intX",
+   "FPW.Nicholson.intY",
+   "FPW.Nicholson.intY._proof_1",
+   "FPW.Nicholson.intZ",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.v₂",
+   "FPW.Nicholson.w"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "_private.FPW.NicholsonIdentity.0.FPW.Nicholson.intZ_deriv",
+  "type": "∀ (n : ℕ) {r : ℝ}, 0 < r → HasDerivAt (FPW.Nicholson.intZ n) (-2 * (1 + FPW.Nicholson.potential n / r ^ 2) * FPW.Nicholson.intY n r) r",
+  "uses": [
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_recurrence",
+   "FPW.Nicholson.avg_v₁_deriv",
+   "FPW.Nicholson.avg_v₂_deriv",
+   "FPW.Nicholson.avg_w_deriv",
+   "FPW.Nicholson.intY",
+   "FPW.Nicholson.intY._proof_1",
+   "FPW.Nicholson.intZ",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.v₂",
+   "FPW.Nicholson.v₃",
+   "FPW.Nicholson.w"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 53,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "_private.FPW.NicholsonIdentity.0.FPW.Nicholson.intX_limit",
+  "type": "∀ (n : ℕ), Filter.Tendsto (FPW.Nicholson.intX n) Filter.atTop (nhds (Real.pi / 4))",
+  "uses": [
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_limit",
+   "FPW.Nicholson.intX",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.w_cont",
+   "FPW.Nicholson.w_slow",
+   "FPW.Nicholson.w_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 56,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "_private.FPW.NicholsonIdentity.0.FPW.Nicholson.intY_limit",
+  "type": "∀ (n : ℕ), Filter.Tendsto (FPW.Nicholson.intY n) Filter.atTop (nhds 0)",
+  "uses": [
+   "FPW.Nicholson.Test.cont",
+   "FPW.Nicholson.Test.growth",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_limit",
+   "FPW.Nicholson.intY",
+   "FPW.Nicholson.intY._proof_1",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.v₁_test"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 60,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "_private.FPW.NicholsonIdentity.0.FPW.Nicholson.intZ_limit",
+  "type": "∀ (n : ℕ), Filter.Tendsto (FPW.Nicholson.intZ n) Filter.atTop (nhds (Real.pi / 4))",
+  "uses": [
+   "FPW.Nicholson.Test.cont",
+   "FPW.Nicholson.Test.growth",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_limit",
+   "FPW.Nicholson.intX",
+   "FPW.Nicholson.intZ",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.v₁",
+   "FPW.Nicholson.v₁_test",
+   "FPW.Nicholson.v₂",
+   "FPW.Nicholson.v₂_test",
+   "_private.FPW.NicholsonIdentity.0.FPW.Nicholson.intX_limit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 68,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "FPW.Nicholson.integral_transport",
+  "type": "∀ (n : ℕ), FPW.Nicholson.Transport (FPW.Nicholson.potential n) (Real.pi / 4) (FPW.Nicholson.intX n) (FPW.Nicholson.intY n) (FPW.Nicholson.intZ n)",
+  "uses": [
+   "FPW.Nicholson.Transport",
+   "FPW.Nicholson.Transport.mk",
+   "FPW.Nicholson.intX",
+   "FPW.Nicholson.intY",
+   "FPW.Nicholson.intZ",
+   "FPW.Nicholson.potential",
+   "_private.FPW.NicholsonIdentity.0.FPW.Nicholson.intX_deriv",
+   "_private.FPW.NicholsonIdentity.0.FPW.Nicholson.intX_limit",
+   "_private.FPW.NicholsonIdentity.0.FPW.Nicholson.intY_deriv",
+   "_private.FPW.NicholsonIdentity.0.FPW.Nicholson.intY_limit",
+   "_private.FPW.NicholsonIdentity.0.FPW.Nicholson.intZ_deriv",
+   "_private.FPW.NicholsonIdentity.0.FPW.Nicholson.intZ_limit"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 77,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "FPW.Nicholson.Transport.scale",
+  "type": "∀ {X Y Z : ℝ → ℝ} {A c : ℝ},\n  FPW.Nicholson.Transport A c X Y Z → ∀ (k : ℝ), FPW.Nicholson.Transport A (k * c) (fun r => k * X r) (fun r => k * Y r) fun r => k * Z r",
+  "uses": [
+   "FPW.Nicholson.Transport",
+   "FPW.Nicholson.Transport.dx",
+   "FPW.Nicholson.Transport.dy",
+   "FPW.Nicholson.Transport.dz",
+   "FPW.Nicholson.Transport.mk",
+   "FPW.Nicholson.Transport.xlim",
+   "FPW.Nicholson.Transport.ylim",
+   "FPW.Nicholson.Transport.zlim"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 88,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "FPW.Nicholson.OutgoingBessel.nicholson",
+  "type": "∀ {n : ℕ} {H P : ℝ → ℂ},\n  FPW.Nicholson.OutgoingBessel n H P →\n    ∀ {r : ℝ}, 0 < r → ‖H r‖ ^ 2 = 8 / Real.pi ^ 2 * ∫ (t : ℝ) in Set.Ioi 0, FPW.nicholsonIntegrand (FPW.macdonaldMoment 0) r n t",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.transport",
+   "FPW.Nicholson.OutgoingBessel.wave_sq",
+   "FPW.Nicholson.Transport",
+   "FPW.Nicholson.Transport.scale",
+   "FPW.Nicholson.Transport.unique",
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.avg_eq_nicholson",
+   "FPW.Nicholson.intX",
+   "FPW.Nicholson.intX.eq_1",
+   "FPW.Nicholson.intY",
+   "FPW.Nicholson.intZ",
+   "FPW.Nicholson.integral_transport",
+   "FPW.Nicholson.phasePair",
+   "FPW.Nicholson.potential",
+   "FPW.Nicholson.velocity",
+   "FPW.Nicholson.w",
+   "FPW.Nicholson.wave",
+   "FPW.macdonaldMoment",
+   "FPW.nicholsonIntegrand"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 105,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "FPW.Nicholson.formula_of_outgoing",
+  "type": "∀ {H P : ℕ → ℝ → ℂ}, (∀ (n : ℕ), FPW.Nicholson.OutgoingBessel n (H n) (P n)) → FPW.NicholsonFormula (FPW.macdonaldMoment 0) H",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.OutgoingBessel.nicholson",
+   "FPW.NicholsonFormula",
+   "FPW.macdonaldMoment"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 110,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "FPW.Nicholson.strictAnti_of_outgoing",
+  "type": "∀ {H P : ℕ → ℝ → ℂ}, (∀ (n : ℕ), FPW.Nicholson.OutgoingBessel n (H n) (P n)) → ∀ {a b : ℝ}, 0 < a → a < b → StrictAnti fun n => ‖H n b / H n a‖",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.formula_of_outgoing",
+   "FPW.NicholsonFormula.strictAnti"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 115,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "FPW.Nicholson.pair_ne_of_outgoing",
+  "type": "∀ {H P : ℕ → ℝ → ℂ},\n  (∀ (n : ℕ), FPW.Nicholson.OutgoingBessel n (H n) (P n)) →\n    ∀ {a b : ℝ}, 0 < a → a < b → ∀ (n : ℕ), H (n + 1) b / H (n + 1) a ≠ star (H (n - 1) b / H (n - 1) a)",
+  "uses": [
+   "FPW.Nicholson.OutgoingBessel",
+   "FPW.Nicholson.formula_of_outgoing",
+   "FPW.NicholsonFormula.pair_ne"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "FPW.Nicholson.intX.eq_1",
+  "type": "∀ (n : ℕ) (r : ℝ), FPW.Nicholson.intX n r = FPW.Nicholson.avg (FPW.Nicholson.w n) r",
+  "uses": [
+   "FPW.Nicholson.avg",
+   "FPW.Nicholson.intX",
+   "FPW.Nicholson.w"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.NicholsonIdentity",
+  "module": "FPW.NicholsonIdentity",
+  "name": "FPW.Nicholson.intY._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ }
+]

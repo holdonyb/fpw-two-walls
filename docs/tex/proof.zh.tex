@@ -1,0 +1,128 @@
+% XeLaTeX. Figures are in ../figures.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont[BoldFont=SimHei]{Microsoft YaHei}}{\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}}
+
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage{geometry}
+\geometry{left=23mm,right=23mm,top=24mm,bottom=23mm,headheight=25pt}
+\usepackage{xcolor,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142E46}
+\definecolor{accent}{HTML}{00685E}
+\definecolor{faint}{HTML}{496176}
+\definecolor{warm}{HTML}{AB4B15}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,pdftitle={证明路线与关键估计},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}二维声软逆散射}
+\fancyhead[R]{\small\sffamily\color{accent}证明路线}
+\fancyfoot[L]{\footnotesize\sffamily\color{faint}TS-FPW2D-v1\quad / \quad 中文}
+\fancyfoot[R]{\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1.2pt minus 0.5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\baselinestretch}{1.13}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\newsavebox{\expbox}
+\newlength{\availmath}
+\newcommand{\fitformula}[4]{%
+\setlength{\availmath}{\dimexpr\linewidth-#2\relax}%
+\sbox{\expbox}{\(\displaystyle #3\)}%
+\[\ifdim\wd\expbox>\availmath
+\typeout{REDUCE #1 \the\wd\expbox\space to \the\availmath}%
+\resizebox{\availmath}{!}{\usebox{\expbox}}%
+\else\usebox{\expbox}\fi #4\]%
+}
+\begin{document}
+{\sffamily\small\bfseries\color{warm}GUIDE \quad / \quad 证明路线 \hfill 2026-12-21\par}
+\vspace{2.5pt}
+{\fontsize{20}{26}\selectfont\sffamily\bfseries\color{ink}证明路线与关键估计\par}
+\vspace{3pt}
+这份导读按依赖关系重排 PI525。读者可以从末端的场等式逆向核验，也可以从局部形状问题顺推。完整估计和公式编号见主论文。
+
+\pdfbookmark[1]{1 什么样的见证已经足够}{b1911}
+\section*{\sffamily\color{accent}1\quad 什么样的见证已经足够}
+
+取 \(k=1,d=(1,0)\)，写 \(p(X)=e^{iX_1}\)。只须找到有限盘组 \(B_N\)、正距分离的双壁 \(\partial H,\partial O\) 及出射场 \(s\)，使 \(\overline H\subset O\)，\(\overline O\cap\overline B_N=\varnothing\)，并且 \(p+s\) 在 \(B_N\sqcup H\) 的外域满足 Helmholtz 方程，在所有盘壁和两条中心壁上为零。外壁此时位于第一个外域的内部。
+
+严格包含保证两障碍不同。把同一个场限制到 \(B_N\sqcup O\) 的外域便得第二个解。使用同一个函数在两个不同开集上满足条件，免去任何远场反演。若直接以“每个容许的解对均推出障碍相同”陈述唯一性，这两个解已经构成否证。正问题唯一性进一步把它们与通常的远场算子对应起来。
+
+\pdfbookmark[1]{2 需要联立的两个算子}{b2393}
+\section*{\sffamily\color{accent}2\quad 需要联立的两个算子}
+
+设 \(a,b\) 为 \(J_1\) 的前两个正零点，\(L=\log(b/a),T=2L,A=ae^T\)。背景空间 \(\mathcal V\) 是球 \(B_{4A}\) 内正则 Helmholtz 解的闭 \(L^2\) 子空间。参考背景 \(v_0=J_1(r)e^{i\theta}\) 的内壁散射为零。用共形坐标 \(P_g(\xi)=ae^\xi(1+g(\xi))\) 的 \(x=\Re\xi=0,L\) 描述双壁。
+
+\textbf{局部选壁。} \(s_g[v]\) 是内壁外唯一出射解，内迹 \(-v\)。求 \(g=\mathcal G(v)\)，使 \(v+s_g[v]\) 在外壁也消失。这个算子只见到中心球。
+
+\textbf{被动散射。} \(W_N[f]\) 是盘组的精确出射修正，在各盘壁取值 \(-f\)。写 \(K_N f=W_N[f]|_{B_{4A}}\)。该算子只需要盘组附近的输入。两个算子的输入域不同。传回盘组的是中心的出射部分，不能把只在球内定义的 \(v\) 拿到远处求值。
+
+\pdfbookmark[1]{3 局部算子的三个困难}{b2950}
+\section*{\sffamily\color{accent}3\quad 局部算子的三个困难}
+
+\pdfbookmark[2]{3.1 端点正则性和指数带宽}{b3038}
+\subsection*{\sffamily\color{ink}3.1\quad 端点正则性和指数带宽}
+
+主文 (1)–(4) 先解决真实外问题。固定环上用出射 Dirichlet 到 Neumann 算子封闭外边界，Fredholm 择一和通量唯一性给有界逆。运动坐标在固定环上由小的 Lipschitz 位移延拓，利用系数的解析依赖处理 \(H^1\) 弱解。外端 \(x=T\) 的迹通过源点和观测点正距分离的 Green 表示取得 \(H^s\) 正则性。这里不需要把任意二维 \(H^1\) 函数相乘仍放回 \(H^1\)。
+
+写 \(V=(v+s_g[v])\circ P_g\)，则
+\fitformula{1}{0pt}{(-\partial_x^2-\partial_\theta^2)V=C_gV,\qquad C_g=|P_g'|^2 .}{}
+对第 \(n\) 模用 \(e^{|n|d(x)}\)，其中 \(d(x)=\min(x,T-x)\)。先对 \(x\) 取上确界，再取带 \(\langle n\rangle^s\) 的平方和。乘法由卷积控制。高模的双端 Dirichlet 逆有正核上界 \(e^{-|n||x-y|}/(2|n|)\)，与权之比相乘后积分至多 \(T/(2|n|)\)。这补回 \(P'_g\) 消耗的一阶导数。
+
+基点 \(C_0\) 只依赖 \(x\)。先取截断阶大，再取形变小，高模积分方程成为压缩。低模保留真实解的投影。加权解与真实高模都满足相同方程，无权 \(L^2\) 唯一性将其认同，逐模连续性才允许在 \(x=L\) 求值。这样得到精确的 \(e^{L|n|}\) 输出权，避开了在整个辅助环上求 Dirichlet 逆可能遇到的共振。
+
+\pdfbookmark[2]{3.2 实线性逆与最后一个标量}{b3835}
+\subsection*{\sffamily\color{ink}3.2\quad 实线性逆与最后一个标量}
+
+内外壁的相对法向位移 \(h,l\) 是两处的 \(\operatorname{Re} g\)。先把外迹归一为 \(\mathcal F=e^{-i\theta}V(L,\theta)/J_1'(b)\)。对 \(n>0\)，成对输出 \(e^{nL}(\delta\mathcal F_n,\overline{\delta\mathcal F_{-n}})\) 关于 \((h_n,e^{nL}l_n)\) 的矩阵是
+\fitformula{2}{0pt}{\begin{pmatrix}
+ -C e^{nL}R_{n+1}&b\\
+ -C e^{nL}\overline{R_{n-1}}&b
+ \end{pmatrix},\qquad
+ C=\frac{aJ_1'(a)}{J_1'(b)},\quad R_j=\frac{H_j^{(1)}(b)}{H_j^{(1)}(a)} .}{}
+由 Nicholson 积分的正权比较得 \(|R_{j+1}|<|R_j|\)，排除每个有限阶的退化。由大阶极限 \(e^{nL}R_{n\pm1}\to e^{\mp L}\)，逆矩阵一致有界。两个结论缺一不可。常模只保留实部，乘子为 \(b(1-R_1^2)\ne0\)。形状常模取实数，固定转角自由度。
+
+隐函数定理给出 \(\mathcal F=ic\)。环内 Green 公式仅使用内壁为零与势为实，得到
+\fitformula{3}{0pt}{0=-cJ'_1(b)\Re\int_0^{2\pi}e^{-i\theta}V_x(L,\theta)\,d\theta.}{}
+积分实部在基点等于 \(2\pi bJ'_1(b)\)，小邻域内仍非零，故 \(c=0\)。顺序很重要。若预设外壁零迹来算通量，这一步就失去了证明力。
+
+\pdfbookmark[2]{3.3 如何把内壁提升到实解析}{b4701}
+\subsection*{\sffamily\color{ink}3.3\quad 如何把内壁提升到实解析}
+
+外壁是全纯带内部的像。内壁在端点，前面只给出 Sobolev 正则性。等最终背景已经固定且延至 \(B_{5A}\)，考虑旋转族 \(v_\alpha(X)=e^{i\alpha}v(e^{-i\alpha}X)\)。它在较小球的背景空间中实解析。由协变性和局部唯一性，\(\mathcal G(v_\alpha)(\xi)=\mathcal G(v)(\xi-i\alpha)\)。左侧的阶乘导数界变成 \(g_n\) 的额外指数衰减。只对一个固定背景证明正则性，整个论证没有向实验增加入射方向。
+
+\pdfbookmark[1]{4 盘组近似的精度从哪里来}{b5048}
+\section*{\sffamily\color{accent}4\quad 盘组近似的精度从哪里来}
+
+式 (6) 的盘心在 \(R=N/5\) 上。最小距离趋于 \(2\pi/5\)，最大半径为 \(O(\exp(-c\sqrt N/M))\)。用圆周角均值测度与出射核 \(H_0^{(1)}\)，将边界算子写成精确自作用、异盘中心矩阵乘均值投影、核余项三部分。
+
+\textbf{盘间干涉。} 循环矩阵的谱范数等于离散 Fourier 和的最大模。近端 \(l\le N^{2/3}\) 用 \(\sum l^{-1/2}=O(N^{1/3})\)。倍增段 \(P\le l<2P\) 的相位二阶差约为 \(P/N^2\)。删去前差距 \(2\pi\mathbb Z\) 小于 \(\sqrt P/N\) 的项后，余项求和分部。算回删去的项，每段未加权和为 \(O(N/\sqrt P)\)，振幅再降至 \(O(N/P)\)。各段合计 \(O(N^{1/3})\)，对离散频率一致。
+
+\textbf{自作用。} 平均模的逆为 \(O_M(N^{-1/2})\)。非零模的对数核乘子是 \(-i/(\pi|n|)\)，从零均值 \(L^2\) 到 \(H^1\) 的逆一致有界。异盘中心项只作用在平均模上。因此预条件后的扰动大小为 \(O_M(N^{-1/6})+O(N\rho)\)，其中 \(\rho\) 是最大盘半径。Neumann 级数给全密度解。前面的次数相减必须用平均模的逆。
+
+\textbf{角相位。} 盘权乘以平面波的中心相位留下一个慢项 \(e^{i\theta}/2\) 和两个快速项。快项的积分均值趋零，离散混叠误差指数小。慢项的积分为 \(-iv_0/2\)。于是 \(\lambda=-M\sqrt{2/\pi}\,e^{i(R-\pi/4)}/2\)，并有
+\fitformula{4}{0pt}{\left\|\frac{p+K_Np}{\lambda}-v_0\right\|_{\mathcal V}
+ \le C_A/M+C_{M,A}N^{-1/6}.}{}
+式 (8) 是精确方程，式 (11) 用来选择参数。两者的用途不同。
+
+\pdfbookmark[1]{5 闭合反馈并核对全部边界}{b6027}
+\section*{\sffamily\color{accent}5\quad 闭合反馈并核对全部边界}
+
+设 \(v_f=(p+K_Np)/\lambda\)，\(T_gv=K_Ns_g[v]\)。中心解和形状导数在远盘处均衰减为 \(O(R^{-1/2})\)，盘到球的算子由 (9) 一致控制。因此
+\fitformula{5}{0pt}{v(g)=(I-T_g)^{-1}v_f,\qquad g=\mathcal G(v(g)).}{}
+先由局部定理选闭球和背景余量，再选 \(M\) 使第一项误差小，最后选有限 \(N\) 使第二项、反馈及其导数均小。(12) 是闭球上的自压缩。解记为 \(g_*,v_*\)。背景延拓到更大球，因为所有盘源都在球外。
+
+令 \(s_c=\lambda s_{g_*}[v_*]\)，\(W=W_N[p+s_c]\)，\(U=p+s_c+W\)。在中心区 \(p+W=\lambda v_*\)，所以两条中心壁上 \(U=0\)。各微盘上由精确边界方程也有 \(U=0\)。出射部分是 \(s_c+W\)，无穷远入射恰为 \(p\)。各分量闭包互离，外域连通。把两组障碍同乘 \(Q/k\)，其中 \(Q(1,0)=d\)，便得到原给定参数的见证。
+
+\pdfbookmark[1]{6 核对证明时可以实际删去什么}{b6614}
+\section*{\sffamily\color{accent}6\quad 核对证明时可以实际删去什么}
+
+去掉所有模拟、历史命题库、复制构造和谱分裂，以上反例仍成立。若删去带宽估计、均值投影上的小因子、通量消元或反馈方程中的任一项，主文的相应推论将失去依据。形式化工程的实现细节与正文有异，可按形式化说明从末端实坐标命题逐项核对。
+
+
+\end{document}

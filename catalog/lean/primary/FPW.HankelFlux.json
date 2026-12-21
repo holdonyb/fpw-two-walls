@@ -1,0 +1,69 @@
+[
+ {
+  "kind": "theorem",
+  "line": 16,
+  "lookup": "FPW.HankelFlux",
+  "module": "FPW.HankelFlux",
+  "name": "FPW.Hankel.sqrt_small",
+  "type": "Filter.Tendsto Real.sqrt (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.HankelFlux",
+  "module": "FPW.HankelFlux",
+  "name": "FPW.Hankel.scaled_bound_limit",
+  "type": "∀ {f : ℝ → ℂ} {K : ℝ}, (∀ (r : ℝ), 0 < r → ‖f r‖ ≤ K / √r) → Filter.Tendsto (fun r => ↑r * f r) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+  "uses": [
+   "FPW.Hankel.sqrt_small"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 39,
+  "lookup": "FPW.HankelFlux",
+  "module": "FPW.HankelFlux",
+  "name": "FPW.Hankel.flux_limit",
+  "type": "Filter.Tendsto FPW.Hankel.flux (nhdsWithin 0 (Set.Ioi 0)) (nhds FPW.Hankel.beta)",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.flux",
+   "FPW.Hankel.flux.eq_1",
+   "FPW.Hankel.partD",
+   "FPW.Hankel.partD.eq_1",
+   "FPW.Hankel.partD_coarse",
+   "FPW.Hankel.rawD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 56,
+  "lookup": "FPW.HankelFlux",
+  "module": "FPW.HankelFlux",
+  "name": "FPW.hankel0_scaled_limit",
+  "type": "Filter.Tendsto (fun r => ↑r * FPW.hankel0 r) (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)",
+  "uses": [
+   "FPW.Hankel.scaled_bound_limit",
+   "FPW.hankel0",
+   "FPW.hankel0_bound",
+   "FPW.hankelGamma"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 60,
+  "lookup": "FPW.HankelFlux",
+  "module": "FPW.HankelFlux",
+  "name": "FPW.hankel0_flux_limit",
+  "type": "Filter.Tendsto (fun r => ↑r * FPW.hankel0D r) (nhdsWithin 0 (Set.Ioi 0)) (nhds 1)",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.Hankel.flux",
+   "FPW.Hankel.flux_limit",
+   "FPW.Hankel.rawD",
+   "FPW.hankel0D"
+  ]
+ }
+]

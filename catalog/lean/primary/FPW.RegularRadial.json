@@ -1,0 +1,479 @@
+[
+ {
+  "kind": "other",
+  "line": 21,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.point",
+  "type": "ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.weight",
+  "type": "ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 25,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.mean",
+  "type": "ℤ → (ℝ → ℂ) → ℂ",
+  "uses": [
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.weight"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 28,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.trace",
+  "type": "(ℂ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.RegularFourier.point"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 30,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.radial",
+  "type": "(ℂ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.RegularFourier.point",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 32,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.radial₂",
+  "type": "(ℂ → ℂ) → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.radial₂._proof_1",
+   "FPW.RegularFourier.radial₂._proof_2",
+   "FPW.RegularFourier.radial₂._proof_3",
+   "FPW.RegularFourier.radial₂._proof_4",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 35,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.coeff",
+  "type": "(ℂ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.trace"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 36,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.coeffD",
+  "type": "(ℂ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.radial"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 37,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.coeffDD",
+  "type": "(ℂ → ℂ) → ℤ → ℝ → ℂ",
+  "uses": [
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.radial₂"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 39,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.norm_point",
+  "type": "∀ (r t : ℝ), ‖FPW.RegularFourier.point r t‖ = |r|",
+  "uses": [
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.point.eq_1",
+   "FPW.norm_oscExp",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.norm_weight",
+  "type": "∀ (n : ℤ) (t : ℝ), ‖FPW.RegularFourier.weight n t‖ = 1",
+  "uses": [
+   "FPW.RegularFourier.weight",
+   "FPW.norm_oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.point_mem",
+  "type": "∀ {R r : ℝ}, |r| < R → ∀ (t : ℝ), FPW.RegularFourier.point r t ∈ Metric.ball 0 R",
+  "uses": [
+   "FPW.RegularFourier.norm_point",
+   "FPW.RegularFourier.point"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 48,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.continuous_point",
+  "type": "∀ (r : ℝ), Continuous (FPW.RegularFourier.point r)",
+  "uses": [
+   "FPW.RegularFourier.point",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 50,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.continuous_weight",
+  "type": "∀ (n : ℤ), Continuous (FPW.RegularFourier.weight n)",
+  "uses": [
+   "FPW.RegularFourier.weight",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.hasDerivAt_point_radial",
+  "type": "∀ (r t : ℝ), HasDerivAt (fun s => FPW.RegularFourier.point s t) (FPW.oscExp t) r",
+  "uses": [
+   "FPW.RegularFourier.point",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.mean_norm_le",
+  "type": "∀ (n : ℤ) {f : ℝ → ℂ} {B : ℝ}, (∀ (t : ℝ), ‖f t‖ ≤ B) → ‖FPW.RegularFourier.mean n f‖ ≤ B",
+  "uses": [
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.mean.eq_1",
+   "FPW.RegularFourier.norm_weight",
+   "FPW.RegularFourier.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 68,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.contDiffOn_fderiv",
+  "type": "∀ {R : ℝ} {v : ℂ → ℂ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → ContDiffOn ℝ 1 (fderiv ℝ v) (Metric.ball 0 R)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 72,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.continuousOn_hess",
+  "type": "∀ {R : ℝ} {v : ℂ → ℂ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → ContinuousOn (fderiv ℝ (fderiv ℝ v)) (Metric.ball 0 R)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.contDiffOn_fderiv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 76,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.hasD",
+  "type": "∀ {R : ℝ} {v : ℂ → ℂ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → ∀ {X : ℂ}, X ∈ Metric.ball 0 R → HasFDerivAt v (fderiv ℝ v X) X",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.hasDD",
+  "type": "∀ {R : ℝ} {v : ℂ → ℂ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → ∀ {X : ℂ}, X ∈ Metric.ball 0 R → HasFDerivAt (fderiv ℝ v) (fderiv ℝ (fderiv ℝ v) X) X",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.contDiffOn_fderiv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 85,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.point_continuousOn",
+  "type": "∀ {R : ℝ} {E : Type u_1} [inst : TopologicalSpace E] {F : ℂ → E},\n  ContinuousOn F (Metric.ball 0 R) → ∀ {r : ℝ}, |r| < R → Continuous fun t => F (FPW.RegularFourier.point r t)",
+  "uses": [
+   "FPW.RegularFourier.continuous_point",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.point_mem"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 90,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.continuous_trace",
+  "type": "∀ {R : ℝ} {v : ℂ → ℂ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → ∀ {r : ℝ}, |r| < R → Continuous (FPW.RegularFourier.trace v r)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz._proof_1",
+   "FPW.RegularFourier.point_continuousOn",
+   "FPW.RegularFourier.trace",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 93,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.continuous_radial",
+  "type": "∀ {R : ℝ} {v : ℂ → ℂ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → ∀ {r : ℝ}, |r| < R → Continuous (FPW.RegularFourier.radial v r)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.contDiffOn_fderiv",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.point_continuousOn",
+   "FPW.RegularFourier.radial",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 98,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.continuous_radial₂",
+  "type": "∀ {R : ℝ} {v : ℂ → ℂ}, FPW.Helmholtz 1 v (Metric.ball 0 R) → ∀ {r : ℝ}, |r| < R → Continuous (FPW.RegularFourier.radial₂ v r)",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.continuousOn_hess",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.point_continuousOn",
+   "FPW.RegularFourier.radial₂",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 103,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.hasDerivAt_trace",
+  "type": "∀ {R : ℝ} {v : ℂ → ℂ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ {r : ℝ}, |r| < R → ∀ (t : ℝ), HasDerivAt (fun s => FPW.RegularFourier.trace v s t) (FPW.RegularFourier.radial v r t) r",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.hasD",
+   "FPW.RegularFourier.hasDerivAt_point_radial",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.point_mem",
+   "FPW.RegularFourier.radial",
+   "FPW.RegularFourier.trace",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 107,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.hasDerivAt_radial",
+  "type": "∀ {R : ℝ} {v : ℂ → ℂ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ {r : ℝ}, |r| < R → ∀ (t : ℝ), HasDerivAt (fun s => FPW.RegularFourier.radial v s t) (FPW.RegularFourier.radial₂ v r t) r",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.hasDD",
+   "FPW.RegularFourier.hasDerivAt_point_radial",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.point_mem",
+   "FPW.RegularFourier.radial",
+   "FPW.RegularFourier.radial₂",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 114,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "_private.FPW.RegularRadial.0.FPW.RegularFourier.mean_hasDerivAt",
+  "type": "∀ {R : ℝ} (n : ℤ) {r : ℝ},\n  |r| < R →\n    ∀ {F G : ℝ → ℝ → ℂ},\n      (∀ (s : ℝ), |s| < R → Continuous (F s)) →\n        (∀ (s : ℝ), |s| < R → Continuous (G s)) →\n          (∀ (s : ℝ), |s| < R → ∀ (t : ℝ), HasDerivAt (fun u => F u t) (G s t) s) →\n            (∀ ρ < R, ∃ B, ∀ (s : ℝ), |s| < ρ → ∀ (t : ℝ), ‖G s t‖ ≤ B) →\n              HasDerivAt (fun s => FPW.RegularFourier.mean n (F s)) (FPW.RegularFourier.mean n (G r)) r",
+  "uses": [
+   "FPW.RegularFourier.continuous_weight",
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.norm_weight",
+   "FPW.RegularFourier.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 138,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.coeff_hasDerivAt",
+  "type": "∀ {R : ℝ} {v : ℂ → ℂ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) → ∀ (n : ℤ) {r : ℝ}, |r| < R → HasDerivAt (FPW.RegularFourier.coeff v n) (FPW.RegularFourier.coeffD v n r) r",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeffD",
+   "FPW.RegularFourier.contDiffOn_fderiv",
+   "FPW.RegularFourier.continuous_radial",
+   "FPW.RegularFourier.continuous_trace",
+   "FPW.RegularFourier.hasDerivAt_trace",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.point_mem",
+   "FPW.RegularFourier.radial",
+   "FPW.RegularFourier.trace",
+   "FPW.norm_oscExp",
+   "FPW.oscExp",
+   "_private.FPW.RegularRadial.0.FPW.RegularFourier.mean_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 151,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.coeffD_hasDerivAt",
+  "type": "∀ {R : ℝ} {v : ℂ → ℂ},\n  FPW.Helmholtz 1 v (Metric.ball 0 R) →\n    ∀ (n : ℤ) {r : ℝ}, |r| < R → HasDerivAt (FPW.RegularFourier.coeffD v n) (FPW.RegularFourier.coeffDD v n r) r",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.RegularFourier.coeffD",
+   "FPW.RegularFourier.coeffDD",
+   "FPW.RegularFourier.continuousOn_hess",
+   "FPW.RegularFourier.continuous_radial",
+   "FPW.RegularFourier.continuous_radial₂",
+   "FPW.RegularFourier.hasDerivAt_radial",
+   "FPW.RegularFourier.point",
+   "FPW.RegularFourier.point_mem",
+   "FPW.RegularFourier.radial",
+   "FPW.RegularFourier.radial₂",
+   "FPW.norm_oscExp",
+   "FPW.oscExp",
+   "_private.FPW.RegularRadial.0.FPW.RegularFourier.mean_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.mean._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.mean.eq_1",
+  "type": "∀ (n : ℤ) (f : ℝ → ℂ), FPW.RegularFourier.mean n f = (∫ (t : ℝ) in 0..2 * Real.pi, FPW.RegularFourier.weight n t * f t) / ↑(2 * Real.pi)",
+  "uses": [
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.point.eq_1",
+  "type": "∀ (r t : ℝ), FPW.RegularFourier.point r t = ↑r * FPW.oscExp t",
+  "uses": [
+   "FPW.RegularFourier.point",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.radial₂._proof_1",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.radial₂._proof_2",
+  "type": "SMulCommClass ℝ ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.radial₂._proof_3",
+  "type": "ContinuousConstSMul ℝ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularRadial",
+  "module": "FPW.RegularRadial",
+  "name": "FPW.RegularFourier.radial₂._proof_4",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ }
+]

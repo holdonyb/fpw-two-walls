@@ -1,0 +1,9 @@
+* -text
+*.pdf binary
+*.png binary
+*.woff2 binary
+*.json linguist-generated=true
+*.log linguist-generated=true
+catalog/records/** linguist-generated=true
+catalog/lean/** linguist-generated=true
+*.lean linguist-language=Lean

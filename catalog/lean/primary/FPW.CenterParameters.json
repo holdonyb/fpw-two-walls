@@ -1,0 +1,1908 @@
+[
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.instFactLtRealOfNatHMulPi_fPW",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 21,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.a",
+  "type": "ℝ",
+  "uses": [
+   "FPW.besselJ1First"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.b",
+  "type": "ℝ",
+  "uses": [
+   "FPW.besselJ1Second"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.L",
+  "type": "ℝ",
+  "uses": [
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 24,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.T",
+  "type": "ℝ",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.T._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 25,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.s",
+  "type": "ℕ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 26,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.d",
+  "type": "ℝ",
+  "uses": [
+   "FPW.CenterParameters.b",
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 27,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.C",
+  "type": "ℝ",
+  "uses": [
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.d",
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 28,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.R",
+  "type": "ℕ → ℂ",
+  "uses": [
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.Hankel.order"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 29,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.baseRadius",
+  "type": "ℝ",
+  "uses": [
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 30,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.A",
+  "type": "ℝ",
+  "uses": [
+   "FPW.CenterParameters.A._proof_1",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.baseRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.transfer",
+  "type": "FPW.ModeBanach.Transfer FPW.CenterParameters.L FPW.CenterParameters.b FPW.CenterParameters.C FPW.CenterParameters.R",
+  "uses": [
+   "FPW.CenterParameters.C",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.R",
+   "FPW.CenterParameters.b",
+   "FPW.Hankel.first_two_transfer",
+   "FPW.ModeBanach.Transfer"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.ha",
+  "type": "0 < FPW.CenterParameters.a",
+  "uses": [
+   "FPW.CenterParameters.a",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Second",
+   "FPW.besselJ1_first_two"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.hab",
+  "type": "FPW.CenterParameters.a < FPW.CenterParameters.b",
+  "uses": [
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Second",
+   "FPW.besselJ1_first_two"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.hb",
+  "type": "0 < FPW.CenterParameters.b",
+  "uses": [
+   "FPW.CenterParameters.C",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.R",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.transfer",
+   "FPW.ModeBanach.Transfer.radius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 37,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.hL",
+  "type": "0 < FPW.CenterParameters.L",
+  "uses": [
+   "FPW.CenterParameters.C",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.R",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.transfer",
+   "FPW.ModeBanach.Transfer.gap"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 38,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.hT",
+  "type": "0 < FPW.CenterParameters.T",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.T._proof_1",
+   "FPW.CenterParameters.hL"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 39,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.hs",
+  "type": "4 ≤ FPW.CenterParameters.s",
+  "uses": [
+   "FPW.CenterParameters.s"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.ja",
+  "type": "FPW.besselJ1 FPW.CenterParameters.a = 0",
+  "uses": [
+   "FPW.CenterParameters.a",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Second",
+   "FPW.besselJ1_first_two"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.jb",
+  "type": "FPW.besselJ1 FPW.CenterParameters.b = 0",
+  "uses": [
+   "FPW.CenterParameters.b",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Second",
+   "FPW.besselJ1_first_two"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.da_ne",
+  "type": "deriv FPW.besselJ1 FPW.CenterParameters.a ≠ 0",
+  "uses": [
+   "FPW.CenterParameters.a",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Second",
+   "FPW.besselJ1_first_two"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 43,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.d_ne",
+  "type": "FPW.CenterParameters.d ≠ 0",
+  "uses": [
+   "FPW.CenterParameters.d",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Second",
+   "FPW.besselJ1_first_two"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.half_pos",
+  "type": "0 < FPW.CenterParameters.a / 2",
+  "uses": [
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.ha"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 45,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.half_lt",
+  "type": "FPW.CenterParameters.a / 2 < FPW.CenterParameters.a",
+  "uses": [
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.ha"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 46,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.half_ne",
+  "type": "FPW.besselJ1 (FPW.CenterParameters.a / 2) ≠ 0",
+  "uses": [
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.half_lt",
+   "FPW.CenterParameters.half_pos",
+   "FPW.besselJ1",
+   "FPW.besselJ1First",
+   "FPW.besselJ1Second",
+   "FPW.besselJ1_first_two"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.gap_eq",
+  "type": "FPW.CenterParameters.a * Real.exp FPW.CenterParameters.L = FPW.CenterParameters.b",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.L.eq_1",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hb"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.baseRadius_eq",
+  "type": "FPW.CenterParameters.baseRadius = FPW.CenterParameters.b ^ 2 / FPW.CenterParameters.a",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.L.eq_1",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.T._proof_1",
+   "FPW.CenterParameters.T.eq_1",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.baseRadius",
+   "FPW.CenterParameters.baseRadius.eq_1",
+   "FPW.CenterParameters.gap_eq",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hb"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 56,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.b_lt_baseRadius",
+  "type": "FPW.CenterParameters.b < FPW.CenterParameters.baseRadius",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.T._proof_1",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.baseRadius",
+   "FPW.CenterParameters.gap_eq",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.ha"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 62,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.baseRadius_pos",
+  "type": "0 < FPW.CenterParameters.baseRadius",
+  "uses": [
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.b_lt_baseRadius",
+   "FPW.CenterParameters.baseRadius",
+   "FPW.CenterParameters.hb"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 63,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.hA",
+  "type": "0 < FPW.CenterParameters.A",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.A._proof_1",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.baseRadius",
+   "FPW.CenterParameters.baseRadius_pos",
+   "FPW.CenterParameters.hb"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 64,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.hbA",
+  "type": "FPW.CenterParameters.b ≤ FPW.CenterParameters.A",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.A._proof_1",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.baseRadius",
+   "FPW.CenterParameters.baseRadius_pos",
+   "FPW.CenterParameters.hb"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 65,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.h2bA",
+  "type": "2 * FPW.CenterParameters.b < FPW.CenterParameters.A",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.A._proof_1",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.baseRadius",
+   "FPW.CenterParameters.baseRadius_pos",
+   "FPW.CenterParameters.hb"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 66,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.h2aA",
+  "type": "2 * FPW.CenterParameters.a < FPW.CenterParameters.A",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.h2bA",
+   "FPW.CenterParameters.hab"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 67,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.h2RA",
+  "type": "2 * FPW.CenterParameters.baseRadius < FPW.CenterParameters.A",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.A._proof_1",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.baseRadius",
+   "FPW.CenterParameters.baseRadius_pos",
+   "FPW.CenterParameters.hb"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 68,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.hRA",
+  "type": "FPW.CenterParameters.baseRadius < FPW.CenterParameters.A",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.baseRadius",
+   "FPW.CenterParameters.baseRadius_pos",
+   "FPW.CenterParameters.h2RA"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 69,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.h4A",
+  "type": "FPW.CenterParameters.a * Real.exp (2 * FPW.CenterParameters.L) < 4 * FPW.CenterParameters.A",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.baseRadius",
+   "FPW.CenterParameters.hA",
+   "FPW.CenterParameters.hRA"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 71,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.inner",
+  "type": "FPW.ModeBanach.Space → ℝ → ℂ",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.recoveredWall"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 72,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.outer",
+  "type": "FPW.ModeBanach.Space → ℝ → ℂ",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.recoveredWall"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 73,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.moving",
+  "type": "FPW.ModeBanach.Space → FPW.LogTheta → ℂ",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.moving._proof_1",
+   "FPW.CenterParameters.s",
+   "FPW.IncidentWallBasis.y",
+   "FPW.LogTheta",
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 74,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.fixed",
+  "type": "FPW.LogTheta → ℂ",
+  "uses": [
+   "FPW.CenterParameters.T._proof_1",
+   "FPW.CenterParameters.a",
+   "FPW.LogTheta",
+   "FPW.diskSource"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 75,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.sigma",
+  "type": "FPW.ModeBanach.Space → ↥FPW.LogCircleL2 → ↥FPW.LogCircleL2 → FPW.Field",
+  "uses": [
+   "FPW.CenterParameters.fixed",
+   "FPW.CenterParameters.moving",
+   "FPW.Field",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.centerTwoLayers",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 76,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.far",
+  "type": "FPW.ModeBanach.Space → ↥FPW.LogCircleL2 → ↥FPW.LogCircleL2 → FPW.Field",
+  "uses": [
+   "FPW.CenterParameters.fixed",
+   "FPW.CenterParameters.moving",
+   "FPW.Field",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.centerTwoLayersFar",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 77,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.point",
+  "type": "FPW.ModeBanach.Space → ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpPullback.pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 79,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.fixed_source",
+  "type": "FPW.HankelArray.CenterSource FPW.CenterParameters.fixed (2 * FPW.CenterParameters.a)",
+  "uses": [
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.fixed",
+   "FPW.CenterParameters.ha",
+   "FPW.HankelArray.CenterSource",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.centerAuxSource"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 82,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape",
+  "type": "FPW.ModeBanach.Space → Prop",
+  "uses": [
+   "FPW.CenterParameters.GoodShape.mk",
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 82,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.casesOn",
+  "type": "{u : FPW.ModeBanach.Space} →\n  {motive : FPW.CenterParameters.GoodShape u → Sort u} →\n    (t : FPW.CenterParameters.GoodShape u) →\n      ((defect : FPW.IncidentWallBasis.defect FPW.CenterParameters.L FPW.CenterParameters.s u < 1 / 2) →\n          (trace : FPW.ModeBanach.traceBound FPW.CenterParameters.s * ‖u‖ ≤ 1 / 8) →\n            (gap :\n                (FPW.CenterParameters.a + FPW.CenterParameters.b) * (FPW.ModeBanach.traceBound FPW.CenterParameters.s * ‖u‖) ≤\n                  (FPW.CenterParameters.b - FPW.CenterParameters.a) / 4) →\n              motive ⋯) →\n        motive t",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.mk",
+   "FPW.CenterParameters.GoodShape.rec",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.s",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 82,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.mk",
+  "type": "∀ {u : FPW.ModeBanach.Space},\n  FPW.IncidentWallBasis.defect FPW.CenterParameters.L FPW.CenterParameters.s u < 1 / 2 →\n    FPW.ModeBanach.traceBound FPW.CenterParameters.s * ‖u‖ ≤ 1 / 8 →\n      (FPW.CenterParameters.a + FPW.CenterParameters.b) * (FPW.ModeBanach.traceBound FPW.CenterParameters.s * ‖u‖) ≤\n          (FPW.CenterParameters.b - FPW.CenterParameters.a) / 4 →\n        FPW.CenterParameters.GoodShape u",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.mk",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.s",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 82,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.rec",
+  "type": "{u : FPW.ModeBanach.Space} →\n  {motive : FPW.CenterParameters.GoodShape u → Sort u} →\n    ((defect : FPW.IncidentWallBasis.defect FPW.CenterParameters.L FPW.CenterParameters.s u < 1 / 2) →\n        (trace : FPW.ModeBanach.traceBound FPW.CenterParameters.s * ‖u‖ ≤ 1 / 8) →\n          (gap :\n              (FPW.CenterParameters.a + FPW.CenterParameters.b) * (FPW.ModeBanach.traceBound FPW.CenterParameters.s * ‖u‖) ≤\n                (FPW.CenterParameters.b - FPW.CenterParameters.a) / 4) →\n            motive ⋯) →\n      (t : FPW.CenterParameters.GoodShape u) → motive t",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.mk",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.s",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 82,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.recOn",
+  "type": "{u : FPW.ModeBanach.Space} →\n  {motive : FPW.CenterParameters.GoodShape u → Sort u} →\n    (t : FPW.CenterParameters.GoodShape u) →\n      ((defect : FPW.IncidentWallBasis.defect FPW.CenterParameters.L FPW.CenterParameters.s u < 1 / 2) →\n          (trace : FPW.ModeBanach.traceBound FPW.CenterParameters.s * ‖u‖ ≤ 1 / 8) →\n            (gap :\n                (FPW.CenterParameters.a + FPW.CenterParameters.b) * (FPW.ModeBanach.traceBound FPW.CenterParameters.s * ‖u‖) ≤\n                  (FPW.CenterParameters.b - FPW.CenterParameters.a) / 4) →\n              motive ⋯) →\n        motive t",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.mk",
+   "FPW.CenterParameters.GoodShape.rec",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.s",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 83,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.defect",
+  "type": "∀ {u : FPW.ModeBanach.Space},\n  FPW.CenterParameters.GoodShape u → FPW.IncidentWallBasis.defect FPW.CenterParameters.L FPW.CenterParameters.s u < 1 / 2",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.s",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 84,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.trace",
+  "type": "∀ {u : FPW.ModeBanach.Space}, FPW.CenterParameters.GoodShape u → FPW.ModeBanach.traceBound FPW.CenterParameters.s * ‖u‖ ≤ 1 / 8",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 85,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.gap",
+  "type": "∀ {u : FPW.ModeBanach.Space},\n  FPW.CenterParameters.GoodShape u →\n    (FPW.CenterParameters.a + FPW.CenterParameters.b) * (FPW.ModeBanach.traceBound FPW.CenterParameters.s * ‖u‖) ≤\n      (FPW.CenterParameters.b - FPW.CenterParameters.a) / 4",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 87,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.eventually_good",
+  "type": "∀ᶠ (u : FPW.ModeBanach.Space) in nhds 0, FPW.CenterParameters.GoodShape u",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.mk",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.hab",
+   "FPW.CenterParameters.s",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.IncidentWallBasis.eventually_defect_lt",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair",
+   "FPW.eventually_small_wall_bounds"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 94,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.small",
+  "type": "∀ {u : FPW.ModeBanach.Space},\n  FPW.CenterParameters.GoodShape u →\n    FPW.WarpCylinder.Small FPW.CenterParameters.T FPW.CenterParameters.s (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.defect",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.coeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 97,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.budget_lt",
+  "type": "∀ {u : FPW.ModeBanach.Space},\n  FPW.CenterParameters.GoodShape u →\n    FPW.WarpCylinder.budget FPW.CenterParameters.T FPW.CenterParameters.s\n        (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u) <\n      1 / 2",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.defect",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.budget_nonneg",
+   "FPW.WarpCylinder.coeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 102,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.radius_lt",
+  "type": "∀ {u : FPW.ModeBanach.Space},\n  FPW.CenterParameters.GoodShape u →\n    FPW.CenterParameters.baseRadius *\n        (1 +\n          FPW.WarpCylinder.budget FPW.CenterParameters.T FPW.CenterParameters.s\n            (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)) <\n      FPW.CenterParameters.A",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.budget_lt",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.baseRadius",
+   "FPW.CenterParameters.baseRadius_pos",
+   "FPW.CenterParameters.h2RA",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.coeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 107,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.point_mem",
+  "type": "∀ {u : FPW.ModeBanach.Space},\n  FPW.CenterParameters.GoodShape u →\n    ∀ x ∈ Set.Icc 0 FPW.CenterParameters.T, ∀ (t : ℝ), FPW.CenterParameters.point u x t ∈ Metric.ball 0 FPW.CenterParameters.A",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.radius_lt",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.point",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpPullback.pos_mem_ball"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 111,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.embedding",
+  "type": "∀ {u : FPW.ModeBanach.Space},\n  FPW.CenterParameters.GoodShape u →\n    Topology.IsClosedEmbedding\n      (FPW.WarpCylinder.chart FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u))",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.small",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.chart",
+   "FPW.WarpCylinder.chart_embedding",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 115,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.moving_source",
+  "type": "∀ {u : FPW.ModeBanach.Space},\n  FPW.CenterParameters.GoodShape u → FPW.HankelArray.CenterSource (FPW.CenterParameters.moving u) (2 * FPW.CenterParameters.a)",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.defect",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.moving",
+   "FPW.CenterParameters.moving._proof_1",
+   "FPW.CenterParameters.moving.eq_1",
+   "FPW.CenterParameters.s",
+   "FPW.HankelArray.CenterSource",
+   "FPW.HankelArray.CenterSource.mk",
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_inner_norm_upper",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.IncidentWallBasis.inner_mem",
+   "FPW.IncidentWallBasis.y",
+   "FPW.IncidentWallBasis.y_continuous",
+   "FPW.IncidentWallBasis.y_real",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 125,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.continuous",
+  "type": "∀ {u : FPW.ModeBanach.Space}, FPW.CenterParameters.GoodShape u → ∀ (p q : ↥FPW.LogCircleL2), Continuous (FPW.CenterParameters.sigma u p q)",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.defect",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.half_pos",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.s",
+   "FPW.CenterParameters.sigma",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.IncidentWallBasis.exists_y_lower",
+   "FPW.IncidentWallBasis.y",
+   "FPW.IncidentWallBasis.y_continuous",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.centerTwoLayers_continuous_global",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 132,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.radiator",
+  "type": "∀ {u : FPW.ModeBanach.Space},\n  FPW.CenterParameters.GoodShape u →\n    ∀ (p q : ↥FPW.LogCircleL2) {H : Set ℂ},\n      FPW.Jordan H →\n        frontier H = Set.range (FPW.CenterParameters.inner u) →\n          FPW.Radiator 1 H (FPW.CenterParameters.sigma u p q) (FPW.CenterParameters.far u p q)",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.defect",
+   "FPW.CenterParameters.GoodShape.trace",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.far",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.inner",
+   "FPW.CenterParameters.s",
+   "FPW.CenterParameters.sigma",
+   "FPW.IncidentWallBasis.centerTwoLayers_radiator_jordan",
+   "FPW.Jordan",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.Radiator",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked",
+  "type": "FPW.ModeBanach.Space → ℂ ≃ₜ ℂ → Prop",
+  "uses": [
+   "FPW.CenterParameters.Marked.mk",
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.casesOn",
+  "type": "{u : FPW.ModeBanach.Space} →\n  {e : ℂ ≃ₜ ℂ} →\n    {motive : FPW.CenterParameters.Marked u e → Sort u} →\n      (t : FPW.CenterParameters.Marked u e) →\n        ((good : FPW.CenterParameters.GoodShape u) →\n            (origin : e 0 = 0) →\n              (outside : ∀ (z : ℂ), 2 * FPW.CenterParameters.A ≤ ‖z‖ → e z = z) →\n                (hi : FPW.shapeWall e FPW.CenterParameters.a = FPW.CenterParameters.inner u) →\n                  (ho : FPW.shapeWall e FPW.CenterParameters.b = FPW.CenterParameters.outer u) →\n                    (bound : closure (FPW.shapeDomain e FPW.CenterParameters.b) ⊆ Metric.ball 0 (2 * FPW.CenterParameters.A)) →\n                      (geometry :\n                          AnalyticOnNhd ℝ (FPW.CenterParameters.inner u) Set.univ →\n                            AnalyticOnNhd ℝ (FPW.CenterParameters.outer u) Set.univ →\n                              FPW.ShapeGeometry FPW.CenterParameters.A (FPW.shapeDomain e FPW.CenterParameters.a)\n                                (FPW.shapeDomain e FPW.CenterParameters.b)) →\n                        motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.mk",
+   "FPW.CenterParameters.Marked.rec",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.inner",
+   "FPW.CenterParameters.outer",
+   "FPW.ModeBanach.Space",
+   "FPW.ShapeGeometry",
+   "FPW.shapeDomain",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.mk",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n  FPW.CenterParameters.GoodShape u →\n    e 0 = 0 →\n      (∀ (z : ℂ), 2 * FPW.CenterParameters.A ≤ ‖z‖ → e z = z) →\n        FPW.shapeWall e FPW.CenterParameters.a = FPW.CenterParameters.inner u →\n          FPW.shapeWall e FPW.CenterParameters.b = FPW.CenterParameters.outer u →\n            closure (FPW.shapeDomain e FPW.CenterParameters.b) ⊆ Metric.ball 0 (2 * FPW.CenterParameters.A) →\n              (AnalyticOnNhd ℝ (FPW.CenterParameters.inner u) Set.univ →\n                  AnalyticOnNhd ℝ (FPW.CenterParameters.outer u) Set.univ →\n                    FPW.ShapeGeometry FPW.CenterParameters.A (FPW.shapeDomain e FPW.CenterParameters.a)\n                      (FPW.shapeDomain e FPW.CenterParameters.b)) →\n                FPW.CenterParameters.Marked u e",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.mk",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.inner",
+   "FPW.CenterParameters.outer",
+   "FPW.ModeBanach.Space",
+   "FPW.ShapeGeometry",
+   "FPW.shapeDomain",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.rec",
+  "type": "{u : FPW.ModeBanach.Space} →\n  {e : ℂ ≃ₜ ℂ} →\n    {motive : FPW.CenterParameters.Marked u e → Sort u} →\n      ((good : FPW.CenterParameters.GoodShape u) →\n          (origin : e 0 = 0) →\n            (outside : ∀ (z : ℂ), 2 * FPW.CenterParameters.A ≤ ‖z‖ → e z = z) →\n              (hi : FPW.shapeWall e FPW.CenterParameters.a = FPW.CenterParameters.inner u) →\n                (ho : FPW.shapeWall e FPW.CenterParameters.b = FPW.CenterParameters.outer u) →\n                  (bound : closure (FPW.shapeDomain e FPW.CenterParameters.b) ⊆ Metric.ball 0 (2 * FPW.CenterParameters.A)) →\n                    (geometry :\n                        AnalyticOnNhd ℝ (FPW.CenterParameters.inner u) Set.univ →\n                          AnalyticOnNhd ℝ (FPW.CenterParameters.outer u) Set.univ →\n                            FPW.ShapeGeometry FPW.CenterParameters.A (FPW.shapeDomain e FPW.CenterParameters.a)\n                              (FPW.shapeDomain e FPW.CenterParameters.b)) →\n                      motive ⋯) →\n        (t : FPW.CenterParameters.Marked u e) → motive t",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.mk",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.inner",
+   "FPW.CenterParameters.outer",
+   "FPW.ModeBanach.Space",
+   "FPW.ShapeGeometry",
+   "FPW.shapeDomain",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 138,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.recOn",
+  "type": "{u : FPW.ModeBanach.Space} →\n  {e : ℂ ≃ₜ ℂ} →\n    {motive : FPW.CenterParameters.Marked u e → Sort u} →\n      (t : FPW.CenterParameters.Marked u e) →\n        ((good : FPW.CenterParameters.GoodShape u) →\n            (origin : e 0 = 0) →\n              (outside : ∀ (z : ℂ), 2 * FPW.CenterParameters.A ≤ ‖z‖ → e z = z) →\n                (hi : FPW.shapeWall e FPW.CenterParameters.a = FPW.CenterParameters.inner u) →\n                  (ho : FPW.shapeWall e FPW.CenterParameters.b = FPW.CenterParameters.outer u) →\n                    (bound : closure (FPW.shapeDomain e FPW.CenterParameters.b) ⊆ Metric.ball 0 (2 * FPW.CenterParameters.A)) →\n                      (geometry :\n                          AnalyticOnNhd ℝ (FPW.CenterParameters.inner u) Set.univ →\n                            AnalyticOnNhd ℝ (FPW.CenterParameters.outer u) Set.univ →\n                              FPW.ShapeGeometry FPW.CenterParameters.A (FPW.shapeDomain e FPW.CenterParameters.a)\n                                (FPW.shapeDomain e FPW.CenterParameters.b)) →\n                        motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.mk",
+   "FPW.CenterParameters.Marked.rec",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.inner",
+   "FPW.CenterParameters.outer",
+   "FPW.ModeBanach.Space",
+   "FPW.ShapeGeometry",
+   "FPW.shapeDomain",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 139,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.good",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ}, FPW.CenterParameters.Marked u e → FPW.CenterParameters.GoodShape u",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.Marked",
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 140,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.origin",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ}, FPW.CenterParameters.Marked u e → e 0 = 0",
+  "uses": [
+   "FPW.CenterParameters.Marked",
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 141,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.outside",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ}, FPW.CenterParameters.Marked u e → ∀ (z : ℂ), 2 * FPW.CenterParameters.A ≤ ‖z‖ → e z = z",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.Marked",
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 142,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.hi",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ}, FPW.CenterParameters.Marked u e → FPW.shapeWall e FPW.CenterParameters.a = FPW.CenterParameters.inner u",
+  "uses": [
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.inner",
+   "FPW.ModeBanach.Space",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 143,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.ho",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ}, FPW.CenterParameters.Marked u e → FPW.shapeWall e FPW.CenterParameters.b = FPW.CenterParameters.outer u",
+  "uses": [
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.outer",
+   "FPW.ModeBanach.Space",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 144,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.bound",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n  FPW.CenterParameters.Marked u e → closure (FPW.shapeDomain e FPW.CenterParameters.b) ⊆ Metric.ball 0 (2 * FPW.CenterParameters.A)",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.b",
+   "FPW.ModeBanach.Space",
+   "FPW.shapeDomain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 145,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.geometry",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n  FPW.CenterParameters.Marked u e →\n    AnalyticOnNhd ℝ (FPW.CenterParameters.inner u) Set.univ →\n      AnalyticOnNhd ℝ (FPW.CenterParameters.outer u) Set.univ →\n        FPW.ShapeGeometry FPW.CenterParameters.A (FPW.shapeDomain e FPW.CenterParameters.a) (FPW.shapeDomain e FPW.CenterParameters.b)",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.inner",
+   "FPW.CenterParameters.outer",
+   "FPW.ModeBanach.Space",
+   "FPW.ShapeGeometry",
+   "FPW.shapeDomain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 148,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.marked",
+  "type": "∀ {u : FPW.ModeBanach.Space}, FPW.CenterParameters.GoodShape u → ∃ e, FPW.CenterParameters.Marked u e",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.gap",
+   "FPW.CenterParameters.GoodShape.trace",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.mk",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.hT",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hab",
+   "FPW.CenterParameters.hb",
+   "FPW.CenterParameters.hbA",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.smallWallTrace_ev",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair",
+   "FPW.SmallWallTrace",
+   "FPW.extend_small_wall_displacements",
+   "FPW.shapeDomain_closure_in_ball",
+   "FPW.shapeGeometry_of_recoveredWalls",
+   "FPW.shapeHomeomorph",
+   "FPW.shapeHomeomorph_apply",
+   "FPW.shapeWall_eq_recoveredWall",
+   "FPW.shape_displacement_bound_of_zero",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 166,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.eventually_marked",
+  "type": "∀ᶠ (u : FPW.ModeBanach.Space) in nhds 0, ∃ e, FPW.CenterParameters.Marked u e",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.marked",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.eventually_good",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 169,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.exists_radius",
+  "type": "∃ r, 0 < r ∧ ∀ u ∈ Metric.closedBall 0 r, ∃ e, FPW.CenterParameters.Marked u e",
+  "uses": [
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.eventually_marked",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 173,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.half_subset",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n  FPW.CenterParameters.Marked u e → Metric.closedBall 0 (FPW.CenterParameters.a / 2) ⊆ FPW.shapeDomain e FPW.CenterParameters.a",
+  "uses": [
+   "FPW.CenterParameters.GoodShape.defect",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.good",
+   "FPW.CenterParameters.Marked.hi",
+   "FPW.CenterParameters.Marked.origin",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.s",
+   "FPW.IncidentWallBasis.closedBall_half_subset",
+   "FPW.ModeBanach.Space",
+   "FPW.shapeDomain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 176,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.inner_frontier",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n  FPW.CenterParameters.Marked u e → frontier (FPW.shapeDomain e FPW.CenterParameters.a) = Set.range (FPW.CenterParameters.inner u)",
+  "uses": [
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.hi",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.inner",
+   "FPW.ModeBanach.Space",
+   "FPW.shapeDomain",
+   "FPW.shapeWall",
+   "FPW.shapeWall_range"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 179,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.outer_frontier",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n  FPW.CenterParameters.Marked u e → frontier (FPW.shapeDomain e FPW.CenterParameters.b) = Set.range (FPW.CenterParameters.outer u)",
+  "uses": [
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.ho",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.hb",
+   "FPW.CenterParameters.outer",
+   "FPW.ModeBanach.Space",
+   "FPW.shapeDomain",
+   "FPW.shapeWall",
+   "FPW.shapeWall_range"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 182,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.inner_bound",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n  FPW.CenterParameters.Marked u e → closure (FPW.shapeDomain e FPW.CenterParameters.a) ⊆ Metric.ball 0 (2 * FPW.CenterParameters.A)",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.bound",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hab",
+   "FPW.ModeBanach.Space",
+   "FPW.shapeDomain",
+   "FPW.shapeDomain_nested"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 185,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.exterior",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n  FPW.CenterParameters.Marked u e →\n    ∀ {x : ℝ},\n      x ∈ Set.Ioc 0 FPW.CenterParameters.T → ∀ (t : ℝ), FPW.CenterParameters.point u x t ∈ FPW.exterior (FPW.shapeDomain e FPW.CenterParameters.a)",
+  "uses": [
+   "FPW.CenterParameters.GoodShape.small",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.good",
+   "FPW.CenterParameters.Marked.hi",
+   "FPW.CenterParameters.Marked.ho",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.gap_eq",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hab",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.point",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P_mem_exterior",
+   "FPW.exterior",
+   "FPW.shapeDomain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 189,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.in_outer",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n  FPW.CenterParameters.Marked u e →\n    ∀ {x : ℝ}, x ∈ Set.Ico 0 FPW.CenterParameters.L → ∀ (t : ℝ), FPW.CenterParameters.point u x t ∈ FPW.shapeDomain e FPW.CenterParameters.b",
+  "uses": [
+   "FPW.CenterParameters.GoodShape.small",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.good",
+   "FPW.CenterParameters.Marked.hi",
+   "FPW.CenterParameters.Marked.ho",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.gap_eq",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hab",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.point",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P_mem_outer",
+   "FPW.shapeDomain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 193,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.radiator",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n  FPW.CenterParameters.Marked u e →\n    ∀ (p q : ↥FPW.LogCircleL2),\n      FPW.Radiator 1 (FPW.shapeDomain e FPW.CenterParameters.a) (FPW.CenterParameters.sigma u p q) (FPW.CenterParameters.far u p q)",
+  "uses": [
+   "FPW.CenterParameters.GoodShape.defect",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.good",
+   "FPW.CenterParameters.Marked.hi",
+   "FPW.CenterParameters.Marked.origin",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.far",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.s",
+   "FPW.CenterParameters.sigma",
+   "FPW.IncidentWallBasis.centerTwoLayers_radiator_shape",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.Radiator",
+   "FPW.logCircleMeasure",
+   "FPW.shapeDomain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 200,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.local_cylinder",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n  FPW.CenterParameters.Marked u e →\n    ∀ {v : FPW.Field},\n      FPW.Helmholtz 1 v (Metric.ball 0 FPW.CenterParameters.A) →\n        ∀ (p q : ↥FPW.LogCircleL2),\n          FPW.WallModes.Cylinder FPW.CenterParameters.L FPW.CenterParameters.a FPW.CenterParameters.s u\n              (FPW.WarpPullback.U FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)\n                (v + FPW.CenterParameters.sigma u p q))\n              (FPW.WarpPullback.Ux FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)\n                (v + FPW.CenterParameters.sigma u p q))\n              (FPW.WarpPullback.Uxx FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)\n                (v + FPW.CenterParameters.sigma u p q))\n              (FPW.WarpPullback.Ut FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)\n                (v + FPW.CenterParameters.sigma u p q))\n              (FPW.WarpPullback.Utt FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)\n                (v + FPW.CenterParameters.sigma u p q)) ∧\n            ContinuousOn\n              (Function.uncurry\n                (FPW.WarpPullback.Ux FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)\n                  (v + FPW.CenterParameters.sigma u p q)))\n              (Set.Icc FPW.CenterParameters.L FPW.CenterParameters.T ×ˢ Set.univ)",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape.point_mem",
+   "FPW.CenterParameters.GoodShape.small",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.good",
+   "FPW.CenterParameters.Marked.hi",
+   "FPW.CenterParameters.Marked.ho",
+   "FPW.CenterParameters.Marked.radiator",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.far",
+   "FPW.CenterParameters.gap_eq",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hab",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.s",
+   "FPW.CenterParameters.sigma",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.Cylinder",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.Ut",
+   "FPW.WarpPullback.Utt",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.Uxx",
+   "FPW.WarpPullback.local_cylinder",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 209,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.terminal",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n  FPW.CenterParameters.Marked u e →\n    ∀ {v : FPW.Field},\n      FPW.Helmholtz 1 v (Metric.ball 0 FPW.CenterParameters.A) →\n        ∀ {p q : ↥FPW.LogCircleL2},\n          (∀ (t : ℝ), (v + FPW.CenterParameters.sigma u p q) (FPW.CenterParameters.inner u t) = 0) →\n            ∀ {z : ↥FPW.StripEndpoint},\n              (FPW.StripPacked.endpoint FPW.CenterParameters.s z = fun n =>\n                  FPW.WallModes.mode\n                    (FPW.WarpPullback.U FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)\n                      (v + FPW.CenterParameters.sigma u p q))\n                    n FPW.CenterParameters.T) →\n                ∀ (K : ℕ),\n                  FPW.WallSolution.Terminal FPW.CenterParameters.L FPW.CenterParameters.a FPW.CenterParameters.s K u z\n                    (FPW.WallModes.mode\n                      (FPW.WarpPullback.U FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)\n                        (v + FPW.CenterParameters.sigma u p q)))\n                    (FPW.WallModes.mode\n                      (FPW.WarpPullback.Ux FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)\n                        (v + FPW.CenterParameters.sigma u p q)))",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape.point_mem",
+   "FPW.CenterParameters.GoodShape.small",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.good",
+   "FPW.CenterParameters.Marked.hi",
+   "FPW.CenterParameters.Marked.ho",
+   "FPW.CenterParameters.Marked.radiator",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.far",
+   "FPW.CenterParameters.gap_eq",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hab",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.inner",
+   "FPW.CenterParameters.s",
+   "FPW.CenterParameters.sigma",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.StripEndpoint",
+   "FPW.StripPacked.endpoint",
+   "FPW.WallModes.mode",
+   "FPW.WallSolution.Terminal",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.local_terminal",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 220,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.inner_mem",
+  "type": "∀ {u : FPW.ModeBanach.Space}, FPW.CenterParameters.GoodShape u → ∀ (t : ℝ), FPW.CenterParameters.inner u t ∈ Metric.ball 0 FPW.CenterParameters.A",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.point_mem",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.hT",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.inner",
+   "FPW.CenterParameters.point",
+   "FPW.CenterParameters.point.eq_1",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_inner",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.pos.eq_1",
+   "FPW.recoveredWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 224,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.outer_mem",
+  "type": "∀ {u : FPW.ModeBanach.Space}, FPW.CenterParameters.GoodShape u → ∀ (t : ℝ), FPW.CenterParameters.outer u t ∈ Metric.ball 0 FPW.CenterParameters.A",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.point_mem",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.T._proof_1",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.gap_eq",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.outer",
+   "FPW.CenterParameters.point",
+   "FPW.CenterParameters.point.eq_1",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_outer",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpPullback.pos",
+   "FPW.WarpPullback.pos.eq_1",
+   "FPW.recoveredWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 228,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.physical",
+  "type": "∀ {u : FPW.ModeBanach.Space},\n  FPW.CenterParameters.GoodShape u →\n    ∀ {v : FPW.Field},\n      FPW.Helmholtz 1 v (Metric.ball 0 FPW.CenterParameters.A) →\n        ∀ {p q : ↥FPW.LogCircleL2},\n          (∀ (t : ℝ), (v + FPW.CenterParameters.sigma u p q) (FPW.CenterParameters.inner u t) = 0) →\n            FPW.WallSolution.Physical FPW.CenterParameters.L FPW.CenterParameters.a FPW.CenterParameters.s u\n              (FPW.WallModes.mode\n                (FPW.WarpPullback.U FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)\n                  (v + FPW.CenterParameters.sigma u p q)))\n              (FPW.WallModes.mode\n                (FPW.WarpPullback.Ux FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)\n                  (v + FPW.CenterParameters.sigma u p q)))",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.marked",
+   "FPW.CenterParameters.GoodShape.point_mem",
+   "FPW.CenterParameters.GoodShape.small",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.hi",
+   "FPW.CenterParameters.Marked.ho",
+   "FPW.CenterParameters.Marked.radiator",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.far",
+   "FPW.CenterParameters.gap_eq",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.ha",
+   "FPW.CenterParameters.hab",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.inner",
+   "FPW.CenterParameters.s",
+   "FPW.CenterParameters.sigma",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.WallModes.mode",
+   "FPW.WallSolution.Physical",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpPullback.U",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.local_physical",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 237,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.Ux_add",
+  "type": "∀ {u : FPW.ModeBanach.Space},\n  FPW.CenterParameters.GoodShape u →\n    ∀ {v : FPW.Field},\n      FPW.Helmholtz 1 v (Metric.ball 0 FPW.CenterParameters.A) →\n        ∀ (p q : ↥FPW.LogCircleL2) {x : ℝ},\n          x ∈ Set.Ioc 0 FPW.CenterParameters.T →\n            ∀ (t : ℝ),\n              FPW.WarpPullback.Ux FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)\n                  (v + FPW.CenterParameters.sigma u p q) x t =\n                FPW.WarpPullback.Ux FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u) v x t +\n                  FPW.WarpPullback.Ux FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)\n                    (FPW.CenterParameters.sigma u p q) x t",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.marked",
+   "FPW.CenterParameters.GoodShape.point_mem",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.exterior",
+   "FPW.CenterParameters.Marked.radiator",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.far",
+   "FPW.CenterParameters.s",
+   "FPW.CenterParameters.sigma",
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpPullback.Ux",
+   "FPW.WarpPullback.Ux_add",
+   "FPW.logCircleMeasure",
+   "FPW.shapeDomain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 247,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.exists_rotating_radius",
+  "type": "∀ {P : FPW.ModeBanach.Space → Prop},\n  (∀ᶠ (u : FPW.ModeBanach.Space) in nhds 0, P u) →\n    ∃ r,\n      0 < r ∧\n        ∀ u ∈ Metric.closedBall 0 r,\n          P u ∧\n            FPW.CenterParameters.GoodShape u ∧\n              ∀ (α : ℝ), P (FPW.ModeBanach.rotate α u) ∧ FPW.CenterParameters.GoodShape (FPW.ModeBanach.rotate α u)",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.eventually_good",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBanach.rotate_norm",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.A._proof_1",
+  "type": "(9 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.GoodShape.mk._flat_ctor",
+  "type": "∀ {u : FPW.ModeBanach.Space},\n  FPW.IncidentWallBasis.defect FPW.CenterParameters.L FPW.CenterParameters.s u < 1 / 2 →\n    FPW.ModeBanach.traceBound FPW.CenterParameters.s * ‖u‖ ≤ 1 / 8 →\n      (FPW.CenterParameters.a + FPW.CenterParameters.b) * (FPW.ModeBanach.traceBound FPW.CenterParameters.s * ‖u‖) ≤\n          (FPW.CenterParameters.b - FPW.CenterParameters.a) / 4 →\n        FPW.CenterParameters.GoodShape u",
+  "uses": [
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.GoodShape.mk",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.s",
+   "FPW.IncidentWallBasis.defect",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.L.eq_1",
+  "type": "FPW.CenterParameters.L = Real.log (FPW.CenterParameters.b / FPW.CenterParameters.a)",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.Marked.mk._flat_ctor",
+  "type": "∀ {u : FPW.ModeBanach.Space} {e : ℂ ≃ₜ ℂ},\n  FPW.CenterParameters.GoodShape u →\n    e 0 = 0 →\n      (∀ (z : ℂ), 2 * FPW.CenterParameters.A ≤ ‖z‖ → e z = z) →\n        FPW.shapeWall e FPW.CenterParameters.a = FPW.CenterParameters.inner u →\n          FPW.shapeWall e FPW.CenterParameters.b = FPW.CenterParameters.outer u →\n            closure (FPW.shapeDomain e FPW.CenterParameters.b) ⊆ Metric.ball 0 (2 * FPW.CenterParameters.A) →\n              (AnalyticOnNhd ℝ (FPW.CenterParameters.inner u) Set.univ →\n                  AnalyticOnNhd ℝ (FPW.CenterParameters.outer u) Set.univ →\n                    FPW.ShapeGeometry FPW.CenterParameters.A (FPW.shapeDomain e FPW.CenterParameters.a)\n                      (FPW.shapeDomain e FPW.CenterParameters.b)) →\n                FPW.CenterParameters.Marked u e",
+  "uses": [
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.GoodShape",
+   "FPW.CenterParameters.Marked",
+   "FPW.CenterParameters.Marked.mk",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.inner",
+   "FPW.CenterParameters.outer",
+   "FPW.ModeBanach.Space",
+   "FPW.ShapeGeometry",
+   "FPW.shapeDomain",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.T._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.T.eq_1",
+  "type": "FPW.CenterParameters.T = 2 * FPW.CenterParameters.L",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.T._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.baseRadius.eq_1",
+  "type": "FPW.CenterParameters.baseRadius = FPW.CenterParameters.a * Real.exp FPW.CenterParameters.T",
+  "uses": [
+   "FPW.CenterParameters.T",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.baseRadius"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.moving._proof_1",
+  "type": "0 ≤ FPW.CenterParameters.L",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.hL"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.moving.eq_1",
+  "type": "∀ (u : FPW.ModeBanach.Space),\n  FPW.CenterParameters.moving u = FPW.IncidentWallBasis.y FPW.CenterParameters.a FPW.CenterParameters.moving._proof_1 FPW.CenterParameters.hs u",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.moving",
+   "FPW.CenterParameters.moving._proof_1",
+   "FPW.CenterParameters.s",
+   "FPW.IncidentWallBasis.y",
+   "FPW.LogTheta",
+   "FPW.ModeBanach.Space"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.CenterParameters",
+  "module": "FPW.CenterParameters",
+  "name": "FPW.CenterParameters.point.eq_1",
+  "type": "∀ (u : FPW.ModeBanach.Space),\n  FPW.CenterParameters.point u =\n    FPW.WarpPullback.pos FPW.CenterParameters.a (FPW.WarpCylinder.coeff FPW.CenterParameters.L FPW.CenterParameters.s u)",
+  "uses": [
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.point",
+   "FPW.CenterParameters.s",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpPullback.pos"
+  ]
+ }
+]

@@ -1,0 +1,855 @@
+[
+ {
+  "kind": "other",
+  "line": 16,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry",
+  "type": "ℝ → Set ℂ → Set ℂ → Prop",
+  "uses": [
+   "FPW.ShapeGeometry.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 16,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.casesOn",
+  "type": "{A : ℝ} →\n  {H O : Set ℂ} →\n    {motive : FPW.ShapeGeometry A H O → Sort u} →\n      (t : FPW.ShapeGeometry A H O) →\n        ((inner_jordan : FPW.Jordan H) →\n            (outer_jordan : FPW.Jordan O) →\n              (inner_connected : IsConnected (FPW.exterior H)) →\n                (outer_connected : IsConnected (FPW.exterior O)) →\n                  (inner_bound : closure H ⊆ Metric.closedBall 0 (2 * A)) →\n                    (outer_bound : closure O ⊆ Metric.closedBall 0 (2 * A)) →\n                      (nested : closure H ⊆ O) → (strict : H ⊂ O) → (gap : ∃ z ∈ O, z ∉ closure H) → motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.ShapeGeometry",
+   "FPW.ShapeGeometry.mk",
+   "FPW.ShapeGeometry.rec",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 16,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.mk",
+  "type": "∀ {A : ℝ} {H O : Set ℂ},\n  FPW.Jordan H →\n    FPW.Jordan O →\n      IsConnected (FPW.exterior H) →\n        IsConnected (FPW.exterior O) →\n          closure H ⊆ Metric.closedBall 0 (2 * A) →\n            closure O ⊆ Metric.closedBall 0 (2 * A) → closure H ⊆ O → H ⊂ O → (∃ z ∈ O, z ∉ closure H) → FPW.ShapeGeometry A H O",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.ShapeGeometry",
+   "FPW.ShapeGeometry.mk",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 16,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.rec",
+  "type": "{A : ℝ} →\n  {H O : Set ℂ} →\n    {motive : FPW.ShapeGeometry A H O → Sort u} →\n      ((inner_jordan : FPW.Jordan H) →\n          (outer_jordan : FPW.Jordan O) →\n            (inner_connected : IsConnected (FPW.exterior H)) →\n              (outer_connected : IsConnected (FPW.exterior O)) →\n                (inner_bound : closure H ⊆ Metric.closedBall 0 (2 * A)) →\n                  (outer_bound : closure O ⊆ Metric.closedBall 0 (2 * A)) →\n                    (nested : closure H ⊆ O) → (strict : H ⊂ O) → (gap : ∃ z ∈ O, z ∉ closure H) → motive ⋯) →\n        (t : FPW.ShapeGeometry A H O) → motive t",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.ShapeGeometry",
+   "FPW.ShapeGeometry.mk",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 16,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.recOn",
+  "type": "{A : ℝ} →\n  {H O : Set ℂ} →\n    {motive : FPW.ShapeGeometry A H O → Sort u} →\n      (t : FPW.ShapeGeometry A H O) →\n        ((inner_jordan : FPW.Jordan H) →\n            (outer_jordan : FPW.Jordan O) →\n              (inner_connected : IsConnected (FPW.exterior H)) →\n                (outer_connected : IsConnected (FPW.exterior O)) →\n                  (inner_bound : closure H ⊆ Metric.closedBall 0 (2 * A)) →\n                    (outer_bound : closure O ⊆ Metric.closedBall 0 (2 * A)) →\n                      (nested : closure H ⊆ O) → (strict : H ⊂ O) → (gap : ∃ z ∈ O, z ∉ closure H) → motive ⋯) →\n          motive t",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.ShapeGeometry",
+   "FPW.ShapeGeometry.mk",
+   "FPW.ShapeGeometry.rec",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 17,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.inner_jordan",
+  "type": "∀ {A : ℝ} {H O : Set ℂ}, FPW.ShapeGeometry A H O → FPW.Jordan H",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.ShapeGeometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 18,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.outer_jordan",
+  "type": "∀ {A : ℝ} {H O : Set ℂ}, FPW.ShapeGeometry A H O → FPW.Jordan O",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.ShapeGeometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 19,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.inner_connected",
+  "type": "∀ {A : ℝ} {H O : Set ℂ}, FPW.ShapeGeometry A H O → IsConnected (FPW.exterior H)",
+  "uses": [
+   "FPW.ShapeGeometry",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.outer_connected",
+  "type": "∀ {A : ℝ} {H O : Set ℂ}, FPW.ShapeGeometry A H O → IsConnected (FPW.exterior O)",
+  "uses": [
+   "FPW.ShapeGeometry",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.inner_bound",
+  "type": "∀ {A : ℝ} {H O : Set ℂ}, FPW.ShapeGeometry A H O → closure H ⊆ Metric.closedBall 0 (2 * A)",
+  "uses": [
+   "FPW.ShapeGeometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.outer_bound",
+  "type": "∀ {A : ℝ} {H O : Set ℂ}, FPW.ShapeGeometry A H O → closure O ⊆ Metric.closedBall 0 (2 * A)",
+  "uses": [
+   "FPW.ShapeGeometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.nested",
+  "type": "∀ {A : ℝ} {H O : Set ℂ}, FPW.ShapeGeometry A H O → closure H ⊆ O",
+  "uses": [
+   "FPW.ShapeGeometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 24,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.strict",
+  "type": "∀ {A : ℝ} {H O : Set ℂ}, FPW.ShapeGeometry A H O → H ⊂ O",
+  "uses": [
+   "FPW.ShapeGeometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.gap",
+  "type": "∀ {A : ℝ} {H O : Set ℂ}, FPW.ShapeGeometry A H O → ∃ z ∈ O, z ∉ closure H",
+  "uses": [
+   "FPW.ShapeGeometry"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "_private.FPW.ShapeGeometry.0.FPW.shape_approximates_id",
+  "type": "∀ {f : ℂ → ℂ} {K : NNReal}, LipschitzWith K f → ApproximatesLinearOn (fun z => z + f z) (↑(ContinuousLinearEquiv.refl ℝ ℂ)) Set.univ K",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 39,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeHomeomorph",
+  "type": "{f : ℂ → ℂ} → {K : NNReal} → LipschitzWith K f → K < 1 → ℂ ≃ₜ ℂ",
+  "uses": [
+   "FPW.shapeHomeomorph._proof_3",
+   "_private.FPW.ShapeGeometry.0.FPW.shape_approximates_id"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 45,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeHomeomorph_apply",
+  "type": "∀ {f : ℂ → ℂ} {K : NNReal} (hf : LipschitzWith K f) (hK : K < 1) (z : ℂ), (FPW.shapeHomeomorph hf hK) z = z + f z",
+  "uses": [
+   "FPW.shapeHomeomorph"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 48,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeHomeomorph_lipschitz",
+  "type": "∀ {f : ℂ → ℂ} {K : NNReal} (hf : LipschitzWith K f) (hK : K < 1), LipschitzWith (1 + K) ⇑(FPW.shapeHomeomorph hf hK)",
+  "uses": [
+   "FPW.shapeHomeomorph"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeHomeomorph_antilipschitz",
+  "type": "∀ {f : ℂ → ℂ} {K : NNReal} (hf : LipschitzWith K f) (hK : K < 1), AntilipschitzWith (1 - K)⁻¹ ⇑(FPW.shapeHomeomorph hf hK)",
+  "uses": [
+   "FPW.shapeHomeomorph"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeHomeomorph_norm_lower",
+  "type": "∀ {f : ℂ → ℂ} {K : NNReal} (hf : LipschitzWith K f) (hK : K < 1) (x y : ℂ),\n  (1 - ↑K) * ‖x - y‖ ≤ ‖(FPW.shapeHomeomorph hf hK) x - (FPW.shapeHomeomorph hf hK) y‖",
+  "uses": [
+   "FPW.shapeHomeomorph",
+   "FPW.shapeHomeomorph_apply"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 66,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeDomain",
+  "type": "ℂ ≃ₜ ℂ → ℝ → Set ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 68,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeWall",
+  "type": "ℂ ≃ₜ ℂ → ℝ → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 70,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeWall_apply",
+  "type": "∀ (e : ℂ ≃ₜ ℂ) (r t : ℝ), FPW.shapeWall e r t = e (↑r * FPW.wallPhase t)",
+  "uses": [
+   "FPW.shapeWall",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 74,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeDomain_closure",
+  "type": "∀ (e : ℂ ≃ₜ ℂ) {r : ℝ}, 0 < r → closure (FPW.shapeDomain e r) = ⇑e '' Metric.closedBall 0 r",
+  "uses": [
+   "FPW.shapeDomain",
+   "FPW.shapeDomain.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 78,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeWall_range",
+  "type": "∀ (e : ℂ ≃ₜ ℂ) {r : ℝ}, 0 < r → Set.range (FPW.shapeWall e r) = frontier (FPW.shapeDomain e r)",
+  "uses": [
+   "FPW.shapeDomain",
+   "FPW.shapeDomain.eq_1",
+   "FPW.shapeWall",
+   "FPW.shapeWall.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 83,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeWall_eq_iff",
+  "type": "∀ (e : ℂ ≃ₜ ℂ) {r : ℝ}, 0 < r → ∀ (t u : ℝ), FPW.shapeWall e r t = FPW.shapeWall e r u ↔ ∃ n, t - u = ↑n * (2 * Real.pi)",
+  "uses": [
+   "FPW.shapeWall",
+   "FPW.shapeWall.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 93,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeWall_deriv_lower",
+  "type": "∀ {f : ℂ → ℂ} {K : NNReal} (hf : LipschitzWith K f) (hK : K < 1) {r : ℝ},\n  0 < r →\n    ∀ {t : ℝ},\n      DifferentiableAt ℝ (FPW.shapeWall (FPW.shapeHomeomorph hf hK) r) t → (1 - ↑K) * r ≤ ‖deriv (FPW.shapeWall (FPW.shapeHomeomorph hf hK) r) t‖",
+  "uses": [
+   "FPW.shapeHomeomorph",
+   "FPW.shapeHomeomorph_norm_lower",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 109,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeWall_deriv_ne_zero",
+  "type": "∀ {f : ℂ → ℂ} {K : NNReal} (hf : LipschitzWith K f) (hK : K < 1) {r : ℝ},\n  0 < r →\n    ∀ {t : ℝ}, DifferentiableAt ℝ (FPW.shapeWall (FPW.shapeHomeomorph hf hK) r) t → deriv (FPW.shapeWall (FPW.shapeHomeomorph hf hK) r) t ≠ 0",
+  "uses": [
+   "FPW.shapeHomeomorph",
+   "FPW.shapeWall",
+   "FPW.shapeWall_deriv_lower"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 116,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.jordan_shapeDomain",
+  "type": "∀ {f : ℂ → ℂ} {K : NNReal} (hf : LipschitzWith K f) (hK : K < 1) {r : ℝ},\n  0 < r → AnalyticOnNhd ℝ (FPW.shapeWall (FPW.shapeHomeomorph hf hK) r) Set.univ → FPW.Jordan (FPW.shapeDomain (FPW.shapeHomeomorph hf hK) r)",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.Jordan._proof_1",
+   "FPW.jordan_ball",
+   "FPW.shapeDomain",
+   "FPW.shapeHomeomorph",
+   "FPW.shapeWall",
+   "FPW.shapeWall_deriv_ne_zero",
+   "FPW.shapeWall_eq_iff",
+   "FPW.shapeWall_range"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 129,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeDomain_gap",
+  "type": "∀ (e : ℂ ≃ₜ ℂ) {a b : ℝ}, 0 < a → a < b → ∃ z ∈ FPW.shapeDomain e b, z ∉ closure (FPW.shapeDomain e a)",
+  "uses": [
+   "FPW.shapeDomain",
+   "FPW.shapeDomain.eq_1",
+   "FPW.shapeDomain_closure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 140,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeDomain_nested",
+  "type": "∀ (e : ℂ ≃ₜ ℂ) {a b : ℝ}, 0 < a → a < b → closure (FPW.shapeDomain e a) ⊆ FPW.shapeDomain e b",
+  "uses": [
+   "FPW.shapeDomain",
+   "FPW.shapeDomain.eq_1",
+   "FPW.shapeDomain_closure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 145,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeDomain_strict",
+  "type": "∀ (e : ℂ ≃ₜ ℂ) {a b : ℝ}, 0 < a → a < b → FPW.shapeDomain e a ⊂ FPW.shapeDomain e b",
+  "uses": [
+   "FPW.shapeDomain",
+   "FPW.shapeDomain_gap",
+   "FPW.shapeDomain_nested"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 152,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeDomain_closure_in_ball",
+  "type": "∀ {f : ℂ → ℂ} {K : NNReal} (hf : LipschitzWith K f) (hK : K < 1) {b A : ℝ},\n  0 < b → (∀ z ∈ Metric.closedBall 0 b, ‖f z‖ < 2 * A - b) → closure (FPW.shapeDomain (FPW.shapeHomeomorph hf hK) b) ⊆ Metric.ball 0 (2 * A)",
+  "uses": [
+   "FPW.shapeDomain",
+   "FPW.shapeDomain_closure",
+   "FPW.shapeHomeomorph",
+   "FPW.shapeHomeomorph_apply"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 165,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shape_displacement_bound_of_zero",
+  "type": "∀ {f : ℂ → ℂ} {K : NNReal}, LipschitzWith K f → K < 1 → f 0 = 0 → ∀ {b A : ℝ}, 0 < b → b ≤ A → ∀ z ∈ Metric.closedBall 0 b, ‖f z‖ < 2 * A - b",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 176,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeGeometry_of_lipschitz",
+  "type": "∀ {f : ℂ → ℂ} {K : NNReal} (hf : LipschitzWith K f) (hK : K < 1) {a b A : ℝ},\n  0 < a →\n    a < b →\n      (∀ z ∈ Metric.closedBall 0 b, ‖f z‖ < 2 * A - b) →\n        AnalyticOnNhd ℝ (FPW.shapeWall (FPW.shapeHomeomorph hf hK) a) Set.univ →\n          AnalyticOnNhd ℝ (FPW.shapeWall (FPW.shapeHomeomorph hf hK) b) Set.univ →\n            FPW.ShapeGeometry A (FPW.shapeDomain (FPW.shapeHomeomorph hf hK) a) (FPW.shapeDomain (FPW.shapeHomeomorph hf hK) b)",
+  "uses": [
+   "FPW.ShapeGeometry",
+   "FPW.ShapeGeometry.mk",
+   "FPW.isConnected_exterior_image_ball",
+   "FPW.jordan_shapeDomain",
+   "FPW.shapeDomain",
+   "FPW.shapeDomain_closure_in_ball",
+   "FPW.shapeDomain_gap",
+   "FPW.shapeDomain_nested",
+   "FPW.shapeDomain_strict",
+   "FPW.shapeHomeomorph",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 198,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeWall_eq_recoveredWall",
+  "type": "∀ {f : ℂ → ℂ} {K : NNReal} {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (hf : LipschitzWith K f) (hK : K < 1) (r : ℝ)\n  (ev : ℝ → X →L[ℝ] ℂ) (g : X),\n  (∀ (t : ℝ), f (↑r * FPW.wallPhase t) = ↑r * FPW.wallPhase t * (ev t) g) → FPW.shapeWall (FPW.shapeHomeomorph hf hK) r = FPW.recoveredWall r ev g",
+  "uses": [
+   "FPW.recoveredWall",
+   "FPW.recoveredWall.eq_1",
+   "FPW.shapeHomeomorph",
+   "FPW.shapeHomeomorph_apply",
+   "FPW.shapeWall",
+   "FPW.shapeWall_apply",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 206,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeGeometry_of_recoveredWalls",
+  "type": "∀ {f : ℂ → ℂ} {K : NNReal} {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (hf : LipschitzWith K f) (hK : K < 1)\n  {a b A : ℝ},\n  0 < a →\n    a < b →\n      (∀ z ∈ Metric.closedBall 0 b, ‖f z‖ < 2 * A - b) →\n        ∀ (ev₀ ev₁ : ℝ → X →L[ℝ] ℂ) (g : X),\n          (∀ (t : ℝ), f (↑a * FPW.wallPhase t) = ↑a * FPW.wallPhase t * (ev₀ t) g) →\n            (∀ (t : ℝ), f (↑b * FPW.wallPhase t) = ↑b * FPW.wallPhase t * (ev₁ t) g) →\n              AnalyticOnNhd ℝ (FPW.recoveredWall a ev₀ g) Set.univ →\n                AnalyticOnNhd ℝ (FPW.recoveredWall b ev₁ g) Set.univ →\n                  FPW.ShapeGeometry A (FPW.shapeDomain (FPW.shapeHomeomorph hf hK) a) (FPW.shapeDomain (FPW.shapeHomeomorph hf hK) b)",
+  "uses": [
+   "FPW.ShapeGeometry",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeGeometry_of_lipschitz",
+   "FPW.shapeHomeomorph",
+   "FPW.shapeWall",
+   "FPW.shapeWall_eq_recoveredWall",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 227,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.extend_complex_values",
+  "type": "∀ {ι : Type u_1} (p q : ι → ℂ) {L : NNReal},\n  (∀ (i j : ι), ‖q i - q j‖ ≤ ↑L * ‖p i - p j‖) → ∃ F, LipschitzWith (L + L) F ∧ ∀ (i : ι), F (p i) = q i",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 267,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.SmallWallTrace",
+  "type": "ℝ → (ℝ → ℂ) → Prop",
+  "uses": [
+   "FPW.SmallWallTrace.mk"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 267,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.SmallWallTrace.casesOn",
+  "type": "{η : ℝ} →\n  {v : ℝ → ℂ} →\n    {motive : FPW.SmallWallTrace η v → Sort u} →\n      (t : FPW.SmallWallTrace η v) →\n        ((bound : ∀ (t : ℝ), ‖v t‖ ≤ η) → (chord : ∀ (t u : ℝ), ‖v t - v u‖ ≤ η * ‖FPW.wallPhase t - FPW.wallPhase u‖) → motive ⋯) → motive t",
+  "uses": [
+   "FPW.SmallWallTrace",
+   "FPW.SmallWallTrace.mk",
+   "FPW.SmallWallTrace.rec",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 267,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.SmallWallTrace.mk",
+  "type": "∀ {η : ℝ} {v : ℝ → ℂ}, (∀ (t : ℝ), ‖v t‖ ≤ η) → (∀ (t u : ℝ), ‖v t - v u‖ ≤ η * ‖FPW.wallPhase t - FPW.wallPhase u‖) → FPW.SmallWallTrace η v",
+  "uses": [
+   "FPW.SmallWallTrace",
+   "FPW.SmallWallTrace.mk",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 267,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.SmallWallTrace.rec",
+  "type": "{η : ℝ} →\n  {v : ℝ → ℂ} →\n    {motive : FPW.SmallWallTrace η v → Sort u} →\n      ((bound : ∀ (t : ℝ), ‖v t‖ ≤ η) → (chord : ∀ (t u : ℝ), ‖v t - v u‖ ≤ η * ‖FPW.wallPhase t - FPW.wallPhase u‖) → motive ⋯) →\n        (t : FPW.SmallWallTrace η v) → motive t",
+  "uses": [
+   "FPW.SmallWallTrace",
+   "FPW.SmallWallTrace.mk",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 267,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.SmallWallTrace.recOn",
+  "type": "{η : ℝ} →\n  {v : ℝ → ℂ} →\n    {motive : FPW.SmallWallTrace η v → Sort u} →\n      (t : FPW.SmallWallTrace η v) →\n        ((bound : ∀ (t : ℝ), ‖v t‖ ≤ η) → (chord : ∀ (t u : ℝ), ‖v t - v u‖ ≤ η * ‖FPW.wallPhase t - FPW.wallPhase u‖) → motive ⋯) → motive t",
+  "uses": [
+   "FPW.SmallWallTrace",
+   "FPW.SmallWallTrace.mk",
+   "FPW.SmallWallTrace.rec",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 268,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.SmallWallTrace.bound",
+  "type": "∀ {η : ℝ} {v : ℝ → ℂ}, FPW.SmallWallTrace η v → ∀ (t : ℝ), ‖v t‖ ≤ η",
+  "uses": [
+   "FPW.SmallWallTrace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 269,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.SmallWallTrace.chord",
+  "type": "∀ {η : ℝ} {v : ℝ → ℂ}, FPW.SmallWallTrace η v → ∀ (t u : ℝ), ‖v t - v u‖ ≤ η * ‖FPW.wallPhase t - FPW.wallPhase u‖",
+  "uses": [
+   "FPW.SmallWallTrace",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 271,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "_private.FPW.ShapeGeometry.0.FPW.marked_norm",
+  "type": "∀ (r : ℝ), 0 < r → ∀ (t : ℝ), ‖↑r * FPW.wallPhase t‖ = r",
+  "uses": [
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 276,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "_private.FPW.ShapeGeometry.0.FPW.marked_trace_same",
+  "type": "∀ {η r : ℝ} {v : ℝ → ℂ},\n  0 < r →\n    η ≤ 1 / 8 →\n      FPW.SmallWallTrace η v →\n        ∀ (t u : ℝ), ‖↑r * FPW.wallPhase t * v t - ↑r * FPW.wallPhase u * v u‖ ≤ 1 / 4 * ‖↑r * FPW.wallPhase t - ↑r * FPW.wallPhase u‖",
+  "uses": [
+   "FPW.SmallWallTrace",
+   "FPW.SmallWallTrace.bound",
+   "FPW.SmallWallTrace.chord",
+   "FPW.wallPhase",
+   "_private.FPW.ShapeGeometry.0.FPW.marked_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 296,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "_private.FPW.ShapeGeometry.0.FPW.marked_trace_across",
+  "type": "∀ {η a b : ℝ} {v w : ℝ → ℂ},\n  0 < a →\n    0 < b →\n      (a + b) * η ≤ (b - a) / 4 →\n        FPW.SmallWallTrace η v →\n          FPW.SmallWallTrace η w →\n            ∀ (t u : ℝ), ‖↑a * FPW.wallPhase t * v t - ↑b * FPW.wallPhase u * w u‖ ≤ 1 / 4 * ‖↑a * FPW.wallPhase t - ↑b * FPW.wallPhase u‖",
+  "uses": [
+   "FPW.SmallWallTrace",
+   "FPW.SmallWallTrace.bound",
+   "FPW.wallPhase",
+   "_private.FPW.ShapeGeometry.0.FPW.marked_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 309,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "_private.FPW.ShapeGeometry.0.FPW.marked_trace_fixed",
+  "type": "∀ {η r A : ℝ} {v : ℝ → ℂ},\n  0 < r →\n    r ≤ A →\n      η ≤ 1 / 8 →\n        FPW.SmallWallTrace η v → ∀ {z : ℂ}, z = 0 ∨ 2 * A ≤ ‖z‖ → ∀ (t : ℝ), ‖0 - ↑r * FPW.wallPhase t * v t‖ ≤ 1 / 4 * ‖z - ↑r * FPW.wallPhase t‖",
+  "uses": [
+   "FPW.SmallWallTrace",
+   "FPW.SmallWallTrace.bound",
+   "FPW.wallPhase",
+   "_private.FPW.ShapeGeometry.0.FPW.marked_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 326,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.extend_small_wall_displacements",
+  "type": "∀ {a b A η : ℝ} {v w : ℝ → ℂ},\n  0 < a →\n    a < b →\n      b ≤ A →\n        η ≤ 1 / 8 →\n          (a + b) * η ≤ (b - a) / 4 →\n            FPW.SmallWallTrace η v →\n              FPW.SmallWallTrace η w →\n                ∃ F,\n                  LipschitzWith (1 / 2) F ∧\n                    F 0 = 0 ∧\n                      (∀ (z : ℂ), 2 * A ≤ ‖z‖ → F z = 0) ∧\n                        (∀ (t : ℝ), F (↑a * FPW.wallPhase t) = ↑a * FPW.wallPhase t * v t) ∧\n                          ∀ (t : ℝ), F (↑b * FPW.wallPhase t) = ↑b * FPW.wallPhase t * w t",
+  "uses": [
+   "FPW.SmallWallTrace",
+   "FPW.extend_complex_values",
+   "FPW.wallPhase",
+   "_private.FPW.ShapeGeometry.0.FPW.marked_trace_across",
+   "_private.FPW.ShapeGeometry.0.FPW.marked_trace_fixed",
+   "_private.FPW.ShapeGeometry.0.FPW.marked_trace_same"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 371,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeGeometry_of_small_traces",
+  "type": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] {a b A η : ℝ},\n  0 < a →\n    a < b →\n      b ≤ A →\n        η ≤ 1 / 8 →\n          (a + b) * η ≤ (b - a) / 4 →\n            ∀ (ev₀ ev₁ : ℝ → X →L[ℝ] ℂ) (g : X),\n              (FPW.SmallWallTrace η fun t => (ev₀ t) g) →\n                (FPW.SmallWallTrace η fun t => (ev₁ t) g) →\n                  AnalyticOnNhd ℝ (FPW.recoveredWall a ev₀ g) Set.univ →\n                    AnalyticOnNhd ℝ (FPW.recoveredWall b ev₁ g) Set.univ →\n                      ∃ e,\n                        e 0 = 0 ∧\n                          (∀ (z : ℂ), 2 * A ≤ ‖z‖ → e z = z) ∧\n                            FPW.shapeWall e a = FPW.recoveredWall a ev₀ g ∧\n                              FPW.shapeWall e b = FPW.recoveredWall b ev₁ g ∧ FPW.ShapeGeometry A (FPW.shapeDomain e a) (FPW.shapeDomain e b)",
+  "uses": [
+   "FPW.ShapeGeometry",
+   "FPW.SmallWallTrace",
+   "FPW.extend_small_wall_displacements",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeGeometry_of_recoveredWalls",
+   "FPW.shapeHomeomorph",
+   "FPW.shapeHomeomorph_apply",
+   "FPW.shapeWall",
+   "FPW.shapeWall_eq_recoveredWall",
+   "FPW.shape_displacement_bound_of_zero",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 397,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.eventually_small_wall_bounds",
+  "type": "∀ {X : Type u_1} [inst : NormedAddCommGroup X] {a b : ℝ},\n  a < b → ∀ (C : ℝ), ∀ᶠ (g : X) in nhds 0, C * ‖g‖ ≤ 1 / 8 ∧ (a + b) * (C * ‖g‖) ≤ (b - a) / 4",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 413,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ModeBanach.smallWallTrace_ev",
+  "type": "∀ {L x : ℝ} {s : ℕ},\n  x ∈ Set.Icc 0 (2 * L) →\n    3 ≤ s → ∀ (g : FPW.ModeBanach.Space), FPW.SmallWallTrace (FPW.ModeBanach.traceBound s * ‖g‖) fun t => (FPW.ModeBanach.ev L x s t) g",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.ev_bound",
+   "FPW.ModeBanach.ev_lipschitz",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair",
+   "FPW.SmallWallTrace",
+   "FPW.SmallWallTrace.mk"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 424,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ModeBanach.shapeGeometry_of_implicit",
+  "type": "∀ {K : NNReal} {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {F : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space}\n  {G : V → FPW.ModeBanach.Space} {v₀ : V} {r δ a b A L : ℝ} {s : ℕ},\n  FPW.IsImplicitWall F v₀ G r δ K →\n    ∀ {v : ℝ → V},\n      v 0 ∈ Metric.ball v₀ δ →\n        AnalyticAt ℝ v 0 →\n          (∀ᶠ (α : ℝ) in nhds 0, ∀ (y : FPW.ModeBanach.Space), ‖y‖ < r → F (y, v 0) = 0 → F (FPW.ModeBanach.rotate α y, v α) = 0) →\n            0 < a →\n              a < b →\n                b ≤ A →\n                  0 < L →\n                    3 ≤ s →\n                      FPW.ModeBanach.traceBound s * ‖G (v 0)‖ ≤ 1 / 8 →\n                        (a + b) * (FPW.ModeBanach.traceBound s * ‖G (v 0)‖) ≤ (b - a) / 4 →\n                          ∃ e,\n                            e 0 = 0 ∧\n                              (∀ (z : ℂ), 2 * A ≤ ‖z‖ → e z = z) ∧\n                                FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) (G (v 0)) ∧\n                                  FPW.shapeWall e b = FPW.recoveredWall b (FPW.ModeBanach.ev L L s) (G (v 0)) ∧\n                                    FPW.ShapeGeometry A (FPW.shapeDomain e a) (FPW.shapeDomain e b)",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.analytic_wall",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBanach.smallWallTrace_ev",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair",
+   "FPW.ShapeGeometry",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeGeometry_of_small_traces",
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 443,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ModeBanach.eventually_shapeGeometry_of_implicit",
+  "type": "∀ {K : NNReal} {V : Type u_1} [inst : NormedAddCommGroup V] [inst_1 : NormedSpace ℝ V] {F : FPW.ModeBanach.Space × V → FPW.ModeBanach.Space}\n  {G : V → FPW.ModeBanach.Space} {v₀ : V} {r δ a b A L : ℝ} {s : ℕ},\n  FPW.IsImplicitWall F v₀ G r δ K →\n    0 < a →\n      a < b →\n        b ≤ A →\n          0 < L →\n            3 ≤ s →\n              ∀ᶠ (w : V) in nhds v₀,\n                ∀ (v : ℝ → V),\n                  v 0 = w →\n                    AnalyticAt ℝ v 0 →\n                      (∀ᶠ (α : ℝ) in nhds 0, ∀ (y : FPW.ModeBanach.Space), ‖y‖ < r → F (y, v 0) = 0 → F (FPW.ModeBanach.rotate α y, v α) = 0) →\n                        ∃ H O,\n                          FPW.ShapeGeometry A H O ∧\n                            frontier H = Set.range (FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) (G w)) ∧\n                              frontier O = Set.range (FPW.recoveredWall b (FPW.ModeBanach.ev L L s) (G w))",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.IsImplicitWall.analytic",
+   "FPW.IsImplicitWall.at_base",
+   "FPW.IsImplicitWall.input_pos",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.rotate",
+   "FPW.ModeBanach.shapeGeometry_of_implicit",
+   "FPW.ModeBanach.traceBound",
+   "FPW.ModeBlock.Pair",
+   "FPW.ShapeGeometry",
+   "FPW.eventually_small_wall_bounds",
+   "FPW.recoveredWall",
+   "FPW.shapeDomain",
+   "FPW.shapeWall",
+   "FPW.shapeWall_range"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.ShapeGeometry.mk._flat_ctor",
+  "type": "∀ {A : ℝ} {H O : Set ℂ},\n  FPW.Jordan H →\n    FPW.Jordan O →\n      IsConnected (FPW.exterior H) →\n        IsConnected (FPW.exterior O) →\n          closure H ⊆ Metric.closedBall 0 (2 * A) →\n            closure O ⊆ Metric.closedBall 0 (2 * A) → closure H ⊆ O → H ⊂ O → (∃ z ∈ O, z ∉ closure H) → FPW.ShapeGeometry A H O",
+  "uses": [
+   "FPW.Jordan",
+   "FPW.ShapeGeometry",
+   "FPW.ShapeGeometry.mk",
+   "FPW.exterior"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.SmallWallTrace.mk._flat_ctor",
+  "type": "∀ {η : ℝ} {v : ℝ → ℂ}, (∀ (t : ℝ), ‖v t‖ ≤ η) → (∀ (t u : ℝ), ‖v t - v u‖ ≤ η * ‖FPW.wallPhase t - FPW.wallPhase u‖) → FPW.SmallWallTrace η v",
+  "uses": [
+   "FPW.SmallWallTrace",
+   "FPW.SmallWallTrace.mk",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.recoveredWall.eq_1",
+  "type": "∀ {X : Type u_2} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] (a : ℝ) (ev : ℝ → X →L[ℝ] ℂ) (g : X) (θ : ℝ),\n  FPW.recoveredWall a ev g θ = ↑a * FPW.wallPhase θ * (1 + (ev θ) g)",
+  "uses": [
+   "FPW.recoveredWall",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeDomain.eq_1",
+  "type": "∀ (e : ℂ ≃ₜ ℂ) (r : ℝ), FPW.shapeDomain e r = ⇑e '' Metric.ball 0 r",
+  "uses": [
+   "FPW.shapeDomain"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeHomeomorph._proof_1",
+  "type": "RingHomIsometric (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeHomeomorph._proof_2",
+  "type": "RingHomInvPair (RingHom.id ℝ) (RingHom.id ℝ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeHomeomorph._proof_3",
+  "type": "∀ {K : NNReal}, K < 1 → Subsingleton ℂ ∨ K < ‖↑(ContinuousLinearEquiv.refl ℝ ℂ).symm‖₊⁻¹",
+  "uses": [
+   "FPW.shapeHomeomorph._proof_1",
+   "FPW.shapeHomeomorph._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeHomeomorph.congr_simp",
+  "type": "∀ {f f_1 : ℂ → ℂ} (e_f : f = f_1) {K K_1 : NNReal} (e_K : K = K_1) (hf : LipschitzWith K f) (hK : K < 1),\n  FPW.shapeHomeomorph hf hK = FPW.shapeHomeomorph ⋯ ⋯",
+  "uses": [
+   "FPW.shapeHomeomorph"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.shapeWall.eq_1",
+  "type": "∀ (e : ℂ ≃ₜ ℂ) (r : ℝ), FPW.shapeWall e r = ⇑e ∘ circleMap 0 r",
+  "uses": [
+   "FPW.shapeWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.ShapeGeometry",
+  "module": "FPW.ShapeGeometry",
+  "name": "FPW.wallPhase.eq_1",
+  "type": "∀ (θ : ℝ), FPW.wallPhase θ = Complex.exp (↑θ * Complex.I)",
+  "uses": [
+   "FPW.wallPhase"
+  ]
+ }
+]

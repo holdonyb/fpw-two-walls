@@ -1,0 +1,2034 @@
+[
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.strip",
+  "type": "ℝ → Set ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.openStrip",
+  "type": "ℝ → Set ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.convex_strip",
+  "type": "∀ (T : ℝ), Convex ℝ (FPW.WarpCylinder.strip T)",
+  "uses": [
+   "FPW.WarpCylinder.strip"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.isOpen_openStrip",
+  "type": "∀ (T : ℝ), IsOpen (FPW.WarpCylinder.openStrip T)",
+  "uses": [
+   "FPW.WarpCylinder.openStrip"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.openStrip_subset",
+  "type": "∀ (T : ℝ), FPW.WarpCylinder.openStrip T ⊆ FPW.WarpCylinder.strip T",
+  "uses": [
+   "FPW.WarpCylinder.openStrip",
+   "FPW.WarpCylinder.strip"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.uniqueDiffOn_strip",
+  "type": "∀ {T : ℝ}, 0 < T → UniqueDiffOn ℂ (FPW.WarpCylinder.strip T)",
+  "uses": [
+   "FPW.WarpCylinder.convex_strip",
+   "FPW.WarpCylinder.isOpen_openStrip",
+   "FPW.WarpCylinder.openStrip",
+   "FPW.WarpCylinder.openStrip_subset",
+   "FPW.WarpCylinder.strip"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 43,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.decay",
+  "type": "ℤ → ℝ",
+  "uses": [
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 45,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.decay_summable",
+  "type": "Summable FPW.WarpCylinder.decay",
+  "uses": [
+   "FPW.WarpCylinder.decay",
+   "FPW.WarpCylinder.decay.eq_1",
+   "FPW.stripBracket",
+   "FPW.stripBracket_sq"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 59,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.height",
+  "type": "ℝ → ℤ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 61,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.budget",
+  "type": "ℝ → ℕ → (ℤ → ℂ) → ℝ",
+  "uses": [
+   "FPW.WarpCylinder.decay",
+   "FPW.shapeSize"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 64,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.height_ge_one",
+  "type": "∀ (T : ℝ) (n : ℤ), 1 ≤ FPW.WarpCylinder.height T n",
+  "uses": [
+   "FPW.WarpCylinder.height"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 67,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.height_ge_exp",
+  "type": "∀ (T : ℝ) (n : ℤ), Real.exp (↑n * T) ≤ FPW.WarpCylinder.height T n",
+  "uses": [
+   "FPW.WarpCylinder.height"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 70,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.height_bound",
+  "type": "∀ {T : ℝ} {z : ℂ}, z ∈ FPW.WarpCylinder.strip T → ∀ (n : ℤ), ‖Complex.exp (↑n * z)‖ ≤ FPW.WarpCylinder.height T n",
+  "uses": [
+   "FPW.WarpCylinder.height",
+   "FPW.WarpCylinder.height_ge_exp",
+   "FPW.WarpCylinder.height_ge_one",
+   "FPW.WarpCylinder.strip"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 79,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.budget_nonneg",
+  "type": "∀ (T : ℝ) (s : ℕ) (g : ℤ → ℂ), 0 ≤ FPW.WarpCylinder.budget T s g",
+  "uses": [
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.decay",
+   "FPW.shapeSize",
+   "FPW.shapeWeight",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 82,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.shape_coeff_bound",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ}, FPW.shapeData T s g → ∀ (n : ℤ), FPW.shapeWeight T s n * ‖g n‖ ≤ FPW.shapeSize T s g",
+  "uses": [
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.shapeWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 86,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coefficient_majorant",
+  "type": "∀ {T : ℝ} {s k : ℕ} {g : ℤ → ℂ},\n  FPW.shapeData T s g → 4 ≤ s → k ≤ 2 → ∀ (n : ℤ), |↑n| ^ k * ‖g n‖ * FPW.WarpCylinder.height T n ≤ FPW.shapeSize T s g * FPW.WarpCylinder.decay n",
+  "uses": [
+   "FPW.WarpCylinder.coefficient_majorant._proof_1_1",
+   "FPW.WarpCylinder.decay",
+   "FPW.WarpCylinder.decay.eq_1",
+   "FPW.WarpCylinder.height",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "FPW.shapeWeight",
+   "FPW.stripBracket",
+   "FPW.stripBracket_one_le",
+   "FPW.stripBracket_pos'",
+   "FPW.stripBracket_sq",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.shape_coeff_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 106,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.mode",
+  "type": "(ℤ → ℂ) → ℕ → ℤ → ℂ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 110,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.jet",
+  "type": "(ℤ → ℂ) → ℕ → ℂ → ℂ",
+  "uses": [
+   "FPW.WarpCylinder.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 112,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.mode_deriv",
+  "type": "∀ (g : ℤ → ℂ) (k : ℕ) (n : ℤ) (z : ℂ), HasDerivAt (FPW.WarpCylinder.mode g k n) (FPW.WarpCylinder.mode g (k + 1) n z) z",
+  "uses": [
+   "FPW.WarpCylinder.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 119,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.mode_bound",
+  "type": "∀ {T : ℝ} {s k : ℕ} {g : ℤ → ℂ} {z : ℂ},\n  FPW.shapeData T s g →\n    4 ≤ s → k ≤ 2 → ∀ (n : ℤ), z ∈ FPW.WarpCylinder.strip T → ‖FPW.WarpCylinder.mode g k n z‖ ≤ FPW.shapeSize T s g * FPW.WarpCylinder.decay n",
+  "uses": [
+   "FPW.WarpCylinder.coefficient_majorant",
+   "FPW.WarpCylinder.decay",
+   "FPW.WarpCylinder.height",
+   "FPW.WarpCylinder.height_bound",
+   "FPW.WarpCylinder.mode",
+   "FPW.WarpCylinder.mode.eq_1",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData",
+   "FPW.shapeSize"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 126,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.mode_summable",
+  "type": "∀ {T : ℝ} {s k : ℕ} {g : ℤ → ℂ} {z : ℂ},\n  FPW.shapeData T s g → 4 ≤ s → k ≤ 2 → z ∈ FPW.WarpCylinder.strip T → Summable fun n => FPW.WarpCylinder.mode g k n z",
+  "uses": [
+   "FPW.WarpCylinder.decay",
+   "FPW.WarpCylinder.decay_summable",
+   "FPW.WarpCylinder.mode",
+   "FPW.WarpCylinder.mode_bound",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData",
+   "FPW.shapeSize"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 131,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.jet_bound",
+  "type": "∀ {T : ℝ} {s k : ℕ} {g : ℤ → ℂ} {z : ℂ},\n  FPW.shapeData T s g → 4 ≤ s → k ≤ 2 → z ∈ FPW.WarpCylinder.strip T → ‖FPW.WarpCylinder.jet g k z‖ ≤ FPW.WarpCylinder.budget T s g",
+  "uses": [
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.budget.eq_1",
+   "FPW.WarpCylinder.decay",
+   "FPW.WarpCylinder.decay_summable",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.mode",
+   "FPW.WarpCylinder.mode_bound",
+   "FPW.WarpCylinder.mode_summable",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData",
+   "FPW.shapeSize"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 139,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.jet_continuousOn",
+  "type": "∀ {T : ℝ} {s k : ℕ} {g : ℤ → ℂ}, FPW.shapeData T s g → 4 ≤ s → k ≤ 2 → ContinuousOn (FPW.WarpCylinder.jet g k) (FPW.WarpCylinder.strip T)",
+  "uses": [
+   "FPW.WarpCylinder.decay",
+   "FPW.WarpCylinder.decay_summable",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.mode",
+   "FPW.WarpCylinder.mode_bound",
+   "FPW.WarpCylinder.mode_deriv",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData",
+   "FPW.shapeSize"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 148,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.jet_hasDerivWithinAt",
+  "type": "∀ {T : ℝ} {s k : ℕ} {g : ℤ → ℂ} {z : ℂ},\n  FPW.shapeData T s g →\n    4 ≤ s →\n      k + 1 ≤ 2 →\n        z ∈ FPW.WarpCylinder.strip T → HasDerivWithinAt (FPW.WarpCylinder.jet g k) (FPW.WarpCylinder.jet g (k + 1) z) (FPW.WarpCylinder.strip T) z",
+  "uses": [
+   "FPW.WarpCylinder.convex_strip",
+   "FPW.WarpCylinder.decay",
+   "FPW.WarpCylinder.decay_summable",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_hasDerivWithinAt._proof_1_1",
+   "FPW.WarpCylinder.mode",
+   "FPW.WarpCylinder.mode_bound",
+   "FPW.WarpCylinder.mode_deriv",
+   "FPW.WarpCylinder.mode_summable",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData",
+   "FPW.shapeSize"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 176,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.jet_C2",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ}, 0 < T → FPW.shapeData T s g → 4 ≤ s → ContDiffOn ℂ 2 (FPW.WarpCylinder.jet g 0) (FPW.WarpCylinder.strip T)",
+  "uses": [
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_continuousOn",
+   "FPW.WarpCylinder.jet_hasDerivWithinAt",
+   "FPW.WarpCylinder.strip",
+   "FPW.WarpCylinder.uniqueDiffOn_strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 193,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P",
+  "type": "ℝ → (ℤ → ℂ) → ℂ → ℂ",
+  "uses": [
+   "FPW.WarpCylinder.jet"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 196,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P₁",
+  "type": "ℝ → (ℤ → ℂ) → ℂ → ℂ",
+  "uses": [
+   "FPW.WarpCylinder.jet"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 199,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P₂",
+  "type": "ℝ → (ℤ → ℂ) → ℂ → ℂ",
+  "uses": [
+   "FPW.WarpCylinder.P₂._proof_1",
+   "FPW.WarpCylinder.jet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 202,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_hasDerivWithinAt",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z : ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s → z ∈ FPW.WarpCylinder.strip T → HasDerivWithinAt (FPW.WarpCylinder.P a g) (FPW.WarpCylinder.P₁ a g z) (FPW.WarpCylinder.strip T) z",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_hasDerivWithinAt",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 210,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P₁_hasDerivWithinAt",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z : ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s → z ∈ FPW.WarpCylinder.strip T → HasDerivWithinAt (FPW.WarpCylinder.P₁ a g) (FPW.WarpCylinder.P₂ a g z) (FPW.WarpCylinder.strip T) z",
+  "uses": [
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.P₂",
+   "FPW.WarpCylinder.P₂._proof_1",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_hasDerivWithinAt",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 219,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_C2",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ), 0 < T → FPW.shapeData T s g → 4 ≤ s → ContDiffOn ℝ 2 (FPW.WarpCylinder.P a g) (FPW.WarpCylinder.strip T)",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_C2",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 226,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_analytic",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ), FPW.shapeData T s g → 4 ≤ s → AnalyticOnNhd ℂ (FPW.WarpCylinder.P a g) (FPW.WarpCylinder.openStrip T)",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_hasDerivWithinAt",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.isOpen_openStrip",
+   "FPW.WarpCylinder.openStrip",
+   "FPW.WarpCylinder.openStrip_subset",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 233,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_hasDerivAt",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z : ℂ} (a : ℝ),\n  FPW.shapeData T s g → 4 ≤ s → z ∈ FPW.WarpCylinder.openStrip T → HasDerivAt (FPW.WarpCylinder.P a g) (FPW.WarpCylinder.P₁ a g z) z",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_hasDerivWithinAt",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.isOpen_openStrip",
+   "FPW.WarpCylinder.openStrip",
+   "FPW.WarpCylinder.openStrip_subset",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 238,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P₁_hasDerivAt",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z : ℂ} (a : ℝ),\n  FPW.shapeData T s g → 4 ≤ s → z ∈ FPW.WarpCylinder.openStrip T → HasDerivAt (FPW.WarpCylinder.P₁ a g) (FPW.WarpCylinder.P₂ a g z) z",
+  "uses": [
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.P₁_hasDerivWithinAt",
+   "FPW.WarpCylinder.P₂",
+   "FPW.WarpCylinder.isOpen_openStrip",
+   "FPW.WarpCylinder.openStrip",
+   "FPW.WarpCylinder.openStrip_subset",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 243,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.exp_split",
+  "type": "∀ (n : ℤ) (z : ℂ), ↑(Real.exp (↑n * z.re)) * FPW.wallPhase z.im ^ n = Complex.exp (↑n * z)",
+  "uses": [
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 249,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P₁_mode",
+  "type": "∀ (a : ℝ) (g : ℤ → ℂ) (m : ℤ) (z : ℂ),\n  FPW.stripPprime a g (m + 1) z.re * FPW.wallPhase z.im ^ (m + 1) =\n    ↑a * Complex.exp z * ((if m = 0 then 1 else 0) + (FPW.WarpCylinder.mode g 0 m z + FPW.WarpCylinder.mode g 1 m z))",
+  "uses": [
+   "FPW.WarpCylinder.exp_split",
+   "FPW.WarpCylinder.mode",
+   "FPW.stripLaurentD",
+   "FPW.stripLaurentD.eq_1",
+   "FPW.stripPprime",
+   "FPW.stripPprime.eq_1",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 266,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P₁_fourier",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z : ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s → z ∈ FPW.WarpCylinder.strip T → HasSum (fun n => FPW.stripPprime a g n z.re * FPW.wallPhase z.im ^ n) (FPW.WarpCylinder.P₁ a g z)",
+  "uses": [
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.P₁_mode",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.mode",
+   "FPW.WarpCylinder.mode_summable",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData",
+   "FPW.stripPprime",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 280,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.Small",
+  "type": "ℝ → ℕ → (ℤ → ℂ) → Prop",
+  "uses": [
+   "FPW.WarpCylinder.budget"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 283,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P₁_ne_zero",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z : ℂ} {a : ℝ},\n  0 < a → FPW.shapeData T s g → 4 ≤ s → FPW.WarpCylinder.Small T s g → z ∈ FPW.WarpCylinder.strip T → FPW.WarpCylinder.P₁ a g z ≠ 0",
+  "uses": [
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.budget_nonneg",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_bound",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 302,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.pow_lip",
+  "type": "∀ {z w : ℂ} {R : ℝ}, 1 ≤ R → ‖z‖ ≤ R → ‖w‖ ≤ R → ∀ (m : ℕ), ‖z ^ m - w ^ m‖ ≤ ↑m * R ^ m * ‖z - w‖",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 320,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.zpow_lip",
+  "type": "∀ {T : ℝ} {x y : ℂ},\n  1 ≤ ‖x‖ → 1 ≤ ‖y‖ → ‖x‖ ≤ Real.exp T → ‖y‖ ≤ Real.exp T → ∀ (n : ℤ), ‖x ^ n - y ^ n‖ ≤ |↑n| * FPW.WarpCylinder.height T n * ‖x - y‖",
+  "uses": [
+   "FPW.WarpCylinder.height",
+   "FPW.WarpCylinder.height_ge_exp",
+   "FPW.WarpCylinder.height_ge_one",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.pow_lip"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 349,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.jet_secant",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z w : ℂ},\n  FPW.shapeData T s g →\n    4 ≤ s →\n      z ∈ FPW.WarpCylinder.strip T →\n        w ∈ FPW.WarpCylinder.strip T →\n          ‖FPW.WarpCylinder.jet g 0 z - FPW.WarpCylinder.jet g 0 w‖ ≤ FPW.WarpCylinder.budget T s g * ‖Complex.exp z - Complex.exp w‖",
+  "uses": [
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.budget.eq_1",
+   "FPW.WarpCylinder.coefficient_majorant",
+   "FPW.WarpCylinder.decay",
+   "FPW.WarpCylinder.decay_summable",
+   "FPW.WarpCylinder.height",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_secant._simp_1_3",
+   "FPW.WarpCylinder.mode",
+   "FPW.WarpCylinder.mode_summable",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData",
+   "FPW.shapeSize",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.zpow_lip"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 373,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.perturbation_secant",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z w : ℂ},\n  FPW.shapeData T s g →\n    4 ≤ s →\n      z ∈ FPW.WarpCylinder.strip T →\n        w ∈ FPW.WarpCylinder.strip T →\n          ‖Complex.exp z * FPW.WarpCylinder.jet g 0 z - Complex.exp w * FPW.WarpCylinder.jet g 0 w‖ ≤\n            (1 + Real.exp T) * FPW.WarpCylinder.budget T s g * ‖Complex.exp z - Complex.exp w‖",
+  "uses": [
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_bound",
+   "FPW.WarpCylinder.jet_secant",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 390,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_secant_lower",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z w : ℂ} {a : ℝ},\n  0 < a →\n    FPW.shapeData T s g →\n      4 ≤ s →\n        z ∈ FPW.WarpCylinder.strip T →\n          w ∈ FPW.WarpCylinder.strip T →\n            a * (1 - (1 + Real.exp T) * FPW.WarpCylinder.budget T s g) * ‖Complex.exp z - Complex.exp w‖ ≤\n              ‖FPW.WarpCylinder.P a g z - FPW.WarpCylinder.P a g w‖",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.perturbation_secant",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 406,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_eq_of_exp_eq",
+  "type": "∀ {z w : ℂ} (a : ℝ) (g : ℤ → ℂ), Complex.exp z = Complex.exp w → FPW.WarpCylinder.P a g z = FPW.WarpCylinder.P a g w",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 410,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_eq_iff_exp_eq",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z w : ℂ} {a : ℝ},\n  0 < a →\n    FPW.shapeData T s g →\n      4 ≤ s →\n        FPW.WarpCylinder.Small T s g →\n          z ∈ FPW.WarpCylinder.strip T →\n            w ∈ FPW.WarpCylinder.strip T → (FPW.WarpCylinder.P a g z = FPW.WarpCylinder.P a g w ↔ Complex.exp z = Complex.exp w)",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_eq_of_exp_eq",
+   "FPW.WarpCylinder.P_secant_lower",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 421,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_eq_iff",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z w : ℂ} {a : ℝ},\n  0 < a →\n    FPW.shapeData T s g →\n      4 ≤ s →\n        FPW.WarpCylinder.Small T s g →\n          z ∈ FPW.WarpCylinder.strip T →\n            w ∈ FPW.WarpCylinder.strip T → (FPW.WarpCylinder.P a g z = FPW.WarpCylinder.P a g w ↔ ∃ n, z = w + ↑n * (2 * ↑Real.pi * Complex.I))",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_eq_iff_exp_eq",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 426,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.Cylinder",
+  "type": "ℝ → Type",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 428,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.point",
+  "type": "{T : ℝ} → FPW.WarpCylinder.Cylinder T → ℂ",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 431,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.lift",
+  "type": "{T : ℝ} → FPW.WarpCylinder.Cylinder T → ℂ",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 433,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.lift_mem",
+  "type": "∀ {T : ℝ} (p : FPW.WarpCylinder.Cylinder T), FPW.WarpCylinder.lift p ∈ FPW.WarpCylinder.strip T",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.lift",
+   "FPW.WarpCylinder.lift.eq_1",
+   "FPW.WarpCylinder.strip"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 439,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.exp_lift",
+  "type": "∀ {T : ℝ} (p : FPW.WarpCylinder.Cylinder T), Complex.exp (FPW.WarpCylinder.lift p) = FPW.WarpCylinder.point p",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.lift",
+   "FPW.WarpCylinder.lift.eq_1",
+   "FPW.WarpCylinder.point",
+   "FPW.WarpCylinder.point.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 444,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.continuous_point",
+  "type": "∀ (T : ℝ), Continuous FPW.WarpCylinder.point",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.point"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 450,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.norm_point",
+  "type": "∀ {T : ℝ} (p : FPW.WarpCylinder.Cylinder T), ‖FPW.WarpCylinder.point p‖ = Real.exp ↑p.1",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.point",
+   "FPW.WarpCylinder.point.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 454,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.point_injective",
+  "type": "∀ (T : ℝ), Function.Injective FPW.WarpCylinder.point",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.norm_point",
+   "FPW.WarpCylinder.point"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 464,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.chart",
+  "type": "{T : ℝ} → ℝ → (ℤ → ℂ) → FPW.WarpCylinder.Cylinder T → ℂ",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.lift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 466,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.chart_eq_P",
+  "type": "∀ {T : ℝ} {z : ℂ} (a : ℝ) (g : ℤ → ℂ) (hz : z ∈ FPW.WarpCylinder.strip T),\n  FPW.WarpCylinder.chart a g (⟨z.re, hz⟩, Circle.exp z.im) = FPW.WarpCylinder.P a g z",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_eq_of_exp_eq",
+   "FPW.WarpCylinder.chart",
+   "FPW.WarpCylinder.exp_lift",
+   "FPW.WarpCylinder.lift",
+   "FPW.WarpCylinder.point",
+   "FPW.WarpCylinder.point.eq_1",
+   "FPW.WarpCylinder.strip"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 473,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.chart_injective",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {a : ℝ},\n  0 < a → FPW.shapeData T s g → 4 ≤ s → FPW.WarpCylinder.Small T s g → Function.Injective (FPW.WarpCylinder.chart a g)",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_eq_iff_exp_eq",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.chart",
+   "FPW.WarpCylinder.exp_lift",
+   "FPW.WarpCylinder.lift",
+   "FPW.WarpCylinder.lift_mem",
+   "FPW.WarpCylinder.point",
+   "FPW.WarpCylinder.point_injective",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 480,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.chart_continuous",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ), FPW.shapeData T s g → 4 ≤ s → Continuous (FPW.WarpCylinder.chart a g)",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.budget_nonneg",
+   "FPW.WarpCylinder.chart",
+   "FPW.WarpCylinder.continuous_point",
+   "FPW.WarpCylinder.exp_lift",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_secant",
+   "FPW.WarpCylinder.lift",
+   "FPW.WarpCylinder.lift_mem",
+   "FPW.WarpCylinder.point",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 501,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.chart_embedding",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {a : ℝ},\n  0 < a → FPW.shapeData T s g → 4 ≤ s → FPW.WarpCylinder.Small T s g → Topology.IsClosedEmbedding (FPW.WarpCylinder.chart a g)",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.chart",
+   "FPW.WarpCylinder.chart_continuous",
+   "FPW.WarpCylinder.chart_injective",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 505,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.range_chart",
+  "type": "∀ (a : ℝ) (g : ℤ → ℂ) (T : ℝ), Set.range (FPW.WarpCylinder.chart a g) = FPW.WarpCylinder.P a g '' FPW.WarpCylinder.strip T",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.chart",
+   "FPW.WarpCylinder.chart_eq_P",
+   "FPW.WarpCylinder.lift",
+   "FPW.WarpCylinder.lift_mem",
+   "FPW.WarpCylinder.strip"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 514,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.isCompact_image",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ), FPW.shapeData T s g → 4 ≤ s → IsCompact (FPW.WarpCylinder.P a g '' FPW.WarpCylinder.strip T)",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.chart",
+   "FPW.WarpCylinder.chart_continuous",
+   "FPW.WarpCylinder.range_chart",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 526,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coeff",
+  "type": "ℝ → ℕ → FPW.ModeBanach.Space → ℤ → ℂ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff._proof_1",
+   "FPW.WarpCylinder.coeff.match_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 531,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coeff_zero",
+  "type": "∀ (L : ℝ) (s : ℕ) (u : FPW.ModeBanach.Space), FPW.WarpCylinder.coeff L s u 0 = ↑u.1",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 534,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coeff_pos",
+  "type": "∀ (L : ℝ) (s n : ℕ) (u : FPW.ModeBanach.Space), FPW.WarpCylinder.coeff L s u (↑n + 1) = ((FPW.ModeBanach.input L (FPW.ModeBanach.weight s) n) u).1",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 537,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coeff_neg",
+  "type": "∀ (L : ℝ) (s n : ℕ) (u : FPW.ModeBanach.Space),\n  FPW.WarpCylinder.coeff L s u (-(↑n + 1)) = ((FPW.ModeBanach.input L (FPW.ModeBanach.weight s) n) u).2",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 540,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coeff_add",
+  "type": "∀ (L : ℝ) (s : ℕ) (u v : FPW.ModeBanach.Space), FPW.WarpCylinder.coeff L s (u + v) = FPW.WarpCylinder.coeff L s u + FPW.WarpCylinder.coeff L s v",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 556,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coeff_smul",
+  "type": "∀ (L : ℝ) (s : ℕ) (r : ℝ) (u : FPW.ModeBanach.Space), FPW.WarpCylinder.coeff L s (r • u) = r • FPW.WarpCylinder.coeff L s u",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 574,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.tracePair_coeff",
+  "type": "∀ (L x : ℝ) (s n : ℕ) (u : FPW.ModeBanach.Space),\n  (FPW.ModeBanach.tracePair L x s n) u =\n    (Real.exp (↑(↑n + 1) * x) • FPW.WarpCylinder.coeff L s u (↑n + 1), Real.exp (↑(-(↑n + 1)) * x) • FPW.WarpCylinder.coeff L s u (-(↑n + 1)))",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.input",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBanach.tracePair_input",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.scale",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_neg",
+   "FPW.WarpCylinder.coeff_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 582,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.tracePair_coeff_bound",
+  "type": "∀ {L x : ℝ},\n  x ∈ Set.Icc 0 (2 * L) → ∀ (s n : ℕ) (u : FPW.ModeBanach.Space), FPW.ModeBanach.weight s n * ‖(FPW.ModeBanach.tracePair L x s n) u‖ ≤ ‖↑u.2 n‖",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBanach.tracePair_apply",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBanach.weight_pos",
+   "FPW.ModeBlock.Pair",
+   "FPW.ModeBlock.scale",
+   "FPW.ModeBlock.scale_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 599,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.sq_endpoint_bound",
+  "type": "∀ {T : ℝ} {s : ℕ} {m : ℤ} {v : ℂ} {b : ℝ},\n  0 ≤ T → (∀ x ∈ Set.Icc 0 T, FPW.stripBracket m ^ s * ‖Real.exp (↑m * x) • v‖ ≤ b) → (FPW.shapeWeight T s m * ‖v‖) ^ 2 ≤ 2 * b ^ 2",
+  "uses": [
+   "FPW.shapeWeight",
+   "FPW.shapeWeight.eq_1",
+   "FPW.stripBracket",
+   "FPW.stripBracket_pos'"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 615,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost",
+  "type": "ℝ → ℕ → FPW.ModeBanach.Space → ℤ → ℝ",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P₂._proof_1",
+   "FPW.WarpCylinder.coeff",
+   "FPW.shapeWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 618,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost_pos",
+  "type": "∀ {L : ℝ}, 0 ≤ L → ∀ (s n : ℕ) (u : FPW.ModeBanach.Space), FPW.WarpCylinder.cost✝ L s u ↑(n + 1) ≤ 2 * ‖↑u.2 n‖ ^ 2",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBanach.weight_pos",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P₂._proof_1",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.tracePair_coeff",
+   "FPW.stripBracket",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.sq_endpoint_bound",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.tracePair_coeff_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 630,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost_neg",
+  "type": "∀ {L : ℝ}, 0 ≤ L → ∀ (s n : ℕ) (u : FPW.ModeBanach.Space), FPW.WarpCylinder.cost✝ L s u (-(↑n + 1)) ≤ 2 * ‖↑u.2 n‖ ^ 2",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBanach.weight",
+   "FPW.ModeBanach.weight_pos",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P₂._proof_1",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.tracePair_coeff",
+   "FPW.stripBracket",
+   "FPW.stripFreq",
+   "FPW.stripFreq_eq",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.sq_endpoint_bound",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.tracePair_coeff_bound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 642,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost_halves",
+  "type": "∀ {L : ℝ},\n  0 ≤ L →\n    ∀ (s : ℕ) (u : FPW.ModeBanach.Space),\n      (Summable fun n => FPW.WarpCylinder.cost✝ L s u ↑n) ∧ Summable fun n => FPW.WarpCylinder.cost✝ L s u (-(↑n + 1))",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P₂._proof_1",
+   "FPW.WarpCylinder.coeff",
+   "FPW.shapeWeight",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost_neg",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 650,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coeff_shapeData",
+  "type": "∀ {L : ℝ}, 0 ≤ L → ∀ (s : ℕ) (u : FPW.ModeBanach.Space), FPW.shapeData (2 * L) s (FPW.WarpCylinder.coeff L s u)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.coeff",
+   "FPW.shapeData",
+   "FPW.shapeWeight",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost_halves"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 654,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coeff_shapeSize",
+  "type": "∀ {L : ℝ}, 0 ≤ L → ∀ (s : ℕ) (u : FPW.ModeBanach.Space), FPW.shapeSize (2 * L) s (FPW.WarpCylinder.coeff L s u) ≤ 3 * ‖u‖",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tail_iff",
+   "FPW.ModeBanach.tail_norm_sq",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P₂._proof_1",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_zero",
+   "FPW.shapeSize",
+   "FPW.shapeWeight",
+   "FPW.shapeWeight.eq_1",
+   "FPW.stripBracket",
+   "FPW.stripFreq",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost.eq_1",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost_halves",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost_neg",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost_pos"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 676,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.tsum_pairs",
+  "type": "∀ {f : ℤ → ℂ}, Summable f → ∑' (n : ℤ), f n = f 0 + ∑' (n : ℕ), (f (↑n + 1) + f (-(↑n + 1)))",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 687,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.mode_split",
+  "type": "∀ (g : ℤ → ℂ) (n : ℤ) (z : ℂ), FPW.WarpCylinder.mode g 0 n z = FPW.wallPhase z.im ^ n * Real.exp (↑n * z.re) • g n",
+  "uses": [
+   "FPW.WarpCylinder.exp_split",
+   "FPW.WarpCylinder.mode",
+   "FPW.WarpCylinder.mode.eq_1",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 692,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.mode_pair",
+  "type": "∀ (L : ℝ) (s n : ℕ) (u : FPW.ModeBanach.Space) (z : ℂ),\n  FPW.WarpCylinder.mode (FPW.WarpCylinder.coeff L s u) 0 (↑n + 1) z + FPW.WarpCylinder.mode (FPW.WarpCylinder.coeff L s u) 0 (-(↑n + 1)) z =\n    FPW.wallPhase z.im ^ (n + 1) * ((FPW.ModeBanach.tracePair L z.re s n) u).1 +\n      (starRingEnd ℂ) (FPW.wallPhase z.im ^ (n + 1)) * ((FPW.ModeBanach.tracePair L z.re s n) u).2",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.mode",
+   "FPW.WarpCylinder.tracePair_coeff",
+   "FPW.wallPhase",
+   "FPW.wallPhase_conj_mul",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.mode_split"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 705,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.jet_coeff",
+  "type": "∀ {s : ℕ} {z : ℂ} {L : ℝ} (u : FPW.ModeBanach.Space),\n  4 ≤ s → z ∈ FPW.WarpCylinder.strip (2 * L) → FPW.WarpCylinder.jet (FPW.WarpCylinder.coeff L s u) 0 z = (FPW.ModeBanach.ev L z.re s z.im) u",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBanach.ev_apply",
+   "FPW.ModeBanach.tracePair",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet.eq_1",
+   "FPW.WarpCylinder.jet_coeff._proof_1_2",
+   "FPW.WarpCylinder.mode",
+   "FPW.WarpCylinder.mode_summable",
+   "FPW.WarpCylinder.strip",
+   "FPW.wallPhase",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.mode_pair",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.tsum_pairs"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 713,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_recoveredWall",
+  "type": "∀ {s : ℕ} {z : ℂ} {L : ℝ} (a : ℝ) (u : FPW.ModeBanach.Space),\n  4 ≤ s →\n    z ∈ FPW.WarpCylinder.strip (2 * L) →\n      FPW.WarpCylinder.P a (FPW.WarpCylinder.coeff L s u) z = FPW.recoveredWall (a * Real.exp z.re) (FPW.ModeBanach.ev L z.re s) u z.im",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P.eq_1",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.exp_split",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_coeff",
+   "FPW.WarpCylinder.strip",
+   "FPW.recoveredWall",
+   "FPW.recoveredWall.eq_1",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 722,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coord",
+  "type": "ℝ → ℝ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 724,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coord_re",
+  "type": "∀ (x t : ℝ), (FPW.WarpCylinder.coord x t).re = x",
+  "uses": [
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 725,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coord_im",
+  "type": "∀ (x t : ℝ), (FPW.WarpCylinder.coord x t).im = t",
+  "uses": [
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 727,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coord_mem",
+  "type": "∀ {T x : ℝ}, x ∈ Set.Icc 0 T → ∀ (t : ℝ), FPW.WarpCylinder.coord x t ∈ FPW.WarpCylinder.strip T",
+  "uses": [
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_re",
+   "FPW.WarpCylinder.strip"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 731,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_slice",
+  "type": "∀ {s : ℕ} {L : ℝ} (a : ℝ) (u : FPW.ModeBanach.Space),\n  4 ≤ s →\n    ∀ {x : ℝ},\n      x ∈ Set.Icc 0 (2 * L) →\n        ∀ (t : ℝ),\n          FPW.WarpCylinder.P a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord x t) =\n            FPW.recoveredWall (a * Real.exp x) (FPW.ModeBanach.ev L x s) u t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_recoveredWall",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_im",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.coord_re",
+   "FPW.recoveredWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 736,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_inner",
+  "type": "∀ {s : ℕ} {L : ℝ} (a : ℝ),\n  0 ≤ L →\n    ∀ (u : FPW.ModeBanach.Space),\n      4 ≤ s →\n        ∀ (t : ℝ),\n          FPW.WarpCylinder.P a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord 0 t) = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_slice",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.recoveredWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 741,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_outer",
+  "type": "∀ {s : ℕ} {L : ℝ} (a b : ℝ),\n  0 ≤ L →\n    a * Real.exp L = b →\n      ∀ (u : FPW.ModeBanach.Space),\n        4 ≤ s →\n          ∀ (t : ℝ),\n            FPW.WarpCylinder.P a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord L t) = FPW.recoveredWall b (FPW.ModeBanach.ev L L s) u t",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_slice",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord",
+   "FPW.recoveredWall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 746,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.eventually_small",
+  "type": "∀ {L : ℝ}, 0 ≤ L → ∀ (s : ℕ), ∀ᶠ (u : FPW.ModeBanach.Space) in nhds 0, FPW.WarpCylinder.Small (2 * L) s (FPW.WarpCylinder.coeff L s u)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeSize",
+   "FPW.WarpCylinder.decay",
+   "FPW.shapeSize",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 763,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_norm_bound",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z : ℂ} {a : ℝ},\n  0 < a →\n    FPW.shapeData T s g → 4 ≤ s → z ∈ FPW.WarpCylinder.strip T → ‖FPW.WarpCylinder.P a g z‖ ≤ a * Real.exp T * (1 + FPW.WarpCylinder.budget T s g)",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P.eq_1",
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_bound",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 772,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_slice_re_ne",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {a : ℝ},\n  0 < a →\n    FPW.shapeData T s g →\n      4 ≤ s →\n        FPW.WarpCylinder.Small T s g →\n          ∀ {x y : ℝ},\n            x ∈ Set.Icc 0 T →\n              y ∈ Set.Icc 0 T →\n                x ≠ y → ∀ (t u : ℝ), FPW.WarpCylinder.P a g (FPW.WarpCylinder.coord x t) ≠ FPW.WarpCylinder.P a g (FPW.WarpCylinder.coord y u)",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_eq_iff_exp_eq",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.coord_re",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 782,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.wall_norm",
+  "type": "∀ (e : ℂ ≃ₜ ℂ) {r : ℝ}, 0 < r → ∀ (t : ℝ), ‖e.symm (FPW.shapeWall e r t)‖ = r",
+  "uses": [
+   "FPW.shapeWall",
+   "FPW.shapeWall_apply",
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 787,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.wall_of_norm",
+  "type": "∀ (e : ℂ ≃ₜ ℂ) {r : ℝ} {p : ℂ}, ‖e.symm p‖ = r → FPW.shapeWall e r (e.symm p).arg = p",
+  "uses": [
+   "FPW.shapeWall",
+   "FPW.shapeWall_apply",
+   "FPW.wallPhase",
+   "FPW.wallPhase.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 791,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.preimage_radius_continuous",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {J : Set ℝ},\n  J ⊆ Set.Icc 0 T →\n    ∀ (a : ℝ),\n      FPW.shapeData T s g →\n        4 ≤ s → ∀ (e : ℂ ≃ₜ ℂ) (t : ℝ), ContinuousOn (fun x => ‖e.symm (FPW.WarpCylinder.P a g (FPW.WarpCylinder.coord x t))‖) J",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.jet_continuousOn",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 805,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_mem_exterior",
+  "type": "∀ {s : ℕ} {L a b : ℝ},\n  0 < a →\n    a < b →\n      0 < L →\n        a * Real.exp L = b →\n          ∀ {u : FPW.ModeBanach.Space},\n            4 ≤ s →\n              FPW.WarpCylinder.Small (2 * L) s (FPW.WarpCylinder.coeff L s u) →\n                ∀ {e : ℂ ≃ₜ ℂ},\n                  FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u →\n                    FPW.shapeWall e b = FPW.recoveredWall b (FPW.ModeBanach.ev L L s) u →\n                      ∀ {x : ℝ},\n                        x ∈ Set.Ioc 0 (2 * L) →\n                          ∀ (t : ℝ),\n                            FPW.WarpCylinder.P a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord x t) ∈ FPW.exterior (FPW.shapeDomain e a)",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_inner",
+   "FPW.WarpCylinder.P_outer",
+   "FPW.WarpCylinder.P_slice_re_ne",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coord",
+   "FPW.exterior",
+   "FPW.recoveredWall",
+   "FPW.shapeData",
+   "FPW.shapeDomain",
+   "FPW.shapeDomain_closure",
+   "FPW.shapeWall",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.preimage_radius_continuous",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.wall_norm",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.wall_of_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 837,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_mem_outer",
+  "type": "∀ {s : ℕ} {L a b : ℝ},\n  0 < a →\n    a < b →\n      0 < L →\n        a * Real.exp L = b →\n          ∀ {u : FPW.ModeBanach.Space},\n            4 ≤ s →\n              FPW.WarpCylinder.Small (2 * L) s (FPW.WarpCylinder.coeff L s u) →\n                ∀ {e : ℂ ≃ₜ ℂ},\n                  FPW.shapeWall e a = FPW.recoveredWall a (FPW.ModeBanach.ev L 0 s) u →\n                    FPW.shapeWall e b = FPW.recoveredWall b (FPW.ModeBanach.ev L L s) u →\n                      ∀ {x : ℝ},\n                        x ∈ Set.Ico 0 L →\n                          ∀ (t : ℝ), FPW.WarpCylinder.P a (FPW.WarpCylinder.coeff L s u) (FPW.WarpCylinder.coord x t) ∈ FPW.shapeDomain e b",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBanach.ev",
+   "FPW.ModeBlock.Pair",
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_inner",
+   "FPW.WarpCylinder.P_outer",
+   "FPW.WarpCylinder.P_slice_re_ne",
+   "FPW.WarpCylinder.Small",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coeff_shapeData",
+   "FPW.WarpCylinder.coord",
+   "FPW.recoveredWall",
+   "FPW.shapeData",
+   "FPW.shapeDomain",
+   "FPW.shapeWall",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.preimage_radius_continuous",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.wall_norm",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.wall_of_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 865,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coord_hasDerivAt_x",
+  "type": "∀ (x t : ℝ), HasDerivAt (fun y => FPW.WarpCylinder.coord y t) 1 x",
+  "uses": [
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 872,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coord_hasDerivAt_t",
+  "type": "∀ (x t : ℝ), HasDerivAt (FPW.WarpCylinder.coord x) Complex.I t",
+  "uses": [
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 879,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.diff_x",
+  "type": "∀ {T : ℝ} {f : ℂ → ℂ} {d : ℂ} {x t : ℝ},\n  HasDerivWithinAt f d (FPW.WarpCylinder.strip T) (FPW.WarpCylinder.coord x t) →\n    HasDerivWithinAt (fun y => f (FPW.WarpCylinder.coord y t)) d (Set.Icc 0 T) x",
+  "uses": [
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_hasDerivAt_x",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.strip"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 885,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.diff_t",
+  "type": "∀ {T : ℝ} {f : ℂ → ℂ} {d : ℂ} {x t : ℝ},\n  x ∈ Set.Icc 0 T →\n    HasDerivWithinAt f d (FPW.WarpCylinder.strip T) (FPW.WarpCylinder.coord x t) →\n      HasDerivAt (fun y => f (FPW.WarpCylinder.coord x y)) (Complex.I * d) t",
+  "uses": [
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_hasDerivAt_t",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.strip"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 890,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_x",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      ∀ {x : ℝ},\n        x ∈ Set.Icc 0 T →\n          ∀ (t : ℝ),\n            HasDerivWithinAt (fun y => FPW.WarpCylinder.P a g (FPW.WarpCylinder.coord y t)) (FPW.WarpCylinder.P₁ a g (FPW.WarpCylinder.coord x t))\n              (Set.Icc 0 T) x",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_hasDerivWithinAt",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.diff_x",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 895,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_t",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      ∀ {x : ℝ},\n        x ∈ Set.Icc 0 T →\n          ∀ (t : ℝ),\n            HasDerivAt (fun y => FPW.WarpCylinder.P a g (FPW.WarpCylinder.coord x y))\n              (Complex.I * FPW.WarpCylinder.P₁ a g (FPW.WarpCylinder.coord x t)) t",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_hasDerivWithinAt",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.diff_t",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 900,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_xx",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      ∀ {x : ℝ},\n        x ∈ Set.Icc 0 T →\n          ∀ (t : ℝ),\n            HasDerivWithinAt (fun y => FPW.WarpCylinder.P₁ a g (FPW.WarpCylinder.coord y t))\n              (FPW.WarpCylinder.P₂ a g (FPW.WarpCylinder.coord x t)) (Set.Icc 0 T) x",
+  "uses": [
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.P₁_hasDerivWithinAt",
+   "FPW.WarpCylinder.P₂",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.diff_x",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 905,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_xt",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      ∀ {x : ℝ},\n        x ∈ Set.Icc 0 T →\n          ∀ (t : ℝ),\n            HasDerivAt (fun y => FPW.WarpCylinder.P₁ a g (FPW.WarpCylinder.coord x y))\n              (Complex.I * FPW.WarpCylinder.P₂ a g (FPW.WarpCylinder.coord x t)) t",
+  "uses": [
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.P₁_hasDerivWithinAt",
+   "FPW.WarpCylinder.P₂",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.diff_t",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 910,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_tt",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      ∀ {x : ℝ},\n        x ∈ Set.Icc 0 T →\n          ∀ (t : ℝ),\n            HasDerivAt (fun y => Complex.I * FPW.WarpCylinder.P₁ a g (FPW.WarpCylinder.coord x y))\n              (-FPW.WarpCylinder.P₂ a g (FPW.WarpCylinder.coord x t)) t",
+  "uses": [
+   "FPW.WarpCylinder.P_tt._simp_1_1",
+   "FPW.WarpCylinder.P_xt",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.P₂",
+   "FPW.WarpCylinder.coord",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 916,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_physical_C2",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} (a : ℝ),\n  0 < T →\n    FPW.shapeData T s g → 4 ≤ s → ContDiffOn ℝ 2 (fun p => FPW.WarpCylinder.P a g (FPW.WarpCylinder.coord p.1 p.2)) (Set.Icc 0 T ×ˢ Set.univ)",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.P_C2",
+   "FPW.WarpCylinder.coord",
+   "FPW.WarpCylinder.coord_mem",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 927,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.fourier_conj",
+  "type": "∀ {f : ℤ → ℝ → ℂ} {x t : ℝ} {p : ℂ},\n  HasSum (fun n => f n x * FPW.wallPhase t ^ n) p → HasSum (fun n => FPW.stripConjugate f n x * FPW.wallPhase t ^ n) ((starRingEnd ℂ) p)",
+  "uses": [
+   "FPW.stripConjugate",
+   "FPW.wallPhase",
+   "FPW.wallPhase_conj_mul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 938,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.hasSum_pair_mul",
+  "type": "∀ {f h : ℤ → ℂ} {p q : ℂ}, HasSum f p → HasSum h q → HasSum (fun nk => f nk.1 * h nk.2) (p * q)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 943,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.fourier_product",
+  "type": "∀ {f h : ℤ → ℝ → ℂ} {x t : ℝ} {p q : ℂ},\n  HasSum (fun n => f n x * FPW.wallPhase t ^ n) p →\n    HasSum (fun n => h n x * FPW.wallPhase t ^ n) q → HasSum (fun n => FPW.stripProduct f h n x * FPW.wallPhase t ^ n) (p * q)",
+  "uses": [
+   "FPW.WarpCylinder.fourier_product._proof_1_1",
+   "FPW.stripProduct",
+   "FPW.wallPhase",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.hasSum_pair_mul"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 970,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_potential_fourier",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z : ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      z ∈ FPW.WarpCylinder.strip T → HasSum (fun n => FPW.stripPotential a g n z.re * FPW.wallPhase z.im ^ n) ↑(‖FPW.WarpCylinder.P₁ a g z‖ ^ 2)",
+  "uses": [
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.P₁_fourier",
+   "FPW.WarpCylinder.fourier_conj",
+   "FPW.WarpCylinder.fourier_product",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData",
+   "FPW.stripConjugate",
+   "FPW.stripPotential",
+   "FPW.stripPprime",
+   "FPW.stripProduct",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 979,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_angularProduct_fourier",
+  "type": "∀ {T : ℝ} {s : ℕ} {g : ℤ → ℂ} {z : ℂ} (a : ℝ),\n  FPW.shapeData T s g →\n    4 ≤ s →\n      z ∈ FPW.WarpCylinder.strip T →\n        ∀ {u : ℤ → ℝ → ℂ} {U : ℂ},\n          HasSum (fun n => u n z.re * FPW.wallPhase z.im ^ n) U →\n            HasSum (fun n => FPW.stripAngularProduct (FPW.stripPotential a g) u n z.re * FPW.wallPhase z.im ^ n)\n              (‖FPW.WarpCylinder.P₁ a g z‖ ^ 2 • U)",
+  "uses": [
+   "FPW.WarpCylinder.P_potential_fourier",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.fourier_product",
+   "FPW.WarpCylinder.strip",
+   "FPW.shapeData",
+   "FPW.stripAngularProduct",
+   "FPW.stripPotential",
+   "FPW.wallPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.ModeBanach.weight.eq_1",
+  "type": "∀ (s n : ℕ), FPW.ModeBanach.weight s n = √(1 + ↑(n + 1) ^ 2) ^ s",
+  "uses": [
+   "FPW.ModeBanach.weight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.ModeBlock.scale.eq_1",
+  "type": "∀ (L : ℝ) (j : ℕ), FPW.ModeBlock.scale L j = Real.exp (↑j * L)",
+  "uses": [
+   "FPW.ModeBlock.scale"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P.eq_1",
+  "type": "∀ (a : ℝ) (g : ℤ → ℂ) (z : ℂ), FPW.WarpCylinder.P a g z = ↑a * Complex.exp z * (1 + FPW.WarpCylinder.jet g 0 z)",
+  "uses": [
+   "FPW.WarpCylinder.P",
+   "FPW.WarpCylinder.jet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P_tt._simp_1_1",
+  "type": "∀ {G : Type u_1} [inst : Semigroup G] (a b c : G), a * (b * c) = a * b * c",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P₁.eq_1",
+  "type": "∀ (a : ℝ) (g : ℤ → ℂ) (z : ℂ), FPW.WarpCylinder.P₁ a g z = ↑a * Complex.exp z * (1 + FPW.WarpCylinder.jet g 0 z + FPW.WarpCylinder.jet g 1 z)",
+  "uses": [
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.jet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P₂._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.P₂.eq_1",
+  "type": "∀ (a : ℝ) (g : ℤ → ℂ) (z : ℂ),\n  FPW.WarpCylinder.P₂ a g z = ↑a * Complex.exp z * (1 + FPW.WarpCylinder.jet g 0 z + 2 * FPW.WarpCylinder.jet g 1 z + FPW.WarpCylinder.jet g 2 z)",
+  "uses": [
+   "FPW.WarpCylinder.P₂",
+   "FPW.WarpCylinder.P₂._proof_1",
+   "FPW.WarpCylinder.jet"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.budget.eq_1",
+  "type": "∀ (T : ℝ) (s : ℕ) (g : ℤ → ℂ), FPW.WarpCylinder.budget T s g = FPW.shapeSize T s g * ∑' (n : ℤ), FPW.WarpCylinder.decay n",
+  "uses": [
+   "FPW.WarpCylinder.budget",
+   "FPW.WarpCylinder.decay",
+   "FPW.shapeSize"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coeff._proof_1",
+  "type": "∀ (i : ℕ), IsBoundedSMul ℝ (ℂ × ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coeff.match_1",
+  "type": "(motive : ℤ → Sort u_1) →\n  (x : ℤ) → (Unit → motive (Int.ofNat 0)) → ((n : ℕ) → motive (Int.ofNat n.succ)) → ((n : ℕ) → motive (Int.negSucc n)) → motive x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coefficient_majorant._proof_1_1",
+  "type": "∀ {s k : ℕ}, 4 ≤ s → k ≤ 2 → ¬k + 2 ≤ s → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.coord.eq_1",
+  "type": "∀ (x t : ℝ), FPW.WarpCylinder.coord x t = ↑x + ↑t * Complex.I",
+  "uses": [
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.decay.eq_1",
+  "type": "∀ (n : ℤ), FPW.WarpCylinder.decay n = 1 / FPW.stripBracket n ^ 2",
+  "uses": [
+   "FPW.WarpCylinder.decay",
+   "FPW.stripBracket"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.fourier_product._proof_1_1",
+  "type": "∀ (n k : ℤ), ¬k + (n - k) = n → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.jet.eq_1",
+  "type": "∀ (g : ℤ → ℂ) (k : ℕ) (z : ℂ), FPW.WarpCylinder.jet g k z = ∑' (n : ℤ), FPW.WarpCylinder.mode g k n z",
+  "uses": [
+   "FPW.WarpCylinder.jet",
+   "FPW.WarpCylinder.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.jet_coeff._proof_1_2",
+  "type": "∀ {s : ℕ}, 4 ≤ s → ¬3 ≤ s → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.jet_hasDerivWithinAt._proof_1_1",
+  "type": "∀ {s : ℕ} {k : ℕ}, k + 1 ≤ 2 → ¬k ≤ 2 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.jet_secant._simp_1_3",
+  "type": "∀ {α : Type u} [inst : NonUnitalNonAssocRing α] (a b c : α), a * b - a * c = a * (b - c)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.lift.eq_1",
+  "type": "∀ {T : ℝ} (p : FPW.WarpCylinder.Cylinder T), FPW.WarpCylinder.lift p = ↑↑p.1 + ↑(↑p.2).arg * Complex.I",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.lift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.mode.eq_1",
+  "type": "∀ (g : ℤ → ℂ) (k : ℕ) (n : ℤ) (z : ℂ), FPW.WarpCylinder.mode g k n z = ↑n ^ k * g n * Complex.exp (↑n * z)",
+  "uses": [
+   "FPW.WarpCylinder.mode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.WarpCylinder.point.eq_1",
+  "type": "∀ {T : ℝ} (p : FPW.WarpCylinder.Cylinder T), FPW.WarpCylinder.point p = ↑(Real.exp ↑p.1) * ↑p.2",
+  "uses": [
+   "FPW.WarpCylinder.Cylinder",
+   "FPW.WarpCylinder.point"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "FPW.stripProduct.eq_1",
+  "type": "∀ (f g : ℤ → ℝ → ℂ) (n : ℤ) (x : ℝ), FPW.stripProduct f g n x = ∑' (k : ℤ), f k x * g (n - k) x",
+  "uses": [
+   "FPW.stripProduct"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WarpCylinder",
+  "module": "FPW.WarpCylinder",
+  "name": "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost.eq_1",
+  "type": "∀ (L : ℝ) (s : ℕ) (u : FPW.ModeBanach.Space) (m : ℤ),\n  FPW.WarpCylinder.cost✝ L s u m = (FPW.shapeWeight (2 * L) s m * ‖FPW.WarpCylinder.coeff L s u m‖) ^ 2",
+  "uses": [
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P₂._proof_1",
+   "FPW.WarpCylinder.coeff",
+   "FPW.shapeWeight",
+   "_private.FPW.WarpCylinder.0.FPW.WarpCylinder.cost"
+  ]
+ }
+]

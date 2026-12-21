@@ -1,0 +1,384 @@
+[
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.jaPhase",
+  "type": "ℕ → ℝ → ℝ → ℝ",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.jaCos",
+  "type": "ℕ → ℝ → ℝ → ℝ",
+  "uses": [
+   "_private.FPW.BesselJacobi.0.FPW.jaPhase"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 25,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.jaMean",
+  "type": "ℕ → ℝ → ℝ",
+  "uses": [
+   "_private.FPW.BesselJacobi.0.FPW.jaCos",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.ja_shift",
+  "type": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {f : ℝ → E},\n  Function.Periodic f (2 * Real.pi) → ∀ (s : ℝ), ∫ (t : ℝ) in 0..2 * Real.pi, f t = ∫ (t : ℝ) in 0..2 * Real.pi, f (t + s)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.ja_zero",
+  "type": "∀ (x : ℝ), FPW.jaMean✝ 0 x = FPW.besselJ0 x",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ0._proof_1",
+   "_private.FPW.BesselJacobi.0.FPW.jaCos",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean._proof_1",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean.eq_1",
+   "_private.FPW.BesselJacobi.0.FPW.jaPhase",
+   "_private.FPW.BesselJacobi.0.FPW.ja_shift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.ja_one",
+  "type": "∀ (x : ℝ), FPW.jaMean✝ 1 x = FPW.besselJ1 x",
+  "uses": [
+   "FPW.besselJ1",
+   "_private.FPW.BesselJacobi.0.FPW.jaCos",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean._proof_1",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean.eq_1",
+   "_private.FPW.BesselJacobi.0.FPW.jaPhase",
+   "_private.FPW.BesselJacobi.0.FPW.ja_shift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 68,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.ja_recurrence",
+  "type": "∀ (n : ℕ) (x : ℝ), (↑n + 1) * FPW.jaMean✝ (n + 1) x - x / 2 * (FPW.jaMean✝ n x + FPW.jaMean✝ (n + 2) x) = 0",
+  "uses": [
+   "_private.FPW.BesselJacobi.0.FPW.jaCos",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean._proof_1",
+   "_private.FPW.BesselJacobi.0.FPW.jaPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 106,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.ja_eq_besselJ",
+  "type": "∀ (n : ℕ) (x : ℝ), FPW.jaMean✝ n x = FPW.besselJ n x",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.besselJ_one_eq",
+   "FPW.besselJ_rec",
+   "FPW.besselJ_zero_eq",
+   "FPW.besselLeading",
+   "FPW.besselMoment._proof_1",
+   "FPW.besselShape",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean",
+   "_private.FPW.BesselJacobi.0.FPW.ja_eq_besselJ._simp_1_1",
+   "_private.FPW.BesselJacobi.0.FPW.ja_one",
+   "_private.FPW.BesselJacobi.0.FPW.ja_recurrence",
+   "_private.FPW.BesselJacobi.0.FPW.ja_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 131,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "FPW.besselJ_jacobi_real",
+  "type": "∀ (n : ℕ) (x : ℝ), FPW.besselJ n x = (∫ (t : ℝ) in 0..2 * Real.pi, Real.cos (↑n * t - x * Real.sin t)) / (2 * Real.pi)",
+  "uses": [
+   "FPW.besselJ",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean",
+   "_private.FPW.BesselJacobi.0.FPW.ja_eq_besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 136,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "FPW.abs_besselJ_le_one",
+  "type": "∀ (n : ℕ) (x : ℝ), |FPW.besselJ n x| ≤ 1",
+  "uses": [
+   "FPW.besselJ",
+   "_private.FPW.BesselJacobi.0.FPW.jaCos",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean._proof_1",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean.eq_1",
+   "_private.FPW.BesselJacobi.0.FPW.jaPhase",
+   "_private.FPW.BesselJacobi.0.FPW.ja_eq_besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 144,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.ja_exp",
+  "type": "∀ (t : ℝ), FPW.oscExp t = ↑(Real.cos t) + ↑(Real.sin t) * Complex.I",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 148,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "FPW.besselJ_jacobi_exp",
+  "type": "∀ (n : ℕ) (x : ℝ), (∫ (t : ℝ) in 0..2 * Real.pi, FPW.oscExp (↑n * t - x * Real.sin t)) / ↑(2 * Real.pi) = ↑(FPW.besselJ n x)",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.oscExp",
+   "_private.FPW.BesselJacobi.0.FPW.jaCos",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean._proof_1",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean.eq_1",
+   "_private.FPW.BesselJacobi.0.FPW.jaPhase",
+   "_private.FPW.BesselJacobi.0.FPW.ja_eq_besselJ",
+   "_private.FPW.BesselJacobi.0.FPW.ja_exp"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 177,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "FPW.besselMode",
+  "type": "ℕ → ℂ → ℂ",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 180,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "FPW.besselMode_zero",
+  "type": "∀ (X : ℂ), FPW.besselMode 0 X = ↑(FPW.besselJ0 ‖X‖)",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ0",
+   "FPW.besselJ_zero_eq",
+   "FPW.besselMode",
+   "FPW.besselMode.eq_1",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 183,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "FPW.besselMode_one",
+  "type": "FPW.besselMode 1 = FPW.besselV0",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ1",
+   "FPW.besselJ_one_eq",
+   "FPW.besselMode",
+   "FPW.besselMode.eq_1",
+   "FPW.besselV0",
+   "FPW.besselV0_polar",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 187,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.ja_star",
+  "type": "∀ (t : ℝ), star (FPW.oscExp t) = FPW.oscExp (-t)",
+  "uses": [
+   "FPW.oscExp",
+   "_private.FPW.BesselJacobi.0.FPW.ja_exp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 192,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.ja_nat",
+  "type": "∀ (t : ℝ) (n : ℕ), FPW.oscExp (↑n * t) = FPW.oscExp t ^ n",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 195,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.ja_polar_phase",
+  "type": "∀ (X : ℂ) (t : ℝ), FPW.planeWave 1 (-FPW.oscExp (t + (X.arg - Real.pi / 2))) X = FPW.oscExp (-(‖X‖ * Real.sin t))",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1",
+   "FPW.oscExp_add",
+   "FPW.planeWave",
+   "FPW.planeWave.eq_1",
+   "_private.FPW.BesselJacobi.0.FPW.ja_star"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 214,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "FPW.besselMode_jacobi",
+  "type": "∀ (n : ℕ) (X : ℂ), FPW.waveAngularIntegral (fun t => FPW.oscExp t ^ n) X / ↑(2 * Real.pi) = (-Complex.I) ^ n * FPW.besselMode n X",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ_jacobi_exp",
+   "FPW.besselMode",
+   "FPW.besselMode.eq_1",
+   "FPW.oscExp",
+   "FPW.oscExp_add",
+   "FPW.oscExp_add_period",
+   "FPW.planeWave",
+   "FPW.waveAngularIntegral",
+   "_private.FPW.BesselJacobi.0.FPW.ja_exp",
+   "_private.FPW.BesselJacobi.0.FPW.ja_nat",
+   "_private.FPW.BesselJacobi.0.FPW.ja_polar_phase",
+   "_private.FPW.BesselJacobi.0.FPW.ja_shift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 239,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "FPW.besselMode_as_integral",
+  "type": "∀ (n : ℕ), FPW.besselMode n = (((-Complex.I) ^ n)⁻¹ / ↑(2 * Real.pi)) • FPW.waveAngularIntegral fun t => FPW.oscExp t ^ n",
+  "uses": [
+   "FPW.besselMode",
+   "FPW.besselMode_jacobi",
+   "FPW.oscExp",
+   "FPW.waveAngularIntegral"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 246,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "FPW.besselMode_helmholtz",
+  "type": "∀ (n : ℕ) (D : Set ℂ), FPW.Helmholtz 1 (FPW.besselMode n) D",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz.smul",
+   "FPW.besselMode",
+   "FPW.besselMode_as_integral",
+   "FPW.oscExp",
+   "FPW.waveAngularIntegral",
+   "FPW.waveAngularIntegral_helmholtz"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "FPW.besselMode.eq_1",
+  "type": "∀ (n : ℕ) (X : ℂ), FPW.besselMode n X = ↑(FPW.besselJ n ‖X‖) * FPW.oscExp X.arg ^ n",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselMode",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.jaCos.eq_1",
+  "type": "∀ (n : ℕ) (x t : ℝ), FPW.jaCos✝ n x t = Real.cos (FPW.jaPhase✝ n x t)",
+  "uses": [
+   "_private.FPW.BesselJacobi.0.FPW.jaCos",
+   "_private.FPW.BesselJacobi.0.FPW.jaPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.jaMean._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.jaMean.eq_1",
+  "type": "∀ (n : ℕ) (x : ℝ), FPW.jaMean✝ n x = (∫ (t : ℝ) in 0..2 * Real.pi, FPW.jaCos✝ n x t) / (2 * Real.pi)",
+  "uses": [
+   "_private.FPW.BesselJacobi.0.FPW.jaCos",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean",
+   "_private.FPW.BesselJacobi.0.FPW.jaMean._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.jaPhase.eq_1",
+  "type": "∀ (n : ℕ) (x t : ℝ), FPW.jaPhase✝ n x t = ↑n * t - x * Real.sin t",
+  "uses": [
+   "_private.FPW.BesselJacobi.0.FPW.jaPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselJacobi",
+  "module": "FPW.BesselJacobi",
+  "name": "_private.FPW.BesselJacobi.0.FPW.ja_eq_besselJ._simp_1_1",
+  "type": "∀ {M₀ : Type u_1} [inst : MulZeroClass M₀] [NoZeroDivisors M₀] {a b : M₀}, (a * b = 0) = (a = 0 ∨ b = 0)",
+  "uses": []
+ }
+]

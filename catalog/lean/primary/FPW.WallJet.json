@@ -1,0 +1,825 @@
+[
+ {
+  "kind": "theorem",
+  "line": 16,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.instFactLtRealOfNatHMulPi_fPW",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 18,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.angle",
+  "type": "FPW.LogTheta → ℝ",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.WallSolve.angle._proof_1",
+   "FPW.WallSolve.instFactLtRealOfNatHMulPi_fPW"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.angle_measurable",
+  "type": "Measurable FPW.WallSolve.angle",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.angle",
+   "FPW.WallSolve.angle._proof_1",
+   "FPW.WallSolve.instFactLtRealOfNatHMulPi_fPW"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.coe_angle",
+  "type": "∀ (u : FPW.LogTheta), ↑(FPW.WallSolve.angle u) = u",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.angle",
+   "FPW.WallSolve.angle._proof_1",
+   "FPW.WallSolve.instFactLtRealOfNatHMulPi_fPW"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 25,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.signFactor",
+  "type": "ℤ → ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 27,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.signFactor_bound",
+  "type": "∀ (n : ℤ), ‖FPW.WallSolve.signFactor✝ n‖ ≤ 1",
+  "uses": [
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.sign_mul_le",
+  "type": "∀ (y : ↥FPW.LogCircleSeq) (n : ℤ), ‖FPW.WallSolve.signFactor✝ n * ↑y n‖ ≤ ‖↑y n‖",
+  "uses": [
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 40,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.signLinear",
+  "type": "↥FPW.LogCircleSeq →ₗ[ℂ] ↥FPW.LogCircleSeq",
+  "uses": [
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_2",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_4",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_6"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 53,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.signOp",
+  "type": "↥FPW.LogCircleSeq →L[ℂ] ↥FPW.LogCircleSeq",
+  "uses": [
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signOp._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 59,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.meanOp",
+  "type": "↥FPW.LogCircleSeq →L[ℂ] ↥FPW.LogCircleSeq",
+  "uses": [
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.angle._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.meanOp._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_1"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 63,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.toSeq",
+  "type": "↥FPW.LogCircleL2 × ↥FPW.LogCircleL2 →L[ℂ] ↥FPW.LogCircleSeq",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.angle._proof_1",
+   "FPW.WallSolve.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "_private.FPW.WallJet.0.FPW.WallSolve.meanOp",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signOp",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_2",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_3",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_4",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_5",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_6",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_7",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_8"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 69,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.jetTrace",
+  "type": "↥FPW.LogCircleL2 × ↥FPW.LogCircleL2 →L[ℂ] FPW.CircleSelf.Trace",
+  "uses": [
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallDiagonal.coordinates",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_4",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_5",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_7"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 72,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.toSeq_apply",
+  "type": "∀ (p q : ↥FPW.LogCircleL2) (n : ℤ),\n  ↑(FPW.WallSolve.toSeq✝ (p, q)) n = Pi.single 0 (fourierCoeff (↑↑p) 0) n + FPW.WallSolve.signFactor✝ n * fourierCoeff (↑↑q) n",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signOp",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.weighted_lift",
+  "type": "∀ {f g : ℝ → ℂ},\n  (∀ (t : ℝ), HasDerivAt f (g t) t) →\n    Continuous g →\n      f (2 * Real.pi) = f 0 →\n        ∀ {n : ℤ},\n          n ≠ 0 →\n            FPW.WallDiagonal.weight n.natAbs * fourierCoeff (AddCircle.liftIoc (2 * Real.pi) 0 f) n =\n              FPW.WallSolve.signFactor✝ n * fourierCoeff (AddCircle.liftIoc (2 * Real.pi) 0 g) n",
+  "uses": [
+   "FPW.WallDiagonal.weight",
+   "FPW.WallDiagonal.weight.eq_1",
+   "FPW.WallSolve.instFactLtRealOfNatHMulPi_fPW",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor.eq_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.weighted_lift._proof_1_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 95,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.jetTrace_ae",
+  "type": "∀ {p q : ↥FPW.LogCircleL2} {f g : ℝ → ℂ},\n  (↑↑p =ᵐ[FPW.logCircleMeasure] fun u => f (FPW.WallSolve.angle u)) →\n    (↑↑q =ᵐ[FPW.logCircleMeasure] fun u => g (FPW.WallSolve.angle u)) →\n      (∀ (t : ℝ), HasDerivAt f (g t) t) →\n        Continuous g →\n          f (2 * Real.pi) = f 0 → FPW.CircleSelf.trace (FPW.WallSolve.jetTrace (p, q)) =ᵐ[FPW.logCircleMeasure] fun u => f (FPW.WallSolve.angle u)",
+  "uses": [
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.trace",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallDiagonal.coordinates",
+   "FPW.WallDiagonal.coordinates_apply",
+   "FPW.WallDiagonal.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.WallDiagonal.weight",
+   "FPW.WallDiagonal.weight_ne",
+   "FPW.WallSolve.angle",
+   "FPW.WallSolve.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.WallSolve.jetTrace",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_4",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_5",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq_apply",
+   "_private.FPW.WallJet.0.FPW.WallSolve.weighted_lift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 119,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.l2_of_uniform",
+  "type": "∀ {f : FPW.LogTheta → ℂ} (hf : MeasureTheory.MemLp f 2 FPW.logCircleMeasure) {C : ℝ},\n  0 ≤ C → (∀ (t : FPW.LogTheta), ‖f t‖ ≤ C) → ‖MeasureTheory.MemLp.toLp f hf‖ ≤ C",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 126,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.AngleFun",
+  "type": "Type",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 128,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.angleMem",
+  "type": "∀ (f : FPW.WallSolve.AngleFun), MeasureTheory.MemLp (fun t => f (FPW.WallSolve.angle t)) 2 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.AngleFun",
+   "FPW.WallSolve.angle",
+   "FPW.WallSolve.angle_measurable",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 133,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear",
+  "type": "FPW.WallSolve.AngleFun →ₗ[ℂ] ↥FPW.LogCircleL2",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.AngleFun",
+   "FPW.WallSolve.angle",
+   "FPW.WallSolve.angle._proof_1",
+   "FPW.logCircleMeasure",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angleMem",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_2",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_4",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_6",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_4",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_5"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 140,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.angular",
+  "type": "FPW.WallSolve.AngleFun →L[ℂ] ↥FPW.LogCircleL2",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.AngleFun",
+   "FPW.WallSolve.angular._proof_1",
+   "FPW.logCircleMeasure",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_2",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 146,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.angular_ae",
+  "type": "∀ (f : FPW.WallSolve.AngleFun), ↑↑(FPW.WallSolve.angular f) =ᵐ[FPW.logCircleMeasure] fun u => f (FPW.WallSolve.angle u)",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.AngleFun",
+   "FPW.WallSolve.angle",
+   "FPW.WallSolve.angular",
+   "FPW.logCircleMeasure",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angleMem"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 151,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.angularTrace",
+  "type": "FPW.WallSolve.AngleFun × FPW.WallSolve.AngleFun →L[ℂ] FPW.CircleSelf.Trace",
+  "uses": [
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.AngleFun",
+   "FPW.WallSolve.angular",
+   "FPW.WallSolve.jetTrace",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_2",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_4",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_5",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_7"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 154,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.angularTrace_ae",
+  "type": "∀ {f g : FPW.WallSolve.AngleFun},\n  (∀ (t : ℝ), HasDerivAt (⇑f) (g t) t) →\n    f (2 * Real.pi) = f 0 → FPW.CircleSelf.trace (FPW.WallSolve.angularTrace (f, g)) =ᵐ[FPW.logCircleMeasure] fun u => f (FPW.WallSolve.angle u)",
+  "uses": [
+   "FPW.CircleSelf.Trace",
+   "FPW.CircleSelf.remConv._proof_1",
+   "FPW.CircleSelf.remTrace._proof_1",
+   "FPW.CircleSelf.remTrace._proof_2",
+   "FPW.CircleSelf.remTrace._proof_3",
+   "FPW.CircleSelf.trace",
+   "FPW.LogCircleL2",
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.AngleFun",
+   "FPW.WallSolve.angle",
+   "FPW.WallSolve.angular",
+   "FPW.WallSolve.angularTrace",
+   "FPW.WallSolve.angular_ae",
+   "FPW.WallSolve.jetTrace_ae",
+   "FPW.logCircleMeasure",
+   "FPW.logCircleTraces",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_2",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_4",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.angle._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "FPW.WallSolve.angular._proof_1",
+  "type": "∀ (f : FPW.WallSolve.AngleFun), ‖FPW.WallSolve.angularLinear✝ f‖ ≤ 1 * ‖f‖",
+  "uses": [
+   "FPW.LogCircleL2",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.AngleFun",
+   "FPW.WallSolve.angle",
+   "FPW.WallSolve.l2_of_uniform",
+   "FPW.logCircleMeasure",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angleMem",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_2",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_1",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_3",
+  "type": "∀ (f g : FPW.WallSolve.AngleFun),\n  MeasureTheory.MemLp ((fun t => f (FPW.WallSolve.angle t)) + fun t => g (FPW.WallSolve.angle t)) 2 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.AngleFun",
+   "FPW.WallSolve.angle",
+   "FPW.WallSolve.angle._proof_1",
+   "FPW.logCircleMeasure",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angleMem"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_4",
+  "type": "∀ (f g : FPW.WallSolve.AngleFun),\n  MeasureTheory.MemLp.toLp ((fun t => f (FPW.WallSolve.angle t)) + fun t => g (FPW.WallSolve.angle t)) ⋯ =\n    MeasureTheory.MemLp.toLp (fun t => f (FPW.WallSolve.angle t)) ⋯ + MeasureTheory.MemLp.toLp (fun t => g (FPW.WallSolve.angle t)) ⋯",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.AngleFun",
+   "FPW.WallSolve.angle",
+   "FPW.WallSolve.angle._proof_1",
+   "FPW.logCircleMeasure",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angleMem",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_3",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_5",
+  "type": "∀ (c : ℂ) (f : FPW.WallSolve.AngleFun), MeasureTheory.MemLp (c • fun t => f (FPW.WallSolve.angle t)) 2 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.AngleFun",
+   "FPW.WallSolve.angle",
+   "FPW.WallSolve.angle._proof_1",
+   "FPW.logCircleMeasure",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angleMem"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_6",
+  "type": "∀ (c : ℂ) (f : FPW.WallSolve.AngleFun),\n  MeasureTheory.MemLp.toLp (c • fun t => f (FPW.WallSolve.angle t)) ⋯ = c • MeasureTheory.MemLp.toLp (fun t => f (FPW.WallSolve.angle t)) ⋯",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.WallSolve.AngleFun",
+   "FPW.WallSolve.angle",
+   "FPW.WallSolve.angle._proof_1",
+   "FPW.logCircleMeasure",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angleMem",
+   "_private.FPW.WallJet.0.FPW.WallSolve.angularLinear._proof_5",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_5"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.meanOp._proof_1",
+  "type": "RingHomCompTriple (RingHom.id ℂ) (RingHom.id ℂ) (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.signFactor.eq_1",
+  "type": "∀ (n : ℤ), FPW.WallSolve.signFactor✝ n = ↑n.natAbs / (Complex.I * ↑n)",
+  "uses": [
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_1",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_2",
+  "type": "∀ (y : ↥FPW.LogCircleSeq), Memℓp (fun n => FPW.WallSolve.signFactor✝ n * ↑y n) 2",
+  "uses": [
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor",
+   "_private.FPW.WallJet.0.FPW.WallSolve.sign_mul_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_3",
+  "type": "∀ (y z : ↥FPW.LogCircleSeq), Memℓp (fun n => FPW.WallSolve.signFactor✝ n * ↑(y + z) n) 2",
+  "uses": [
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor",
+   "_private.FPW.WallJet.0.FPW.WallSolve.sign_mul_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_4",
+  "type": "∀ (y z : ↥FPW.LogCircleSeq),\n  ⟨fun n => FPW.WallSolve.signFactor✝ n * ↑(y + z) n, ⋯⟩ =\n    ⟨fun n => FPW.WallSolve.signFactor✝ n * ↑y n, ⋯⟩ + ⟨fun n => FPW.WallSolve.signFactor✝ n * ↑z n, ⋯⟩",
+  "uses": [
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_2",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_3",
+   "_private.FPW.WallJet.0.FPW.WallSolve.sign_mul_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_5",
+  "type": "∀ (c : ℂ) (y : ↥FPW.LogCircleSeq), Memℓp (fun n => FPW.WallSolve.signFactor✝ n * ↑(c • y) n) 2",
+  "uses": [
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.sign_mul_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_6",
+  "type": "∀ (c : ℂ) (y : ↥FPW.LogCircleSeq),\n  ⟨fun n => FPW.WallSolve.signFactor✝ n * ↑(c • y) n, ⋯⟩ = (RingHom.id ℂ) c • ⟨fun n => FPW.WallSolve.signFactor✝ n * ↑y n, ⋯⟩",
+  "uses": [
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signFactor",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_2",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_5",
+   "_private.FPW.WallJet.0.FPW.WallSolve.sign_mul_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.signOp._proof_1",
+  "type": "∀ (y : ↥FPW.LogCircleSeq), ‖FPW.WallSolve.signLinear✝ y‖ ≤ 1 * ‖y‖",
+  "uses": [
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear",
+   "_private.FPW.WallJet.0.FPW.WallSolve.signLinear._proof_1",
+   "_private.FPW.WallJet.0.FPW.WallSolve.sign_mul_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_1",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_2",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_3",
+  "type": "RingHomInvPair (RingHom.id ℂ) (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_4",
+  "type": "IsTopologicalAddGroup ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_5",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_6",
+  "type": "ContinuousAdd ↥FPW.LogCircleSeq",
+  "uses": [
+   "FPW.LogCircleSeq",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_7",
+  "type": "RingHomCompTriple (RingHom.id ℂ) (RingHom.id ℂ) (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.toSeq._proof_8",
+  "type": "RingHomCompTriple (RingHom.id ℂ) (RingHom.id ℂ) (RingHom.id ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.weighted_lift._proof_1_1",
+  "type": "∀ {n : ℤ}, n ≠ 0 → n.natAbs = 0 → False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.weighted_lift._simp_1_3",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 2] [NeZero 2], (2 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.weighted_lift._simp_1_4",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 3] [NeZero 3], (3 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.weighted_lift._simp_1_5",
+  "type": "∀ {α : Type u_2} [inst : Zero α] [inst_1 : OfNat α 4] [NeZero 4], (4 = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.weighted_lift._simp_1_6",
+  "type": "∀ {M₀ : Type u_1} [inst : Mul M₀] [inst_1 : Zero M₀] [NoZeroDivisors M₀] {a b : M₀}, a ≠ 0 → b ≠ 0 → (a * b = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.weighted_lift._simp_1_7",
+  "type": "∀ {M₀ : Type u_1} [inst : MonoidWithZero M₀] {a : M₀} [IsReduced M₀] (n : ℕ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.weighted_lift._simp_1_8",
+  "type": "∀ {G₀ : Type u_3} [inst : GroupWithZero G₀] {a : G₀} (n : ℤ), a ≠ 0 → (a ^ n = 0) = False",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.WallJet",
+  "module": "FPW.WallJet",
+  "name": "_private.FPW.WallJet.0.FPW.WallSolve.weighted_lift._simp_1_9",
+  "type": "∀ {R : Type u_1} [inst : AddMonoidWithOne R] [CharZero R] (n : ℕ), (↑n + 1 = 0) = False",
+  "uses": []
+ }
+]

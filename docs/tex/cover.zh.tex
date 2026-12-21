@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage{xeCJK}
+\IfFontExistsTF{SimSun}{\setCJKmainfont[BoldFont=SimHei]{SimSun}\setCJKsansfont[BoldFont=SimHei]{Microsoft YaHei}}{\setCJKmainfont{Noto Serif CJK SC}\setCJKsansfont{Noto Sans CJK SC}}
+\usepackage{geometry,graphicx,xcolor,hyperref}
+\geometry{left=24mm,right=24mm,top=21mm,bottom=18mm}
+\definecolor{ink}{HTML}{142E46}
+\definecolor{green}{HTML}{00685E}
+\definecolor{faint}{HTML}{496176}
+\definecolor{rust}{HTML}{AB4B15}
+\hypersetup{colorlinks=true,urlcolor=green,pdfauthor={}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\begin{document}
+\sffamily
+{\small\color{green}\bfseries 二维声软逆散射　/　中文合订本 \hfill 2026-12-21}\par
+\vspace{2pt}{\color{green}\hrule height .75pt}
+\vspace{19pt}
+{\fontsize{26}{31}\selectfont\color{ink}\bfseries 一次入射，两条零壁\par}
+\vspace{6pt}
+{\color{faint}\normalsize 同一束平面波照射两组不同的声软障碍，得到完全相同的全角复远场。\par}
+\vspace{8pt}
+{\centering\includegraphics[width=.81\linewidth]{../figures/geometry.zh.pdf}\par}
+\vspace{2pt}
+{\footnotesize\color{faint}\centering 公共盘组相同。虚线为另一条零壁。示意图不按比例。\par}
+\vspace{15pt}
+{\small\color{green}\bfseries 点击章节跳转 \hfill 起始页}\par
+\vspace{5pt}
+{\color{rust}\footnotesize\bfseries 01}\quad{\color{ink}结论、量词与适用范围}\hfill{\color{green}\bfseries 2}\par\vspace{8pt}
+{\color{rust}\footnotesize\bfseries 02}\quad{\color{ink}单平面波不能唯一确定有限多分量声软障碍}\hfill{\color{green}\bfseries 4}\par\vspace{8pt}
+{\color{rust}\footnotesize\bfseries 03}\quad{\color{ink}证明路线与关键估计}\hfill{\color{green}\bfseries 12}\par\vspace{8pt}
+{\color{rust}\footnotesize\bfseries 04}\quad{\color{ink}从实坐标命题读 Lean 4 形式化}\hfill{\color{green}\bfseries 15}\par\vspace{8pt}
+{\color{rust}\footnotesize\bfseries 05}\quad{\color{ink}审查、修订与证据}\hfill{\color{green}\bfseries 17}\par\vspace{8pt}
+{\color{rust}\footnotesize\bfseries 06}\quad{\color{ink}从唯一性猜想到双壁反例}\hfill{\color{green}\bfseries 19}\par\vspace{8pt}
+{\color{rust}\footnotesize\bfseries 07}\quad{\color{ink}等径微盘、谱分裂与远隔复制}\hfill{\color{green}\bfseries 22}\par\vspace{8pt}
+{\color{rust}\footnotesize\bfseries 08}\quad{\color{ink}计数、能流与谱的七篇笔记}\hfill{\color{green}\bfseries 29}\par\vspace{8pt}
+{\color{rust}\footnotesize\bfseries 09}\quad{\color{ink}高中读本 · 一次照射能看出形状吗？}\hfill{\color{green}\bfseries 44}\par\vspace{8pt}
+{\color{rust}\footnotesize\bfseries 10}\quad{\color{ink}本科读本 · 从两条零曲线到相同的远场}\hfill{\color{green}\bfseries 48}\par\vspace{8pt}
+\vfill
+{\small\color{faint}各篇保留独立页码。Lean 4 核验覆盖反例主结论。补篇和笔记另附数学证明。\par}
+\vspace{7pt}
+{\color{green}\hrule height .45pt}
+\vspace{6pt}
+{\footnotesize\color{ink}TS-FPW2D-v1 \hfill \href{https://github.com/holdonyb/fpw-two-walls}{github.com/holdonyb/fpw-two-walls}}\par
+\end{document}

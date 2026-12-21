@@ -1,0 +1,457 @@
+[
+ {
+  "kind": "other",
+  "line": 19,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0D",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.rawD"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 21,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0DD",
+  "type": "ℝ → ℂ",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.rawDD"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankelGamma",
+  "type": "ℂ",
+  "uses": [
+   "FPW.Hankel.beta"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 23,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankelConstant",
+  "type": "ℂ",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.constant"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 24,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankelLogBound",
+  "type": "ℝ",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.logBound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankelGamma_ne",
+  "type": "FPW.hankelGamma ≠ 0",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.hankelGamma"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 29,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankelGamma_norm",
+  "type": "‖FPW.hankelGamma‖ = √Real.pi / ‖FPW.Hankel.beta‖",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.hankelGamma",
+   "FPW.hankelGamma.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankelLogBound_pos",
+  "type": "0 < FPW.hankelLogBound",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.Hankel.logBound",
+   "FPW.Hankel.logBound_pos",
+   "FPW.hankelLogBound"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 35,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hasDerivAt_hankel0",
+  "type": "∀ {r : ℝ}, 0 < r → HasDerivAt FPW.hankel0 (FPW.hankel0D r) r",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.raw_hasDerivAt",
+   "FPW.hankel0",
+   "FPW.hankel0D"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 38,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hasDerivAt_hankel0D",
+  "type": "∀ {r : ℝ}, 0 < r → HasDerivAt FPW.hankel0D (FPW.hankel0DD r) r",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.rawDD",
+   "FPW.Hankel.rawD_hasDerivAt",
+   "FPW.hankel0D",
+   "FPW.hankel0DD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 41,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.deriv_hankel0",
+  "type": "∀ {r : ℝ}, 0 < r → deriv FPW.hankel0 r = FPW.hankel0D r",
+  "uses": [
+   "FPW.hankel0",
+   "FPW.hankel0D",
+   "FPW.hasDerivAt_hankel0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 44,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.deriv_hankel0D",
+  "type": "∀ {r : ℝ}, 0 < r → deriv FPW.hankel0D r = FPW.hankel0DD r",
+  "uses": [
+   "FPW.hankel0D",
+   "FPW.hankel0DD",
+   "FPW.hasDerivAt_hankel0D"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0_ode",
+  "type": "∀ {r : ℝ}, 0 < r → ↑r * FPW.hankel0DD r + FPW.hankel0D r + ↑r * FPW.hankel0 r = 0",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.rawDD",
+   "FPW.Hankel.raw_ode",
+   "FPW.hankel0",
+   "FPW.hankel0D",
+   "FPW.hankel0DD"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0_radial_eq",
+  "type": "∀ {r : ℝ}, 0 < r → deriv (deriv FPW.hankel0) r + deriv FPW.hankel0 r / ↑r + FPW.hankel0 r = 0",
+  "uses": [
+   "FPW.deriv_hankel0",
+   "FPW.deriv_hankel0D",
+   "FPW.hankel0",
+   "FPW.hankel0D",
+   "FPW.hankel0DD",
+   "FPW.hankel0_ode"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 62,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0_wronskian",
+  "type": "∀ {r : ℝ}, 0 < r → ↑r * (↑(FPW.besselJ0 r) * FPW.hankel0D r + ↑(FPW.besselJ1 r) * FPW.hankel0 r) = 1",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.Hankel.flux",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.regularWr",
+   "FPW.Hankel.regularWr_eq",
+   "FPW.besselJ0",
+   "FPW.besselJ1",
+   "FPW.hankel0",
+   "FPW.hankel0D"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 71,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0_self_wronskian",
+  "type": "∀ {r : ℝ}, 0 < r → ↑r * ((starRingEnd ℂ) (FPW.hankel0 r) * FPW.hankel0D r - FPW.hankel0 r * (starRingEnd ℂ) (FPW.hankel0D r)) ≠ 0",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.Hankel.flux",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.wr",
+   "FPW.Hankel.wr_ne",
+   "FPW.hankel0",
+   "FPW.hankel0D"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 84,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0_ne_zero",
+  "type": "∀ {r : ℝ}, 0 < r → FPW.hankel0 r ≠ 0",
+  "uses": [
+   "FPW.hankel0",
+   "FPW.hankel0D",
+   "FPW.hankel0_self_wronskian"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 89,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0_bound",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.hankel0 r‖ ≤ ‖FPW.hankelGamma‖ / √r",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw_norm",
+   "FPW.hankel0",
+   "FPW.hankel0.eq_1",
+   "FPW.hankelGamma",
+   "FPW.hankelGamma_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 95,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0_far",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.hankel0 r - FPW.hankelGamma * Complex.exp (↑r * Complex.I) / ↑√r‖ ≤ ‖FPW.hankelGamma‖ / (8 * r * √r)",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw_far",
+   "FPW.Hankel.wave",
+   "FPW.hankel0",
+   "FPW.hankelGamma",
+   "FPW.hankelGamma_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 107,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0_radiation",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.hankel0D r - Complex.I * FPW.hankel0 r‖ ≤ ‖FPW.hankelGamma‖ / (2 * r * √r)",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.raw_radiation",
+   "FPW.hankel0",
+   "FPW.hankel0.eq_1",
+   "FPW.hankel0D",
+   "FPW.hankel0D.eq_1",
+   "FPW.hankelGamma",
+   "FPW.hankelGamma_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 113,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0D_far",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.hankel0D r - Complex.I * (FPW.hankelGamma * Complex.exp (↑r * Complex.I) / ↑√r)‖ ≤ 5 * ‖FPW.hankelGamma‖ / (8 * r * √r)",
+  "uses": [
+   "FPW.hankel0",
+   "FPW.hankel0D",
+   "FPW.hankel0_far",
+   "FPW.hankel0_radiation",
+   "FPW.hankelGamma"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 122,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0_log_limit",
+  "type": "Filter.Tendsto (fun r => FPW.hankel0 r - ↑(Real.log r)) (nhdsWithin 0 (Set.Ioi 0)) (nhds FPW.hankelConstant)",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.Hankel.constant",
+   "FPW.Hankel.part",
+   "FPW.Hankel.part.eq_1",
+   "FPW.Hankel.part_limit",
+   "FPW.Hankel.raw",
+   "FPW.hankel0",
+   "FPW.hankel0.eq_1",
+   "FPW.hankelConstant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 130,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0_near",
+  "type": "∀ {r : ℝ}, 0 < r → r ≤ 1 → ‖FPW.hankel0 r - ↑(Real.log r) - FPW.hankelConstant‖ ≤ FPW.hankelLogBound * (r ^ 2 * (1 + |Real.log r|))",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.Hankel.constant",
+   "FPW.Hankel.logBound",
+   "FPW.Hankel.part",
+   "FPW.Hankel.part.eq_1",
+   "FPW.Hankel.part_sharp",
+   "FPW.Hankel.raw",
+   "FPW.hankel0",
+   "FPW.hankel0.eq_1",
+   "FPW.hankelConstant",
+   "FPW.hankelConstant.eq_1",
+   "FPW.hankelLogBound",
+   "FPW.hankelLogBound.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 139,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0D_near",
+  "type": "∀ {r : ℝ}, 0 < r → r ≤ 1 → ‖FPW.hankel0D r - 1 / ↑r‖ ≤ FPW.hankelLogBound * (r * (1 + |Real.log r|))",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.beta_ne",
+   "FPW.Hankel.logBound",
+   "FPW.Hankel.partD",
+   "FPW.Hankel.partD.eq_1",
+   "FPW.Hankel.partD_sharp",
+   "FPW.Hankel.rawD",
+   "FPW.hankel0D",
+   "FPW.hankel0D.eq_1",
+   "FPW.hankelLogBound",
+   "FPW.hankelLogBound.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0.eq_1",
+  "type": "∀ (r : ℝ), FPW.hankel0 r = FPW.Hankel.raw r / FPW.Hankel.beta",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw",
+   "FPW.hankel0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankel0D.eq_1",
+  "type": "∀ (r : ℝ), FPW.hankel0D r = FPW.Hankel.rawD r / FPW.Hankel.beta",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.rawD",
+   "FPW.hankel0D"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankelConstant.eq_1",
+  "type": "FPW.hankelConstant = FPW.Hankel.constant / FPW.Hankel.beta",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.constant",
+   "FPW.hankelConstant"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankelGamma.eq_1",
+  "type": "FPW.hankelGamma = ↑√Real.pi / FPW.Hankel.beta",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.hankelGamma"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.Hankel",
+  "module": "FPW.Hankel",
+  "name": "FPW.hankelLogBound.eq_1",
+  "type": "FPW.hankelLogBound = FPW.Hankel.logBound / ‖FPW.Hankel.beta‖",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.logBound",
+   "FPW.hankelLogBound"
+  ]
+ }
+]

@@ -1,0 +1,301 @@
+[
+ {
+  "kind": "other",
+  "line": 20,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear",
+  "type": "ℤ → FPW.IncidentWallBasis.B →ₗ[ℂ] ℂ",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.RegularFourier.mean",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_1",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_2",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_3",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_4",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_5"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 35,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "FPW.IncidentAngular.mean",
+  "type": "ℤ → FPW.IncidentWallBasis.B →L[ℂ] ℂ",
+  "uses": [
+   "FPW.IncidentAngular.mean._proof_1",
+   "FPW.IncidentWallBasis.B",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_1",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_2",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "FPW.IncidentAngular.mean_apply",
+  "type": "∀ (n : ℤ) (f : FPW.IncidentWallBasis.B), (FPW.IncidentAngular.mean n) f = FPW.RegularFourier.mean n ⇑f",
+  "uses": [
+   "FPW.IncidentAngular.mean",
+   "FPW.IncidentWallBasis.B",
+   "FPW.RegularFourier.mean"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "FPW.IncidentAngular.mean_norm_le",
+  "type": "∀ (n : ℤ), ‖FPW.IncidentAngular.mean n‖ ≤ 1",
+  "uses": [
+   "FPW.IncidentAngular.mean",
+   "FPW.IncidentWallBasis.B",
+   "FPW.RegularFourier.mean_norm_le"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "FPW.IncidentAngular.mean_analytic",
+  "type": "∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] {p : E} {f : E → FPW.IncidentWallBasis.B},\n  AnalyticAt ℝ f p → ∀ (n : ℤ), AnalyticAt ℝ (fun q => (FPW.IncidentAngular.mean n) (f q)) p",
+  "uses": [
+   "FPW.IncidentAngular.mean",
+   "FPW.IncidentWallBasis.B"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 54,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "FPW.IncidentAngular.radial",
+  "type": "{L x : ℝ} → {s : ℕ} → ℝ → x ∈ Set.Icc 0 (2 * L) → 4 ≤ s → FPW.ModeBanach.Space → FPW.IncidentWallBasis.B",
+  "uses": [
+   "FPW.IncidentAngular.radial._proof_1",
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X'",
+   "FPW.ModeBanach.Space",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 57,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "FPW.IncidentAngular.radial_val",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (g : FPW.ModeBanach.Space) (t : ℝ),\n  (FPW.IncidentAngular.radial a hx hs g) t = FPW.WarpCylinder.P₁ a (FPW.WarpCylinder.coeff L s g) (FPW.WarpCylinder.coord x t)",
+  "uses": [
+   "FPW.IncidentAngular.radial",
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.outward_vector",
+   "FPW.ModeBanach.Space",
+   "FPW.WarpCylinder.P₁",
+   "FPW.WarpCylinder.coeff",
+   "FPW.WarpCylinder.coord"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 63,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "FPW.IncidentAngular.radial_analytic",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (g : FPW.ModeBanach.Space),\n  AnalyticAt ℝ (FPW.IncidentAngular.radial a hx hs) g",
+  "uses": [
+   "FPW.IncidentAngular.radial",
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X'_analyticAt",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.correction'",
+   "FPW.IncidentWallBasis.correction'._proof_1",
+   "FPW.IncidentWallBasis.jets._proof_2",
+   "FPW.IncidentWallBasis.jets._proof_3",
+   "FPW.IncidentWallBasis.jets._proof_4",
+   "FPW.IncidentWallBasis.jets._proof_5",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 68,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "FPW.IncidentAngular.X_zero_lt",
+  "type": "∀ {L x a R : ℝ} {s : ℕ} (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s), |a| * Real.exp x < R → ‖FPW.IncidentWallBasis.X a hx hs 0‖ < R",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X.eq_1",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.base_norm",
+   "FPW.IncidentWallBasis.correction",
+   "FPW.IncidentWallBasis.jets._proof_2",
+   "FPW.IncidentWallBasis.jets._proof_3",
+   "FPW.IncidentWallBasis.jets._proof_4",
+   "FPW.IncidentWallBasis.jets._proof_5",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 73,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "FPW.IncidentAngular.X_eventually_lt",
+  "type": "∀ {L x a R : ℝ} {s : ℕ} (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s),\n  |a| * Real.exp x < R → ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0, ‖FPW.IncidentWallBasis.X a hx hs g‖ < R",
+  "uses": [
+   "FPW.IncidentAngular.X_zero_lt",
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.X_analyticAt",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 78,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "FPW.IncidentAngular.X_eventually_all_lt",
+  "type": "∀ {a R : ℝ} {s : ℕ} (L : ℝ) (hs : 4 ≤ s),\n  |a| * Real.exp (2 * L) < R →\n    ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0, ∀ (x : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)), ‖FPW.IncidentWallBasis.X a hx hs g‖ < R",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.base_norm",
+   "FPW.IncidentWallBasis.baseline",
+   "FPW.IncidentWallBasis.eventually_reading_small",
+   "FPW.IncidentWallBasis.reading",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "FPW.IncidentAngular.mean._proof_1",
+  "type": "∀ (n : ℤ) (f : FPW.IncidentWallBasis.B), ‖(FPW.IncidentAngular.meanLinear✝ n) f‖ ≤ 1 * ‖f‖",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.RegularFourier.mean_norm_le",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_1",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_2",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_3"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "FPW.IncidentAngular.radial._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncomingTrace",
+  "module": "FPW.IncidentAngular",
+  "name": "FPW.IncidentWallBasis.X.eq_1",
+  "type": "∀ {L x : ℝ} {s : ℕ} (a : ℝ) (hx : x ∈ Set.Icc 0 (2 * L)) (hs : 4 ≤ s) (u : FPW.ModeBanach.Space),\n  FPW.IncidentWallBasis.X a hx hs u = FPW.IncidentWallBasis.base a x + (FPW.IncidentWallBasis.correction a hx hs) u",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.IncidentWallBasis.X",
+   "FPW.IncidentWallBasis.base",
+   "FPW.IncidentWallBasis.correction",
+   "FPW.IncidentWallBasis.jets._proof_2",
+   "FPW.IncidentWallBasis.jets._proof_3",
+   "FPW.IncidentWallBasis.jets._proof_4",
+   "FPW.IncidentWallBasis.jets._proof_5",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "_private.FPW.IncidentWallBasis.0.FPW.IncidentWallBasis.readJet._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_1",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_3",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_4",
+  "type": "∀ (n : ℤ) (f g : FPW.IncidentWallBasis.B), FPW.RegularFourier.mean n ⇑(f + g) = FPW.RegularFourier.mean n ⇑f + FPW.RegularFourier.mean n ⇑g",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.RegularFourier.continuous_weight",
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.weight",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_1",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_2"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentAngular",
+  "module": "FPW.IncidentAngular",
+  "name": "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_5",
+  "type": "∀ (n : ℤ) (z : ℂ) (f : FPW.IncidentWallBasis.B), FPW.RegularFourier.mean n ⇑(z • f) = (RingHom.id ℂ) z • FPW.RegularFourier.mean n ⇑f",
+  "uses": [
+   "FPW.IncidentWallBasis.B",
+   "FPW.RegularFourier.mean",
+   "FPW.RegularFourier.mean._proof_1",
+   "FPW.RegularFourier.weight",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_1",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_2",
+   "_private.FPW.IncidentAngular.0.FPW.IncidentAngular.meanLinear._proof_3"
+  ]
+ }
+]

@@ -1,0 +1,185 @@
+[
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "_private.FPW.FluxGlobal.0.FPW.Flow.direction_mem",
+  "type": "∀ {x : ℂ}, x ≠ 0 → ‖x‖⁻¹ • x ∈ Metric.sphere 0 1",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 31,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "FPW.Flow.weighted_pattern_continuous",
+  "type": "∀ {w : ℂ → ℝ} {F : FPW.Field} (k : ℝ),\n  Continuous w → (∀ (x : ℂ), w x ≠ 0 → 1 ≤ ‖x‖) → ContinuousOn F (Metric.sphere 0 1) → Continuous fun x => w x * (k * ‖F (‖x‖⁻¹ • x)‖ ^ 2)",
+  "uses": [
+   "FPW.Field",
+   "_private.FPW.FluxGlobal.0.FPW.Flow.direction_mem"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "FPW.Flow.weighted_integral_control",
+  "type": "∀ {w f g : ℂ → ℝ} {ε : ℝ},\n  MeasureTheory.Integrable w MeasureTheory.volume →\n    (∀ (x : ℂ), 0 ≤ w x) →\n      MeasureTheory.Integrable (fun x => w x * f x) MeasureTheory.volume →\n        MeasureTheory.Integrable (fun x => w x * g x) MeasureTheory.volume →\n          ∫ (x : ℂ), w x * f x = 0 → (∀ (x : ℂ), w x ≠ 0 → |f x - g x| ≤ ε) → ‖∫ (x : ℂ), w x * g x‖ ≤ ε * ∫ (x : ℂ), w x",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 70,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "FPW.Flow.weighted_integral_zero",
+  "type": "∀ {w : ℂ → ℝ} {f : ℝ → ℂ → ℝ} {g : ℂ → ℝ},\n  MeasureTheory.Integrable w MeasureTheory.volume →\n    (∀ (x : ℂ), 0 ≤ w x) →\n      MeasureTheory.Integrable (fun x => w x * g x) MeasureTheory.volume →\n        (∀ᶠ (R : ℝ) in Filter.atTop, MeasureTheory.Integrable (fun x => w x * f R x) MeasureTheory.volume) →\n          (∀ᶠ (R : ℝ) in Filter.atTop, ∫ (x : ℂ), w x * f R x = 0) →\n            (∀ (ε : ℝ), 0 < ε → ∀ᶠ (R : ℝ) in Filter.atTop, ∀ (x : ℂ), w x ≠ 0 → |f R x - g x| ≤ ε) → ∫ (x : ℂ), w x * g x = 0",
+  "uses": [
+   "FPW.Flow.weighted_integral_control"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 92,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "FPW.Flow.weighted_pattern_zero",
+  "type": "∀ {w : ℂ → ℝ} {k : ℝ} {F : FPW.Field},\n  0 < k →\n    Continuous w →\n      HasCompactSupport w →\n        (∀ (x : ℂ), 0 ≤ w x) →\n          (∀ (x : ℂ), w x ≠ 0 → 1 ≤ ‖x‖) →\n            (∀ (e : ℂ), ‖e‖ = 1 → ∃ r, 0 < r ∧ 0 < w (r • e)) →\n              ContinuousOn F (Metric.sphere 0 1) → ∫ (x : ℂ), w x * (k * ‖F (‖x‖⁻¹ • x)‖ ^ 2) = 0 → ∀ (e : ℂ), ‖e‖ = 1 → F e = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.weighted_pattern_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 115,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "FPW.Flow.radial_flux_measurable",
+  "type": "∀ {u : FPW.Field}, Continuous u → ∀ (R : ℝ), Measurable fun x => (star (u (R • x)) * (fderiv ℝ u (R • x)) (R • x)).im",
+  "uses": [
+   "FPW.Field"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 132,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "FPW.Flow.zero_pattern_of_uniform",
+  "type": "∀ {w : ℂ → ℝ} {k : ℝ} {F : FPW.Field},\n  0 < k →\n    Continuous w →\n      HasCompactSupport w →\n        (∀ (x : ℂ), 0 ≤ w x) →\n          (∀ (x : ℂ), w x ≠ 0 → 1 ≤ ‖x‖ ∧ ‖x‖ ≤ 2) →\n            (∀ (e : ℂ), ‖e‖ = 1 → ∃ r, 0 < r ∧ 0 < w (r • e)) →\n              ContinuousOn F (Metric.sphere 0 1) →\n                ∀ {f : ℝ → ℂ → ℝ},\n                  (∀ᶠ (R : ℝ) in Filter.atTop, MeasureTheory.Integrable (fun x => w x * f R x) MeasureTheory.volume) →\n                    (∀ᶠ (R : ℝ) in Filter.atTop, ∫ (x : ℂ), w x * f R x = 0) →\n                      (∀ (ε : ℝ), 0 < ε → ∀ᶠ (R : ℝ) in Filter.atTop, ∀ (x : ℂ), 1 ≤ ‖x‖ → ‖x‖ ≤ 2 → |f R x - k * ‖F (‖x‖⁻¹ • x)‖ ^ 2| ≤ ε) →\n                        ∀ (e : ℂ), ‖e‖ = 1 → F e = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.weighted_integral_zero",
+   "FPW.Flow.weighted_pattern_continuous",
+   "FPW.Flow.weighted_pattern_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 154,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "FPW.Flow.eventually_radial_flux_integrable",
+  "type": "∀ {w : ℂ → ℝ} {k : ℝ} {u F : FPW.Field},\n  0 < k →\n    Continuous u →\n      FPW.FarExpansion k u F →\n        FPW.Sommerfeld k u →\n          Continuous w →\n            HasCompactSupport w →\n              (∀ (x : ℂ), w x ≠ 0 → 1 ≤ ‖x‖ ∧ ‖x‖ ≤ 2) →\n                ∀ᶠ (R : ℝ) in Filter.atTop,\n                  MeasureTheory.Integrable (fun x => w x * (star (u (R • x)) * (fderiv ℝ u (R • x)) (R • x)).im) MeasureTheory.volume",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Flow.eventually_radial_flux_integrable._simp_1_1",
+   "FPW.Flow.far_bounded",
+   "FPW.Flow.flux_infinity_eventually",
+   "FPW.Flow.radial_flux_measurable",
+   "FPW.Sommerfeld",
+   "_private.FPW.FluxGlobal.0.FPW.Flow.direction_mem"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 184,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "FPW.Flow.positive_on_every_ray",
+  "type": "∀ {w : ℂ → ℝ}, (∀ (x : ℂ), ‖x‖ ^ 2 = 3 / 2 → 0 < w x) → ∀ (e : ℂ), ‖e‖ = 1 → ∃ r, 0 < r ∧ 0 < w (r • e)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 194,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "FPW.Flow.zero_pattern_of_annulus",
+  "type": "∀ {w : ℂ → ℝ} {k : ℝ} {F : FPW.Field},\n  0 < k →\n    Continuous w →\n      HasCompactSupport w →\n        (∀ (x : ℂ), 0 ≤ w x) →\n          (∀ (x : ℂ), ‖x‖ < 1 ∨ 2 < ‖x‖ → w x = 0) →\n            (∀ (x : ℂ), 1 < ‖x‖ ^ 2 → ‖x‖ ^ 2 < 2 → 0 < w x) →\n              ContinuousOn F (Metric.sphere 0 1) →\n                ∀ {f : ℝ → ℂ → ℝ},\n                  (∀ᶠ (R : ℝ) in Filter.atTop, MeasureTheory.Integrable (fun x => w x * f R x) MeasureTheory.volume) →\n                    (∀ᶠ (R : ℝ) in Filter.atTop, ∫ (x : ℂ), w x * f R x = 0) →\n                      (∀ (ε : ℝ), 0 < ε → ∀ᶠ (R : ℝ) in Filter.atTop, ∀ (x : ℂ), 1 ≤ ‖x‖ → ‖x‖ ≤ 2 → |f R x - k * ‖F (‖x‖⁻¹ • x)‖ ^ 2| ≤ ε) →\n                        ∀ (e : ℂ), ‖e‖ = 1 → F e = 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.Flow.positive_on_every_ray",
+   "FPW.Flow.zero_pattern_of_uniform"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 210,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "FPW.Flow.zero_pattern_of_weight",
+  "type": "∀ {w : ℂ → ℝ} {k : ℝ} {u F : FPW.Field},\n  0 < k →\n    Continuous u →\n      FPW.FarExpansion k u F →\n        FPW.Sommerfeld k u →\n          Continuous w →\n            HasCompactSupport w →\n              (∀ (x : ℂ), 0 ≤ w x) →\n                tsupport w ⊆ {x | 1 ≤ ‖x‖ ∧ ‖x‖ ≤ 2} →\n                  (∀ (x : ℂ), ‖x‖ ^ 2 = 3 / 2 → 0 < w x) →\n                    (∀ᶠ (R : ℝ) in Filter.atTop, ∫ (x : ℂ), w x * (star (u (R • x)) * (fderiv ℝ u (R • x)) (R • x)).im = 0) →\n                      ∀ (e : ℂ), ‖e‖ = 1 → F e = 0",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Flow.eventually_radial_flux_integrable",
+   "FPW.Flow.far_continuous",
+   "FPW.Flow.flux_infinity_eventually",
+   "FPW.Flow.positive_on_every_ray",
+   "FPW.Flow.zero_pattern_of_uniform",
+   "FPW.Sommerfeld"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 228,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "FPW.Flow.zero_pattern",
+  "type": "∀ {k : ℝ} {u F : FPW.Field},\n  0 < k →\n    Continuous u →\n      FPW.FarExpansion k u F →\n        FPW.Sommerfeld k u →\n          (∀ᶠ (R : ℝ) in Filter.atTop, ∫ (x : ℂ), FPW.Flow.weight x * (star (u (R • x)) * (fderiv ℝ u (R • x)) (R • x)).im = 0) →\n            ∀ (e : ℂ), ‖e‖ = 1 → F e = 0",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Flow.weight",
+   "FPW.Flow.weight_compact",
+   "FPW.Flow.weight_continuous",
+   "FPW.Flow.weight_nonneg",
+   "FPW.Flow.weight_pos",
+   "FPW.Flow.weight_tsupport",
+   "FPW.Flow.zero_pattern_of_weight",
+   "FPW.Sommerfeld"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 238,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "FPW.Flow.zero_pattern_of_radial",
+  "type": "∀ {k : ℝ} {u F : FPW.Field},\n  0 < k →\n    Continuous u →\n      FPW.FarExpansion k u F →\n        FPW.Sommerfeld k u →\n          (∀ᶠ (R : ℝ) in Filter.atTop, ∫ (x : ℂ), (FPW.Flow.pair u (FPW.Flow.radial R) x).im = 0) → ∀ (e : ℂ), ‖e‖ = 1 → F e = 0",
+  "uses": [
+   "FPW.FarExpansion",
+   "FPW.Field",
+   "FPW.Flow.pair",
+   "FPW.Flow.radial",
+   "FPW.Flow.weight",
+   "FPW.Flow.weighted_zero",
+   "FPW.Flow.zero_pattern",
+   "FPW.Sommerfeld"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.FluxGlobal",
+  "module": "FPW.FluxGlobal",
+  "name": "FPW.Flow.eventually_radial_flux_integrable._simp_1_1",
+  "type": "∀ {α : Type u} [inst : PseudoMetricSpace α] {x y : α} {ε : ℝ}, (y ∈ Metric.sphere x ε) = (dist y x = ε)",
+  "uses": []
+ }
+]

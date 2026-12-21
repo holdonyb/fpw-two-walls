@@ -1,0 +1,219 @@
+[
+ {
+  "kind": "other",
+  "line": 19,
+  "lookup": "FPW.IncidentEndpointDecay",
+  "module": "FPW.IncidentEndpointDecay",
+  "name": "FPW.IncidentEndpoint.axis",
+  "type": "{L : ℝ} → 0 ≤ L → (q : ℕ) → [NeZero q] → ℝ → ℝ → FPW.ModeBanach.Space → ↥(FPW.EndpointAlg q)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.shape",
+   "FPW.IncidentEndpoint.axis._proof_1",
+   "FPW.IncidentEndpoint.axis._proof_2",
+   "FPW.IncidentEndpoint.axis._proof_3",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 22,
+  "lookup": "FPW.IncidentEndpointDecay",
+  "module": "FPW.IncidentEndpointDecay",
+  "name": "FPW.IncidentEndpoint.axis_analytic",
+  "type": "∀ {L : ℝ} (hL : 0 ≤ L) (q : ℕ) [inst : NeZero q] (x a : ℝ) (g : FPW.ModeBanach.Space), AnalyticAt ℝ (FPW.IncidentEndpoint.axis hL q x a) g",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.shape",
+   "FPW.EndpointAlg.shape_analyticAt",
+   "FPW.IncidentEndpoint.axis",
+   "FPW.IncidentEndpoint.axis._proof_1",
+   "FPW.IncidentEndpoint.axis._proof_2",
+   "FPW.IncidentEndpoint.axis._proof_3",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.IncidentEndpointDecay",
+  "module": "FPW.IncidentEndpointDecay",
+  "name": "FPW.IncidentEndpoint.axis_val",
+  "type": "∀ {L x : ℝ} (hL : 0 ≤ L) (q : ℕ) [inst : NeZero q] (a : ℝ),\n  x ∈ Set.Icc 0 (2 * L) →\n    ∀ (g : FPW.ModeBanach.Space) (θ : ℝ), (FPW.EndpointAlg.eval q θ) (FPW.IncidentEndpoint.axis hL q x a g) = FPW.WallSolution.point L a q g x θ",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.eval_shapeMap",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.IncidentEndpoint.axis",
+   "FPW.ModeBanach.Space",
+   "FPW.WallSolution.point"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 31,
+  "lookup": "FPW.IncidentEndpointDecay",
+  "module": "FPW.IncidentEndpointDecay",
+  "name": "FPW.IncidentEndpoint.Good",
+  "type": "{q : ℕ} → [NeZero q] → ℝ → ↥(FPW.EndpointAlg q) → Prop",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.conjugate",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.RegularLift.Decays"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 34,
+  "lookup": "FPW.IncidentEndpointDecay",
+  "module": "FPW.IncidentEndpointDecay",
+  "name": "FPW.IncidentEndpoint.axis_good",
+  "type": "∀ {L R a x : ℝ} (hL : 0 ≤ L) (q : ℕ) [inst : NeZero q], |a| * Real.exp x < R → FPW.IncidentEndpoint.Good R (FPW.IncidentEndpoint.axis hL q x a 0)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.conjugate",
+   "FPW.EndpointAlg.conjugate_shape_zero",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.mode",
+   "FPW.EndpointAlg.shape",
+   "FPW.EndpointAlg.shape_zero",
+   "FPW.IncidentEndpoint.Good",
+   "FPW.IncidentEndpoint.axis",
+   "FPW.IncidentEndpoint.axis._proof_1",
+   "FPW.IncidentEndpoint.axis._proof_2",
+   "FPW.IncidentEndpoint.axis._proof_3",
+   "FPW.IncidentPower.scaled_mode",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair",
+   "FPW.RegularLift.Decays",
+   "FPW.StripEndpoint",
+   "FPW.StripEndpoint._proof_1",
+   "FPW.WallSolution.shapeMap"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.IncidentEndpointDecay",
+  "module": "FPW.IncidentEndpointDecay",
+  "name": "FPW.IncidentEndpoint.Good.eventually",
+  "type": "∀ {R : ℝ} {q : ℕ} [inst : NeZero q] {U : ↥(FPW.EndpointAlg q)},\n  FPW.IncidentEndpoint.Good R U → ∀ᶠ (X : ↥(FPW.EndpointAlg q)) in nhds U, FPW.IncidentEndpoint.Good R X",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.conjugate",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.IncidentEndpoint.Good",
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.Decays.eventually"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 49,
+  "lookup": "FPW.IncidentEndpointDecay",
+  "module": "FPW.IncidentEndpointDecay",
+  "name": "FPW.IncidentEndpoint.axis_eventually",
+  "type": "∀ {L R a x : ℝ} (hL : 0 ≤ L) (q : ℕ) [inst : NeZero q],\n  |a| * Real.exp x < R → ∀ᶠ (g : FPW.ModeBanach.Space) in nhds 0, FPW.IncidentEndpoint.Good R (FPW.IncidentEndpoint.axis hL q x a g)",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.instNormedAddCommGroupSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.IncidentEndpoint.Good",
+   "FPW.IncidentEndpoint.Good.eventually",
+   "FPW.IncidentEndpoint.axis",
+   "FPW.IncidentEndpoint.axis_analytic",
+   "FPW.IncidentEndpoint.axis_good",
+   "FPW.ModeBanach.Space",
+   "FPW.ModeBanach.Tail",
+   "FPW.ModeBanach.Tail._proof_1",
+   "FPW.ModeBlock.Pair"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 53,
+  "lookup": "FPW.IncidentEndpointDecay",
+  "module": "FPW.IncidentEndpointDecay",
+  "name": "FPW.IncidentEndpoint.Good.eval_lt",
+  "type": "∀ {R : ℝ} {q : ℕ} [inst : NeZero q] {U : ↥(FPW.EndpointAlg q)},\n  FPW.IncidentEndpoint.Good R U → 0 < R → ∀ (θ : ℝ), ‖(FPW.EndpointAlg.eval q θ) U‖ < R",
+  "uses": [
+   "FPW.EndpointAlg",
+   "FPW.EndpointAlg.conjugate",
+   "FPW.EndpointAlg.eval",
+   "FPW.EndpointAlg.evalCLM",
+   "FPW.EndpointAlg.instAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedAlgebraComplexSubtypePreLpIntMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedCommRingSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.EndpointAlg.instNormedSpaceRealSubtypePreLpIntComplexMemAddSubgroup",
+   "FPW.IncidentEndpoint.Good",
+   "FPW.IncidentPower.scaled_read_lt",
+   "FPW.RegularLift.Decays"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.IncidentEndpointDecay",
+  "module": "FPW.IncidentEndpointDecay",
+  "name": "FPW.IncidentEndpoint.analytic_apply",
+  "type": "∀ {A : Type u_1} {B : Type u_2} {E : Type u_3} [inst : NormedAddCommGroup A] [inst_1 : NormedSpace ℂ A] [inst_2 : NormedAddCommGroup B]\n  [inst_3 : NormedSpace ℂ B] [inst_4 : NormedAddCommGroup E] [inst_5 : NormedSpace ℝ E] {p : E} {F : E → A →L[ℂ] B} {u : E → A},\n  AnalyticAt ℝ F p → AnalyticAt ℝ u p → AnalyticAt ℝ (fun x => (F x) (u x)) p",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentEndpointDecay",
+  "module": "FPW.IncidentEndpointDecay",
+  "name": "FPW.IncidentEndpoint.axis._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentEndpointDecay",
+  "module": "FPW.IncidentEndpointDecay",
+  "name": "FPW.IncidentEndpoint.axis._proof_2",
+  "type": "∀ (i : ℕ), IsBoundedSMul ℝ (ℂ × ℂ)",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentEndpointDecay",
+  "module": "FPW.IncidentEndpointDecay",
+  "name": "FPW.IncidentEndpoint.axis._proof_3",
+  "type": "∀ (i : ℤ), IsBoundedSMul ℝ ℂ",
+  "uses": []
+ }
+]

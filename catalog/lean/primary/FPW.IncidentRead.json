@@ -1,0 +1,208 @@
+[
+ {
+  "kind": "other",
+  "line": 16,
+  "lookup": "FPW.IncidentRead",
+  "module": "FPW.IncidentRead",
+  "name": "FPW.IncidentRead.read",
+  "type": "{A : Type u_1} → [inst : NormedCommRing A] → [inst_1 : NormedAlgebra ℂ A] → ℝ → A → A → FPW.RegularInput.V →L[ℂ] A",
+  "uses": [
+   "FPW.IncidentRead.read._proof_1",
+   "FPW.IncidentRead.read._proof_2",
+   "FPW.IncidentRead.read._proof_3",
+   "FPW.IncidentRead.read._proof_4",
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.minus",
+   "FPW.RegularLift.plus"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.IncidentRead",
+  "module": "FPW.IncidentRead",
+  "name": "FPW.IncidentRead.read_analytic",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {X Y : A} {R : ℝ},\n  FPW.RegularLift.Decays ((↑R)⁻¹ • X) → FPW.RegularLift.Decays ((↑R)⁻¹ • Y) → AnalyticAt ℂ (fun p => FPW.IncidentRead.read R p.1 p.2) (X, Y)",
+  "uses": [
+   "FPW.IncidentRead.read",
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.minus",
+   "FPW.RegularLift.minus_analytic",
+   "FPW.RegularLift.plus",
+   "FPW.RegularLift.plus_analytic"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 32,
+  "lookup": "FPW.IncidentRead",
+  "module": "FPW.IncidentRead",
+  "name": "FPW.IncidentRead.mode_nat",
+  "type": "∀ (R : ℝ) (x : ℂ) (n : ℕ), FPW.RegularInput.mode R (↑n) x = ((↑R)⁻¹ * x) ^ n * ↑(FPW.besselShape n ‖x‖)",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular.eq_1",
+   "FPW.RegularInput.angular_nat",
+   "FPW.RegularInput.mode",
+   "FPW.RegularInput.mode.eq_1",
+   "FPW.besselShape",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.IncidentRead",
+  "module": "FPW.IncidentRead",
+  "name": "FPW.IncidentRead.mode_neg",
+  "type": "∀ (R : ℝ) (x : ℂ) (n : ℕ), FPW.RegularInput.mode R (-↑n) x = ((↑R)⁻¹ * star x) ^ n * ↑(FPW.besselShape n ‖x‖)",
+  "uses": [
+   "FPW.RegularInput.angular",
+   "FPW.RegularInput.angular.eq_1",
+   "FPW.RegularInput.angular_nat",
+   "FPW.RegularInput.mode",
+   "FPW.RegularInput.mode.eq_1",
+   "FPW.RegularInput.osc_star",
+   "FPW.besselShape",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 52,
+  "lookup": "FPW.IncidentRead",
+  "module": "FPW.IncidentRead",
+  "name": "_private.FPW.IncidentRead.0.FPW.IncidentRead.inner_val",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] (n : ℕ) (v : FPW.RegularInput.V) (ι : ℕ → ℤ)\n  (f : A →L[ℂ] ℂ),\n  f 1 = 1 →\n    (∀ (a b : A), f (a * b) = f a * f b) →\n      ∀ (x z : A) (r : ℝ),\n        f z = ↑(r ^ 2) →\n          f (∑' (m : ℕ), (v (ι n) * ↑(FPW.RegularSeriesShape.d (ι n).natAbs m)) • (x * z ^ m)) =\n            v (ι n) * (f x * ↑(FPW.besselShape (ι n).natAbs r))",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.W",
+   "FPW.RegularLift.block_inner",
+   "FPW.RegularLift.coeff",
+   "FPW.RegularLift.coeff.eq_1",
+   "FPW.RegularLift.diagonal",
+   "FPW.RegularSeriesShape.d",
+   "FPW.RegularSeriesShape.hasSum_besselShape",
+   "FPW.besselShape"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 71,
+  "lookup": "FPW.IncidentRead",
+  "module": "FPW.IncidentRead",
+  "name": "_private.FPW.IncidentRead.0.FPW.IncidentRead.plus_eq",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {X Y : A} {R : ℝ},\n  FPW.RegularLift.Decays ((↑R)⁻¹ • X) →\n    ∀ (f : A →L[ℂ] ℂ),\n      f 1 = 1 →\n        (∀ (a b : A), f (a * b) = f a * f b) →\n          f Y = star (f X) →\n            ∀ (v : FPW.RegularInput.V),\n              HasSum (fun n => v ↑n * FPW.RegularInput.mode R (↑n) (f X)) (f ((FPW.RegularLift.plus ((↑R)⁻¹ • X) (X * Y)) v))",
+  "uses": [
+   "FPW.IncidentRead.mode_nat",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.mode",
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.plus",
+   "FPW.RegularLift.plus_hasSum",
+   "FPW.RegularSeriesShape.d",
+   "FPW.besselShape",
+   "_private.FPW.IncidentRead.0.FPW.IncidentRead.inner_val"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 85,
+  "lookup": "FPW.IncidentRead",
+  "module": "FPW.IncidentRead",
+  "name": "_private.FPW.IncidentRead.0.FPW.IncidentRead.minus_eq",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {X Y : A} {R : ℝ},\n  FPW.RegularLift.Decays ((↑R)⁻¹ • Y) →\n    ∀ (f : A →L[ℂ] ℂ),\n      f 1 = 1 →\n        (∀ (a b : A), f (a * b) = f a * f b) →\n          f Y = star (f X) →\n            ∀ (v : FPW.RegularInput.V),\n              HasSum (fun n => v (-(↑n + 1)) * FPW.RegularInput.mode R (-(↑n + 1)) (f X)) (f ((FPW.RegularLift.minus ((↑R)⁻¹ • Y) (X * Y)) v))",
+  "uses": [
+   "FPW.IncidentRead.mode_neg",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.mode",
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.minus",
+   "FPW.RegularLift.minus_hasSum",
+   "FPW.RegularSeriesShape.d",
+   "FPW.besselShape",
+   "_private.FPW.IncidentRead.0.FPW.IncidentRead.inner_val"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 100,
+  "lookup": "FPW.IncidentRead",
+  "module": "FPW.IncidentRead",
+  "name": "FPW.IncidentRead.read_val",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] {X Y : A} {R : ℝ},\n  0 < R →\n    FPW.RegularLift.Decays ((↑R)⁻¹ • X) →\n      FPW.RegularLift.Decays ((↑R)⁻¹ • Y) →\n        ∀ (f : A →L[ℂ] ℂ),\n          f 1 = 1 →\n            (∀ (a b : A), f (a * b) = f a * f b) →\n              f Y = star (f X) →\n                ‖f X‖ < R → ∀ (v : FPW.RegularInput.V), f ((FPW.IncidentRead.read R X Y) v) = (FPW.RegularInput.evaluate R) v (f X)",
+  "uses": [
+   "FPW.Field",
+   "FPW.IncidentRead.read",
+   "FPW.IncidentRead.read._proof_1",
+   "FPW.IncidentRead.read._proof_2",
+   "FPW.IncidentRead.read._proof_3",
+   "FPW.IncidentRead.read._proof_4",
+   "FPW.IncidentRead.read.eq_1",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.evaluate_apply",
+   "FPW.RegularInput.mode",
+   "FPW.RegularLift.Decays",
+   "FPW.RegularLift.minus",
+   "FPW.RegularLift.plus",
+   "_private.FPW.IncidentRead.0.FPW.IncidentRead.minus_eq",
+   "_private.FPW.IncidentRead.0.FPW.IncidentRead.plus_eq"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentRead",
+  "module": "FPW.IncidentRead",
+  "name": "FPW.IncidentRead.read._proof_1",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentRead",
+  "module": "FPW.IncidentRead",
+  "name": "FPW.IncidentRead.read._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentRead",
+  "module": "FPW.IncidentRead",
+  "name": "FPW.IncidentRead.read._proof_3",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentRead",
+  "module": "FPW.IncidentRead",
+  "name": "FPW.IncidentRead.read._proof_4",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A], ContinuousAdd A",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.IncidentRead",
+  "module": "FPW.IncidentRead",
+  "name": "FPW.IncidentRead.read.eq_1",
+  "type": "∀ {A : Type u_1} [inst : NormedCommRing A] [inst_1 : NormedAlgebra ℂ A] (R : ℝ) (X Y : A),\n  FPW.IncidentRead.read R X Y = FPW.RegularLift.plus ((↑R)⁻¹ • X) (X * Y) + FPW.RegularLift.minus ((↑R)⁻¹ • Y) (X * Y)",
+  "uses": [
+   "FPW.IncidentRead.read",
+   "FPW.IncidentRead.read._proof_1",
+   "FPW.IncidentRead.read._proof_2",
+   "FPW.IncidentRead.read._proof_3",
+   "FPW.IncidentRead.read._proof_4",
+   "FPW.RegularInput.V",
+   "FPW.RegularLift.minus",
+   "FPW.RegularLift.plus"
+  ]
+ }
+]

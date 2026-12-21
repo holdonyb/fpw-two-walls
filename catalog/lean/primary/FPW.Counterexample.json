@@ -1,0 +1,74 @@
+[
+ {
+  "kind": "theorem",
+  "line": 20,
+  "lookup": "FPW.Counterexample",
+  "module": "FPW.Counterexample",
+  "name": "FPW.counterexamples",
+  "type": "FPW.AllParameterCounterexamples",
+  "uses": [
+   "FPW.AllParameterCounterexamples",
+   "FPW.CenterParameters.A",
+   "FPW.CenterParameters.L",
+   "FPW.CenterParameters.a",
+   "FPW.CenterParameters.b",
+   "FPW.CenterParameters.center_reduction",
+   "FPW.CenterParameters.h2bA",
+   "FPW.CenterParameters.hL",
+   "FPW.CenterParameters.hab",
+   "FPW.CenterParameters.hb",
+   "FPW.CenterParameters.hs",
+   "FPW.CenterParameters.s",
+   "FPW.CenterRotation.eventually_inner_zero",
+   "FPW.CenterRotation.eventually_ρ_rotate",
+   "FPW.WallObservation.density",
+   "FPW.WallObservation.density_analytic",
+   "FPW.WallObservation.directions",
+   "FPW.WallObservation.solution_zero"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 33,
+  "lookup": "FPW.Counterexample",
+  "module": "FPW.Counterexample",
+  "name": "FPW.physical_counterexamples",
+  "type": "∀ (k : ℝ),\n  0 < k →\n    ∀ (d : ℂ),\n      ‖d‖ = 1 →\n        ∃ D E s F,\n          FPW.Admissible D ∧\n            FPW.Admissible E ∧\n              D.Nonempty ∧\n                E.Nonempty ∧\n                  D ⊂ E ∧ closure D ⊂ closure E ∧ FPW.SharedGeometry D E ∧ FPW.Solution k d D s F ∧ FPW.Solution k d E s F ∧ FPW.SameData F F",
+  "uses": [
+   "FPW.Admissible",
+   "FPW.Field",
+   "FPW.NestedCollision",
+   "FPW.SameData",
+   "FPW.SharedGeometry",
+   "FPW.SharedGeometry.distinct",
+   "FPW.Solution",
+   "FPW.counterexamples"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.Counterexample",
+  "module": "FPW.Counterexample",
+  "name": "FPW.nonunique_at",
+  "type": "∀ {k : ℝ}, 0 < k → ∀ {d : ℂ}, ‖d‖ = 1 → ¬FPW.UniqueAt k d",
+  "uses": [
+   "FPW.NestedCollision.refutes",
+   "FPW.UniqueAt",
+   "FPW.counterexamples"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.Counterexample",
+  "module": "FPW.Counterexample",
+  "name": "FPW.refutation",
+  "type": "¬FPW.TS_FPW2D_v1",
+  "uses": [
+   "FPW.AllParameterCounterexamples.refutes",
+   "FPW.TS_FPW2D_v1",
+   "FPW.counterexamples"
+  ]
+ }
+]

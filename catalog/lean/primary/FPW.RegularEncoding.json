@@ -1,0 +1,525 @@
+[
+ {
+  "kind": "theorem",
+  "line": 8,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.instFactLtRealOfNatHMulPi_fPW",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 15,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.onBall",
+  "type": "ℝ → Submodule ℂ FPW.Field",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.RegularInput.onBall._proof_1",
+   "FPW.RegularInput.onBall._proof_2",
+   "FPW.RegularInput.onBall._proof_3",
+   "FPW.RegularInput.onBall._proof_4"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 23,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.regular",
+  "type": "∀ {A : ℝ} (u : ↥(FPW.RegularInput.onBall A)), FPW.Helmholtz 1 (↑u) (Metric.ball 0 (5 * A))",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.RegularInput.onBall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 25,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.coeff_pos_test",
+  "type": "∀ {A : ℝ}, 0 < A → ∀ (n : ℤ), ∃ r ∈ Set.Ioo 0 (5 * A), ↑(FPW.besselJ n.natAbs r) ≠ 0",
+  "uses": [
+   "FPW.besselJ",
+   "FPW.besselJ_pos_of_order"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.controls",
+  "type": "∀ {A : ℝ}, 0 < A → ∀ (u : ↥(FPW.RegularInput.onBall A)), ∃ B, ∀ z ∈ Metric.closedBall 0 (9 / 2 * A), ‖↑u z‖ ≤ B",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz._proof_1",
+   "FPW.RegularInput.onBall",
+   "FPW.RegularInput.regular",
+   "FPW.second"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 40,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.coeff_norm_exp",
+  "type": "∀ {A : ℝ},\n  0 < A →\n    ∀ {u : ↥(FPW.RegularInput.onBall A)} {B : ℝ},\n      (∀ z ∈ Metric.closedBall 0 (9 / 2 * A), ‖↑u z‖ ≤ B) →\n        ∀ (n : ℤ),\n          ‖FPW.RegularFourier.scalar (↑u) (5 * A) n * ↑(FPW.besselLeading n.natAbs (4 * A))‖ ≤\n            FPW.RegularFourier.evalConstant (9 / 2 * A) * B * (8 / 9) ^ n.natAbs",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.leading_nonneg",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularFourier.scalar_4A_bound",
+   "FPW.RegularInput.onBall",
+   "FPW.RegularInput.regular",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 47,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.coeff_norm",
+  "type": "∀ {A : ℝ},\n  0 < A →\n    ∀ {u : ↥(FPW.RegularInput.onBall A)} {B : ℝ},\n      (∀ z ∈ Metric.closedBall 0 (9 / 2 * A), ‖↑u z‖ ≤ B) →\n        ∀ (n : ℤ),\n          ‖FPW.RegularFourier.scalar (↑u) (5 * A) n * ↑(FPW.besselLeading n.natAbs (4 * A))‖ ≤ FPW.RegularFourier.evalConstant (9 / 2 * A) * B",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.evalConstant_pos",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularInput.coeff_norm_exp",
+   "FPW.RegularInput.onBall",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.scalar_add",
+  "type": "∀ {A : ℝ},\n  0 < A →\n    ∀ (u v : ↥(FPW.RegularInput.onBall A)) (n : ℤ),\n      FPW.RegularFourier.scalar (↑(u + v)) (5 * A) n = FPW.RegularFourier.scalar (↑u) (5 * A) n + FPW.RegularFourier.scalar (↑v) (5 * A) n",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.circleTrace",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeff_eq_besselJ",
+   "FPW.RegularFourier.coeff_eq_fourierCoeff",
+   "FPW.RegularFourier.continuous_circleTrace",
+   "FPW.RegularFourier.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularInput.coeff_pos_test",
+   "FPW.RegularInput.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.RegularInput.onBall",
+   "FPW.RegularInput.regular",
+   "FPW.besselJ"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 70,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.scalar_smul",
+  "type": "∀ {A : ℝ},\n  0 < A →\n    ∀ (u : ↥(FPW.RegularInput.onBall A)) (c : ℂ) (n : ℤ),\n      FPW.RegularFourier.scalar (↑(c • u)) (5 * A) n = c * FPW.RegularFourier.scalar (↑u) (5 * A) n",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.circleTrace",
+   "FPW.RegularFourier.coeff",
+   "FPW.RegularFourier.coeff_eq_besselJ",
+   "FPW.RegularFourier.coeff_eq_fourierCoeff",
+   "FPW.RegularFourier.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularInput.coeff_pos_test",
+   "FPW.RegularInput.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.RegularInput.onBall",
+   "FPW.RegularInput.regular",
+   "FPW.besselJ"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 78,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode",
+  "type": "{A : ℝ} → 0 < A → ↥(FPW.RegularInput.onBall A) →ₗ[ℂ] FPW.RegularInput.V",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.controls",
+   "FPW.RegularInput.encode._proof_1",
+   "FPW.RegularInput.encode._proof_10",
+   "FPW.RegularInput.encode._proof_13",
+   "FPW.RegularInput.encode._proof_2",
+   "FPW.RegularInput.encode._proof_3",
+   "FPW.RegularInput.encode._proof_4",
+   "FPW.RegularInput.encode._proof_5",
+   "FPW.RegularInput.encode._proof_6",
+   "FPW.RegularInput.encode._proof_7",
+   "FPW.RegularInput.onBall",
+   "FPW.RegularInput.onBall._proof_1",
+   "FPW.RegularInput.pack",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 91,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encoded_coeff",
+  "type": "∀ {A : ℝ} (hA : 0 < A) (u : ↥(FPW.RegularInput.onBall A)) (n : ℤ),\n  ((FPW.RegularInput.encode hA) u) n = FPW.RegularFourier.scalar (↑u) (5 * A) n * ↑(FPW.besselLeading n.natAbs (4 * A))",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.encode",
+   "FPW.RegularInput.onBall",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 94,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encoded_norm",
+  "type": "∀ {A : ℝ} (hA : 0 < A) {u : ↥(FPW.RegularInput.onBall A)} {B : ℝ},\n  (∀ z ∈ Metric.closedBall 0 (9 / 2 * A), ‖↑u z‖ ≤ B) → ‖(FPW.RegularInput.encode hA) u‖ ≤ FPW.RegularFourier.evalConstant (9 / 2 * A) * B",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.evalConstant_pos",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.coeff_norm",
+   "FPW.RegularInput.encode",
+   "FPW.RegularInput.onBall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 101,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encoded_rotation",
+  "type": "∀ {A : ℝ} (hA : 0 < A) (u : ↥(FPW.RegularInput.onBall A)),\n  AnalyticAt ℝ (fun α => (FPW.RegularInput.rotation α) ((FPW.RegularInput.encode hA) u)) 0",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.evalConstant_pos",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.coeff_norm_exp",
+   "FPW.RegularInput.controls",
+   "FPW.RegularInput.encode",
+   "FPW.RegularInput.onBall",
+   "FPW.RegularInput.rotation",
+   "FPW.RegularInput.rotation_analytic"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 109,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.evaluate_encode",
+  "type": "∀ {A : ℝ} (hA : 0 < A) (u : ↥(FPW.RegularInput.onBall A)) {x : ℂ},\n  ‖x‖ < 4 * A → (FPW.RegularInput.evaluate (4 * A)) ((FPW.RegularInput.encode hA) u) x = ↑u x",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.hasSum_besselJ",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.encode",
+   "FPW.RegularInput.encoded_coeff",
+   "FPW.RegularInput.evaluate",
+   "FPW.RegularInput.evaluate_apply",
+   "FPW.RegularInput.mode",
+   "FPW.RegularInput.mode_identity",
+   "FPW.RegularInput.onBall",
+   "FPW.RegularInput.regular",
+   "FPW.besselJ",
+   "FPW.besselLeading",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode._proof_1",
+  "type": "BoundedAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode._proof_10",
+  "type": "∀ {A : ℝ} (hA : 0 < A) (u v : ↥(FPW.RegularInput.onBall A)),\n  FPW.RegularInput.pack (fun n => FPW.RegularFourier.scalar (↑(u + v)) (5 * A) n * ↑(FPW.besselLeading n.natAbs (4 * A))) ⋯ =\n    FPW.RegularInput.pack (fun n => FPW.RegularFourier.scalar (↑u) (5 * A) n * ↑(FPW.besselLeading n.natAbs (4 * A))) ⋯ +\n      FPW.RegularInput.pack (fun n => FPW.RegularFourier.scalar (↑v) (5 * A) n * ↑(FPW.besselLeading n.natAbs (4 * A))) ⋯",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.coeff_norm",
+   "FPW.RegularInput.controls",
+   "FPW.RegularInput.encode._proof_1",
+   "FPW.RegularInput.encode._proof_2",
+   "FPW.RegularInput.encode._proof_4",
+   "FPW.RegularInput.encode._proof_5",
+   "FPW.RegularInput.encode._proof_6",
+   "FPW.RegularInput.encode._proof_7",
+   "FPW.RegularInput.encode._proof_8",
+   "FPW.RegularInput.encode._proof_9",
+   "FPW.RegularInput.onBall",
+   "FPW.RegularInput.onBall._proof_1",
+   "FPW.RegularInput.pack",
+   "FPW.RegularInput.pack.congr_simp",
+   "FPW.RegularInput.scalar_add",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode._proof_11",
+  "type": "∀ {A : ℝ}, 0 < A → ∀ (c : ℂ) (u : ↥(FPW.RegularInput.onBall A)), ∃ B, ∀ z ∈ Metric.closedBall 0 (9 / 2 * A), ‖↑(c • u) z‖ ≤ B",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularInput.controls",
+   "FPW.RegularInput.encode._proof_5",
+   "FPW.RegularInput.encode._proof_6",
+   "FPW.RegularInput.onBall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode._proof_12",
+  "type": "∀ {A : ℝ} (hA : 0 < A) (c : ℂ) (u : ↥(FPW.RegularInput.onBall A)) (n : ℤ),\n  ‖FPW.RegularFourier.scalar (↑(c • u)) (5 * A) n * ↑(FPW.besselLeading n.natAbs (4 * A))‖ ≤\n    FPW.RegularFourier.evalConstant (9 / 2 * A) * ⋯.choose",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularInput.coeff_norm",
+   "FPW.RegularInput.controls",
+   "FPW.RegularInput.encode._proof_11",
+   "FPW.RegularInput.encode._proof_4",
+   "FPW.RegularInput.encode._proof_5",
+   "FPW.RegularInput.encode._proof_6",
+   "FPW.RegularInput.onBall",
+   "FPW.RegularInput.onBall._proof_1",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode._proof_13",
+  "type": "∀ {A : ℝ} (hA : 0 < A) (c : ℂ) (u : ↥(FPW.RegularInput.onBall A)),\n  FPW.RegularInput.pack (fun n => FPW.RegularFourier.scalar (↑(c • u)) (5 * A) n * ↑(FPW.besselLeading n.natAbs (4 * A))) ⋯ =\n    (RingHom.id ℂ) c • FPW.RegularInput.pack (fun n => FPW.RegularFourier.scalar (↑u) (5 * A) n * ↑(FPW.besselLeading n.natAbs (4 * A))) ⋯",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.coeff_norm",
+   "FPW.RegularInput.controls",
+   "FPW.RegularInput.encode._proof_1",
+   "FPW.RegularInput.encode._proof_11",
+   "FPW.RegularInput.encode._proof_12",
+   "FPW.RegularInput.encode._proof_2",
+   "FPW.RegularInput.encode._proof_3",
+   "FPW.RegularInput.encode._proof_4",
+   "FPW.RegularInput.encode._proof_5",
+   "FPW.RegularInput.encode._proof_6",
+   "FPW.RegularInput.encode._proof_7",
+   "FPW.RegularInput.onBall",
+   "FPW.RegularInput.onBall._proof_1",
+   "FPW.RegularInput.pack",
+   "FPW.RegularInput.pack.congr_simp",
+   "FPW.RegularInput.scalar_smul",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode._proof_2",
+  "type": "ContinuousAdd ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode._proof_3",
+  "type": "IsBoundedSMul ℂ ℂ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode._proof_4",
+  "type": "(3 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode._proof_5",
+  "type": "(8 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode._proof_6",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode._proof_7",
+  "type": "∀ {A : ℝ} (hA : 0 < A) (u : ↥(FPW.RegularInput.onBall A)) (n : ℤ),\n  ‖FPW.RegularFourier.scalar (↑u) (5 * A) n * ↑(FPW.besselLeading n.natAbs (4 * A))‖ ≤ FPW.RegularFourier.evalConstant (9 / 2 * A) * ⋯.choose",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularInput.coeff_norm",
+   "FPW.RegularInput.controls",
+   "FPW.RegularInput.encode._proof_4",
+   "FPW.RegularInput.encode._proof_5",
+   "FPW.RegularInput.encode._proof_6",
+   "FPW.RegularInput.onBall",
+   "FPW.RegularInput.onBall._proof_1",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode._proof_8",
+  "type": "∀ {A : ℝ}, 0 < A → ∀ (u v : ↥(FPW.RegularInput.onBall A)), ∃ B, ∀ z ∈ Metric.closedBall 0 (9 / 2 * A), ‖↑(u + v) z‖ ≤ B",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularInput.controls",
+   "FPW.RegularInput.encode._proof_5",
+   "FPW.RegularInput.encode._proof_6",
+   "FPW.RegularInput.onBall"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.encode._proof_9",
+  "type": "∀ {A : ℝ} (hA : 0 < A) (u v : ↥(FPW.RegularInput.onBall A)) (n : ℤ),\n  ‖FPW.RegularFourier.scalar (↑(u + v)) (5 * A) n * ↑(FPW.besselLeading n.natAbs (4 * A))‖ ≤\n    FPW.RegularFourier.evalConstant (9 / 2 * A) * ⋯.choose",
+  "uses": [
+   "FPW.Field",
+   "FPW.RegularFourier.evalConstant",
+   "FPW.RegularFourier.scalar",
+   "FPW.RegularInput.coeff_norm",
+   "FPW.RegularInput.controls",
+   "FPW.RegularInput.encode._proof_4",
+   "FPW.RegularInput.encode._proof_5",
+   "FPW.RegularInput.encode._proof_6",
+   "FPW.RegularInput.encode._proof_8",
+   "FPW.RegularInput.onBall",
+   "FPW.RegularInput.onBall._proof_1",
+   "FPW.besselLeading"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.onBall._proof_1",
+  "type": "(4 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.onBall._proof_2",
+  "type": "∀ (A : ℝ) {a b : FPW.Field},\n  a ∈ {u | FPW.Helmholtz 1 u (Metric.ball 0 (5 * A))} →\n    b ∈ {u | FPW.Helmholtz 1 u (Metric.ball 0 (5 * A))} → FPW.Helmholtz 1 (fun x => a x + b x) (Metric.ball 0 (5 * A))",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz.add",
+   "FPW.RegularInput.onBall._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.onBall._proof_3",
+  "type": "∀ (A : ℝ), FPW.Helmholtz 1 (fun x => 0) (Metric.ball 0 (5 * A))",
+  "uses": [
+   "FPW.Helmholtz",
+   "FPW.Helmholtz.zero",
+   "FPW.RegularInput.onBall._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.onBall._proof_4",
+  "type": "∀ (A : ℝ) (c : ℂ), ∀ x ∈ {u | FPW.Helmholtz 1 u (Metric.ball 0 (5 * A))}, FPW.Helmholtz 1 (c • x) (Metric.ball 0 (5 * A))",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz",
+   "FPW.Helmholtz.smul",
+   "FPW.RegularInput.onBall._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.RegularEncoding",
+  "module": "FPW.RegularEncoding",
+  "name": "FPW.RegularInput.pack.congr_simp",
+  "type": "∀ (f f_1 : ℤ → ℂ) (e_f : f = f_1) {C C_1 : ℝ} (e_C : C = C_1) (hf : ∀ (i : ℤ), ‖f i‖ ≤ C),\n  FPW.RegularInput.pack f hf = FPW.RegularInput.pack f_1 ⋯",
+  "uses": [
+   "FPW.RegularInput.V",
+   "FPW.RegularInput.pack"
+  ]
+ }
+]

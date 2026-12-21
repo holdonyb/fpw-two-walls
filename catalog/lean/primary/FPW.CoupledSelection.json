@@ -1,0 +1,20 @@
+[
+ {
+  "kind": "theorem",
+  "line": 24,
+  "lookup": "FPW.CoupledSelection",
+  "module": "FPW.CoupledSelection",
+  "name": "FPW.coupled_selection",
+  "type": "∀ {X : Type u_1} {V : Type u_2} {U : Type u_3} [inst : NormedAddCommGroup X] [inst_1 : NormedSpace ℝ X] [inst_2 : NormedAddCommGroup V]\n  [inst_3 : NormedSpace ℝ V] [inst_4 : NormedAddCommGroup U] [inst_5 : NormedSpace ℝ U] [CompleteSpace X] [CompleteSpace V] {Y : ℕ → Type u_4}\n  [inst_8 : (N : ℕ) → NormedAddCommGroup (Y N)] [inst_9 : (N : ℕ) → NormedSpace ℝ (Y N)] {K : ℕ → (N : ℕ) → Y N →L[ℝ] V}\n  {P : ℕ → (N : ℕ) → X → V →L[ℝ] Y N} {F : ℕ → ℕ → V} {B C : ℕ → NNReal} {C₀ : ℝ} {e : ℕ → ℕ → ℝ} {v₀ : V} {R δ : ℝ} {Φ : X × V → U}\n  {A : X ≃L[ℝ] U},\n  AnalyticAt ℝ Φ (0, v₀) →\n    Φ (0, v₀) = 0 →\n      HasFDerivAt (fun x => Φ (x, v₀)) (↑A) 0 →\n        0 < R →\n          0 < δ →\n            (∀ᶠ (M : ℕ) in Filter.atTop, Filter.Tendsto (e M) Filter.atTop (nhds 0)) →\n              (∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop,\n                  ‖K M N‖ ≤ ↑(B M) ∧\n                    (∀ g ∈ Metric.closedBall 0 R, ‖P M N g‖ ≤ ↑(FPW.feedbackRate (C M) N)) ∧\n                      LipschitzOnWith (FPW.feedbackRate (C M) N) (P M N) (Metric.closedBall 0 R) ∧ dist (F M N) v₀ ≤ C₀ / ↑M + e M N) →\n                ∀ᶠ (M : ℕ) (N : ℕ) in Filter.atTop,\n                  ∃ g v,\n                    g ∈ Metric.closedBall 0 R ∧\n                      v ∈ Metric.ball v₀ δ ∧\n                        Φ (g, v) = 0 ∧\n                          v = F M N + (K M N) ((P M N g) v) ∧ ∃ G r₀ δ₀ L, FPW.IsImplicitWall Φ v₀ G r₀ δ₀ L ∧ v ∈ Metric.ball v₀ δ₀ ∧ g = G v",
+  "uses": [
+   "FPW.IsImplicitWall",
+   "FPW.IsImplicitWall.at_base",
+   "FPW.IsImplicitWall.input_pos",
+   "FPW.IsImplicitWall.lipschitz",
+   "FPW.IsImplicitWall.projected_zero",
+   "FPW.feedbackAssembly_eventually",
+   "FPW.feedbackRate",
+   "FPW.implicitWall_exists"
+  ]
+ }
+]

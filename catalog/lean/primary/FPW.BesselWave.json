@@ -1,0 +1,254 @@
+[
+ {
+  "kind": "other",
+  "line": 22,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "FPW.besselV0",
+  "type": "ℂ → ℂ",
+  "uses": [
+   "FPW.besselJ1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 24,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "FPW.besselV0_zero",
+  "type": "FPW.besselV0 0 = 0",
+  "uses": [
+   "FPW.besselJ1",
+   "FPW.besselV0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 26,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "FPW.besselV0_polar",
+  "type": "∀ (X : ℂ), FPW.besselV0 X = ↑(FPW.besselJ1 ‖X‖) * FPW.oscExp X.arg",
+  "uses": [
+   "FPW.besselJ1",
+   "FPW.besselJ1_zero",
+   "FPW.besselV0",
+   "FPW.besselV0.eq_1",
+   "FPW.besselV0_zero",
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 34,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "_private.FPW.BesselWave.0.FPW.bjCirc",
+  "type": "(ℝ → ℂ) → ℂ",
+  "uses": [
+   "_private.FPW.BesselWave.0.FPW.bjCirc._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "_private.FPW.BesselWave.0.FPW.bjCirc_shift",
+  "type": "∀ {f : ℝ → ℂ}, Function.Periodic f (2 * Real.pi) → ∀ (s : ℝ), (FPW.bjCirc✝ fun t => f (t + s)) = FPW.bjCirc✝ f",
+  "uses": [
+   "_private.FPW.BesselWave.0.FPW.bjCirc",
+   "_private.FPW.BesselWave.0.FPW.bjCirc._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "_private.FPW.BesselWave.0.FPW.bjCirc_pair",
+  "type": "∀ {f g h : ℝ → ℂ}, Continuous f → Continuous g → FPW.bjCirc✝ g = FPW.bjCirc✝ f → (∀ (t : ℝ), f t + g t = 2 * h t) → FPW.bjCirc✝ f = FPW.bjCirc✝ h",
+  "uses": [
+   "_private.FPW.BesselWave.0.FPW.bjCirc",
+   "_private.FPW.BesselWave.0.FPW.bjCirc._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 54,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "_private.FPW.BesselWave.0.FPW.bj_osc_real",
+  "type": "∀ (t : ℝ), FPW.oscExp t = ↑(Real.cos t) + ↑(Real.sin t) * Complex.I",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 58,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "_private.FPW.BesselWave.0.FPW.bj_osc_star",
+  "type": "∀ (t : ℝ), star (FPW.oscExp t) = FPW.oscExp (-t)",
+  "uses": [
+   "FPW.oscExp",
+   "_private.FPW.BesselWave.0.FPW.bj_osc_real"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 63,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "_private.FPW.BesselWave.0.FPW.bj_plane_shift",
+  "type": "∀ (t s r : ℝ), FPW.planeWave 1 (-FPW.oscExp (t + s)) (↑r * FPW.oscExp s) = FPW.oscExp (-(r * Real.cos t))",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp.eq_1",
+   "FPW.oscExp_add",
+   "FPW.planeWave",
+   "FPW.planeWave.eq_1",
+   "_private.FPW.BesselWave.0.FPW.bj_osc_star"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 79,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "_private.FPW.BesselWave.0.FPW.bjAxial",
+  "type": "ℝ → ℝ → ℂ",
+  "uses": [
+   "FPW.oscExp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 81,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "_private.FPW.BesselWave.0.FPW.bjAxial_zero",
+  "type": "∀ (r : ℝ), FPW.bjCirc✝ (FPW.bjAxial✝ r) = ↑(∫ (t : ℝ) in 0..2 * Real.pi, Real.cos (r * Real.cos t))",
+  "uses": [
+   "FPW.oscExp",
+   "_private.FPW.BesselWave.0.FPW.bjAxial",
+   "_private.FPW.BesselWave.0.FPW.bjCirc",
+   "_private.FPW.BesselWave.0.FPW.bjCirc_pair",
+   "_private.FPW.BesselWave.0.FPW.bjCirc_shift",
+   "_private.FPW.BesselWave.0.FPW.bj_osc_real"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 94,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "_private.FPW.BesselWave.0.FPW.bjAxial_one",
+  "type": "∀ (r : ℝ),\n  (FPW.bjCirc✝ fun t => FPW.oscExp t * FPW.bjAxial✝ r t) = -Complex.I * ↑(∫ (t : ℝ) in 0..2 * Real.pi, Real.cos t * Real.sin (r * Real.cos t))",
+  "uses": [
+   "FPW.oscExp",
+   "_private.FPW.BesselWave.0.FPW.bjAxial",
+   "_private.FPW.BesselWave.0.FPW.bjCirc",
+   "_private.FPW.BesselWave.0.FPW.bjCirc._proof_1",
+   "_private.FPW.BesselWave.0.FPW.bjCirc_pair",
+   "_private.FPW.BesselWave.0.FPW.bjCirc_shift",
+   "_private.FPW.BesselWave.0.FPW.bj_osc_real"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 123,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "_private.FPW.BesselWave.0.FPW.bjWave_shift",
+  "type": "∀ (X : ℂ),\n  (FPW.bjCirc✝ fun t => FPW.oscExp t * FPW.planeWave 1 (-FPW.oscExp t) X) =\n    FPW.oscExp X.arg * FPW.bjCirc✝ fun t => FPW.oscExp t * FPW.bjAxial✝ ‖X‖ t",
+  "uses": [
+   "FPW.oscExp",
+   "FPW.oscExp_add",
+   "FPW.oscExp_add_period",
+   "FPW.planeWave",
+   "_private.FPW.BesselWave.0.FPW.bjAxial",
+   "_private.FPW.BesselWave.0.FPW.bjCirc",
+   "_private.FPW.BesselWave.0.FPW.bjCirc._proof_1",
+   "_private.FPW.BesselWave.0.FPW.bjCirc_shift",
+   "_private.FPW.BesselWave.0.FPW.bj_plane_shift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 142,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "FPW.besselJ0_jacobi",
+  "type": "∀ (X : ℂ), (∫ (t : ℝ) in 0..2 * Real.pi, FPW.planeWave 1 (-FPW.oscExp t) X) / ↑(2 * Real.pi) = ↑(FPW.besselJ0 ‖X‖)",
+  "uses": [
+   "FPW.besselJ0",
+   "FPW.besselJ0._proof_1",
+   "FPW.besselJ0.eq_1",
+   "FPW.oscExp",
+   "FPW.oscExp_add_period",
+   "FPW.planeWave",
+   "_private.FPW.BesselWave.0.FPW.bjAxial",
+   "_private.FPW.BesselWave.0.FPW.bjAxial_zero",
+   "_private.FPW.BesselWave.0.FPW.bjCirc",
+   "_private.FPW.BesselWave.0.FPW.bjCirc_shift",
+   "_private.FPW.BesselWave.0.FPW.bj_plane_shift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 157,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "FPW.besselV0_jacobi",
+  "type": "∀ (X : ℂ), (∫ (t : ℝ) in 0..2 * Real.pi, FPW.oscExp t * FPW.planeWave 1 (-FPW.oscExp t) X) / ↑(2 * Real.pi) = -Complex.I * FPW.besselV0 X",
+  "uses": [
+   "FPW.besselJ0._proof_1",
+   "FPW.besselJ1",
+   "FPW.besselJ1.eq_1",
+   "FPW.besselV0",
+   "FPW.besselV0_polar",
+   "FPW.oscExp",
+   "FPW.planeWave",
+   "_private.FPW.BesselWave.0.FPW.bjAxial",
+   "_private.FPW.BesselWave.0.FPW.bjAxial_one",
+   "_private.FPW.BesselWave.0.FPW.bjCirc",
+   "_private.FPW.BesselWave.0.FPW.bjWave_shift"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "FPW.besselV0.eq_1",
+  "type": "∀ (X : ℂ), FPW.besselV0 X = ↑(FPW.besselJ1 ‖X‖) * X / ↑‖X‖",
+  "uses": [
+   "FPW.besselJ1",
+   "FPW.besselV0"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "_private.FPW.BesselWave.0.FPW.bjAxial.eq_1",
+  "type": "∀ (r t : ℝ), FPW.bjAxial✝ r t = FPW.oscExp (-(r * Real.cos t))",
+  "uses": [
+   "FPW.oscExp",
+   "_private.FPW.BesselWave.0.FPW.bjAxial"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.BesselWave",
+  "module": "FPW.BesselWave",
+  "name": "_private.FPW.BesselWave.0.FPW.bjCirc._proof_1",
+  "type": "(1 + 1).AtLeastTwo",
+  "uses": []
+ }
+]

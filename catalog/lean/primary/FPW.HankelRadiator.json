@@ -1,0 +1,873 @@
+[
+ {
+  "kind": "theorem",
+  "line": 13,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.instFactLtRealOfNatHMulPi_fPW_1",
+  "type": "Fact (0 < 2 * Real.pi)",
+  "uses": []
+ },
+ {
+  "kind": "other",
+  "line": 15,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.diskSource",
+  "type": "ℂ → ℝ → FPW.LogTheta → ℂ",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 18,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.diskSource_continuous",
+  "type": "∀ (c : ℂ) (a : ℝ), Continuous (FPW.diskSource c a)",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 21,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.diskSource_layer",
+  "type": "∀ (c : ℂ) (a : ℝ) {ρ : FPW.LogTheta → ℂ},\n  MeasureTheory.MemLp ρ 2 FPW.logCircleMeasure → FPW.LayerSource FPW.logCircleMeasure (FPW.diskSource c a) ρ",
+  "uses": [
+   "FPW.LayerSource",
+   "FPW.LayerSource.mk",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.diskSource_continuous",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.instFactLtRealOfNatHMulPi_fPW_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 28,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "_private.FPW.HankelRadiator.0.FPW.Hankel.rawDD_continuous",
+  "type": "∀ {r : ℝ}, 0 < r → ContinuousAt FPW.Hankel.rawDD r",
+  "uses": [
+   "FPW.Hankel.moment",
+   "FPW.Hankel.moment_hasDerivAt",
+   "FPW.Hankel.rawDD",
+   "FPW.Hankel.wave",
+   "FPW.Hankel.wave_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 36,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "_private.FPW.HankelRadiator.0.FPW.Hankel.raw_deriv_deriv",
+  "type": "∀ {r : ℝ}, 0 < r → deriv (deriv FPW.Hankel.raw) r = FPW.Hankel.rawDD r",
+  "uses": [
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.rawDD",
+   "FPW.Hankel.rawD_hasDerivAt",
+   "FPW.Hankel.raw_hasDerivAt"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 42,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.Hankel.raw_smooth",
+  "type": "ContDiffOn ℝ 2 FPW.Hankel.raw (Set.Ioi 0)",
+  "uses": [
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.rawDD",
+   "FPW.Hankel.rawD_hasDerivAt",
+   "FPW.Hankel.raw_hasDerivAt",
+   "_private.FPW.HankelRadiator.0.FPW.Hankel.rawDD_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 53,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.Hankel.raw_radialData",
+  "type": "FPW.RadialData FPW.Hankel.raw ↑√Real.pi",
+  "uses": [
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.rawDD",
+   "FPW.Hankel.raw_far",
+   "FPW.Hankel.raw_hasDerivAt",
+   "FPW.Hankel.raw_ode",
+   "FPW.Hankel.raw_radiation",
+   "FPW.Hankel.raw_smooth",
+   "FPW.Hankel.wave",
+   "FPW.RadialData",
+   "FPW.RadialData.mk",
+   "FPW.layerPhase",
+   "_private.FPW.HankelRadiator.0.FPW.Hankel.raw_deriv_deriv"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 80,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.logCircle_measure_singleton",
+  "type": "∀ (u : FPW.LogTheta), FPW.logCircleMeasure {u} = 0",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW_1",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 87,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.logCircle_ae_ne",
+  "type": "∀ (u : FPW.LogTheta), ∀ᵐ (t : FPW.LogTheta) ∂FPW.logCircleMeasure, t ≠ u",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure",
+   "FPW.logCircle_measure_singleton"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 91,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.RadialData.const_mul",
+  "type": "∀ {H : ℝ → ℂ} {γ : ℂ}, FPW.RadialData H γ → ∀ (z : ℂ), FPW.RadialData (fun t => z * H t) (z * γ)",
+  "uses": [
+   "FPW.RadialData",
+   "FPW.RadialData.far",
+   "FPW.RadialData.mk",
+   "FPW.RadialData.ode",
+   "FPW.RadialData.smooth",
+   "FPW.layerPhase"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 112,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.hankel0_radialData",
+  "type": "FPW.RadialData FPW.hankel0 FPW.hankelGamma",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw_radialData",
+   "FPW.RadialData",
+   "FPW.RadialData.const_mul",
+   "FPW.hankel0",
+   "FPW.hankel0.eq_1",
+   "FPW.hankelGamma",
+   "FPW.hankelGamma.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 120,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "_private.FPW.HankelRadiator.0.FPW.Hankel.flux_norm_small",
+  "type": "∀ {r : ℝ}, 0 < r → r ≤ 1 → ‖FPW.Hankel.flux r‖ ≤ ‖FPW.Hankel.flux 1‖ + √Real.pi",
+  "uses": [
+   "FPW.Hankel.flux",
+   "FPW.Hankel.flux_hasDerivAt",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw_norm"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 138,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "_private.FPW.HankelRadiator.0.FPW.Hankel.raw_log_bound",
+  "type": "∀ {r : ℝ}, 0 < r → r ≤ 1 → ‖FPW.Hankel.raw r‖ ≤ ‖FPW.Hankel.raw 1‖ + (‖FPW.Hankel.flux 1‖ + √Real.pi) * -Real.log r",
+  "uses": [
+   "FPW.Hankel.flux",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.raw_hasDerivAt",
+   "_private.FPW.HankelRadiator.0.FPW.Hankel.flux_norm_small"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 154,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.Hankel.radialSize",
+  "type": "ℝ",
+  "uses": [
+   "FPW.Hankel.flux",
+   "FPW.Hankel.radialSize._proof_1",
+   "FPW.Hankel.raw"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 156,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.Hankel.raw_norm_sq",
+  "type": "∀ {r : ℝ}, 0 < r → ‖FPW.Hankel.raw r‖ ^ 2 ≤ FPW.Hankel.radialSize ^ 2 * (1 + (√r)⁻¹)",
+  "uses": [
+   "FPW.Hankel.flux",
+   "FPW.Hankel.radialSize",
+   "FPW.Hankel.radialSize._proof_1",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw_norm",
+   "_private.FPW.HankelRadiator.0.FPW.Hankel.raw_log_bound"
+  ]
+ },
+ {
+  "kind": "other",
+  "line": 188,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.chordWeight",
+  "type": "FPW.LogTheta → ℝ",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 191,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.chordWeight_nonneg",
+  "type": "∀ (t : FPW.LogTheta), 0 ≤ FPW.chordWeight t",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.chordWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 194,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "_private.FPW.HankelRadiator.0.FPW.chordWeight_meas",
+  "type": "Measurable FPW.chordWeight",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.chordWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 198,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "_private.FPW.HankelRadiator.0.FPW.invSqrt_abs_int",
+  "type": "∀ (a b : ℝ), IntervalIntegrable (fun x => (√|x|)⁻¹) MeasureTheory.volume a b",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 210,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "_private.FPW.HankelRadiator.0.FPW.chord_lower",
+  "type": "∀ {x : ℝ}, x ∈ Set.Ioc (-Real.pi) Real.pi → 2 / Real.pi * |x| ≤ ‖(fourier 1) ↑x - 1‖",
+  "uses": [
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 224,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.chordWeight_int",
+  "type": "MeasureTheory.Integrable FPW.chordWeight FPW.logCircleMeasure",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.chordWeight",
+   "FPW.chordWeight_nonneg",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.instFactLtRealOfNatHMulPi_fPW_1",
+   "FPW.logCircleMeasure",
+   "_private.FPW.HankelRadiator.0.FPW.chordWeight_meas",
+   "_private.FPW.HankelRadiator.0.FPW.chord_lower",
+   "_private.FPW.HankelRadiator.0.FPW.invSqrt_abs_int"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 248,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.fourier_one_injective",
+  "type": "Function.Injective ⇑(fourier 1)",
+  "uses": [
+   "FPW.LogTheta._proof_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 255,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.diskSource_injective",
+  "type": "∀ (c : ℂ) {a : ℝ}, 0 < a → Function.Injective (FPW.diskSource c a)",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.fourier_one_injective"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 261,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.diskSource_chord",
+  "type": "∀ (c : ℂ) {a : ℝ}, 0 < a → ∀ (u t : FPW.LogTheta), ‖FPW.diskSource c a u - FPW.diskSource c a t‖ = a * ‖(fourier 1) (u - t) - 1‖",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 274,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "_private.FPW.HankelRadiator.0.FPW.disk_nearest",
+  "type": "∀ (x c : ℂ) {a : ℝ},\n  0 < a → ∃ u, ∀ (t : FPW.LogTheta), t ≠ u → 0 < ‖(fourier 1) (u - t) - 1‖ ∧ a / 2 * ‖(fourier 1) (u - t) - 1‖ ≤ ‖x - FPW.diskSource c a t‖",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.diskSource_chord",
+   "FPW.diskSource_continuous",
+   "FPW.diskSource_injective",
+   "FPW.instFactLtRealOfNatHMulPi_fPW_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 292,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "_private.FPW.HankelRadiator.0.FPW.diskSource_ae_sep",
+  "type": "∀ (x c : ℂ) {a : ℝ}, 0 < a → ∀ᵐ (t : FPW.LogTheta) ∂FPW.logCircleMeasure, 0 < ‖x - FPW.diskSource c a t‖",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.logCircleMeasure",
+   "FPW.logCircle_ae_ne",
+   "_private.FPW.HankelRadiator.0.FPW.disk_nearest"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 298,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "_private.FPW.HankelRadiator.0.FPW.Hankel.raw_disk_meas",
+  "type": "∀ (x c : ℂ) (a : ℝ), Measurable fun t => FPW.Hankel.raw ‖x - FPW.diskSource c a t‖",
+  "uses": [
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw_radialData",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.RadialData.kernel_smooth",
+   "FPW.diskSource",
+   "FPW.diskSource_continuous",
+   "FPW.radialKernel"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 305,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.Hankel.raw_disk_bound",
+  "type": "∀ (c : ℂ) {a : ℝ},\n  0 < a →\n    ∃ C,\n      0 < C ∧\n        (∀ (x : ℂ), MeasureTheory.Integrable (fun t => ‖FPW.Hankel.raw ‖x - FPW.diskSource c a t‖‖ ^ 2) FPW.logCircleMeasure) ∧\n          ∀ (x : ℂ), ∫ (t : FPW.LogTheta), ‖FPW.Hankel.raw ‖x - FPW.diskSource c a t‖‖ ^ 2 ∂FPW.logCircleMeasure ≤ C",
+  "uses": [
+   "FPW.Hankel.radialSize",
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw_norm_sq",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.chordWeight",
+   "FPW.chordWeight_int",
+   "FPW.chordWeight_nonneg",
+   "FPW.diskSource",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.instFactLtRealOfNatHMulPi_fPW_1",
+   "FPW.logCircleMeasure",
+   "FPW.logCircle_ae_ne",
+   "_private.FPW.HankelRadiator.0.FPW.Hankel.raw_disk_meas",
+   "_private.FPW.HankelRadiator.0.FPW.diskSource_ae_sep",
+   "_private.FPW.HankelRadiator.0.FPW.disk_nearest"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 343,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.continuous_L2_pairing",
+  "type": "∀ {A : Type u_1} [inst : MeasurableSpace A] {μ : MeasureTheory.Measure A} {ρ : A → ℂ},\n  MeasureTheory.MemLp ρ 2 μ →\n    ∀ (k : ℂ → A → ℂ),\n      (∀ (x : ℂ), Measurable (k x)) →\n        ∀ {C : ℝ},\n          0 < C →\n            (∀ (x : ℂ), MeasureTheory.Integrable (fun t => ‖k x t‖ ^ 2) μ) →\n              (∀ (x : ℂ), ∫ (t : A), ‖k x t‖ ^ 2 ∂μ ≤ C) →\n                (∀ (x : ℂ), ∀ᵐ (t : A) ∂μ, ContinuousAt (fun y => k y t) x) → Continuous fun x => ∫ (t : A), ρ t * k x t ∂μ",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 406,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.raw_disk_memLp",
+  "type": "∀ (x c : ℂ) {a : ℝ}, 0 < a → MeasureTheory.MemLp (fun t => FPW.Hankel.raw ‖x - FPW.diskSource c a t‖) 2 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw_disk_bound",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.logCircleMeasure",
+   "_private.FPW.HankelRadiator.0.FPW.Hankel.raw_disk_meas"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 412,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.hankel0_disk_memLp",
+  "type": "∀ (x c : ℂ) {a : ℝ}, 0 < a → MeasureTheory.MemLp (fun t => FPW.hankel0 ‖x - FPW.diskSource c a t‖) 2 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.hankel0",
+   "FPW.logCircleMeasure",
+   "FPW.raw_disk_memLp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 419,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.raw_disk_continuous",
+  "type": "∀ (c : ℂ) {a : ℝ},\n  0 < a →\n    ∀ {ρ : FPW.LogTheta → ℂ},\n      MeasureTheory.MemLp ρ 2 FPW.logCircleMeasure → Continuous (FPW.layerField FPW.logCircleMeasure (FPW.diskSource c a) ρ FPW.Hankel.raw)",
+  "uses": [
+   "FPW.Hankel.raw",
+   "FPW.Hankel.rawD",
+   "FPW.Hankel.raw_disk_bound",
+   "FPW.Hankel.raw_hasDerivAt",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.continuous_L2_pairing",
+   "FPW.diskSource",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "_private.FPW.HankelRadiator.0.FPW.Hankel.raw_disk_meas",
+   "_private.FPW.HankelRadiator.0.FPW.diskSource_ae_sep"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 429,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.const_raw_disk_continuous",
+  "type": "∀ (z c : ℂ) {a : ℝ},\n  0 < a →\n    ∀ {ρ : FPW.LogTheta → ℂ},\n      MeasureTheory.MemLp ρ 2 FPW.logCircleMeasure →\n        Continuous (FPW.layerField FPW.logCircleMeasure (FPW.diskSource c a) ρ fun r => z * FPW.Hankel.raw r)",
+  "uses": [
+   "FPW.Field",
+   "FPW.Hankel.raw",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.raw_disk_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 440,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.hankel0_disk_continuous",
+  "type": "∀ (c : ℂ) {a : ℝ},\n  0 < a →\n    ∀ {ρ : FPW.LogTheta → ℂ},\n      MeasureTheory.MemLp ρ 2 FPW.logCircleMeasure → Continuous (FPW.layerField FPW.logCircleMeasure (FPW.diskSource c a) ρ FPW.hankel0)",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.const_raw_disk_continuous",
+   "FPW.diskSource",
+   "FPW.hankel0",
+   "FPW.hankel0.eq_1",
+   "FPW.layerField",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 449,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.diskSource_range_subset",
+  "type": "∀ (c : ℂ) {a : ℝ}, 0 < a → Set.range (FPW.diskSource c a) ⊆ closure (Metric.ball c a)",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.diskSource.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 457,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.raw_disk_radiator",
+  "type": "∀ (c : ℂ) {a : ℝ},\n  0 < a →\n    ∀ {ρ : FPW.LogTheta → ℂ},\n      MeasureTheory.MemLp ρ 2 FPW.logCircleMeasure →\n        FPW.Radiator 1 (Metric.ball c a) (FPW.layerField FPW.logCircleMeasure (FPW.diskSource c a) ρ FPW.Hankel.raw)\n          (FPW.layerFar FPW.logCircleMeasure (FPW.diskSource c a) ρ ↑√Real.pi)",
+  "uses": [
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw_radialData",
+   "FPW.LayerSource.radiator_of_continuousOn",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.Radiator",
+   "FPW.diskSource",
+   "FPW.diskSource_layer",
+   "FPW.diskSource_range_subset",
+   "FPW.layerFar",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.raw_disk_continuous"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 465,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.const_raw_disk_radiator",
+  "type": "∀ (z c : ℂ) {a : ℝ},\n  0 < a →\n    ∀ {ρ : FPW.LogTheta → ℂ},\n      MeasureTheory.MemLp ρ 2 FPW.logCircleMeasure →\n        FPW.Radiator 1 (Metric.ball c a) (FPW.layerField FPW.logCircleMeasure (FPW.diskSource c a) ρ fun r => z * FPW.Hankel.raw r)\n          (FPW.layerFar FPW.logCircleMeasure (FPW.diskSource c a) ρ (z * ↑√Real.pi))",
+  "uses": [
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw_radialData",
+   "FPW.LayerSource.radiator_of_continuousOn",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.RadialData.const_mul",
+   "FPW.Radiator",
+   "FPW.const_raw_disk_continuous",
+   "FPW.diskSource",
+   "FPW.diskSource_layer",
+   "FPW.diskSource_range_subset",
+   "FPW.layerFar",
+   "FPW.layerField",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 473,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.hankel0_disk_radiator",
+  "type": "∀ (c : ℂ) {a : ℝ},\n  0 < a →\n    ∀ {ρ : FPW.LogTheta → ℂ},\n      MeasureTheory.MemLp ρ 2 FPW.logCircleMeasure →\n        FPW.Radiator 1 (Metric.ball c a) (FPW.layerField FPW.logCircleMeasure (FPW.diskSource c a) ρ FPW.hankel0)\n          (FPW.layerFar FPW.logCircleMeasure (FPW.diskSource c a) ρ FPW.hankelGamma)",
+  "uses": [
+   "FPW.LayerSource.radiator_of_continuousOn",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.Radiator",
+   "FPW.diskSource",
+   "FPW.diskSource_layer",
+   "FPW.diskSource_range_subset",
+   "FPW.hankel0",
+   "FPW.hankel0_disk_continuous",
+   "FPW.hankel0_radialData",
+   "FPW.hankelGamma",
+   "FPW.layerFar",
+   "FPW.layerField",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 482,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.Radiator.fintype_sum",
+  "type": "∀ {ι : Type u_1} [inst : Fintype ι] {k : ℝ} {D : ι → Set ℂ} {s F : ι → FPW.Field},\n  (∀ (i : ι), FPW.Radiator k (D i) (s i) (F i)) →\n    (∀ (i : ι), Bornology.IsBounded (D i)) → FPW.Radiator k (⋃ i, D i) (fun x => ∑ i, s i x) fun x => ∑ i, F i x",
+  "uses": [
+   "FPW.Field",
+   "FPW.Helmholtz.mono",
+   "FPW.Helmholtz.zero",
+   "FPW.Radiator",
+   "FPW.Radiator.add",
+   "FPW.Radiator.far",
+   "FPW.Radiator.mk",
+   "FPW.Radiator.pde",
+   "FPW.Radiator.rad",
+   "FPW.Radiator.trace",
+   "FPW.exterior",
+   "FPW.exterior_anti",
+   "FPW.farTrace"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 510,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.disk_radiator_sum",
+  "type": "∀ {ι : Type u_1} [inst : Fintype ι] {c : ι → ℂ} {a : ι → ℝ} {ρ : ι → FPW.LogTheta → ℂ} {H : ℝ → ℂ} {γ : ℂ},\n  (∀ (i : ι),\n      FPW.Radiator 1 (Metric.ball (c i) (a i)) (FPW.layerField FPW.logCircleMeasure (FPW.diskSource (c i) (a i)) (ρ i) H)\n        (FPW.layerFar FPW.logCircleMeasure (FPW.diskSource (c i) (a i)) (ρ i) γ)) →\n    FPW.Radiator 1 (⋃ i, Metric.ball (c i) (a i)) (fun x => ∑ i, FPW.layerField FPW.logCircleMeasure (FPW.diskSource (c i) (a i)) (ρ i) H x)\n      fun e => ∑ i, FPW.layerFar FPW.logCircleMeasure (FPW.diskSource (c i) (a i)) (ρ i) γ e",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.Radiator",
+   "FPW.Radiator.fintype_sum",
+   "FPW.diskSource",
+   "FPW.layerFar",
+   "FPW.layerField",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 520,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.hankel0_disk_radiator_sum",
+  "type": "∀ {ι : Type u_1} [inst : Fintype ι] (c : ι → ℂ) {a : ι → ℝ},\n  (∀ (i : ι), 0 < a i) →\n    ∀ {ρ : ι → FPW.LogTheta → ℂ},\n      (∀ (i : ι), MeasureTheory.MemLp (ρ i) 2 FPW.logCircleMeasure) →\n        FPW.Radiator 1 (⋃ i, Metric.ball (c i) (a i))\n          (fun x => ∑ i, FPW.layerField FPW.logCircleMeasure (FPW.diskSource (c i) (a i)) (ρ i) FPW.hankel0 x) fun e =>\n          ∑ i, FPW.layerFar FPW.logCircleMeasure (FPW.diskSource (c i) (a i)) (ρ i) FPW.hankelGamma e",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.Radiator",
+   "FPW.diskSource",
+   "FPW.disk_radiator_sum",
+   "FPW.hankel0",
+   "FPW.hankel0_disk_radiator",
+   "FPW.hankelGamma",
+   "FPW.layerFar",
+   "FPW.layerField",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 527,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.raw_disk_radiator_sum",
+  "type": "∀ {ι : Type u_1} [inst : Fintype ι] (c : ι → ℂ) {a : ι → ℝ},\n  (∀ (i : ι), 0 < a i) →\n    ∀ {ρ : ι → FPW.LogTheta → ℂ},\n      (∀ (i : ι), MeasureTheory.MemLp (ρ i) 2 FPW.logCircleMeasure) →\n        FPW.Radiator 1 (⋃ i, Metric.ball (c i) (a i))\n          (fun x => ∑ i, FPW.layerField FPW.logCircleMeasure (FPW.diskSource (c i) (a i)) (ρ i) FPW.Hankel.raw x) fun e =>\n          ∑ i, FPW.layerFar FPW.logCircleMeasure (FPW.diskSource (c i) (a i)) (ρ i) (↑√Real.pi) e",
+  "uses": [
+   "FPW.Hankel.raw",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.Radiator",
+   "FPW.diskSource",
+   "FPW.disk_radiator_sum",
+   "FPW.layerFar",
+   "FPW.layerField",
+   "FPW.logCircleMeasure",
+   "FPW.raw_disk_radiator"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 534,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.const_raw_disk_radiator_sum",
+  "type": "∀ {ι : Type u_1} [inst : Fintype ι] (z : ℂ) (c : ι → ℂ) {a : ι → ℝ},\n  (∀ (i : ι), 0 < a i) →\n    ∀ {ρ : ι → FPW.LogTheta → ℂ},\n      (∀ (i : ι), MeasureTheory.MemLp (ρ i) 2 FPW.logCircleMeasure) →\n        FPW.Radiator 1 (⋃ i, Metric.ball (c i) (a i))\n          (fun x => ∑ i, FPW.layerField FPW.logCircleMeasure (FPW.diskSource (c i) (a i)) (ρ i) (fun r => z * FPW.Hankel.raw r) x) fun e =>\n          ∑ i, FPW.layerFar FPW.logCircleMeasure (FPW.diskSource (c i) (a i)) (ρ i) (z * ↑√Real.pi) e",
+  "uses": [
+   "FPW.Hankel.raw",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.Radiator",
+   "FPW.const_raw_disk_radiator",
+   "FPW.diskSource",
+   "FPW.disk_radiator_sum",
+   "FPW.layerFar",
+   "FPW.layerField",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 543,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.diskSource_mem_frontier",
+  "type": "∀ (c : ℂ) {a : ℝ}, 0 < a → ∀ (t : FPW.LogTheta), FPW.diskSource c a t ∈ frontier (Metric.ball c a)",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.diskSource.eq_1"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 549,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.diskSource_range",
+  "type": "∀ (c : ℂ) {a : ℝ}, 0 < a → Set.range (FPW.diskSource c a) = frontier (Metric.ball c a)",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.diskSource.eq_1",
+   "FPW.diskSource_mem_frontier"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 559,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.disk_wall_of_ae",
+  "type": "∀ (c : ℂ) {a : ℝ},\n  0 < a →\n    ∀ {u : ℂ → ℂ},\n      ContinuousOn u (frontier (Metric.ball c a)) →\n        (∀ᵐ (t : FPW.LogTheta) ∂FPW.logCircleMeasure, u (FPW.diskSource c a t) = 0) → ∀ x ∈ frontier (Metric.ball c a), u x = 0",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.diskSource_continuous",
+   "FPW.diskSource_mem_frontier",
+   "FPW.diskSource_range",
+   "FPW.instFactLtRealOfNatHMulPi_fPW",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 573,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.raw_disk_uniformIntegrable",
+  "type": "∀ (c : ℂ) {a : ℝ},\n  0 < a →\n    ∀ {ρ : FPW.LogTheta → ℂ},\n      MeasureTheory.MemLp ρ 2 FPW.logCircleMeasure →\n        MeasureTheory.UniformIntegrable (fun x t => ρ t * FPW.Hankel.raw ‖x - FPW.diskSource c a t‖) 1 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.Hankel.raw",
+   "FPW.Hankel.raw_disk_bound",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource",
+   "FPW.logCircleMeasure",
+   "FPW.raw_disk_memLp"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 608,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.const_raw_disk_uniformIntegrable",
+  "type": "∀ (z c : ℂ) {a : ℝ},\n  0 < a →\n    ∀ {ρ : FPW.LogTheta → ℂ},\n      MeasureTheory.MemLp ρ 2 FPW.logCircleMeasure →\n        MeasureTheory.UniformIntegrable (fun x t => ρ t * (z * FPW.Hankel.raw ‖x - FPW.diskSource c a t‖)) 1 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.Hankel.raw",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.const_raw_disk_uniformIntegrable._simp_1_1",
+   "FPW.diskSource",
+   "FPW.logCircleMeasure",
+   "FPW.raw_disk_uniformIntegrable"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 615,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.hankel0_disk_uniformIntegrable",
+  "type": "∀ (c : ℂ) {a : ℝ},\n  0 < a →\n    ∀ {ρ : FPW.LogTheta → ℂ},\n      MeasureTheory.MemLp ρ 2 FPW.logCircleMeasure →\n        MeasureTheory.UniformIntegrable (fun x t => ρ t * FPW.hankel0 ‖x - FPW.diskSource c a t‖) 1 FPW.logCircleMeasure",
+  "uses": [
+   "FPW.Hankel.beta",
+   "FPW.Hankel.raw",
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.const_raw_disk_uniformIntegrable",
+   "FPW.diskSource",
+   "FPW.hankel0",
+   "FPW.logCircleMeasure"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.Hankel.radialSize._proof_1",
+  "type": "(3 + 1).AtLeastTwo",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.chordWeight.eq_1",
+  "type": "∀ (t : FPW.LogTheta), FPW.chordWeight t = (√‖(fourier 1) t - 1‖)⁻¹",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.chordWeight"
+  ]
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.const_raw_disk_uniformIntegrable._simp_1_1",
+  "type": "∀ {G : Type u_1} [inst : Semigroup G] (a b c : G), a * (b * c) = a * b * c",
+  "uses": []
+ },
+ {
+  "kind": "theorem",
+  "line": 0,
+  "lookup": "FPW.HankelRadiator",
+  "module": "FPW.HankelRadiator",
+  "name": "FPW.diskSource.eq_1",
+  "type": "∀ (c : ℂ) (a : ℝ) (t : FPW.LogTheta), FPW.diskSource c a t = c + ↑a * (fourier 1) t",
+  "uses": [
+   "FPW.LogTheta",
+   "FPW.LogTheta._proof_1",
+   "FPW.diskSource"
+  ]
+ }
+]
