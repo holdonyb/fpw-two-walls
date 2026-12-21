@@ -1,5 +1,9 @@
 # 一次入射，两条零壁
 
+**[Nonuniqueness in planar inverse obstacle scattering for a single incident plane wave](paper/Yin-Nonuniqueness-Planar-Scattering.pdf)**
+
+Peijie Yin · SenseDynamics.ai · [下载英文论文全文（PDF，21 页）](https://github.com/holdonyb/fpw-two-walls/releases/download/v1.2.0/Yin-Nonuniqueness-Planar-Scattering.pdf) · [LaTeX 源码](paper/)
+
 [English](README.md) · [中文合订本 PDF](docs/volume.zh.pdf) · [中文论文 PDF](docs/paper.zh.pdf) · [Lean 4 源码与回放](lean/README.zh.md) · [全目录](docs/README.md)
 
 **一个指定平面波，即使测得所有方向的精确复远场，也不能唯一确定任意有限多分量的二维声软障碍。** 本文给出存在性反例及 Lean 4 证明。构造出的每个障碍自身不连通，外域连通。**单个 Jordan 域的情形仍未由本例解决。**
@@ -49,7 +53,8 @@
 | 目的 | 中文 | English |
 |---|---|---|
 | 直接读合订本 | [195 页 PDF](docs/volume.zh.pdf) | [209-page PDF](docs/volume.en.pdf) |
-| 核对主定理 | [主文](docs/paper.zh.md) · [PDF](docs/paper.zh.pdf) | [Paper](docs/paper.en.md) · [PDF](docs/paper.en.pdf) |
+| 阅读完整论文 | [英文全文，21 页](paper/Yin-Nonuniqueness-Planar-Scattering.pdf) | [Full paper](paper/Yin-Nonuniqueness-Planar-Scattering.pdf) · [LaTeX](paper/) |
+| 核对主定理 | [主文](docs/paper.zh.md) · [PDF](docs/paper.zh.pdf) | [Short version](docs/paper.en.md) · [11-page PDF](docs/paper.en.pdf) |
 | 先看证明如何运作 | [证明导读](docs/proof.zh.md) · [结论与边界](docs/results.zh.md) | [Proof guide](docs/proof.en.md) · [Scope](docs/results.en.md) |
 | 面向学生 | [高中](docs/school.zh.md) · [数学本科](docs/college.zh.md) | [High school](docs/school.en.md) · [Undergraduate](docs/college.en.md) |
 | 附属定理与计算 | [数学补篇](docs/supplement.zh.md) · [七篇笔记](docs/notes.zh.md) | [Supplement](docs/supplement.en.md) · [Companion notes](docs/notes.en.md) |
@@ -64,5 +69,5 @@
 - [实坐标问题](lean/check/Neutral.lean)明确写出几何条件、方程、逐方向复远场和辐射条件。可先检查 `answer`，再看[主工程比对](lean/check/LocalMatch.lean)和[正问题与非单射性](lean/FPW/ForwardMap.lean)。
 - 主结论用 Lean 4.31.0 与 Mathlib v4.31.0 核验，主入口的公理清单仅含 `propext`、`Classical.choice`、`Quot.sound`。仓库发布一套完整的 Lean 证明库。重建复用固定的第三方依赖。见[发布核验](lean/release-checks/README.zh.md)。
 - 补篇给出随数据变化可出现任意多候选的构造。相关笔记证明每一份固定数据仍只有有限个候选。二者的量词不同。这些扩展、历史命题和数值检查均与主定理的形式化范围分开。
-- 论文暂不署名，公开供复核。两轮隔离 AI 审查已有记录，尚未经过外部数学同行评审。Vertex AI 上的 Gemini 辅助了双语编辑。
+- 英文完整版为 Peijie Yin 署名的预印本。两轮隔离 AI 审查已有记录，尚未经过外部数学同行评审。文末说明了 AI 在研究、形式化与写作中的用途。
 - [资料完整性与工具](tools/README.zh.md) · [文件校验值](SHA256SUMS) · [下载整个仓库 ZIP](https://github.com/holdonyb/fpw-two-walls/archive/refs/heads/main.zip)

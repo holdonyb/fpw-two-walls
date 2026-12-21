@@ -1,6 +1,6 @@
 # 单平面波不能唯一确定有限多分量声软障碍
 
-[English](paper.en.md) · [PDF](paper.zh.pdf) · [TeX](tex/paper.zh.tex) · [Index / 目录](README.md)
+[English](paper.en.md) · [英文论文全文（21 页）](../paper/Yin-Nonuniqueness-Planar-Scattering.pdf) · [中文 PDF](paper.zh.pdf) · [TeX](tex/paper.zh.tex) · [Index / 目录](README.md)
 
 **摘要**　固定二维中的波数和入射方向。我们构造两组不同的有限多分量声软障碍，每组障碍的各分量闭包互不相交，边界为正则实解析 Jordan 曲线，两组外域均连通。在同一个单位平面波照射下，两组障碍在共同外域产生完全相同的场。构造先在局部正则波附近同时求出两条零值边界，再以一圈有限个被动圆盘合成所需的局部入射。精确带宽估计使形状方程在无限维空间中可逆，圆盘之间的相互作用由一致的离散振荡和估计控制。最后用压缩映射闭合中心与圆盘之间的多重散射。共同圆盘组是构造的一部分，本文未解决单个 Jordan 域的问题。
 

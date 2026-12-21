@@ -1,6 +1,6 @@
 # Nonuniqueness in planar sound-soft scattering from a single plane wave
 
-[中文](paper.zh.md) · [PDF](paper.en.pdf) · [TeX](tex/paper.en.tex) · [Index / 目录](README.md)
+[中文](paper.zh.md) · [Full paper (21 pages)](../paper/Yin-Nonuniqueness-Planar-Scattering.pdf) · [Short PDF](paper.en.pdf) · [TeX](tex/paper.en.tex) · [Index / 目录](README.md)
 
 **Abstract.** Fix a wavenumber and an incident direction in two dimensions. We construct two distinct finite multi-component sound-soft obstacles with connected exteriors. Within each obstacle the component closures are disjoint and the boundaries are regular real-analytic Jordan curves. Under illumination by the same unit plane wave, the two obstacles generate identical fields in their common exterior domain. The construction first finds two nodal boundaries simultaneously near a local regular wave, and then synthesizes the required local incident wave using a ring of finitely many passive disks. Sharp bandwidth estimates make the shape equation invertible in an infinite-dimensional space, while the interactions among the disks are controlled by uniform discrete oscillatory sum estimates. Finally, a contraction mapping closes the multiple scattering between the center and the disk array. The construction uses shared components and leaves the single-domain case undecided.
 
